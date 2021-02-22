@@ -1,3 +1,31 @@
+- [Version 2.03](#version-203)
+- [Version 2.02 (Duet 2 series) and 1.23 (Duet 06/085)](#version-202--duet-2-series--and-123--duet-06-085-)
+- [Version 2.01 (Duet 2 series) and 1.22 (Duet 06/085)](#version-201--duet-2-series--and-122--duet-06-085-)
+- [Version 2.0 (Duet 2 series) and 1.21.1 (other hardware)](#version-20--duet-2-series--and-1211--other-hardware-)
+- [Version 1.21](#version-121)
+- [Version 1.20](#version-120)
+- [Version 1.19.2](#version-1192)
+- [Version 1.19](#version-119)
+- [Version 1.18.2](#version-1182)
+- [Version 1.18.1](#version-1181)
+- [Version 1.18](#version-118)
+- [Version 1.17e](#version-117e)
+- [Version 1.17d](#version-117d)
+- [Version 1.17c](#version-117c)
+- [Version 1.17b](#version-117b)
+- [Version 1.17a](#version-117a)
+- [Version 1.17](#version-117)
+  * [Upgrade notes for 1.17 - VERY IMPORTANT TO AVOID DAMAGE!!!](#upgrade-notes-for-117---very-important-to-avoid-damage---)
+  * [Known issues for 1.17](#known-issues-for-117)
+- [Version 1.16](#version-116)
+- [Version 1.15](#version-115)
+- [Version 1.14](#version-114)
+- [Version 1.13](#version-113)
+- [Version 1.12](#version-112)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 Version 2.03
 ============
 Compatible files:
