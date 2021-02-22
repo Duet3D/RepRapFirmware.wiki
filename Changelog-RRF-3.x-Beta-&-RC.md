@@ -51,7 +51,7 @@ Object model changes:
 Bug fixes:
 - M500 did not persist the M307 Inn value and thus making inverted heaters non-inverted after M501
 - Pulsed filament monitors were active even when disabled by using S0 in the M591 command
-- [Duet 3 + expansion boards] Laser, rotating magnet and pulsed filament sensors connected to expansion board were active even when disabled by using S0 in the M591 command
+- [Duet 3 + expansion boards] Laser, rotating magnet and pulsed filament sensors connected to expansion boards were active even when disabled by using S0 in the M591 command
 
 RepRapFirmware 3.3beta1
 =======================
