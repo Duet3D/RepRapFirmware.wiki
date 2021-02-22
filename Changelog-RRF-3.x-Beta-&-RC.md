@@ -47,6 +47,7 @@ New features:
 Object model changes:
 - The height map object move.compensation.probeGrid has been changed to allow for axes other than X and Y
 - The resonance compensation object move.daa has been replaced by move.shaping to support more general input shaping. The members of move.shaping have not been finalised yet.
+- Added move.queue to object model, describing the main and (if present) aux movement queues
 - The following object model fields are now obsolete and will generate a warning when used:
 - sensors[].probes[].temperatureCoefficient (use temperatureCoefficients[0] instead)
 - move.compensation.probeGrid.(axis0, axis1, xMin, yMin, xMax, yMax, xSpacing, ySpacing) (use axes[], mins[], maxs[], spacings[] instead)
