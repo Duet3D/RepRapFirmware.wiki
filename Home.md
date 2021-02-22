@@ -32,6 +32,11 @@ RepRapFirmware has pioneered a number of advances in 3D printing including:
 * Compensation of heater power for changes in power supply voltage
 * Dynamic acceleration control to control ringing
 
+For detailed change logs see
+* RRF 1.x & 2.x: https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-1.x-&-2.x
+* RRF 3.x releases: https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x
+* RRF 3.x Beta and RCs: https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x-Beta-&-RC
+
 Supported hardware
 ==================
 Version 2 of this fork of RepRapFirmware supports electronics based on SAM4E, SAM4S and SAME70 processors; in particular the Duet WiFi, Duet Ethernet, Duet Maestro, the forthcoming Duet 3 range, and some specialist OEM boards. There is another fork that supports electronics that use the LPC1768/1769 processors. There is also an untested (by me) build for Arduino Due/RADDS
