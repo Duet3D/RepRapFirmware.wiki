@@ -53,12 +53,12 @@ Object model changes:
 - Added job.timesLeft.slicer
 - job.warmUpDuration is now flagged live
 - The following object model fields are now flagged as obsolete and will generate a warning when used:
-- - sensors[].probes[].temperatureCoefficient (use temperatureCoefficients[0] instead)
-- - move.compensation.probeGrid.(axis0, axis1, xMin, yMin, xMax, yMax, xSpacing, ySpacing) (use axes[], mins[], maxs[], spacings[] instead)
-- - move.workspaceNumber (use move.workplaceNumber - 1 instead)
-- - job.firstLayerDuration (it will always return null)
-- - job.layerTime (it will always return null)
-- - job.timesLeft.layer (it will always return null)
+    - sensors[].probes[].temperatureCoefficient (use temperatureCoefficients[0] instead)
+    - move.compensation.probeGrid.(axis0, axis1, xMin, yMin, xMax, yMax, xSpacing, ySpacing) (use axes[], mins[], maxs[], spacings[] instead)
+    - move.workspaceNumber (use move.workplaceNumber - 1 instead)
+    - job.firstLayerDuration (it will always return null)
+    - job.layerTime (it will always return null)
+    - job.timesLeft.layer (it will always return null)
 
 Bug fixes:
 - M500 did not persist the M307 Inn value and thus making inverted heaters non-inverted after M501
