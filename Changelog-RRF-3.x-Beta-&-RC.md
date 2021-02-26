@@ -105,10 +105,12 @@ New features:
 Bug fixes:
 - It was not possible to delete a temperature sensor using M308 S# P"nil"
 - When a sensor was configured on a CAN expansion board and M308 was subsequently used to create a sensor with the same number on a different board, the old sensor was not deleted
+- [Duet 3 Mini] The stall detection sensitivity register was set incorrectly
 - [Duet 3 Mini] DHT sensors did not work. DHT sensors on the Duet 3 Mini now require both an output pin and an input pin. Note, support for DHT11 is likely to be removed soon.
 - [Duet 3 expansion/tool boards] Under certain conditions, moves could be omitted. We have only been able to reproduce this when using high step pulse rates.
 - [Duet 3 expansion/tool boards] Under conditions of heavy load (e.g. a series of short moves at high step pulse rates), the board could stop responding to CAN commands and lose CAN sync
 - [Duet + SBC] It was not possible to update PaneDue firmware using M997 S4
+
 RepRapFirmware 3.01-RC12
 ========================
 
