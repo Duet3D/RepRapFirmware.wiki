@@ -47,6 +47,7 @@ New features and changed behaviour:
 - Estimated print completion time based on layer has been removed
 - M408 and rr_status no longer report first layer duration or first layer height
 - Maximum step rates on Duet WiFi/Ethernet, Duet 3 MB6HC, Duet 3 Mini and EXP3HC have been improved
+- Maximum length of expressions passed from DSF to RRF has been increased from 100 to 256 characters
 
 Object model changes:
 - The height map object move.compensation.probeGrid has been changed to allow for axes other than X and Y
