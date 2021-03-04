@@ -44,7 +44,8 @@ New features and changed behaviour:
 - Auto calibration of rotary delta machines is supported experimentally
 - M486 now returns an error message if you try to cancel or resume an unknown object
 - Estimated print time provided by the slicer (using M73 commands if present) is now available, but not yet displayed by the current DWC or PanelDueFirmware.
-- Estimated print completion time based on layer has been removed.
+- Estimated print completion time based on layer has been removed
+- M408 and rr_status no longer report first layer duration or first layer height
 - Maximum step rates on Duet WiFi/Ethernet, Duet 3 MB6HC, Duet 3 Mini and EXP3HC have been improved
 
 Object model changes:
