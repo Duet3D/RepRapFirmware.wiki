@@ -61,7 +61,6 @@ Object model changes:
     - move.compensation.probeGrid.(axis0, axis1, xMin, yMin, xMax, yMax, xSpacing, ySpacing) (use axes[], mins[], maxs[], spacings[] instead)
     - move.workspaceNumber (use move.workplaceNumber - 1 instead)
     - job.firstLayerDuration (it will always return null)
-    - job.layerTime (it will always return null)
     - job.timesLeft.layer (it will always return null)
 
 Bug fixes:
