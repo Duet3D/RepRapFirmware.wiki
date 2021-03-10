@@ -80,11 +80,12 @@ Bug fixes:
 - If a simulation was aborted due to an error, motion sometimes occurred
 - Some commands (e.g. M950) did not accept an expression when reading a pin name parameter
 - When waiting for a heater to reach temperature with M109 there were no more updates sent to PanelDue
+- [Duet Maestro] The encoder on a 12864 display didn't work [new bug in 3.3beta1]
 - [Duet WiFi/Ethernet] Driver 11 connected to CONN_LCD did not work. It should now work provided that you have not configured a 12864 LCD.
 - [Duet 3 + expansion boards] Laser, rotating magnet and pulsed filament sensors connected to expansion boards were active even when disabled by using S0 in the M591 command
 - [Duet 3 + expansion boards] Under conditions of high movement density, a small number of motion commands might not be received by the expansion board. In 3.3beta 1 these were indicated by CAN send timeouts in the main board M122 report and nonzero CAN 'oos' error counts in the expansion board M122 report
 - [Duet 3 + expansion boards] The expansion board M122 report incorrectly recorded nonzero CAN 'bm' and 'wbm' error counts after executing G1 H1 or G1 H3 moves involving motors attached to expansion boards
-- [Duet 3 + expansion boards] Fixed most instances of send timeouts on Duet 3/3 Mini main boards
+- [Duet 3 + expansion boards] Fixed most instances of send timeouts on Duet 3 and 3 Mini main boards
 - [Duet 3 + expansion boards] Fixed a race condition in the CAN driver that might result in delayed messages, or in rare cases loss of CAN communication
 
 RepRapFirmware 3.3beta1
