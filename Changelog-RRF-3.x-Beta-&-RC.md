@@ -79,6 +79,7 @@ Bug fixes:
 - G2/G3 commands with R parameter sometimes cause the job to abort
 - If a simulation was aborted due to an error, motion sometimes occurred
 - Some commands (e.g. M950) did not accept an expression when reading a pin name parameter
+- When waiting for a heater to reach temperature with M109 there were no more updates sent to PanelDue
 - [Duet 3 + expansion boards] Laser, rotating magnet and pulsed filament sensors connected to expansion boards were active even when disabled by using S0 in the M591 command
 - [Duet 3 + expansion boards] Under conditions of high movement density, a small number of motion commands might not be received by the expansion board. In 3.3beta 1 these were indicated by CAN send timeouts in the main board M122 report and nonzero CAN 'oos' error counts in the expansion board M122 report
 - [Duet 3 + expansion boards] The expansion board M122 report incorrectly recorded nonzero CAN 'bm' and 'wbm' error counts after executing G1 H1 or G1 H3 moves involving motors attached to expansion boards
