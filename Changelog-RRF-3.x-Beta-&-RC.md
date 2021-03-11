@@ -19,6 +19,19 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.3beta3 (in preparation)
+=======================
+
+Upgrade notes:
+- In the unlikely event that you have multiple Z probes and they all need the same deploy/retract sequence, you will need to create separate deployprobeN.g and retractprobeN.g for each probe, where N is the probe number. This is because only probe 0 now falls back to looking for deployprobe.g and retractprobe.g.
+
+Bug fixes:
+- M150 X parameter was broken in 3.3beta2
+- M954 command was broken in 3.3beta2
+- M675 command did not work reliably (old bug)
+- M675 using a probe ignored any deploy and retract macro files for the probe (old bug)
+- M675 R parameter did not take account of the inches/mm setting (old bug)
+
 RepRapFirmware 3.3beta2
 =======================
 
