@@ -28,6 +28,8 @@ Upgrade notes:
 - M675 now calls the deploy and retract files for the selected probe
 - In the unlikely event that you have multiple Z probes and they all need the same deploy/retract sequence, you will need to create separate deployprobeN.g and retractprobeN.g for each probe, where N is the probe number. This is because only probe 0 now falls back to looking for deployprobe.g and retractprobe.g.
 - Previously, when M675 was executed the final position was saved in restore point 2, however this behaviour was not documented. The final position is no longer saved in a restore point. Use can use the G60 command after M675 if you want to save the position.
+- M585 now requires the F parameter to be provided
+- M585 now uses parameter K for the probe number, in keeping with G29 and G30. Parameter P is still accepted as an alternative, for backwards compatibility.
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
