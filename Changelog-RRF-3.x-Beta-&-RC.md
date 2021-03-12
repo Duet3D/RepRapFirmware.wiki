@@ -23,7 +23,10 @@ RepRapFirmware 3.3beta3 (in preparation)
 =======================
 
 Upgrade notes:
+- M675 can now only be used with na probe, not with an endstop (which didn't make much sense anyway). The P parameter is mandatory.
+- M675 now calls the deploy and retract files for the selected probe
 - In the unlikely event that you have multiple Z probes and they all need the same deploy/retract sequence, you will need to create separate deployprobeN.g and retractprobeN.g for each probe, where N is the probe number. This is because only probe 0 now falls back to looking for deployprobe.g and retractprobe.g.
+- Previously, when M675 was executed the final position was saved in restore point 2, however this behaviour was not documented. The final position is no longer saved in a restore point. Use can use the G60 command after M675 if you want to save the position.
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
@@ -31,6 +34,7 @@ Bug fixes:
 - M675 command did not work reliably (old bug)
 - M675 using a probe ignored any deploy and retract macro files for the probe (old bug)
 - M675 R parameter did not take account of the inches/mm setting (old bug)
+- M675 did not report errors if the probe was already triggered at the start of the probing move, or if the probe was not triggered by the end of the probing move (old bug)
 
 RepRapFirmware 3.3beta2
 =======================
