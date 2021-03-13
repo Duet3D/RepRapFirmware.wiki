@@ -30,14 +30,18 @@ Upgrade notes:
 - Previously, when M675 was executed the final position was saved in restore point 2, however this behaviour was not documented. The final position is no longer saved in a restore point. Use can use the G60 command after M675 if you want to save the position.
 - M585 now requires the F parameter to be provided
 - M585 now uses parameter K for the probe number, in keeping with G29 and G30. Parameter P is still accepted as an alternative, for backwards compatibility.
+- Previously, when M585 was executed the initial position was saved in restore point 2, however this behaviour was not documented. The initial position is no longer saved in a restore point. 
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
 - M954 command was broken in 3.3beta2
+- When using attached SBC, if an expression returned a string then under some conditions the string would not be returned and error message "unsupported type code 13" would be generated
 - M675 command did not work reliably (old bug)
-- M675 using a probe ignored any deploy and retract macro files for the probe (old bug)
+- M675 ignored any deploy and retract macro files for the probe (old bug)
 - M675 R parameter did not take account of the inches/mm setting (old bug)
 - M675 did not report errors if the probe was already triggered at the start of the probing move, or if the probe was not triggered by the end of the probing move (old bug)
+- M585 using a probe ignored any deploy and retract macro files for the probe (old bug)
+- M585 using a probe did not report errors if the probe was already triggered at the start of the probing move, or if the probe was not triggered by the end of the probing move (old bug)
 
 RepRapFirmware 3.3beta2
 =======================
