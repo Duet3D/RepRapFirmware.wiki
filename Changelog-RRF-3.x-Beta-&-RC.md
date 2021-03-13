@@ -35,7 +35,7 @@ Upgrade notes:
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
 - M954 command was broken in 3.3beta2
-- When using attached SBC, if an expression returned a string then under some conditions the string would not be returned and error message "unsupported type code 13" would be generated
+- When using attached SBC, in 3.3beta2 if an expression returned a string then under some conditions the string would not be returned and error message "unsupported type code 13" would be generated
 - M675 command did not work reliably (old bug)
 - M675 ignored any deploy and retract macro files for the probe (old bug)
 - M675 R parameter did not take account of the inches/mm setting (old bug)
@@ -58,9 +58,10 @@ Upgrade notes:
 - [Duet 3 + expansion/tool boards] If you are upgrading from 3.3beta1 then you must upgrade the main board firmware first, then the expansion board firmware. This is because the 3.3beta1 main bo0ard firmware fetches expansion board firmware from /sys instead of /firmware.
 - **Caution!** There have been some major internal changes in this release, so the risk of new bugs is higher than usual. Check basic operation of your machine before starting a print, and we suggest you do not leave your machine unattended during the first few prints. If your machine starts behaving strangely, if possible get a M122 report before rebooting it.
 
-Known issues:
+Known issues new in this release:
 - M150 commands with X parameter are rejected, therefore you can only use the default LED strip type (NeoPixel, which is X1)
 - M954 command does not work because the A parameter is rejected
+- When using attached SBC, if an expression returned a string then under some conditions the string will not be returned and error message "unsupported type code 13" is generated
 
 New features and changed behaviour:
 - GCode meta commands now provide for creating local variables ('var' command) and global variables ('global' command), changing the values of variables('set' command), and parameters to macro files. These commands are not yet available in SBC mode. It is intended to report global variables in the object model, but this is currently not done. Also it is not yet possible to query whether a particular variable or parameter exists.
