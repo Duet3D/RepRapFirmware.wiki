@@ -32,6 +32,14 @@ Upgrade notes:
 - M585 now uses parameter K for the probe number, in keeping with G29 and G30. Parameter P is still accepted as an alternative, for backwards compatibility.
 - Previously, when M585 was executed the initial position was saved in restore point 2, however this behaviour was not documented. The initial position is no longer saved in a restore point. 
 
+New features:
+- The M122 report now includes the firmware date and time
+- Global variables are now included in the object model reported by rr_model and by M409
+- New 'exists' function can be used to check whether a variable or parameter exists before using it
+- Accelerometers are supported, either connected directly to a main board ia SPI or connected to a SAMMYC21 via I2C
+- RGBW NeoPixels LED strips are supported on Duet 3 and Duet 3 Mini
+- Tool offsets are now reported to 3 decimal places instead of 2 in G10 and in the object model
+
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
 - M954 command was broken in 3.3beta2
@@ -42,6 +50,11 @@ Bug fixes:
 - M675 did not report errors if the probe was already triggered at the start of the probing move, or if the probe was not triggered by the end of the probing move (old bug)
 - M585 using a probe ignored any deploy and retract macro files for the probe (old bug)
 - M585 using a probe did not report errors if the probe was already triggered at the start of the probing move, or if the probe was not triggered by the end of the probing move (old bug)
+- Object model value 'seqs.inputs' was not incremented when various fields of object model array 'inputs' were changed, so DCS and DWC didn't keep the values up to date
+- Tool names were incorrectly converted to lowercase and had spaces removed 
+- Retrieving 'tools[n].offsets[n]' from the object model failed with an error message
+- The 2-driver expansion board on a Duet Maestro or Duet 3 Mini used a separate channel to make it available as a pseudo temperature sensor, however that channel was not accessible. Those drivers are now included in the main channel.
+- [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
 
 RepRapFirmware 3.3beta2
 =======================
@@ -82,6 +95,7 @@ New features and changed behaviour:
 - Maximum length of expressions passed from DSF to RRF has been increased from 100 to 256 characters
 - When extracting file information, the support for Kiro Moto, Matter Control, Pathio and Fusion 360 slicers has been improved
 - When executing G2 and G3 arc movement commands, the segments are finer than before
+- The maximum number of tracked objects has been increased, and space for the object names is now allocated dynamically
 
 Object model changes:
 - The height map object move.compensation.probeGrid has been changed to allow for axes other than X and Y
