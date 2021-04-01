@@ -56,6 +56,7 @@ Bug fixes:
 - Retrieving 'tools[n].offsets[n]' from the object model failed with an error message
 - The 2-driver expansion board on a Duet Maestro or Duet 3 Mini used a separate channel to make it available as a pseudo temperature sensor, however that channel was not accessible. Those drivers are now included in the main channel.
 - The object directory state was not saved in resurrect.g because it was incorrectly written to config-override.g instead
+- G92 with an axis letter parameter also changed the accumulated extruder position reported by M114
 - [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
 
 RepRapFirmware 3.3beta2
