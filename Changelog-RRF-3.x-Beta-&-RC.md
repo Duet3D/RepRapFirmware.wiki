@@ -37,8 +37,9 @@ New features:
 - The M122 report now includes the firmware date and time
 - Global variables are now included in the object model reported by rr_model and by M409
 - New 'exists' function can be used to check whether a variable or parameter exists before using it
-- Accelerometers are supported, either connected directly to a main board ia SPI or connected to a SAMMYC21 via I2C
+- Accelerometers are supported, either connected directly to a main board via SPI or connected to a SAMMYC21 via I2C
 - RGBW NeoPixels LED strips are supported on Duet 3 and Duet 3 Mini
+- Bit-banged NeoPixel LED strips are supported on Duet WiFi/Ethernet
 - Tool offsets are now reported to 3 decimal places instead of 2 in G10 and in the object model
 
 Bug fixes:
