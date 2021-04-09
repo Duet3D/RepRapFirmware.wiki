@@ -41,6 +41,8 @@ New features:
 - RGBW NeoPixels LED strips are supported on Duet 3 and Duet 3 Mini
 - Bit-banged NeoPixel LED strips are supported on Duet WiFi/Ethernet
 - Tool offsets are now reported to 3 decimal places instead of 2 in G10 and in the object model
+- Object labelling in GCode files produced by Ideamaker are now recognised
+- Print time remaining comments in GCode files produced by Ideamaker are now recognised and processed like M73 commands
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
@@ -59,6 +61,8 @@ Bug fixes:
 - The object directory state was not saved in resurrect.g because it was incorrectly written to config-override.g instead
 - G92 with an axis letter parameter also changed the accumulated extruder position reported by M114
 - DAA was often not applied where it should have been
+- When M117 was used when moves were queued, the message could be truncated and an "Invalid command" error message could be reported (new bug in 3.3beta)
+- When more than about 15 tools were configured, the object model fragment describing the tools was too long to send, causing DWC to disconnect
 - [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
 
 RepRapFirmware 3.3beta2
