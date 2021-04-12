@@ -64,6 +64,10 @@ Bug fixes:
 - DAA was often not applied where it should have been
 - When M117 was used when moves were queued, the message could be truncated and an "Invalid command" error message could be reported (new bug in 3.3beta)
 - When more than about 15 tools were configured, the object model fragment describing the tools was too long to send, causing DWC to disconnect
+- Job progress information was returned too infrequently when simulating
+- If a file was printed or simulated a second time, filament- and slicer-based print time estimates were not produced
+- Slicer-based time estimates were produced even when simulating a file
+- The original selected tool was not restored after simulating a file
 - [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
 - [SAMMYC21] The STEP output for an external stepper driver did not work in 3.3beta2
 
