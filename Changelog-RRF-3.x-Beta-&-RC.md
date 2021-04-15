@@ -44,6 +44,7 @@ New features:
 - Object labelling in GCode files produced by Ideamaker are now recognised
 - Print time remaining comments in GCode files produced by Ideamaker are now recognised and processed like M73 commands
 - M25, M226 and M601 all accept a P0 parameter, which causes pause.g not to be run. M24 accepts a P0 parameter, which causes resume.g not to be run.
+- Added M569.2 which allows any TMC22xx or TMC51xx stepper driver register to be read or written
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
