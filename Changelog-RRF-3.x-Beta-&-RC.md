@@ -68,6 +68,7 @@ Bug fixes:
 - If a file was printed or simulated a second time, filament- and slicer-based print time estimates were not produced
 - Slicer-based time estimates were produced even when simulating a file
 - The original selected tool was not restored after simulating a file
+- Bed heater settings were not written to resurrect.g was if there was also an active chamber heater
 - [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
 - [SAMMYC21] The STEP output for an external stepper driver did not work in 3.3beta2
 
