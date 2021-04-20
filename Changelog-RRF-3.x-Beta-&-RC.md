@@ -70,6 +70,7 @@ Bug fixes:
 - Slicer-based time estimates were produced even when simulating a file
 - The original selected tool was not restored after simulating a file
 - Bed heater settings were not written to resurrect.g was if there was also an active chamber heater
+- When file resurrect.g was created due to a pause or power failure, settings for thermostatic fans were saved instead of settings for non-thermostatic fans
 - [Duet 3 Tool Board] It was not possible to update the bootloader over CAN (new bug in 3.3beta2)
 - [Duet 3 MB6HC] The DotStar LED driver did not work because the brightness was always set to zero
 - [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
