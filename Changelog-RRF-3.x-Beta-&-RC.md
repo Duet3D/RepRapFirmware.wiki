@@ -74,6 +74,7 @@ Bug fixes:
 - The original selected tool was not restored after simulating a file
 - Bed heater settings were not written to resurrect.g was if there was also an active chamber heater
 - When file resurrect.g was created due to a pause or power failure, settings for thermostatic fans were saved instead of settings for non-thermostatic fans
+- [Duet 3 Mini] When a low PWM frequency (e.g. 10Hz) was used on a heater, then movement was sometimes disrupted causing sudden jerks. Heaters connected to OUT0 and OUT2 suffered from this but OUT1 did not. Even lower PWM frequencies (e.g. 5Hz) disrupted SD card access too.
 - [Duet 3 Mini] M122 often reported communication timeouts with the TMC2209 drivers
 - [Duet 3 Tool Board] It was not possible to update the bootloader over CAN (new bug in 3.3beta2)
 - [Duet 3 MB6HC] The DotStar LED driver did not work because the brightness was always set to zero
