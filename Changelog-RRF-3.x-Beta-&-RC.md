@@ -49,6 +49,7 @@ New features:
 - M25, M226 and M601 all accept a P0 parameter, which causes pause.g not to be run. M24 accepts a P0 parameter, which causes resume.g not to be run.
 - Added M569.2 which allows any TMC22xx or TMC51xx stepper driver register to be read or written
 - The delay before trying to open the daemon.g file has been increased from 1 to 10 seconds, except for the first time.
+- [Duet 3 Mini] As an experiment, the MCU temperature sensor has been enabled. The manufacturer's errata document states that the sensor is not supported and should not be used; however it does appear to give useful readings, on some samples at least.
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
