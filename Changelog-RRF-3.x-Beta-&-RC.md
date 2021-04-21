@@ -39,7 +39,8 @@ New features:
 - New 'exists' function can be used to check whether a variable or parameter exists before using it
 - Accelerometers are supported, either connected directly to a main board via SPI or connected to a SAMMYC21 via I2C
 - RGBW NeoPixels LED strips are supported on Duet 3 and Duet 3 Mini
-- Bit-banged NeoPixel LED strips are supported on Duet WiFi/Ethernet
+- Bit-banged NeoPixel LED strips are supported on Duet WiFi/Ethernet. Note, RRF will wait stop movement while updating the LES strip.
+- The maximum length of a NeoPixel strip is now 240 on Duet 3, 80 on Duet 3 Mini, and 60 on Duet 2
 - Tool offsets are now reported to 3 decimal places instead of 2 in G10 and in the object model
 - Object labelling in GCode files produced by Ideamaker are now recognised
 - Print time remaining comments in GCode files produced by Ideamaker are now recognised and processed like M73 commands
@@ -71,10 +72,15 @@ Bug fixes:
 - The original selected tool was not restored after simulating a file
 - Bed heater settings were not written to resurrect.g was if there was also an active chamber heater
 - When file resurrect.g was created due to a pause or power failure, settings for thermostatic fans were saved instead of settings for non-thermostatic fans
+- [Duet 3 Mini] M122 often reported communication timeouts with the TMC2209 drivers
 - [Duet 3 Tool Board] It was not possible to update the bootloader over CAN (new bug in 3.3beta2)
 - [Duet 3 MB6HC] The DotStar LED driver did not work because the brightness was always set to zero
 - [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
 - [SAMMYC21] The STEP output for an external stepper driver did not work in 3.3beta2
+
+Internal changes:
+- A separate task is now used to finalise moves for execution
+- Data returned by TMC2209 drivers is now CRC checked
 
 RepRapFirmware 3.3beta2
 =======================
