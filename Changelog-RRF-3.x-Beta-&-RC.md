@@ -31,7 +31,8 @@ Upgrade notes:
 - Previously, when M675 was executed the final position was saved in restore point 2, however this behaviour was not documented. The final position is no longer saved in a restore point. Use can use the G60 command after M675 if you want to save the position.
 - M585 now requires the F parameter to be provided
 - M585 now uses parameter K for the probe number, in keeping with G29 and G30. Parameter P is still accepted as an alternative, for backwards compatibility.
-- Previously, when M585 was executed the initial position was saved in restore point 2, however this behaviour was not documented. The initial position is no longer saved in a restore point. 
+- Previously, when M585 was executed the initial position was saved in restore point 2, however this behaviour was not documented. The initial position is no longer saved in a restore point.
+- Previously, when daemon.g was not found or after it had finished running, RRF paused for 1 second before trying to open it again. That time has been increased to 10 seconds to reduce the load on the SD card. If you need a daemon to execute more often than once every 10 seconds, use a loop inside the daemon.g file.
 
 New features:
 - The M122 report now includes the firmware date and time
@@ -46,6 +47,7 @@ New features:
 - Print time remaining comments in GCode files produced by Ideamaker are now recognised and processed like M73 commands
 - M25, M226 and M601 all accept a P0 parameter, which causes pause.g not to be run. M24 accepts a P0 parameter, which causes resume.g not to be run.
 - Added M569.2 which allows any TMC22xx or TMC51xx stepper driver register to be read or written
+- The delay before trying to open the daemon.g file has been increased from 1 to 10 seconds, except for the first time.
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
