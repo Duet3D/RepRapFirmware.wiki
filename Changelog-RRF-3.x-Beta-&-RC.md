@@ -1,4 +1,4 @@
-- [RepRapFirmware 3.3beta3 (in preparation)](#reprapfirmware-33beta3--in-preparation-)
+- [RepRapFirmware 3.3beta3](#reprapfirmware-33beta3)
 - [RepRapFirmware 3.3beta2](#reprapfirmware-33beta2)
 - [RepRapFirmware 3.3beta1](#reprapfirmware-33beta1)
 - [RepRapFirmware 3.01-RC11](#reprapfirmware-301-rc11)
@@ -20,7 +20,7 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-RepRapFirmware 3.3beta3 (in preparation)
+RepRapFirmware 3.3beta3
 =======================
 
 Upgrade notes:
