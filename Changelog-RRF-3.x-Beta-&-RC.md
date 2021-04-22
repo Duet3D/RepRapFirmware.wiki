@@ -41,7 +41,7 @@ New features:
 - New 'exists' function can be used to check whether a variable or parameter exists before using it
 - Accelerometers are supported, currently in standalone mode only (not in SBC mode). They can be connected directly to a main board via SPI, or connected to a SAMMYC21 via I2C.
 - RGBW NeoPixels LED strips are supported on Duet 3 and Duet 3 Mini
-- Bit-banged NeoPixel LED strips are supported on Duet WiFi/Ethernet. Note, RRF will wait stop movement while updating the LES strip.
+- Bit-banged NeoPixel LED strips are supported on Duet WiFi/Ethernet. On these boards RRF will wait stop movement while updating the LED strip, so M150 commands should not be issued while the machine is printing, other than at places where a short pause is acceptable such as at layer change and in the start and end scripts.
 - The maximum length of a NeoPixel strip is now 240 on Duet 3, 80 on Duet 3 Mini, and 60 on Duet 2
 - Tool offsets are now reported to 3 decimal places instead of 2 in G10 and in the object model
 - Object labelling in GCode files produced by Ideamaker are now recognised
