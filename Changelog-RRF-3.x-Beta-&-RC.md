@@ -39,7 +39,7 @@ New features:
 - The M122 report now shows the CPU utilisation per task. The reported figures will be inaccurate if more than approx. 90 minutes has elapsed since M122 was last run (or power on if M122 has not been run before).
 - Global variables are now included in the object model reported by rr_model and by M409
 - New 'exists' function can be used to check whether a variable or parameter exists before using it
-- Accelerometers are supported, either connected directly to a main board via SPI or connected to a SAMMYC21 via I2C
+- Accelerometers are supported, currently in standalone mode only (not in SBC mode). They can be connected directly to a main board via SPI, or connected to a SAMMYC21 via I2C.
 - RGBW NeoPixels LED strips are supported on Duet 3 and Duet 3 Mini
 - Bit-banged NeoPixel LED strips are supported on Duet WiFi/Ethernet. Note, RRF will wait stop movement while updating the LES strip.
 - The maximum length of a NeoPixel strip is now 240 on Duet 3, 80 on Duet 3 Mini, and 60 on Duet 2
