@@ -76,6 +76,7 @@ Bug fixes:
 - The original selected tool was not restored after simulating a file
 - Bed heater settings were not written to resurrect.g was if there was also an active chamber heater
 - When file resurrect.g was created due to a pause or power failure, settings for thermostatic fans were saved instead of settings for non-thermostatic fans
+- The firmware would crash or behave unpredictably if in a 12864 display menu file an attempt was made to display an image at a position such that any row of the image was beyond the last row of the display
 - [Duet 3 Mini] When a low PWM frequency (e.g. 10Hz) was used on a heater, then movement was sometimes disrupted causing sudden jerks. Heaters connected to OUT0 and OUT2 suffered from this but OUT1 did not. Even lower PWM frequencies (e.g. 5Hz) disrupted SD card access too.
 - [Duet 3 Mini] M122 often reported communication timeouts with the TMC2209 drivers
 - [Duet 3 Tool Board] It was not possible to update the bootloader over CAN (new bug in 3.3beta2)
