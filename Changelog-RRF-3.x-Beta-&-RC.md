@@ -51,6 +51,7 @@ New features:
 - Added M569.2 which allows any TMC22xx or TMC51xx stepper driver register to be read or written
 - The delay before trying to open the daemon.g file has been increased from 1 to 10 seconds, except for the first time.
 - [Duet 3 Mini] As an experiment, the MCU temperature sensor has been enabled. The manufacturer's errata document states that the sensor is not supported and should not be used; however it does appear to give useful readings, on some samples at least.
+- [Duet 3 and 3 Mini with CAN-connected expansion boards] Endstops and Z probes connected to the main board can now stop motors connected to expansion boards, removing the previous limitation. However, a small amount of undetected overshoot may occur when a homing or probing move is stopped. Until this is resolved in a future release, we advise against repeated probing (e.g for mesh bed compensation) or measuring axis length using G1 H3 moves when the motors concerned are connected to expansion boards.
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
