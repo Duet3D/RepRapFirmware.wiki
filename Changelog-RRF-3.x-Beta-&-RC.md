@@ -20,6 +20,23 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.3RC1
+=====================
+
+Upgrade notes: none since 3.3beta3
+
+New features:
+- Added optional Q parameter to M595 to allow the configuration of the auxiliary queue to be changed
+
+Bug fixes:
+- Thermocouple sensors could not be configured because M308 didn't accept more than 20 characters in the sensor type name
+- The Heat and Move task stacks could overflow in some configurations
+- Babystepping might cause unwanted behaviour due to multiple tasks accessing the movement queue
+- When using a mixing extruder, if multiple E values were provided in a G0..G3 command but fewer than the number of extruders used by the current tool, the additional extrusion amounts were undefined
+- The Hangprinter kinematics code sometimes attempted to take the square root of a negative number
+- [Duet + SBC] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
+- [Duet + SBC] Parameters were not set up when M98 was executed
+
 RepRapFirmware 3.3beta3
 =======================
 
