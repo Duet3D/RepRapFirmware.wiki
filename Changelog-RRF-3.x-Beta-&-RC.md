@@ -40,6 +40,7 @@ Bug fixes:
 - When using two F values in M558 for fast-then-slow probing, if the A parameter was omitted or set to 1, then a G30 probe stopped after the fast probe and failed to set the Z height
 - When using two F values in M558 for fast-then-slow probing, if the Z axis had not already been homed, then after the fast probe Z would be moved to the original height instead of the dive height before doing the first slow probe
 - The Hangprinter kinematics code sometimes attempted to take the square root of a negative number
+- When using an accelerometer, if data collection failed then the accelerometer data file would sometimes contain old GCode or other data that had been previously written to the SD card and subsequently deleted
 - [Duet + SBC] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
 - [Duet + SBC] Parameters were not set up when M98 was executed
 
