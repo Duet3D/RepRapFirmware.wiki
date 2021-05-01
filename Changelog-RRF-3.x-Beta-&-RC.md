@@ -25,10 +25,11 @@ RepRapFirmware 3.3 post RC1 (in preparation)
 ============================================
 
 Bug fixes:
-- Support K parameter in G2/G3 commands after G18/G19
+- After using G18/G19 to change the selected plane to XZ or YZ the G2/G3 command K parameter should be recognised
 - Removed support for implicit G2/G3 commands because they is not part of the NIST GCode standard
 - Fixed division by zero under some conditions when using an accelerometer connected to the main board
 - Limit accelerometer SPI frequencies to 500000 to 10000000 (500kHz to 10MHz)
+- Fixed M308 "string too long" message when configuring a thermocouple
 
 RepRapFirmware 3.3RC1
 =====================
