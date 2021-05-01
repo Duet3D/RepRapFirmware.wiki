@@ -30,6 +30,7 @@ Bug fixes:
 - Fixed division by zero under some conditions when using an accelerometer connected to the main board
 - Limit accelerometer SPI frequencies to 500000 to 10000000 (500kHz to 10MHz)
 - Fixed M308 "string too long" message when configuring a thermocouple
+- Fixed memory protection fault crash when trying to pass macro parameters from DCS to RRF
 
 RepRapFirmware 3.3RC1
 =====================
