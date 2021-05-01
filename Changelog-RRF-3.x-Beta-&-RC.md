@@ -26,16 +26,25 @@ RepRapFirmware 3.3RC1
 Upgrade notes: none since 3.3beta3
 
 New features:
-- Added optional Q parameter to M595 to allow the configuration of the auxiliary queue to be changed
+- M595 supports a new optional Q parameter to allow the configuration of the secondary movement queue to be changed
+- M669 when using Hangprinter kinematics now allows the XY coordinates of the D anchor to be specified
+- M955 supports a new optional Q parameter to allow the SPI frequency of the accelerometer to be changed
+- Hangprinter kinematics now supports line build-up compensation
 
 Bug fixes:
 - Thermocouple sensors could not be configured because M308 didn't accept more than 20 characters in the sensor type name
-- The Heat and Move task stacks could overflow in some configurations
+- The Move task stack could overflow in some configurations
+- The Heat task stack could overflow when tuning a heater in some configurations
 - Babystepping might cause unwanted behaviour due to multiple tasks accessing the movement queue
 - When using a mixing extruder, if multiple E values were provided in a G0..G3 command but fewer than the number of extruders used by the current tool, the additional extrusion amounts were undefined
+- When using two F values in M558 for fast-then-slow probing, if the A parameter was omitted or set to 1, then a G30 probe stopped after the fast probe and failed to set the Z height
+- When using two F values in M558 for fast-then-slow probing, if the Z axis had not already been homed, then after the fast probe Z would be moved to the original height instead of the dive height before doing the first slow probe
 - The Hangprinter kinematics code sometimes attempted to take the square root of a negative number
 - [Duet + SBC] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
 - [Duet + SBC] Parameters were not set up when M98 was executed
+
+Object model changes:
+- The object model for Hangprinter kinematics had changed. Fields anchorA, anchorB, anchorC and anchorDz have been replaced by a single 4-element array called anchor.
 
 RepRapFirmware 3.3beta3
 =======================
