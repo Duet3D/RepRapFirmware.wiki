@@ -26,6 +26,9 @@ RepRapFirmware 3.3RC1
 
 Upgrade notes: none since 3.3beta3
 
+Known issues:
+- When G18 or G19 is used to change the selected plane, in subsequent G2/G3 commands RRF continues to look for I and J parameters, instead of looking for (I and K) or (J and K). This will be fixed in the 3.3 stable release.
+
 New features:
 - M595 supports a new optional Q parameter to allow the configuration of the secondary movement queue to be changed
 - M669 when using Hangprinter kinematics now allows the XY coordinates of the D anchor to be specified
