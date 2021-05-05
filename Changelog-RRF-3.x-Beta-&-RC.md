@@ -30,7 +30,9 @@ Bug fixes:
 - Fixed division by zero under some conditions when using an accelerometer connected to the main board
 - Limit accelerometer SPI frequencies to 500000 to 10000000 (500kHz to 10MHz)
 - Fixed M308 "string too long" message when configuring a thermocouple
-- Fixed memory protection fault crash when trying to pass macro parameters from DCS to RRF on Duet 3 MB6HC
+- Fixed memory protection fault or stack overflow crash when trying to pass macro parameters from DCS to RRF on Duet 3 MB6HC
+- When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
+- When calling a macro, parameters to the macro could not be expressions that referred to local variables or to parameters that were passed to the calling macro
 
 RepRapFirmware 3.3RC1
 =====================
