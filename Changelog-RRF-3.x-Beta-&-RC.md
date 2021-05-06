@@ -34,6 +34,7 @@ Bug fixes:
 - When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
 - When calling a macro, parameters to the macro could not be expressions that referred to local variables or to parameters that were passed to the calling macro
 - Added stack checks to recursive expression evaluation functions so that deeply nested expressions in user input abort gracefully instead of causing a reset
+- Using boards[n].shortName or boards[n].firmwareVersion in an echo command cleared any existing result string
 
 RepRapFirmware 3.3RC1
 =====================
