@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
 - [RepRapFirmware 3.3RC1](#reprapfirmware-33rc1)
 - [RepRapFirmware 3.3beta3](#reprapfirmware-33beta3)
 - [RepRapFirmware 3.3beta2](#reprapfirmware-33beta2)
@@ -21,8 +22,13 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-RepRapFirmware 3.3 post RC1 (in preparation)
-============================================
+RepRapFirmware 3.3 RC2
+======================
+
+This release is in preparation. Further changes may be made before the release.
+
+Feature improvements:
+- When rehome.g is called because of motor stalls, for each axis for which a stall was detected, a parameter with value 1 is passed. This means that rehome.g can use tests such as "if exists(param.X)" to determine which axes need to be re-homed.
 
 Bug fixes:
 - After using G18/G19 to change the selected plane to XZ or YZ the G2/G3 command K parameter should be recognised
