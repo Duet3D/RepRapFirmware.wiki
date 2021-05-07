@@ -22,8 +22,8 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-RepRapFirmware 3.3 RC2
-======================
+RepRapFirmware 3.3RC2
+=====================
 
 This release is in preparation. Further changes may be made before the release.
 
