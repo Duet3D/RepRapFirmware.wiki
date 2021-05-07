@@ -43,6 +43,9 @@ Bug fixes:
 - When calling a macro, parameters to the macro could not be expressions that referred to local variables or to parameters that were passed to the calling macro
 - Added stack checks to recursive expression evaluation functions so that deeply nested expressions in user input abort gracefully instead of causing a reset
 - Using boards[n].shortName or boards[n].firmwareVersion in an echo command cleared any existing result string
+- Hangprinter kinematics reported itself as SCARA
+- Hangprinter kinematics needed segmentation for Z moves as well as XY moves, to maintain tension in all the cables
+- Rotary delta kinematics now uses segmented Z moves
 
 RepRapFirmware 3.3RC1
 =====================
