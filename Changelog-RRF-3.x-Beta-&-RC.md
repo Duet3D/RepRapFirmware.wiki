@@ -29,9 +29,11 @@ This release is in preparation. Further changes may be made before the release.
 
 Feature improvements:
 - When rehome.g is called because of motor stalls, for each axis for which a stall was detected, a parameter with value 1 is passed. This means that rehome.g can use tests such as "if exists(param.X)" to determine which axes need to be re-homed.
+- At the start of a print from SD card, the XY plane is selected for G2/G3 moves
 
 Bug fixes:
 - After using G18/G19 to change the selected plane to XZ or YZ the G2/G3 command K parameter should be recognised
+- G2/G3 moves were executed in the wrong direction after G18
 - Removed support for implicit G2/G3 commands because they is not part of the NIST GCode standard
 - Fixed division by zero under some conditions when using an accelerometer connected to the main board
 - Limit accelerometer SPI frequencies to 500000 to 10000000 (500kHz to 10MHz)
