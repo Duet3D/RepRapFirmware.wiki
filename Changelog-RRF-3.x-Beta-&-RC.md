@@ -27,9 +27,18 @@ RepRapFirmware 3.3RC2
 
 This release is in preparation. Further changes may be made before the release.
 
+Behaviour changes and upgrade notes:
+- Previously the command M106 R (with no P parameter and no value after R) would restore the last saved default print cooling fan speed, and if you did supply a value after R then that value was ignored. Now it is mandatory to specify a restore point number after R.
+- Fan speeds are no longer restored automatically when resuming a print. If you change the print cooling fan speed in pause.g, restore it in resume.g using M106 R1.
+- At the start of a tool change, the speeds of individual fans are no longer saved; however the speed of the default print cooling fan is saved in restore point 2. In the unlikely event that you need to save the speeds of individual fans before a tool change, you can retrieve the speeds from the object model and save them in variables.
+- The use of M106 with both P and R parameters is now deprecated and we plan to remove this facility in RRF 3.4. If you need to save/restore individual fan speeds, retrieve the speeds from the object model and save them in variables.
+- The M593 P parameter is now a string. Valid values are "none" and "daa" or the same strings in uppercase.
+
 Feature improvements:
 - When rehome.g is called because of motor stalls, for each axis for which a stall was detected, a parameter with value 1 is passed. This means that rehome.g can use tests such as "if exists(param.X)" to determine which axes need to be re-homed.
 - At the start of a print from SD card, the XY plane is selected for G2/G3 moves
+- G60 now saves the print cooling fan speed in the restore point
+- If M106 is used with a R parameter but no P parameter, the R parameter value is now the restore point number to get the speed from. Previously there was only one saved value for the default print cooling fan.
 
 Bug fixes:
 - After using G18/G19 to change the selected plane to XZ or YZ the G2/G3 command K parameter should be recognised
@@ -47,6 +56,7 @@ Bug fixes:
 - Hangprinter kinematics needed segmentation for Z moves as well as XY moves, to maintain tension in all the cables
 - Rotary delta kinematics now uses segmented Z moves
 - M409 command now permits empty K and F parameters
+- If the pause.g file turned off the print cooling fan and deselected the tool (in either order) then the fan speed could not be restored in resume.g
 
 RepRapFirmware 3.3RC1
 =====================
