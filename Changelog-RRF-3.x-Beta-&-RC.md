@@ -46,6 +46,7 @@ Bug fixes:
 - Hangprinter kinematics reported itself as SCARA
 - Hangprinter kinematics needed segmentation for Z moves as well as XY moves, to maintain tension in all the cables
 - Rotary delta kinematics now uses segmented Z moves
+- M409 command now permits empty K and F parameters
 
 RepRapFirmware 3.3RC1
 =====================
