@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.4beta1](#reprapfirmware-34beta1)
 - [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
 - [RepRapFirmware 3.3RC1](#reprapfirmware-33rc1)
 - [RepRapFirmware 3.3beta3](#reprapfirmware-33beta3)
@@ -22,12 +23,24 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.4beta1
+=======================
+
+**This release is in preparation. Further changes will be made before the release.**
+
+Upgrade notes and behaviour changes:
+- M106 with both P and R parameters is no longer supported. M106 with R parameter but on P parameter works as in release 3.3.
+- DHT11 temperature/humidity sensors are no longer supported. DHT21 and DHT22 sensors continue to be supported.
+
+New features:
+- [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
+
 RepRapFirmware 3.3RC2
 =====================
 
-This release is in preparation. Further changes may be made before the release.
+**This release is in preparation. Further changes may be made before the release.**
 
-Behaviour changes and upgrade notes:
+Upgrade notes and behaviour changes:
 - Previously the command M106 R (with no P parameter and no value after R) would restore the last saved default print cooling fan speed, and if you did supply a value after R then that value was ignored. Now it is mandatory to specify a restore point number after R.
 - Fan speeds are no longer restored automatically when resuming a print. If you change the print cooling fan speed in pause.g, restore it in resume.g using M106 R1.
 - At the start of a tool change, the speeds of individual fans are no longer saved; however the speed of the default print cooling fan is saved in restore point 2. In the unlikely event that you need to save the speeds of individual fans before a tool change, you can retrieve the speeds from the object model and save them in variables.
@@ -39,6 +52,7 @@ Feature improvements:
 - At the start of a print from SD card, the XY plane is selected for G2/G3 moves
 - G60 now saves the print cooling fan speed in the restore point
 - If M106 is used with a R parameter but no P parameter, the R parameter value is now the restore point number to get the speed from. Previously there was only one saved value for the default print cooling fan.
+- For filament monitor types 4 (magnetic + switch) and 6 (laser + switch), M591 with just the extruder number parameter now reports the filament present/not present status
 
 Bug fixes:
 - After using G18/G19 to change the selected plane to XZ or YZ the G2/G3 command K parameter should be recognised
