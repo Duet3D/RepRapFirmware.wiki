@@ -45,9 +45,10 @@ Upgrade notes and behaviour changes:
 - Fan speeds are no longer restored automatically when resuming a print. If you change the print cooling fan speed in pause.g, restore it in resume.g using M106 R1.
 - At the start of a tool change, the speeds of individual fans are no longer saved; however the speed of the default print cooling fan is saved in restore point 2. In the unlikely event that you need to save the speeds of individual fans before a tool change, you can retrieve the speeds from the object model and save them in variables.
 - The use of M106 with both P and R parameters is now deprecated and we plan to remove this facility in RRF 3.4. If you need to save/restore individual fan speeds, retrieve the speeds from the object model and save them in variables.
-- The M593 P parameter is now a string. Valid values are "none" and "daa" or the same strings in uppercase.
+- The M593 P parameter is now a string. Valid values in this release are "none" and "daa" or uppercase versions of those.
 
 Feature improvements:
+- M568 An parameter is supported, allowing the heater temperatures for a tool to be set to the active or standby values (or the heaters turned off) without selecting or deselecting the tool
 - When rehome.g is called because of motor stalls, for each axis for which a stall was detected, a parameter with value 1 is passed. This means that rehome.g can use tests such as "if exists(param.X)" to determine which axes need to be re-homed.
 - At the start of a print from SD card, the XY plane is selected for G2/G3 moves
 - G60 now saves the print cooling fan speed in the restore point
