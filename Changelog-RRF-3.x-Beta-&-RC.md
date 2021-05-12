@@ -35,6 +35,12 @@ Upgrade notes and behaviour changes:
 New features:
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 
+RepRapFirmware 3.3 post RC2
+===========================
+
+Bug fixes:
+- [Duet 2 WiFi and Due 3 Mini WiFi] Using the C (channel number) parameter in M589 did ont set the channel and caused loss of communicaation between the Duet and the WiFi module
+
 RepRapFirmware 3.3RC2
 =====================
 
