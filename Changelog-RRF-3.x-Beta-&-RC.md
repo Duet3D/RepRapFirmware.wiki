@@ -62,6 +62,9 @@ Feature improvements:
 - If M106 is used with a R parameter but no P parameter, the R parameter value is now the restore point number to get the speed from. Previously there was only one saved value for the default print cooling fan.
 - For filament monitor types 4 (magnetic + switch) and 6 (laser + switch), M591 with just the extruder number parameter now reports the filament present/not present status
 
+Object model changes:
+- Restore points now have an additional field 'fanPwm'
+
 Bug fixes:
 - After using G18/G19 to change the selected plane to XZ or YZ the G2/G3 command K parameter should be recognised
 - G2/G3 moves were executed in the wrong direction after G18
