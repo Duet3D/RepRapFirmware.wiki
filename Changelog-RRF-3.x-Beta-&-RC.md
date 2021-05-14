@@ -39,7 +39,8 @@ RepRapFirmware 3.3 post RC2
 ===========================
 
 Bug fixes:
-- [Duet 2 WiFi and Due 3 Mini WiFi] Using the C (channel number) parameter in M589 did ont set the channel and caused loss of communicaation between the Duet and the WiFi module
+- M595 with an out-of-range Q parameter would reset the machine due to an uncaught exception
+- [Duet 2 WiFi and Due 3 Mini WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
 
 RepRapFirmware 3.3RC2
 =====================
