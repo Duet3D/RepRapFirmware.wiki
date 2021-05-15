@@ -31,8 +31,10 @@ RepRapFirmware 3.4beta1
 Upgrade notes and behaviour changes:
 - M106 with both P and R parameters is no longer supported. M106 with R parameter but on P parameter works as in release 3.3.
 - DHT11 temperature/humidity sensors are no longer supported. DHT21 and DHT22 sensors continue to be supported.
+- Previously, if a G- or M-code did not have any variants with fractional parts, any fractional parts would be ignored. For example, M114.1 would be treated the same as M114. Now, M114.1 will provoke a "not implemented" warning; but M114.0 will still be treated the same as M114.
 
 New features:
+- G- and M-codes with fractional parts in the code number can be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 
 RepRapFirmware 3.3 post RC2
