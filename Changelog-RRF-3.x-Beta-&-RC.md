@@ -43,6 +43,7 @@ RepRapFirmware 3.3 post RC2
 Bug fixes:
 - M595 with an out-of-range Q parameter would reset the machine due to an uncaught exception
 - M671 allowed up to 8 XY coordinates to be provided, but this should have been 4 (the maximum supported by the bed levelling algorithm)
+- M955 was supposed to have an upper frequency limit (Q parameter) of 10000000 but the limit was actually 9999999
 - [Duet 2 WiFi and Due 3 Mini WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
 
 RepRapFirmware 3.3RC2
