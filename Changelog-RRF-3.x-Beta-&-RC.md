@@ -236,6 +236,7 @@ Object model changes:
 - Added job.timesLeft.slicer
 - Added sensors[].probes[].speeds which is a 2-element array
 - job.warmUpDuration is now flagged live
+- job.layer is now only available if the GCode file being printed includes recognised layer number comments
 - The following object model fields are now flagged as obsolete and will generate a warning when used:
     - sensors[].probes[].temperatureCoefficient (use temperatureCoefficients[0] instead)
     - sensors[].probes[].speed (use sensors[].probes[].speeds[1] instead)
