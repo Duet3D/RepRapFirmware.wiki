@@ -40,10 +40,18 @@ New features:
 RepRapFirmware 3.3 post RC2
 ===========================
 
+Upgrade notes:
+- [Duet 3 + expansion/tool boards] The expansion/tool board firmware must be updated too, otherwise you will see "Discarded message" warnings
+
+New features:
+- In the G38.2 command, parameter K can now be used to select the probe number
+
 Bug fixes:
 - M595 with an out-of-range Q parameter would reset the machine due to an uncaught exception
 - M671 allowed up to 8 XY coordinates to be provided, but this should have been 4 (the maximum supported by the bed levelling algorithm)
 - M955 was supposed to have an upper frequency limit (Q parameter) of 10000000 but the limit was actually 9999999
+- If pause.g, filament-change.g or filament-error.g used M291 to display a message and wait for a response, movement resumed until the response was provided
+- [Duet 3 + expansion/tool boards] When a motor on an expansion board was commanded to moved when not already enabled, and other commands were being sent to expansion boards concurrently, "Discarded message" warnings were sometimes generated
 - [Duet 2 WiFi and Due 3 Mini WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
 
 RepRapFirmware 3.3RC2
