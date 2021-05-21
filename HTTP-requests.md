@@ -96,7 +96,7 @@ Retrieve the configuration response. This request provides a JSON object with va
 
 See [JSON responses](https://github.com/Duet3D/RepRapFirmware/blob/v3-dev/JSON%20responses.md) for further information.
 
-## GET /rr__gcode
+## GET /rr_gcode
 
 Execute arbitrary G/M/T-code(s).
 
