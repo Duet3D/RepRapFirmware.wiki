@@ -30,7 +30,7 @@ RepRapFirmware 3.4beta1
 **This release is in preparation. Further changes will be made before the release.**
 
 Upgrade notes and behaviour changes:
-- M106 with both P and R parameters is no longer supported. M106 with R parameter but on P parameter works as in release 3.3.
+- M106 with both P and R parameters is no longer supported. M106 with R parameter but no P parameter works as in release 3.3.
 - DHT11 temperature/humidity sensors are no longer supported. DHT21 and DHT22 sensors continue to be supported.
 - Previously, if a G- or M-code did not have any variants with fractional parts, any fractional parts would be ignored. For example, M114.1 would be treated the same as M114. Now, M114.1 will provoke a "not implemented" warning; but M114.0 will still be treated the same as M114.
 
