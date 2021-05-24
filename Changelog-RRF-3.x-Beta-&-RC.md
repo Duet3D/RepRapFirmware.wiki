@@ -56,7 +56,7 @@ Bug fixes:
 - If a reset occurred because of an assertion failure, out-of-memory error or uncaught exception, then the task name in the software reset data in a subsequent M122 report was often corrupted depending on which task it was
 - [Duet 3 expansion/tool boards] The free system stack was always reported as zero
 - [Duet 3 + expansion/tool boards] When a motor on an expansion board was commanded to moved when not already enabled, and other commands were being sent to expansion boards concurrently, "Discarded message" warnings were sometimes generated
-- [Duet 3 + expansion/tool boards] An expansion or tool bard would occasionally reset without warning because of a race condition. The software reset data in the M122 report for that board reported an assertion failure.
+- [Duet 3 + expansion/tool boards] An expansion or tool board would very occasionally reset without warning because of a race condition. The software reset data in the M122 report for that board reported an assertion failure.
 - [Duet 2 WiFi and Due 3 Mini WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
 
 RepRapFirmware 3.3RC2
