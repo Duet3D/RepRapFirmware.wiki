@@ -1,5 +1,5 @@
 - [RepRapFirmware 3.4beta1](#reprapfirmware-34beta1)
-- [RepRapFirmware 3.3RC2](#reprapfirmware-33rc3)
+- [RepRapFirmware 3.3RC3](#reprapfirmware-33rc3)
 - [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
 - [RepRapFirmware 3.3RC1](#reprapfirmware-33rc1)
 - [RepRapFirmware 3.3beta3](#reprapfirmware-33beta3)
