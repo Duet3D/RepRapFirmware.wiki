@@ -1,4 +1,5 @@
 - [RepRapFirmware 3.4beta1](#reprapfirmware-34beta1)
+- [RepRapFirmware 3.3RC2](#reprapfirmware-33rc3)
 - [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
 - [RepRapFirmware 3.3RC1](#reprapfirmware-33rc1)
 - [RepRapFirmware 3.3beta3](#reprapfirmware-33beta3)
@@ -37,8 +38,8 @@ New features:
 - G- and M-codes with fractional parts in the code number can be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 
-RepRapFirmware 3.3 post RC2
-===========================
+RepRapFirmware 3.3 RC3
+======================
 
 Upgrade notes:
 - [Duet 3 + expansion/tool boards] The expansion/tool board firmware must be updated too, otherwise you will see "Discarded message" warnings
@@ -50,8 +51,12 @@ Bug fixes:
 - M595 with an out-of-range Q parameter would reset the machine due to an uncaught exception
 - M671 allowed up to 8 XY coordinates to be provided, but this should have been 4 (the maximum supported by the bed levelling algorithm)
 - M955 was supposed to have an upper frequency limit (Q parameter) of 10000000 but the limit was actually 9999999
+- M3 and M4 commands with both P and S parameters didn't work correctly
 - If pause.g, filament-change.g or filament-error.g used M291 to display a message and wait for a response, movement resumed until the response was provided
+- If a reset occurred because of an assertion failure, out-of-memory error or uncaught exception, then the task name in the software reset data in a subsequent M122 report was often corrupted depending on which task it was
+- [Duet 3 expansion/tool boards] The free system stack was always reported as zero
 - [Duet 3 + expansion/tool boards] When a motor on an expansion board was commanded to moved when not already enabled, and other commands were being sent to expansion boards concurrently, "Discarded message" warnings were sometimes generated
+- [Duet 3 + expansion/tool boards] An expansion or tool bard would occasionally reset without warning because of a race condition. The software reset data in the M122 report for that board reported an assertion failure.
 - [Duet 2 WiFi and Due 3 Mini WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
 
 RepRapFirmware 3.3RC2
