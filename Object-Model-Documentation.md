@@ -11,7 +11,7 @@ Some fields may not be available in standalone mode because some fields are only
 It is advised to consider this when developing applications that address Duets in standalone *and* SBC mode.
 
 Certain fields have class names in braces `(...)` appended to the object model path.
-These class names are present for items where different value configurations may be set.
+These class names are present for items where different item types may be configured.
 If a class inherits values from a base type, the inheritance is marked using a colon (`:`) followed by the base class name.
 So, for example, `LaserFilamentMonitor : FilamentMonitor` means that a `LaserFilamentMonitor` inherits all the properties from the `FilamentMonitor` base class.
 
@@ -1569,3 +1569,4 @@ Logical path of the storage device
 
 #### volumes[].speed
 Speed of the storage device (in bytes/s or null if unknown)
+
