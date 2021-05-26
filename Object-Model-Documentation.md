@@ -1522,7 +1522,3 @@ Logical path of the storage device
 
 #### volumes[].speed
 Speed of the storage device (in bytes/s or null if unknown)
-
-## Disclaimer
-
-This file is auto-generated from the DSF code documentation. If you find errors, please report them on the [forum](https://forum.duet3d.com).
