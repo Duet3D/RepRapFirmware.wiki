@@ -67,8 +67,6 @@ Bug fixes:
 RepRapFirmware 3.3RC2
 =====================
 
-**This release is in preparation. Further changes may be made before the release.**
-
 Upgrade notes and behaviour changes:
 - Previously the command M106 R (with no P parameter and no value after R) would restore the last saved default print cooling fan speed, and if you did supply a value after R then that value was ignored. Now it is mandatory to specify a restore point number after R.
 - Fan speeds are no longer restored automatically when resuming a print. If you change the print cooling fan speed in pause.g, restore it in resume.g using M106 R1.
