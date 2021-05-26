@@ -806,88 +806,88 @@ Motor current reduction factor (0..1)
 #### move.kinematics
 Configured kinematics options
 
-##### move.kinematics (CoreKinematics)
+##### move.kinematics (CoreKinematics : ZLeadscrewKinematics)
 Information about core kinematics
 
-##### move.kinematics.forwardMatrix[] (CoreKinematics)
+##### move.kinematics.forwardMatrix[] (CoreKinematics : ZLeadscrewKinematics)
 Forward matrix
 
-##### move.kinematics.inverseMatrix[] (CoreKinematics)
+##### move.kinematics.inverseMatrix[] (CoreKinematics : ZLeadscrewKinematics)
 Inverse matrix
 
-##### move.kinematics (DeltaKinematics)
+##### move.kinematics (DeltaKinematics : Kinematics)
 Delta kinematics
 
-##### move.kinematics.deltaRadius (DeltaKinematics)
+##### move.kinematics.deltaRadius (DeltaKinematics : Kinematics)
 Delta radius (in mm)
 
-##### move.kinematics.homedHeight (DeltaKinematics)
+##### move.kinematics.homedHeight (DeltaKinematics : Kinematics)
 Homed height of a delta printer in mm
 
-##### move.kinematics.printRadius (DeltaKinematics)
+##### move.kinematics.printRadius (DeltaKinematics : Kinematics)
 Print radius for Hangprinter and Delta geometries (in mm)
 
-##### move.kinematics.towers[] (DeltaKinematics)
+##### move.kinematics.towers[] (DeltaKinematics : Kinematics)
 Delta tower properties
 
-##### move.kinematics.towers[].angleCorrection (DeltaKinematics)
+##### move.kinematics.towers[].angleCorrection (DeltaKinematics : Kinematics)
 Tower position corrections (in degrees)
 
-##### move.kinematics.towers[].diagonal (DeltaKinematics)
+##### move.kinematics.towers[].diagonal (DeltaKinematics : Kinematics)
 Diagonal rod length (in mm)
 
-##### move.kinematics.towers[].endstopAdjustment (DeltaKinematics)
+##### move.kinematics.towers[].endstopAdjustment (DeltaKinematics : Kinematics)
 Deviation of the ideal endstop position (in mm)
 
-##### move.kinematics.towers[].xPos (DeltaKinematics)
+##### move.kinematics.towers[].xPos (DeltaKinematics : Kinematics)
 X coordinate of this tower (in mm)
 
-##### move.kinematics.towers[].yPos (DeltaKinematics)
+##### move.kinematics.towers[].yPos (DeltaKinematics : Kinematics)
 Y coordinate of this tower (in mm)
 
-##### move.kinematics.xTilt (DeltaKinematics)
+##### move.kinematics.xTilt (DeltaKinematics : Kinematics)
 How much Z needs to be raised for each unit of movement in the +X direction
 
-##### move.kinematics.yTilt (DeltaKinematics)
+##### move.kinematics.yTilt (DeltaKinematics : Kinematics)
 How much Z needs to be raised for each unit of movement in the +Y direction
 
-##### move.kinematics (HangprinterKinematics)
+##### move.kinematics (HangprinterKinematics : Kinematics)
 Information about hangprinter kinematics
 
-##### move.kinematics.anchors[] (HangprinterKinematics)
+##### move.kinematics.anchors[] (HangprinterKinematics : Kinematics)
 Anchor configurations for A, B, C, Dz
 
-##### move.kinematics.printRadius (HangprinterKinematics)
+##### move.kinematics.printRadius (HangprinterKinematics : Kinematics)
 Print radius (in mm)
 
 ##### move.kinematics.name (Kinematics)
 Currently configured geometry type
 
-##### move.kinematics (ScaraKinematics)
+##### move.kinematics (ScaraKinematics : ZLeadscrewKinematics)
 Kinematics class for SCARA kinematics
 
-##### move.kinematics (ZLeadscrewKinematics)
+##### move.kinematics (ZLeadscrewKinematics : Kinematics)
 Base kinematics class that provides the ability to level the bed using Z leadscrews
 
-##### move.kinematics.tiltCorrection (ZLeadscrewKinematics)
+##### move.kinematics.tiltCorrection (ZLeadscrewKinematics : Kinematics)
 Parameters describing the tilt correction
 
-##### move.kinematics.tiltCorrection.correctionFactor (ZLeadscrewKinematics)
+##### move.kinematics.tiltCorrection.correctionFactor (ZLeadscrewKinematics : Kinematics)
 Correction factor
 
-##### move.kinematics.tiltCorrection.lastCorrections[] (ZLeadscrewKinematics)
+##### move.kinematics.tiltCorrection.lastCorrections[] (ZLeadscrewKinematics : Kinematics)
 Last corrections (in mm)
 
-##### move.kinematics.tiltCorrection.maxCorrection (ZLeadscrewKinematics)
+##### move.kinematics.tiltCorrection.maxCorrection (ZLeadscrewKinematics : Kinematics)
 Maximum Z correction (in mm)
 
-##### move.kinematics.tiltCorrection.screwPitch (ZLeadscrewKinematics)
+##### move.kinematics.tiltCorrection.screwPitch (ZLeadscrewKinematics : Kinematics)
 Pitch of the Z leadscrews (in mm)
 
-##### move.kinematics.tiltCorrection.screwX[] (ZLeadscrewKinematics)
+##### move.kinematics.tiltCorrection.screwX[] (ZLeadscrewKinematics : Kinematics)
 X positions of the leadscrews (in mm)
 
-##### move.kinematics.tiltCorrection.screwY[] (ZLeadscrewKinematics)
+##### move.kinematics.tiltCorrection.screwY[] (ZLeadscrewKinematics : Kinematics)
 Y positions of the leadscrews (in mm)
 
 #### move.printingAcceleration
@@ -1056,19 +1056,19 @@ Major/minor supported RRF version (optional)
 Custom plugin data to be populated in the object model (DSF/DWC in SBC mode - or - DWC in standalone mode).
 Before  can be used, corresponding properties must be registered via this property first!
 
-### plugins[] (Plugin)
+### plugins[] (Plugin : PluginManifest)
 Class representing a loaded plugin
 
-#### plugins[].dsfFiles[] (Plugin)
+#### plugins[].dsfFiles[] (Plugin : PluginManifest)
 List of files for the DSF plugin
 
-#### plugins[].dwcFiles[] (Plugin)
+#### plugins[].dwcFiles[] (Plugin : PluginManifest)
 List of files for the DWC plugin
 
-#### plugins[].sdFiles[] (Plugin)
+#### plugins[].sdFiles[] (Plugin : PluginManifest)
 List of files to be installed to the (virtual) SD excluding web files
 
-#### plugins[].pid (Plugin)
+#### plugins[].pid (Plugin : PluginManifest)
 Process ID of the plugin or -1 if not started. It is set to 0 while the plugin is being shut down
 
 ## scanner
@@ -1123,115 +1123,115 @@ Last reported status of this filament monitor
 ##### sensors.filamentMonitors[].type (FilamentMonitor)
 Type of this filament monitor
 
-##### sensors.filamentMonitors[] (LaserFilamentMonitor)
+##### sensors.filamentMonitors[] (LaserFilamentMonitor : FilamentMonitor)
 Information about a laser filament monitor
 
-##### sensors.filamentMonitors[].calibrated (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated (LaserFilamentMonitor : FilamentMonitor)
 Calibrated properties of this filament monitor
 
-##### sensors.filamentMonitors[].calibrated.calibrationFactor (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.calibrationFactor (LaserFilamentMonitor : FilamentMonitor)
 Calibration factor of this sensor
 
-##### sensors.filamentMonitors[].calibrated.percentMax (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMax (LaserFilamentMonitor : FilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].calibrated.percentMin (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMin (LaserFilamentMonitor : FilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].calibrated.sensivity (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.sensivity (LaserFilamentMonitor : FilamentMonitor)
 Calibrated sensivity
 
-##### sensors.filamentMonitors[].calibrated.totalDistance (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.totalDistance (LaserFilamentMonitor : FilamentMonitor)
 Total extruded distance (in mm)
 
-##### sensors.filamentMonitors[].configured (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].configured (LaserFilamentMonitor : FilamentMonitor)
 Configured properties of this filament monitor
 
-##### sensors.filamentMonitors[].configured.percentMax (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMax (LaserFilamentMonitor : FilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].configured.percentMin (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMin (LaserFilamentMonitor : FilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].configured.sampleDistance (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].configured.sampleDistance (LaserFilamentMonitor : FilamentMonitor)
 Sample distance (in mm)
 
-##### sensors.filamentMonitors[].filamentPresent (LaserFilamentMonitor)
+##### sensors.filamentMonitors[].filamentPresent (LaserFilamentMonitor : FilamentMonitor)
 Indicates if a filament is present
 
-##### sensors.filamentMonitors[] (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[] (PulsedFilamentMonitor : FilamentMonitor)
 Information about a pulsed filament monitor
 
-##### sensors.filamentMonitors[].calibrated (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated (PulsedFilamentMonitor : FilamentMonitor)
 Calibrated properties of this filament monitor
 
-##### sensors.filamentMonitors[].calibrated.mmPerPulse (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.mmPerPulse (PulsedFilamentMonitor : FilamentMonitor)
 Extruded distance per pulse (in mm)
 
-##### sensors.filamentMonitors[].calibrated.percentMax (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMax (PulsedFilamentMonitor : FilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].calibrated.percentMin (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMin (PulsedFilamentMonitor : FilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].calibrated.totalDistance (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.totalDistance (PulsedFilamentMonitor : FilamentMonitor)
 Total extruded distance (in mm)
 
-##### sensors.filamentMonitors[].configured (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].configured (PulsedFilamentMonitor : FilamentMonitor)
 Configured properties of this filament monitor
 
-##### sensors.filamentMonitors[].configured.mmPerPulse (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].configured.mmPerPulse (PulsedFilamentMonitor : FilamentMonitor)
 Extruded distance per pulse (in mm)
 
-##### sensors.filamentMonitors[].configured.percentMax (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMax (PulsedFilamentMonitor : FilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].configured.percentMin (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMin (PulsedFilamentMonitor : FilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].configured.sampleDistance (PulsedFilamentMonitor)
+##### sensors.filamentMonitors[].configured.sampleDistance (PulsedFilamentMonitor : FilamentMonitor)
 Sample distance (in mm)
 
-##### sensors.filamentMonitors[] (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[] (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Information about a rotating magnet filament monitor
 
-##### sensors.filamentMonitors[].calibrated (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Calibrated properties of this filament monitor
 
-##### sensors.filamentMonitors[].calibrated.mmPerRev (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.mmPerRev (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Extruded distance per revolution (in mm)
 
-##### sensors.filamentMonitors[].calibrated.percentMax (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMax (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].calibrated.percentMin (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMin (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].calibrated.totalDistance (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.totalDistance (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Total extruded distance (in mm)
 
-##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Configured properties of this filament monitor
 
-##### sensors.filamentMonitors[].configured.mmPerRev (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].configured.mmPerRev (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Extruded distance per revolution (in mm)
 
-##### sensors.filamentMonitors[].configured.percentMax (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMax (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].configured.percentMin (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMin (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].configured.sampleDistance (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].configured.sampleDistance (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Sample distance (in mm)
 
-##### sensors.filamentMonitors[].filamentPresent (RotatingMagnetFilamentMonitor)
+##### sensors.filamentMonitors[].filamentPresent (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Indicates if a filament is present
 
-##### sensors.filamentMonitors[] (SimpleFilamentMonitor)
+##### sensors.filamentMonitors[] (SimpleFilamentMonitor : FilamentMonitor)
 Representation of a simple filament monitor
 
-##### sensors.filamentMonitors[].filamentPresent (SimpleFilamentMonitor)
+##### sensors.filamentMonitors[].filamentPresent (SimpleFilamentMonitor : FilamentMonitor)
 Indicates if a filament is present
 
 #### sensors.gpIn[]
