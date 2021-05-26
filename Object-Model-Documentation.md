@@ -280,6 +280,8 @@ Standby temperature of the heater (in C)
 State of the heater
 
 ## httpEndpoints[]
+*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+
 List of registered third-party HTTP endpoints
 
 #### httpEndpoints[].endpointType
