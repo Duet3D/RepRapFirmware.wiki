@@ -991,7 +991,7 @@ Type of this network interface
 #### network.name
 Name of the machine
 
-## plugins[]
+## plugins
 *This field is maintained by DSF in SBC mode and might not be available in standalone mode*
 
 Dictionary of SBC plugins where each key is the plugin identifier
@@ -999,82 +999,82 @@ Dictionary of SBC plugins where each key is the plugin identifier
 *Note:* Values in this dictionary cannot become null. If a change to null is reported, the corresponding key is deleted.
 Do not rely on the setter of this property; it will be removed from a future version.
 
-#### plugins[].id (PluginManifest)
+#### plugins\{\}.id (PluginManifest)
 Identifier of this plugin. May consist of letters and digits only (max length 32 chars)
 
 *Note:* For plugins with DWC components, this is the Webpack chunk name too
 
-#### plugins[].name (PluginManifest)
+#### plugins\{\}.name (PluginManifest)
 Name of the plugin. May consist of letters, digits, dashes, and underscores only (max length 64 chars)
 
-#### plugins[].author (PluginManifest)
+#### plugins\{\}.author (PluginManifest)
 Author of the plugin
 
-#### plugins[].version (PluginManifest)
+#### plugins\{\}.version (PluginManifest)
 Version of the plugin
 
-#### plugins[].license (PluginManifest)
+#### plugins\{\}.license (PluginManifest)
 License of the plugin. Should follow the SPDX format (see https://spdx.org/licenses/)
 
-#### plugins[].homepage (PluginManifest)
+#### plugins\{\}.homepage (PluginManifest)
 Link to the plugin homepage or source code repository
 
-#### plugins[].dwcVersion (PluginManifest)
+#### plugins\{\}.dwcVersion (PluginManifest)
 Major/minor compatible DWC version
 
-#### plugins[].dwcDependencies[] (PluginManifest)
+#### plugins\{\}.dwcDependencies[] (PluginManifest)
 List of DWC plugins this plugin depends on. Circular dependencies are not supported
 
-#### plugins[].sbcRequired (PluginManifest)
+#### plugins\{\}.sbcRequired (PluginManifest)
 Set to true if a SBC is absolutely required for this plugin
 
-#### plugins[].sbcDsfVersion (PluginManifest)
+#### plugins\{\}.sbcDsfVersion (PluginManifest)
 Required DSF version for the plugin running on the SBC (ignored if there is no SBC executable)
 
-#### plugins[].sbcExecutable (PluginManifest)
+#### plugins\{\}.sbcExecutable (PluginManifest)
 Filename in the dsf directory used to start the plugin
 
 *Note:* A plugin may provide different binaries in subdirectories per architecture.
 Supported architectures are: arm, arm64, x86, x86_64
 
-#### plugins[].sbcExtraExecutables[] (PluginManifest)
+#### plugins\{\}.sbcExtraExecutables[] (PluginManifest)
 List of other filenames in the dsf directory that should be executable
 
-#### plugins[].sbcExecutableArguments (PluginManifest)
+#### plugins\{\}.sbcExecutableArguments (PluginManifest)
 Command-line arguments for the executable
 
-#### plugins[].sbcOutputRedirected (PluginManifest)
+#### plugins\{\}.sbcOutputRedirected (PluginManifest)
 Defines if messages from stdout/stderr are output as generic messages
 
-#### plugins[].sbcPermissions (PluginManifest)
+#### plugins\{\}.sbcPermissions (PluginManifest)
 List of permissions required by the plugin executable running on the SBC
 
-#### plugins[].sbcPackageDependencies[] (PluginManifest)
+#### plugins\{\}.sbcPackageDependencies[] (PluginManifest)
 List of packages this plugin depends on (apt packages in the case of DuetPi)
 
-#### plugins[].sbcPluginDependencies[] (PluginManifest)
+#### plugins\{\}.sbcPluginDependencies[] (PluginManifest)
 List of SBC plugins this plugin depends on. Circular dependencies are not supported
 
-#### plugins[].rrfVersion (PluginManifest)
+#### plugins\{\}.rrfVersion (PluginManifest)
 Major/minor supported RRF version (optional)
 
-#### plugins[].data (PluginManifest)
+#### plugins\{\}.data (PluginManifest)
 Custom plugin data to be populated in the object model (DSF/DWC in SBC mode - or - DWC in standalone mode).
 Before  can be used, corresponding properties must be registered via this property first!
 
-### plugins[] (Plugin : PluginManifest)
+### plugins\{\} (Plugin : PluginManifest)
 Class representing a loaded plugin
 
-#### plugins[].dsfFiles[] (Plugin : PluginManifest)
+#### plugins\{\}.dsfFiles[] (Plugin : PluginManifest)
 List of files for the DSF plugin
 
-#### plugins[].dwcFiles[] (Plugin : PluginManifest)
+#### plugins\{\}.dwcFiles[] (Plugin : PluginManifest)
 List of files for the DWC plugin
 
-#### plugins[].sdFiles[] (Plugin : PluginManifest)
+#### plugins\{\}.sdFiles[] (Plugin : PluginManifest)
 List of files to be installed to the (virtual) SD excluding web files
 
-#### plugins[].pid (Plugin : PluginManifest)
+#### plugins\{\}.pid (Plugin : PluginManifest)
 Process ID of the plugin or -1 if not started. It is set to 0 while the plugin is being shut down
 
 ## scanner
