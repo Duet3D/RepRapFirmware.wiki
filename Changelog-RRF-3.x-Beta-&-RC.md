@@ -43,7 +43,8 @@ RepRapFirmware 3.3RC3
 =====================
 
 Upgrade notes:
-- [Duet 3 + expansion/tool boards] The expansion/tool board firmware must be updated too, otherwise you will see "Discarded message" warnings
+- [Duet 3 + expansion/tool boards] The expansion/tool board firmware must be updated too, otherwise you will see "Discarded message" warnings, "oos" errors in the M122 report, and perhaps other warning and error messages
+- The tracking tracking and reporting of CAN errors in the M122 reports have been improved
 
 New features:
 - In the G38.2 command, parameter K can now be used to select the probe number
@@ -61,6 +62,7 @@ Bug fixes:
 - [Duet 3 + expansion/tool boards] When a motor on an expansion board was commanded to moved when not already enabled, and other commands were being sent to expansion boards concurrently, "Discarded message" warnings were sometimes generated
 - [Duet 3 + expansion/tool boards] An expansion or tool board would very occasionally reset without warning because of a race condition. The software reset data in the M122 report for that board reported an assertion failure.
 - [Duet 2 WiFi and Due 3 Mini WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
+- [Duet 3 MB6HC + expansion/tool boards] There as excessive clock jitter on expansion/tool boards because the CAN timestamp counter in the MB6HC MCU does not always operate in accordance with the manufacturer's documentation
 
 RepRapFirmware 3.3RC2
 =====================
