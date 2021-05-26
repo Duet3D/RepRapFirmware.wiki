@@ -1,5 +1,7 @@
 # Overview
 
+This page refers to version 3.3 of the Object Model
+
 **This page is auto-generated. If you find any errors, please report them on the [forum](https://forum.duet3d.com) and DO NOT EDIT this page**
 
 All Duet software projects share the same object model to store configuration and sensor data.
