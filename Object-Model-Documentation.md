@@ -298,6 +298,39 @@ Path to the UNIX socket
 ## inputs[]
 Information about every available G/M/T-code channel
 
+#### inputs[].axesRelative
+Whether relative positioning is being used
+
+#### inputs[].compatibility
+Emulation used on this channel
+
+#### inputs[].distanceUnit
+Whether inches are being used instead of mm
+
+#### inputs[].drivesRelative
+Whether relative extrusion is being used
+
+#### inputs[].feedRate
+Current feedrate in mm/s
+
+#### inputs[].inMacro
+Whether a macro file is being processed
+
+#### inputs[].name
+Name of this channel
+
+#### inputs[].stackDepth
+Depth of the stack
+
+#### inputs[].state
+State of this input channel
+
+#### inputs[].lineNumber
+Number of the current line
+
+#### inputs[].volumetric
+Whether volumetric extrusion is being used
+
 ## job
 Information about the current job
 
@@ -773,11 +806,17 @@ Motor current reduction factor (0..1)
 #### move.kinematics
 Configured kinematics options
 
+##### move.kinematics (CoreKinematics)
+Information about core kinematics
+
 ##### move.kinematics.forwardMatrix[] (CoreKinematics)
 Forward matrix
 
 ##### move.kinematics.inverseMatrix[] (CoreKinematics)
 Inverse matrix
+
+##### move.kinematics (DeltaKinematics)
+Delta kinematics
 
 ##### move.kinematics.deltaRadius (DeltaKinematics)
 Delta radius (in mm)
@@ -812,6 +851,9 @@ How much Z needs to be raised for each unit of movement in the +X direction
 ##### move.kinematics.yTilt (DeltaKinematics)
 How much Z needs to be raised for each unit of movement in the +Y direction
 
+##### move.kinematics (HangprinterKinematics)
+Information about hangprinter kinematics
+
 ##### move.kinematics.anchors[] (HangprinterKinematics)
 Anchor configurations for A, B, C, Dz
 
@@ -820,6 +862,12 @@ Print radius (in mm)
 
 ##### move.kinematics.name (Kinematics)
 Currently configured geometry type
+
+##### move.kinematics (ScaraKinematics)
+Kinematics class for SCARA kinematics
+
+##### move.kinematics (ZLeadscrewKinematics)
+Base kinematics class that provides the ability to level the bed using Z leadscrews
 
 ##### move.kinematics.tiltCorrection (ZLeadscrewKinematics)
 Parameters describing the tilt correction
@@ -945,9 +993,6 @@ Dictionary of SBC plugins where each key is the plugin identifier
 *Note:* Values in this dictionary cannot become null. If a change to null is reported, the corresponding key is deleted.
 Do not rely on the setter of this property; it will be removed from a future version.
 
-### plugins[] (PluginManifest)
-Information about a third-party plugin
-
 #### plugins[].id (PluginManifest)
 Identifier of this plugin. May consist of letters and digits only (max length 32 chars)
 
@@ -1068,9 +1113,6 @@ Type of the endstop
 
 #### sensors.filamentMonitors[]
 List of configured filament monitors
-
-##### sensors.filamentMonitors[] (FilamentMonitor)
-Information about a filament monitor
 
 ##### sensors.filamentMonitors[].enabled (FilamentMonitor)
 Indicates if this filament monitor is enabled
