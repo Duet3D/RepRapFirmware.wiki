@@ -1,8 +1,8 @@
 # Overview
 
-This page refers to version 3.3 of the Object Model
+**This page is auto-generated. If you find any errors, please report them on the [forum](https://forum.duet3d.com) and DO NOT EDIT this page!**
 
-**This page is auto-generated. If you find any errors, please report them on the [forum](https://forum.duet3d.com) and DO NOT EDIT this page**
+This page refers to version 3.3 of the Object Model.
 
 All Duet software projects share the same object model to store configuration and sensor data.
 This page provides documentation about the different object model keys and associated properties.
@@ -10,7 +10,7 @@ This page provides documentation about the different object model keys and assoc
 Some fields may not be available in standalone mode because some fields are only maintained by DSF and/or DWC.
 It is advised to consider this when developing applications that address Duets in standalone *and* SBC mode.
 
-*This page is preliminary and is subject to further changes.*
+*This page is preliminary and subject to further changes.*
 
 # Object Model Description
 
@@ -158,7 +158,7 @@ Upper temperature range required to turn on the fan (in C)
 ##### fans[].thermostatic.lowTemperature
 Lower temperature range required to turn on the fan (in C)
 
-## global[]
+## global
 Dictionary of global variables vs JSON values
 
 *Note:* When DSF attempts to reconnect to RRF, this may be set to null to clear the contents
@@ -773,44 +773,11 @@ Motor current reduction factor (0..1)
 #### move.kinematics
 Configured kinematics options
 
-##### move.kinematics (CoreKinematics)
-Information about core kinematics
-
 ##### move.kinematics.forwardMatrix[] (CoreKinematics)
 Forward matrix
 
 ##### move.kinematics.inverseMatrix[] (CoreKinematics)
 Inverse matrix
-
-##### move.kinematics.tiltCorrection (CoreKinematics)
-Parameters describing the tilt correction
-
-##### move.kinematics.tiltCorrection (CoreKinematics)
-Tilt correction parameters for Z leadscrew compensation
-
-##### move.kinematics.tiltCorrection.correctionFactor (CoreKinematics)
-Correction factor
-
-##### move.kinematics.tiltCorrection.lastCorrections[] (CoreKinematics)
-Last corrections (in mm)
-
-##### move.kinematics.tiltCorrection.maxCorrection (CoreKinematics)
-Maximum Z correction (in mm)
-
-##### move.kinematics.tiltCorrection.screwPitch (CoreKinematics)
-Pitch of the Z leadscrews (in mm)
-
-##### move.kinematics.tiltCorrection.screwX[] (CoreKinematics)
-X positions of the leadscrews (in mm)
-
-##### move.kinematics.tiltCorrection.screwY[] (CoreKinematics)
-Y positions of the leadscrews (in mm)
-
-##### move.kinematics.name (CoreKinematics)
-Currently configured geometry type
-
-##### move.kinematics (DeltaKinematics)
-Delta kinematics
 
 ##### move.kinematics.deltaRadius (DeltaKinematics)
 Delta radius (in mm)
@@ -820,9 +787,6 @@ Homed height of a delta printer in mm
 
 ##### move.kinematics.printRadius (DeltaKinematics)
 Print radius for Hangprinter and Delta geometries (in mm)
-
-##### move.kinematics.towers[] (DeltaKinematics)
-Delta tower properties
 
 ##### move.kinematics.towers[] (DeltaKinematics)
 Delta tower properties
@@ -848,65 +812,17 @@ How much Z needs to be raised for each unit of movement in the +X direction
 ##### move.kinematics.yTilt (DeltaKinematics)
 How much Z needs to be raised for each unit of movement in the +Y direction
 
-##### move.kinematics.name (DeltaKinematics)
-Currently configured geometry type
-
-##### move.kinematics (HangprinterKinematics)
-Information about hangprinter kinematics
-
 ##### move.kinematics.anchors[] (HangprinterKinematics)
 Anchor configurations for A, B, C, Dz
 
 ##### move.kinematics.printRadius (HangprinterKinematics)
 Print radius (in mm)
 
-##### move.kinematics.name (HangprinterKinematics)
-Currently configured geometry type
-
-##### move.kinematics (Kinematics)
-Information about the configured geometry
-
 ##### move.kinematics.name (Kinematics)
 Currently configured geometry type
 
-##### move.kinematics (ScaraKinematics)
-Kinematics class for SCARA kinematics
-
-##### move.kinematics.tiltCorrection (ScaraKinematics)
-Parameters describing the tilt correction
-
-##### move.kinematics.tiltCorrection (ScaraKinematics)
-Tilt correction parameters for Z leadscrew compensation
-
-##### move.kinematics.tiltCorrection.correctionFactor (ScaraKinematics)
-Correction factor
-
-##### move.kinematics.tiltCorrection.lastCorrections[] (ScaraKinematics)
-Last corrections (in mm)
-
-##### move.kinematics.tiltCorrection.maxCorrection (ScaraKinematics)
-Maximum Z correction (in mm)
-
-##### move.kinematics.tiltCorrection.screwPitch (ScaraKinematics)
-Pitch of the Z leadscrews (in mm)
-
-##### move.kinematics.tiltCorrection.screwX[] (ScaraKinematics)
-X positions of the leadscrews (in mm)
-
-##### move.kinematics.tiltCorrection.screwY[] (ScaraKinematics)
-Y positions of the leadscrews (in mm)
-
-##### move.kinematics.name (ScaraKinematics)
-Currently configured geometry type
-
-##### move.kinematics (ZLeadscrewKinematics)
-Base kinematics class that provides the ability to level the bed using Z leadscrews
-
 ##### move.kinematics.tiltCorrection (ZLeadscrewKinematics)
 Parameters describing the tilt correction
-
-##### move.kinematics.tiltCorrection (ZLeadscrewKinematics)
-Tilt correction parameters for Z leadscrew compensation
 
 ##### move.kinematics.tiltCorrection.correctionFactor (ZLeadscrewKinematics)
 Correction factor
@@ -925,9 +841,6 @@ X positions of the leadscrews (in mm)
 
 ##### move.kinematics.tiltCorrection.screwY[] (ZLeadscrewKinematics)
 Y positions of the leadscrews (in mm)
-
-##### move.kinematics.name (ZLeadscrewKinematics)
-Currently configured geometry type
 
 #### move.printingAcceleration
 Maximum acceleration allowed while printing (in mm/s^2)
@@ -1094,7 +1007,7 @@ List of SBC plugins this plugin depends on. Circular dependencies are not suppor
 #### plugins[].rrfVersion (PluginManifest)
 Major/minor supported RRF version (optional)
 
-#### plugins[].data[] (PluginManifest)
+#### plugins[].data (PluginManifest)
 Custom plugin data to be populated in the object model (DSF/DWC in SBC mode - or - DWC in standalone mode).
 Before  can be used, corresponding properties must be registered via this property first!
 
@@ -1112,69 +1025,6 @@ List of files to be installed to the (virtual) SD excluding web files
 
 #### plugins[].pid (Plugin)
 Process ID of the plugin or -1 if not started. It is set to 0 while the plugin is being shut down
-
-#### plugins[].id (Plugin)
-Identifier of this plugin. May consist of letters and digits only (max length 32 chars)
-
-*Note:* For plugins with DWC components, this is the Webpack chunk name too
-
-#### plugins[].name (Plugin)
-Name of the plugin. May consist of letters, digits, dashes, and underscores only (max length 64 chars)
-
-#### plugins[].author (Plugin)
-Author of the plugin
-
-#### plugins[].version (Plugin)
-Version of the plugin
-
-#### plugins[].license (Plugin)
-License of the plugin. Should follow the SPDX format (see https://spdx.org/licenses/)
-
-#### plugins[].homepage (Plugin)
-Link to the plugin homepage or source code repository
-
-#### plugins[].dwcVersion (Plugin)
-Major/minor compatible DWC version
-
-#### plugins[].dwcDependencies[] (Plugin)
-List of DWC plugins this plugin depends on. Circular dependencies are not supported
-
-#### plugins[].sbcRequired (Plugin)
-Set to true if a SBC is absolutely required for this plugin
-
-#### plugins[].sbcDsfVersion (Plugin)
-Required DSF version for the plugin running on the SBC (ignored if there is no SBC executable)
-
-#### plugins[].sbcExecutable (Plugin)
-Filename in the dsf directory used to start the plugin
-
-*Note:* A plugin may provide different binaries in subdirectories per architecture.
-Supported architectures are: arm, arm64, x86, x86_64
-
-#### plugins[].sbcExtraExecutables[] (Plugin)
-List of other filenames in the dsf directory that should be executable
-
-#### plugins[].sbcExecutableArguments (Plugin)
-Command-line arguments for the executable
-
-#### plugins[].sbcOutputRedirected (Plugin)
-Defines if messages from stdout/stderr are output as generic messages
-
-#### plugins[].sbcPermissions (Plugin)
-List of permissions required by the plugin executable running on the SBC
-
-#### plugins[].sbcPackageDependencies[] (Plugin)
-List of packages this plugin depends on (apt packages in the case of DuetPi)
-
-#### plugins[].sbcPluginDependencies[] (Plugin)
-List of SBC plugins this plugin depends on. Circular dependencies are not supported
-
-#### plugins[].rrfVersion (Plugin)
-Major/minor supported RRF version (optional)
-
-#### plugins[].data[] (Plugin)
-Custom plugin data to be populated in the object model (DSF/DWC in SBC mode - or - DWC in standalone mode).
-Before  can be used, corresponding properties must be registered via this property first!
 
 ## scanner
 *This field is maintained by DSF in SBC mode and might not be available in standalone mode*
@@ -1237,9 +1087,6 @@ Information about a laser filament monitor
 ##### sensors.filamentMonitors[].calibrated (LaserFilamentMonitor)
 Calibrated properties of this filament monitor
 
-##### sensors.filamentMonitors[].calibrated (LaserFilamentMonitor)
-Calibrated properties of a laser filament monitor
-
 ##### sensors.filamentMonitors[].calibrated.calibrationFactor (LaserFilamentMonitor)
 Calibration factor of this sensor
 
@@ -1258,9 +1105,6 @@ Total extruded distance (in mm)
 ##### sensors.filamentMonitors[].configured (LaserFilamentMonitor)
 Configured properties of this filament monitor
 
-##### sensors.filamentMonitors[].configured (LaserFilamentMonitor)
-Configured properties of a laser filament monitor
-
 ##### sensors.filamentMonitors[].configured.percentMax (LaserFilamentMonitor)
 Maximum percentage (0..1 or greater)
 
@@ -1273,23 +1117,11 @@ Sample distance (in mm)
 ##### sensors.filamentMonitors[].filamentPresent (LaserFilamentMonitor)
 Indicates if a filament is present
 
-##### sensors.filamentMonitors[].enabled (LaserFilamentMonitor)
-Indicates if this filament monitor is enabled
-
-##### sensors.filamentMonitors[].status (LaserFilamentMonitor)
-Last reported status of this filament monitor
-
-##### sensors.filamentMonitors[].type (LaserFilamentMonitor)
-Type of this filament monitor
-
 ##### sensors.filamentMonitors[] (PulsedFilamentMonitor)
 Information about a pulsed filament monitor
 
 ##### sensors.filamentMonitors[].calibrated (PulsedFilamentMonitor)
 Calibrated properties of this filament monitor
-
-##### sensors.filamentMonitors[].calibrated (PulsedFilamentMonitor)
-Calibrated properties of a pulsed filament monitor
 
 ##### sensors.filamentMonitors[].calibrated.mmPerPulse (PulsedFilamentMonitor)
 Extruded distance per pulse (in mm)
@@ -1306,9 +1138,6 @@ Total extruded distance (in mm)
 ##### sensors.filamentMonitors[].configured (PulsedFilamentMonitor)
 Configured properties of this filament monitor
 
-##### sensors.filamentMonitors[].configured (PulsedFilamentMonitor)
-Configured properties of a pulsed filament monitor
-
 ##### sensors.filamentMonitors[].configured.mmPerPulse (PulsedFilamentMonitor)
 Extruded distance per pulse (in mm)
 
@@ -1321,23 +1150,11 @@ Minimum percentage (0..1)
 ##### sensors.filamentMonitors[].configured.sampleDistance (PulsedFilamentMonitor)
 Sample distance (in mm)
 
-##### sensors.filamentMonitors[].enabled (PulsedFilamentMonitor)
-Indicates if this filament monitor is enabled
-
-##### sensors.filamentMonitors[].status (PulsedFilamentMonitor)
-Last reported status of this filament monitor
-
-##### sensors.filamentMonitors[].type (PulsedFilamentMonitor)
-Type of this filament monitor
-
 ##### sensors.filamentMonitors[] (RotatingMagnetFilamentMonitor)
 Information about a rotating magnet filament monitor
 
 ##### sensors.filamentMonitors[].calibrated (RotatingMagnetFilamentMonitor)
 Calibrated properties of this filament monitor
-
-##### sensors.filamentMonitors[].calibrated (RotatingMagnetFilamentMonitor)
-Calibrated properties of a rotating magnet filament monitor
 
 ##### sensors.filamentMonitors[].calibrated.mmPerRev (RotatingMagnetFilamentMonitor)
 Extruded distance per revolution (in mm)
@@ -1354,9 +1171,6 @@ Total extruded distance (in mm)
 ##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor)
 Configured properties of this filament monitor
 
-##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor)
-Configured properties of a rotating magnet filament monitor
-
 ##### sensors.filamentMonitors[].configured.mmPerRev (RotatingMagnetFilamentMonitor)
 Extruded distance per revolution (in mm)
 
@@ -1372,29 +1186,11 @@ Sample distance (in mm)
 ##### sensors.filamentMonitors[].filamentPresent (RotatingMagnetFilamentMonitor)
 Indicates if a filament is present
 
-##### sensors.filamentMonitors[].enabled (RotatingMagnetFilamentMonitor)
-Indicates if this filament monitor is enabled
-
-##### sensors.filamentMonitors[].status (RotatingMagnetFilamentMonitor)
-Last reported status of this filament monitor
-
-##### sensors.filamentMonitors[].type (RotatingMagnetFilamentMonitor)
-Type of this filament monitor
-
 ##### sensors.filamentMonitors[] (SimpleFilamentMonitor)
 Representation of a simple filament monitor
 
 ##### sensors.filamentMonitors[].filamentPresent (SimpleFilamentMonitor)
 Indicates if a filament is present
-
-##### sensors.filamentMonitors[].enabled (SimpleFilamentMonitor)
-Indicates if this filament monitor is enabled
-
-##### sensors.filamentMonitors[].status (SimpleFilamentMonitor)
-Last reported status of this filament monitor
-
-##### sensors.filamentMonitors[].type (SimpleFilamentMonitor)
-Type of this filament monitor
 
 #### sensors.gpIn[]
 List of general-purpose input ports
