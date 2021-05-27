@@ -79,6 +79,13 @@ Short name of this board
 #### boards[].state
 State of this board
 
+This property may be one of the following:
+- unknown: Unknown state
+- flashing: Flashing new firmware
+- flashFailed: Failed to flash new firmware
+- resetting: Board is being reset
+- running: Board is up and running
+
 #### boards[].supports12864
 Indicates if this board supports external 12864 displays
 
@@ -264,6 +271,12 @@ Action to perform when the trigger condition is met
 ##### heat.heaters[].monitors[].condition
 Condition to meet to perform an action
 
+This property may be one of the following:
+- disabled: Heater monitor is disabled
+- tooHigh: Limit temperature has been exceeded
+- tooLow: Limit temperature is too low
+- undefined: Unknown condition
+
 ##### heat.heaters[].monitors[].limit
 Limit threshold for this heater monitor
 
@@ -286,6 +299,16 @@ List of registered third-party HTTP endpoints
 
 #### httpEndpoints[].endpointType
 HTTP type of this endpoint
+
+This property may be one of the following:
+- GET: HTTP GET request
+- POST: HTTP POST request
+- PUT: HTTP PUT request
+- PATCH: HTTP PATCH request
+- TRACE: HTTP TRACE request
+- DELETE: HTTP DELETE request
+- OPTIONS: HTTP OPTIONS request
+- WebSocket: WebSocket request. This has not been implemented yet but it is reserved for future usage
 
 #### httpEndpoints[].namespace
 Namespace of the endpoint
@@ -312,8 +335,21 @@ Whether relative positioning is being used
 #### inputs[].compatibility
 Emulation used on this channel
 
+This property may be one of the following:
+- Default: No emulation (same as RepRapFirmware)
+- RepRapFirmware: Emulating RepRapFirmware
+- Marlin: Emulating Marlin
+- Teacup: Emulating Teacup
+- Sprinter: Emulating Sprinter
+- Repetier: Emulating Repetier
+- NanoDLP: Special emulation for NanoDLP
+
 #### inputs[].distanceUnit
 Whether inches are being used instead of mm
+
+This property may be one of the following:
+- mm: Millimeters
+- inch: Inches
 
 #### inputs[].drivesRelative
 Whether relative extrusion is being used
@@ -327,11 +363,33 @@ Whether a macro file is being processed
 #### inputs[].name
 Name of this channel
 
+This property may be one of the following:
+- HTTP: Code channel for HTTP requests
+- Telnet: Code channel for Telnet requests
+- File: Code channel for file prints
+- USB: Code channel for USB requests
+- Aux: Code channel for serial devices (e.g. PanelDue)
+- Trigger: Code channel for running triggers or config.g
+- Queue: Code channel for the code queue that executes a couple of codes in-sync with moves
+- LCD: Code channel for auxiliary LCD devices (e.g. PanelOne)
+- SBC: Default code channel for requests over SPI
+- Daemon: Code channel that executes the daemon process
+- Aux2: Code channel for the second UART port
+- Autopause: Code channel that executes macros on power fail, heater faults and filament out
+- Unknown: Unknown code channel
+
 #### inputs[].stackDepth
 Depth of the stack
 
 #### inputs[].state
 State of this input channel
+
+This property may be one of the following:
+- awaitingAcknowledgement: Awaiting message acknowledgement
+- idle: Channel is idle
+- executing: Channel is executing a G/M/T-code
+- waiting: Channel is waiting for more data
+- reading: Channel is reading a G/M/T-code
 
 #### inputs[].lineNumber
 Number of the current line
@@ -727,6 +785,10 @@ Tangent of the skew angle for the YZ axes
 ##### move.compensation.type
 Type of the compensation in use
 
+This property may be one of the following:
+- none: No compensation
+- mesh: Mesh compensation
+
 #### move.currentMove
 Information about the current move
 
@@ -871,6 +933,21 @@ Print radius (in mm)
 ##### move.kinematics.name (Kinematics)
 Currently configured geometry type
 
+This property may be one of the following:
+- cartesian: Cartesian
+- coreXY: CoreXY
+- coreXYU: CoreXY with extra U axis
+- coreXYUV: CoreXY with extra UV axes
+- coreXZ: CoreXZ
+- markForged: MarkForged
+- FiveBarScara: Five-bar SCARA
+- Hangprinter: Hangprinter
+- delta: Linear Delta
+- Polar: Polar
+- Rotary delta: Rotary delta
+- Scara: SCARA
+- unknown: Unknown
+
 ##### move.kinematics (ScaraKinematics : ZLeadscrewKinematics)
 Kinematics class for SCARA kinematics
 
@@ -924,6 +1001,13 @@ Minimum acceleration (in mm/s)
 
 ##### move.shaping.type
 Configured input shaping type
+
+This property may be one of the following:
+- none: None
+- ZVD: ZVD
+- ZVDD: ZVDD
+- EI2: EI2
+- DAA: DAA
 
 #### move.speedFactor
 Speed factor applied to every regular move (0.01..1 or greater)
@@ -990,6 +1074,10 @@ Subnet of the network adapter
 ##### network.interfaces[].type
 Type of this network interface
 
+This property may be one of the following:
+- wifi: Wireless network interface
+- lan: Wired network interface
+
 #### network.name
 Name of the machine
 
@@ -1051,6 +1139,35 @@ Defines if messages from stdout/stderr are output as generic messages
 #### plugins\{\}.sbcPermissions (PluginManifest)
 List of permissions required by the plugin executable running on the SBC
 
+This property may be one of the following:
+- commandExecution: Execute generic commands
+- codeInterceptionRead: Intercept codes but don't interact with them
+- codeInterceptionReadWrite: Intercept codes in a blocking way with options to resolve or cancel them
+- managePlugins: Install, load, unload, and uninstall plugins. Grants FS access to all third-party plugins too
+- servicePlugins: Service plugin runtime information (for internal purposes only, do not use)
+- manageUserSessions: Manage user sessions
+- objectModelRead: Read from the object model
+- objectModelReadWrite: Read from and write to the object model
+- registerHttpEndpoints: Create new HTTP endpoints
+- readFilaments: Read files in 0:/filaments
+- writeFilaments: Write files in 0:/filaments
+- readFirmware: Read files in 0:/firmware
+- writeFirmware: Write files in 0:/firmware
+- readGCodes: Read files in 0:/gcodes
+- writeGCodes: Write files in 0:/gcodes
+- readMacros: Read files in 0:/macros
+- writeMacros: Write files in 0:/macros
+- readMenu: Read files in 0:/menu
+- writeMenu: Write files in 0:/menu
+- readSystem: Read files in 0:/sys
+- writeSystem: Write files in 0:/sys
+- readWeb: Read files in 0:/www
+- writeWeb: Write files in 0:/www
+- fileSystemAccess: Access files including all subdirecotires of the virtual SD directory as DSF user
+- launchProcesses: Launch new processes
+- networkAccess: Communicate over the network (stand-alone)
+- superUser: Launch process as root user (for full device control - potentially dangerous)
+
 #### plugins\{\}.sbcPackageDependencies[] (PluginManifest)
 List of packages this plugin depends on (apt packages in the case of DuetPi)
 
@@ -1092,6 +1209,14 @@ Progress of the current action (on a scale between 0 to 1)
 #### scanner.status
 Status of the 3D scanner
 
+This property may be one of the following:
+- C: Scanner is calibrating
+- D: Scanner is disconnected (none present)
+- I: Scanner is registered and idle
+- P: Scanner is post-processing a file
+- S: Scanner is scanning an object
+- U: Scanner is uploading
+
 ## sensors
 Information about connected sensors including Z-probes and endstops
 
@@ -1107,6 +1232,23 @@ Name of this sensor or null if not configured
 ##### sensors.analog[].type
 Type of this sensor
 
+This property may be one of the following:
+- thermistor: Regular temperature thermistor
+- pt1000: PT1000 sensor
+- rtdmax31865: RTD MAX31865
+- thermocouplemax31855: MAX31855 thermocouple
+- thermocouplemax31856: MAX31856 thermocouple
+- linearanalog: Linear analog sensor
+- dht11: DHT11 sensor
+- dht21: DHT21 sensor
+- dht22: DHT22 sensor
+- dhthumidity: DHT humidity sensor
+- currentlooppyro: Current loop sensor
+- mcutemp: MCU temperature
+- drivers: On-board stepper driver sensors
+- driversduex: Stepper driver sensors on the DueX expansion board
+- unknown: Unknown temperature sensor
+
 #### sensors.endstops[]
 List of configured endstops
 
@@ -1119,6 +1261,13 @@ Whether or not the endstop is hit
 ##### sensors.endstops[].type
 Type of the endstop
 
+This property may be one of the following:
+- inputPin: Generic input pin
+- zProbeAsEndstop: Z-probe acts as an endstop
+- motorStallAny: Motor stall detection stops all the drives when triggered
+- motorStallIndividual: Motor stall detection stops individual drives when triggered
+- unknown: Unknown type
+
 #### sensors.filamentMonitors[]
 List of configured filament monitors
 
@@ -1128,8 +1277,24 @@ Indicates if this filament monitor is enabled
 ##### sensors.filamentMonitors[].status (FilamentMonitor)
 Last reported status of this filament monitor
 
+This property may be one of the following:
+- noMonitor: No monitor is present
+- ok: Filament working normally
+- noDataReceived: No data received from the remote filament senosr
+- noFilament: No filament present
+- tooLittleMovement: Sensor reads less movement than expected
+- tooMuchMovement: Sensor reads more movment than expected
+- sensorError: Sensor encountered an error
+
 ##### sensors.filamentMonitors[].type (FilamentMonitor)
 Type of this filament monitor
+
+This property may be one of the following:
+- simple: Simple filament sensor
+- laser: Laser filament sensor
+- pulsed: Pulsed filament sensor
+- rotatingMagnet: Rotating magnet filament sensor
+- unknown: Unknown sensor type
 
 ##### sensors.filamentMonitors[] (LaserFilamentMonitor : FilamentMonitor)
 Information about a laser filament monitor
@@ -1296,6 +1461,19 @@ Z height at which the probe is triggered (in mm)
 ##### sensors.probes[].type
 Type of the configured probe
 
+This property may be one of the following:
+- 0: No probe
+- 1: A simple unmodulated probe (like dc42's infrared probe)
+- 2: A modulated probe (like the original one shipped with the RepRapPro Ormerod)
+- 3: Alternate analog probe (like the ultrasonic probe)
+- 4: Endstop switch (obsolete, should not be used any more)
+- 5: A switch that is triggered when the probe is activated (filtered)
+- 6: Endstop switch on the E1 endstop pin (obsolete, should not be used any more)
+- 7: Endstop switch on Z endstop pin (obsolete, should not be used any more)
+- 8: A switch that is triggered when the probe is activated (unfiltered)
+- 9: A BLTouch probe
+- 10: Z motor stall detection
+
 ##### sensors.probes[].value[]
 Current analog values of the probe
 
@@ -1319,6 +1497,12 @@ Maximum RPM
 
 #### spindles[].state
 Current state
+
+This property may be one of the following:
+- unconfigured: Spinde not configured
+- stopped: Spindle is stopped (inactive)
+- forward: Spindle is going forwards
+- reverse: Spindle is going in reverse
 
 ## state
 Information about the machine state
@@ -1375,6 +1559,12 @@ Log file being written to or null if logging is disabled
 
 Current log level
 
+This property may be one of the following:
+- debug: Log everything including debug messages
+- info: Log information and warning messages
+- warn: Log warning messages only
+- off: Logging is disabled
+
 #### state.messageBox
 Details about a requested message box or null if none is requested
 
@@ -1386,6 +1576,12 @@ Content of the message box
 
 ##### state.messageBox.mode
 Mode of the message box to display
+
+This property may be one of the following:
+- 0: Display a message box without any buttons
+- 1: Display a message box with only a Close button
+- 2: Display a message box with only an Ok button which is supposed to send M292 when pressed
+- 3: Display a message box with an Ok button that sends M292 P0 or a cancel button that sends M292 P1 when clicked
 
 ##### state.messageBox.seq
 Sequence number of the message box
@@ -1400,6 +1596,11 @@ Title of the message box
 
 #### state.machineMode
 Current mode of operation
+
+This property may be one of the following:
+- FFF: Fused Filament Fabrication (default)
+- CNC: Computer Numerical Control
+- Laser: Laser operation mode (e.g. laser cutters)
 
 #### state.msUpTime
 Millisecond fraction of
@@ -1445,6 +1646,21 @@ The tool number that was active
 
 #### state.status
 Current state of the machine
+
+This property may be one of the following:
+- disconnected: Not connected to the Duet
+- starting: Processing config.g
+- updating: The firmware is being updated
+- off: The machine is turned off (i.e. the input voltage is too low for operation)
+- halted: The machine has encountered an emergency stop and is ready to reset
+- pausing: The machine is about to pause a file job
+- paused: The machine has paused a file job
+- resuming: The machine is about to resume a paused file job
+- processing: The machine is processing a file job
+- simulating: The machine is simulating a file job to determine its processing time
+- busy: The machine is busy doing something (e.g. moving)
+- changingTool: The machine is changing the current tool
+- idle: The machine is on but has nothing to do
 
 #### state.time
 Internal date and time in RepRapFirmware or null if unknown
@@ -1526,6 +1742,11 @@ Standby temperatures of the associated heaters (in C)
 #### tools[].state
 Current state of this tool
 
+This property may be one of the following:
+- off: Tool is turned off
+- active: Tool is active
+- standby: Tool is in standby
+
 ## userSessions[]
 *This field is maintained by DSF in SBC mode and might not be available in standalone mode*
 
@@ -1537,8 +1758,17 @@ Identifier of this session
 #### userSessions[].accessLevel
 Access level of this session
 
+This property may be one of the following:
+- readOnly: Changes to the system and/or operation are not permitted
+- readWrite: Changes to the system and/or operation are permitted
+
 #### userSessions[].sessionType
 Type of this sessionSessionAccessLevel
+
+This property may be one of the following:
+- local: Local client
+- http: Remote client via HTTP
+- telnet: Remote client via Telnet
 
 #### userSessions[].origin
 Origin of this session. For remote sessions, this equals the remote IP address
