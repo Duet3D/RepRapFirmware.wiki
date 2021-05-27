@@ -268,6 +268,12 @@ Monitors of this heater
 ##### heat.heaters[].monitors[].action
 Action to perform when the trigger condition is met
 
+This property may be one of the following:
+- 0: Generate a heater fault
+- 1: Permanently switch off the heater
+- 2: Temporarily switch off the heater until the condition is no longer met
+- 3: Shut down the printer
+
 ##### heat.heaters[].monitors[].condition
 Condition to meet to perform an action
 
@@ -291,6 +297,14 @@ Standby temperature of the heater (in C)
 
 ##### heat.heaters[].state
 State of the heater
+
+This property may be one of the following:
+- off: Heater is turned off
+- standby: Heater is in standby mode
+- active: Heater is active
+- fault: Heater faulted
+- tuning: Heater is being tuned
+- offline: Heater is offline
 
 ## httpEndpoints[]
 *This field is maintained by DSF in SBC mode and might not be available in standalone mode*
@@ -1039,6 +1053,14 @@ List of available network interfaces
 
 ##### network.interfaces[].activeProtocols[]
 List of active protocols
+
+This property may be one of the following:
+- http: HTTP protocol
+- https: HTTPS protocol
+- ftp: FTP protocol
+- sftp: SFTP protocol
+- telnet: Telnet protocol
+- ssh: SSH protocol
 
 ##### network.interfaces[].actualIP
 Actual IPv4 address of the network adapter
