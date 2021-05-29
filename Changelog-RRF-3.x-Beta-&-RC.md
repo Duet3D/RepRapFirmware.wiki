@@ -39,6 +39,15 @@ New features:
 - G- and M-codes with fractional parts in the code number can be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 
+Object model changes:
+- Field heaters[].avgPwm is added
+
+RepRapFirmware 3.3 post RC3
+===========================
+
+Bug fixes;
+- When a tool/expansion board announced itself to the main board, it corrupted the sensors report message
+
 RepRapFirmware 3.3RC3
 =====================
 
