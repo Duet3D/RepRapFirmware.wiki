@@ -45,8 +45,10 @@ Object model changes:
 RepRapFirmware 3.3 post RC3
 ===========================
 
-Bug fixes;
-- When a tool/expansion board announced itself to the main board, it corrupted the sensors report message
+Bug fixes:
+- [Duet 2 + DueX] If in the M652 command the laser was configured to use a fan or GPIO port on the Duex, the firmware crashed when the laser was used. It is no longer permitted to configure a laser on these ports.
+- [Duet 3 MB6HC] The Aux1 port did not work
+- [Duet 3 expansion/tool boards] When a tool/expansion board announced itself to the main board, it corrupted the sensors report message
 
 RepRapFirmware 3.3RC3
 =====================
