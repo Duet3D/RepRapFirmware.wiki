@@ -46,6 +46,7 @@ RepRapFirmware 3.3 post RC3
 ===========================
 
 Bug fixes:
+- If a tool heater was tuned using M303 with T parameter, and turning on the print cooling fan made no significant difference to the cooling rate, tuning would sometimes fail with a "bad curve fit" message
 - [Duet 2 + DueX] If in the M652 command the laser was configured to use a fan or GPIO port on the Duex, the firmware crashed when the laser was used. It is no longer permitted to configure a laser on these ports.
 - [Duet 3 MB6HC] The Aux1 port did not work
 - [Duet 3 expansion/tool boards] When a tool/expansion board announced itself to the main board, it corrupted the sensors report message
