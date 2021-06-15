@@ -62,7 +62,6 @@ Bug fixes:
 - [Duet 3 + expansion/tool boards] Under some situations the Heat task stack overflowed, causing the main board to reset
 - [Duet 3 + expansion/tool boards] A M116 command at the start of a tpost#.g file might not wait for a tool heater connected to an expansion or tool board to reach temperature if the tool heater was off before the tool was selected
 - [Duet 3 + expansion/tool boards] When a large number of very short movements was commanded by the GCode file being printed, and the movements involved CAN-connected motors, the resulting CAN messages could be delayed.This resulted in print quality issues and a high "max overdue" value reported in the expansion board diagnostics.
-- [Duet + SBC] The SBC SPI transaction timeout was too short for some configurations
 
 RepRapFirmware 3.3RC3
 =====================
