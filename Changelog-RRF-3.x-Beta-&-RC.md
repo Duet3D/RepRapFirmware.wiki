@@ -55,13 +55,15 @@ Bug fixes:
 - If a tool heater was tuned using M303 with T parameter, and turning on the print cooling fan made no significant difference to the cooling rate, tuning would sometimes fail with a "bad curve fit" message
 - If a macro was aborted because a movement command failed, the error message was lost
 - It was not possible to use math operators with some unsigned object model fields e.g. job.filePosition and job.file.size
+- When a long-running command was initiated from PanelDue (e.g. mesh bed probing or delta auto calibration), "Bad command" and "Error parsing response" errors were sometimes reported on PanelDue
 - [Duet 2 WiFi/Ethernet/Maestro and Duet 3 MB6HC] The board would reset if a very long message was sent to a serial port
 - [Duet 2 + DueX] If in the M652 command the laser was configured to use a fan or GPIO port on the DueX, the firmware crashed when the laser was used. It is no longer permitted to configure a laser on these ports.
 - [Duet 3 MB6HC] The Aux1 port did not work
 - [Duet 3 expansion/tool boards] When a tool/expansion board announced itself to the main board, it corrupted the sensors report message
 - [Duet 3 + expansion/tool boards] Under some situations the Heat task stack overflowed, causing the main board to reset
 - [Duet 3 + expansion/tool boards] A M116 command at the start of a tpost#.g file might not wait for a tool heater connected to an expansion or tool board to reach temperature if the tool heater was off before the tool was selected
-- [Duet 3 + expansion/tool boards] When a large number of very short movements was commanded by the GCode file being printed, and the movements involved CAN-connected motors, the resulting CAN messages could be delayed.This resulted in print quality issues and a high "max overdue" value reported in the expansion board diagnostics.
+- [Duet 3 + expansion/tool boards] When a large number of very short movements was commanded by the GCode file being printed, and the movements involved CAN-connected motors, the resulting CAN messages could be delayed. This resulted in print quality issues and a high "max overdue" value reported in the expansion board diagnostics.
+- [Duet 3 + expansion/tool boards] Spurious CAN transmit timeouts were reported by main boards in the M122 report
 
 RepRapFirmware 3.3RC3
 =====================
