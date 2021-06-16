@@ -70,10 +70,10 @@ RepRapFirmware 3.3RC3
 
 Upgrade notes:
 - [Duet 3 + expansion/tool boards] The expansion/tool board firmware must be updated too, otherwise you will see "Discarded message" warnings, "oos" errors in the M122 report, and perhaps other warning and error messages
-- The tracking tracking and reporting of CAN errors in the M122 reports have been improved
 
 New features:
 - In the G38.2 command, parameter K can now be used to select the probe number
+- The tracking and reporting of CAN errors in the M122 reports have been improved
 
 Bug fixes:
 - M595 with an out-of-range Q parameter would reset the machine due to an uncaught exception
