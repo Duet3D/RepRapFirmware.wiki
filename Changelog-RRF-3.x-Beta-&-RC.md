@@ -38,6 +38,7 @@ New features:
 - DHT21 and DHT22 sensors now use less RAM
 - G- and M-codes with fractional parts in the code number can be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
 - When creating a heater using M950 with H parameter, multiple output ports can now be used
+- Increased max number of RGB NeoPixel LEDs on Duet WiFi/Ethernet from 60 to 80
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 
 Object model changes:
