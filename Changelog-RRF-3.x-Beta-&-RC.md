@@ -34,8 +34,11 @@ Upgrade notes and behaviour changes:
 - DHT11 temperature/humidity sensors are no longer supported. DHT21 and DHT22 sensors continue to be supported.
 - Previously, if a G- or M-code did not have any variants with fractional parts, any fractional parts would be ignored. For example, M114.1 would be treated the same as M114. Now, M114.1 will provoke a "not implemented" warning; but M114.0 will still be treated the same as M114.
 
-New features:
+New features and changed behaviour:
+- DHT11 temperature/humidity sensors are no longer supported
 - DHT21 and DHT22 sensors now use less RAM
+- The first layer height of the file being printed is no longer reported in the object model or by M408
+- The number of layers of the file being printed is no longer reported in the object model
 - G- and M-codes with fractional parts in the code number can be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
 - When creating a heater using M950 with H parameter, multiple output ports can now be used
 - Increased max number of RGB NeoPixel LEDs on Duet WiFi/Ethernet from 60 to 80
@@ -44,6 +47,7 @@ New features:
 Object model changes:
 - Field heaters[].avgPwm is added
 - Field heaters[].model is no longer flagged 'verbose'
+- Fields job.file.firstLayerHeight and job.file.numLayers are removed
 
 RepRapFirmware 3.3 post RC3
 ===========================
