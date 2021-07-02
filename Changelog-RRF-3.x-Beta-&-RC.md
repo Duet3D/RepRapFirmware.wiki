@@ -1,4 +1,4 @@
-- [RepRapFirmware 3.4beta1](#reprapfirmware-34beta1)
+- [RepRapFirmware 3.4alpha](#reprapfirmware-34alpha)
 - [RepRapFirmware 3.3RC3](#reprapfirmware-33rc3)
 - [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
 - [RepRapFirmware 3.3RC1](#reprapfirmware-33rc1)
@@ -24,10 +24,10 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-RepRapFirmware 3.4beta1
+RepRapFirmware 3.4alpha
 =======================
 
-**This release is in preparation. Further changes will be made before the release.**
+**This release is in preparation. Further changes will be made before the first beta release.**
 
 Upgrade notes and behaviour changes:
 - M106 with both P and R parameters is no longer supported. M106 with R parameter but no P parameter works as in release 3.3.
@@ -41,10 +41,14 @@ New features and changed behaviour:
 - The number of layers of the file being printed is no longer reported in the object model
 - G- and M-codes with fractional parts in the code number can be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
 - When creating a heater using M950 with H parameter, multiple output ports can now be used
+- M955 with just a P parameter now reports the SPI frequency if the accelerometer is connected via SPI
 - Added M956 F (filename) parameter
 - Increased max number of RGB NeoPixel LEDs on Duet WiFi/Ethernet from 60 to 80
 - If a G31 command specifies H and/or T parameters but they are not valid, the G31 command is no longer aborted and the remaining parameters are processed
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
+
+Bug fixes:
+- Fixed a bug whereby if some axes were drive using external drivers only, the main board could send moves too fast to the expansion board(s), eventually resulting in lost moves
 
 Object model changes:
 - Field heaters[].avgPwm is added
