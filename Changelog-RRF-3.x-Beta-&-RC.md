@@ -1,4 +1,4 @@
-- [RepRapFirmware 3.4alpha](#reprapfirmware-34alpha)
+- [RepRapFirmware 3.4.0beta1](#reprapfirmware-340beta1)
 - [RepRapFirmware 3.3RC3](#reprapfirmware-33rc3)
 - [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
 - [RepRapFirmware 3.3RC1](#reprapfirmware-33rc1)
@@ -24,31 +24,33 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-RepRapFirmware 3.4alpha
-=======================
-
-**This release is in preparation. Further changes will be made before the first beta release.**
+RepRapFirmware 3.4.0beta1
+=========================
 
 Upgrade notes and behaviour changes:
+- [Duet + SBC] This version of RepRapFirmware requires Duet Software Framework version 3.4.0beta1
 - M106 with both P and R parameters is no longer supported. M106 with R parameter but no P parameter works as in release 3.3.
 - DHT11 temperature/humidity sensors are no longer supported. DHT21 and DHT22 sensors continue to be supported.
 - Previously, if a G- or M-code did not have any variants with fractional parts, any fractional parts would be ignored. For example, M114.1 would be treated the same as M114. Now, M114.1 will provoke a "not implemented" warning; but M114.0 will still be treated the same as M114.
 
 New features and changed behaviour:
+- Collection of accelerometer data is now supported in SBC mode
 - DHT11 temperature/humidity sensors are no longer supported
 - DHT21 and DHT22 sensors now use less RAM
 - The first layer height of the file being printed is no longer reported in the object model or by M408
 - The number of layers of the file being printed is no longer reported in the object model
-- G- and M-codes with fractional parts in the code number can be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
+- G- and M-codes with fractional parts in the code number can now be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
 - When creating a heater using M950 with H parameter, multiple output ports can now be used
 - M955 with just a P parameter now reports the SPI frequency if the accelerometer is connected via SPI
-- Added M956 F (filename) parameter
-- Increased max number of RGB NeoPixel LEDs on Duet WiFi/Ethernet from 60 to 80
+- Added M956 F"filename" parameter
+- Increased maximum number of RGB NeoPixel LEDs on Duet WiFi/Ethernet from 60 to 80
 - If a G31 command specifies H and/or T parameters but they are not valid, the G31 command is no longer aborted and the remaining parameters are processed
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 
 Bug fixes:
-- Fixed a bug whereby if some axes were drive using external drivers only, the main board could send moves too fast to the expansion board(s), eventually resulting in lost moves
+- M117 commands processed when the movement queue was not empty gave rise to "string too long" error messages
+- If the selected kinematics had both rotary and linear axes, and commanding movement of a rotary axes only required movement of a motor controlling a linear axis, then the feed rate calculation failed
+- [Duet 3 + expansion/tool boards] If some axes were driven using external drivers only, the main board could send moves too fast to the expansion board(s), which could eventually result in lost moves
 
 Object model changes:
 - Field heaters[].avgPwm is added
