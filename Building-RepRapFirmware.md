@@ -42,6 +42,17 @@ To build RepRapFirmware 3.3 from the latest development sources, use the followi
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.3-dev ||
 |[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev ||
 
+To build RepRapFirmware 3.4beta from the latest development sources, use the following branches:
+
+| project | branch | notes | 
+| :-- | --: | --- |
+|[RepRapFirmware](https://github.com/Duet3D/RepRapFirmware)| 3.4-dev||
+|[CANlib](https://github.com/Duet3D/CANlib)| 3.4-dev | _only needed for Duet 3_ |
+|[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.4-dev ||
+|[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.3-dev ||
+|[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.4-dev ||
+|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev ||
+
 ## Additional Tools
 
 Building RepRapFirmware lately requires a tool called `crc32appender` to be in
