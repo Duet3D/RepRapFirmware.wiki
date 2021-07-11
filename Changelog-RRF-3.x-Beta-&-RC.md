@@ -31,7 +31,7 @@ Known issues:
 - If the slicer uses the M486 command to label objects in the GCode file, and there are more than 20 (Duet 2) or 40 (Duet 3) objects, then RRF crashes when printing the file. This bug was also present in release 3.2.x. 
 - If you home any axes when workplace coordinates are in use, then any absolute moves in the homing files have workplace coordinate offsets applied; whereas they should not. This is a new bug in release 3.3.
 - When M955 reports the configuration of an accelerometer that is connected to the main board using SPI, the orientation is always reported as 20 even if a different orientation has been selected (and is being used) by means of the M955 I parameter.
-- Send a M955 command that refers to an accelerometer on a CAN-connected board via the Pi (e.g.rom DWC) does not work. Workaround: send the command to the Duet from a PanelDue or via USB instead.
+- Sending a M955 command that refers to an accelerometer on a CAN-connected board via the Pi (e.g.rom DWC) does not work and report that the accelerometer was not found. Workaround: send the command to the Duet from a PanelDue or via USB instead.
 
 Upgrade notes and behaviour changes:
 - [Duet + SBC] This version of RepRapFirmware requires Duet Software Framework version 3.4.0beta1
