@@ -29,15 +29,23 @@ RepRapFirmware 3.4.0beta2 (in preparation)
 
 New features and behaviour changes:
 - Input shaping is supported. See the M593 command in the Duet3D GCodes wiki page.
-- A floating point expression can now be used where a driver ID is expected, provided that the value of the expression is close to a whole number plus a whole number of tenths.
+- A floating point expression can now be used where a driver ID is expected, provided that the value of the expression is close to a whole number plus a whole number of tenths
+- Files with extension .nc are now assumed to be GCode files and parsed for all the usual parameters
+- Improved the speed of display refresh on 12864 displays with ST7567 controllers
+- LIS3DSH accelerometers are now supported
+- [Duet 3 + expansion/tool boards] Improved the reporting of clock jitter on CAN-connected expansion boards
 
 Bug fixes:
 - If the slicer uses the M486 command to label objects in the GCode file, and there were more than 20 (Duet 2) or 40 (Duet 3) objects, then RRF crashed when printing the file
 - If you homed any axes when workplace coordinates are in use, then any absolute moves in the homing files had workplace coordinate offsets applied; whereas they should not
 - When M955 reports the configuration of an accelerometer that is connected to the main board using SPI, the orientation was always reported as 20 even if a different orientation had been selected by means of the M955 I parameter
+- [Duet 3 + expansion/tool boards] If a "stuck in spin loop" error occurred then RRF tried to turn off all heaters. This led to an assertion error if any of the configured heaters was connected to an expansion or tool board, so the details of the original error were not recorded in the software reset data.
+- [Input shaping branch only] When input shaping was enabled, extrusion was sometimes not well synchronised to motion; and very occasionally step errors would be reported and under-extrusion would occur
 
 Object model changes:
 - The value of job.build.currentObject may now be greater than the length of the job.build.objects array. This is because the size of job.build.objects is limited to conserve memory (to 20 on Duet 2 or 40 on Duet 3), whereas when M486 labelling is used up to 64 objects can be numbered and individually cancelled.
+- Added field tools[N].isRetracted
+- The Z offset of a Z probe is now reported as the negative of the trigger height instead of always being zero
 
 RepRapFirmware 3.4.0beta1
 =========================
