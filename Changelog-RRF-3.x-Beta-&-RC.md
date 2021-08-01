@@ -33,6 +33,8 @@ New features and behaviour changes:
 - Files with extension .nc are now assumed to be GCode files and parsed for all the usual parameters
 - Improved the speed of display refresh on 12864 displays with ST7567 controllers
 - LIS3DSH accelerometers are now supported (for accelerometers connected to SAMMYC21 boards, needs new SAMMYC21 firmware too)
+- G10 L2 and G10 L20 commands now accept the P0 parameter, meaning use the current coordinate system (LinuxCNC extension)
+- Values of type DateTime can now be compared using equality and comparison operators
 - [Duet with attached SBC] Resume after power fail and resume after pause/power down are now supported
 - [Duet 3 + expansion/tool boards] Improved the reporting of clock jitter on CAN-connected expansion boards
 - [Duet 3 + expansion/tool boards] Implemented M569.2 for CAN-connected drives (needs new expansion/tool board firmware too)
@@ -41,6 +43,7 @@ Bug fixes:
 - If the slicer uses the M486 command to label objects in the GCode file, and there were more than 20 (Duet 2) or 40 (Duet 3) objects, then RRF crashed when printing the file
 - If you homed any axes when workplace coordinates are in use, then any absolute moves in the homing files had workplace coordinate offsets applied; whereas they should not
 - When M955 reports the configuration of an accelerometer that is connected to the main board using SPI, the orientation was always reported as 20 even if a different orientation had been selected by means of the M955 I parameter
+- The subtraction operator between two values of type DateTime errored out
 - [Duet 3 + expansion/tool boards] If a "stuck in spin loop" error occurred then RRF tried to turn off all heaters. This led to an assertion error if any of the configured heaters was connected to an expansion or tool board, so the details of the original error were not recorded in the software reset data.
 - [Duet 3 + expansion/tool boards] M569 and M569.1 did not wait for movement to stop when the P parameter was a remote driver
 - [Input shaping branch only] Several bugs related to input shaping have been fixed
