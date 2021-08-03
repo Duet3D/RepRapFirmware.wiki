@@ -38,7 +38,7 @@ New features and behaviour changes:
 - Files with extension .nc are now assumed to be GCode files and parsed for all the usual parameters
 - Improved the speed of display refresh on 12864 displays with ST7567 controllers
 - LIS3DSH accelerometers are now supported in addition to LIS3DH (for accelerometers connected to SAMMYC21 boards, needs new SAMMYC21 firmware too)
-= The M956 command now accepts an optional F (filename) parameter
+- The M956 command now accepts an optional F (filename) parameter
 - G10 L2 and G10 L20 commands now accept the P0 parameter, meaning use the current coordinate system (LinuxCNC extension)
 - Values of type DateTime can now be compared using equality and comparison operators
 - The F parameter of the M563 command can now be F-1 meaning there are no print cooling fans for this tool
