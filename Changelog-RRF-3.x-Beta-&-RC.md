@@ -25,6 +25,13 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.4.0beta3 (in preparation)
+=========================
+
+Bug fixes:
+- M568 did not allow the P parameter to be omitted, meaning use the current tool
+- M150 would hang if the LED type required bit-banging if the movement queue was not empty when it was executed
+
 RepRapFirmware 3.4.0beta2
 =========================
 
