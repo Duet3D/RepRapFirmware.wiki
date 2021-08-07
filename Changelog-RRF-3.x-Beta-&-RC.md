@@ -28,9 +28,13 @@
 RepRapFirmware 3.4.0beta3 (in preparation)
 =========================
 
+Object model changes:
+- Added field canReverse to Spindle
+- Heater PWM is now reported to 3 decimal places (was 2)
+
 Bug fixes:
-- M568 did not allow the P parameter to be omitted, meaning use the current tool
-- M150 would hang if the LED type required bit-banging if the movement queue was not empty when it was executed
+- M568 did not allow the P parameter to be omitted
+- M150 would hang if the LED type required bit-banging and the movement queue was not empty when it was executed
 
 RepRapFirmware 3.4.0beta2
 =========================
