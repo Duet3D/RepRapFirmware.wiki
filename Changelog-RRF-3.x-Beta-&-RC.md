@@ -35,6 +35,8 @@ Object model changes:
 Bug fixes:
 - M568 did not allow the P parameter to be omitted
 - M150 would hang if the LED type required bit-banging and the movement queue was not empty when it was executed
+- M600 did not work in SBC mode
+- The M584 command did not accept a driver ID array as a parameter value
 
 RepRapFirmware 3.4.0beta2
 =========================
