@@ -19,6 +19,7 @@ Known issues:
 
 Upgrade notes:
 - **All extruders must be declared explicitly using M584.** In previous firmware versions, one default extruder was assign to driver 3.
+- In previous versions, if a parameter letter should have been followed by a number but no digits were found, zero was assumed. Now RRF reports an error and abandons the command instead. 
 - Firmware files are now stored in folder /firmware of the SD card instead of /sys
 - Unless you are running with an attached SBC, you must also upload the new Duetx_SDiap32_xxx.bin file for your board. Until you do, you will not be able to upgrade/downgrade from 3.3 firmware to other versions. The new IAP files have the same names as the previous IAP files for RRF3.2 and 3.2.2 and will also work with those versions of RRF.
 - Previously the command M106 R (with no P parameter and no value after R) would restore the last saved default print cooling fan speed, and if you did supply a value after R then that value was ignored. Now it is mandatory to specify a restore point number after R.
