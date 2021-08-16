@@ -39,9 +39,9 @@ Object model changes:
 - Heater PWM is now reported to 3 decimal places (was 2)
 
 Bug fixes:
-- M568 did not allow the P parameter to be omitted
 - M150 would hang if the LED type required bit-banging and the movement queue was not empty when it was executed
 - M505 did not report an error if the specified folder did not exist
+- M568 did not allow the P parameter to be omitted
 - The M584 command did not accept an array expression as a parameter value
 - M600 did not work in SBC mode
 - If a M956 command selected only some axes to collect accelerometer data for, and the orientation was not 20, then some collected axis data might be all zeros or from the wrong axis
