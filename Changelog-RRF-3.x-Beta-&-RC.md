@@ -32,6 +32,7 @@ New features:
 - Input shaping is supported experimentally on the Duet Maestro
 - The ACT LED on the Duet3 Mini is supported
 - The prototype EXP1HCL board is supported
+- The option to append a re-only file system to the firmware binary an the end of the build process has been added
 
 Object model changes:
 - Added field canReverse to Spindle
@@ -40,9 +41,11 @@ Object model changes:
 Bug fixes:
 - M568 did not allow the P parameter to be omitted
 - M150 would hang if the LED type required bit-banging and the movement queue was not empty when it was executed
-- M600 did not work in SBC mode
+- M505 did not report an error if the specified folder did not exist
 - The M584 command did not accept an array expression as a parameter value
+- M600 did not work in SBC mode
 - If a M956 command selected only some axes to collect accelerometer data for, and the orientation was not 20, then some collected axis data might be all zeros or from the wrong axis
+- Pressure advance was reported incorrectly in the object model
 - Detection of initial heating failure did not happen for heaters with slow heating rates
 
 RepRapFirmware 3.4.0beta2
