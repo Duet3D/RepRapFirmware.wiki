@@ -33,6 +33,7 @@ New features:
 - The ACT LED on the Duet3 Mini is supported
 - The prototype EXP1HCL board is supported
 - The option to append a re-only file system to the firmware binary an the end of the build process has been added
+- M567 may now be used without a P parameter, in which case it defaults to the current tool
 
 Object model changes:
 - Added field canReverse to Spindle
