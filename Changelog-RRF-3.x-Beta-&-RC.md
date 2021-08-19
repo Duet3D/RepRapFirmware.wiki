@@ -38,6 +38,7 @@ New features:
 Object model changes:
 - Added field canReverse to Spindle
 - Heater PWM is now reported to 3 decimal places (was 2)
+- boards[].vin, boards[].v12 and boards[].mcuTemp for CAN-connected expansion boards are now populated if known and null if unknown
 
 Bug fixes:
 - M150 would hang if the LED type required bit-banging and the movement queue was not empty when it was executed
