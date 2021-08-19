@@ -39,6 +39,7 @@ Object model changes:
 - Added field canReverse to Spindle
 - Heater PWM is now reported to 3 decimal places (was 2)
 - boards[].vin, boards[].v12 and boards[].mcuTemp for CAN-connected expansion boards are now populated if known and null if unknown
+- boards[].accelerometer is now added. It is null if there is no accelerometer; otherwise it has fields "runs" and "points". "runs" is the number of runs commanded that are completed or failed for some reason. "points" is the number of data points written to file when the last run completed, or usually 0 if the run failed.
 
 Bug fixes:
 - M150 would hang if the LED type required bit-banging and the movement queue was not empty when it was executed
