@@ -50,6 +50,7 @@ Bug fixes:
 - If a M956 command selected only some axes to collect accelerometer data for, and the orientation was not 20, then some collected axis data might be all zeros or from the wrong axis
 - Pressure advance was reported incorrectly in the object model
 - Detection of initial heating failure did not happen for heaters with slow heating rates
+- [Duet 3 expansion/tool boards] If a PT1000 sensor was configured but not connected, RRF reported a crazy temperature
 
 RepRapFirmware 3.4.0beta2
 =========================
