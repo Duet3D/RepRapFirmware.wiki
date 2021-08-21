@@ -34,6 +34,7 @@ New features:
 - The prototype EXP1HCL board is supported
 - The option to append a re-only file system to the firmware binary an the end of the build process has been added
 - M567 may now be used without a P parameter, in which case it defaults to the current tool
+- M569.7 (configure driver brake port) is supported, initially on the main board only
 - echo >"filename" ... and echo >>"filename" ... are now supported
 
 Object model changes:
@@ -51,7 +52,9 @@ Bug fixes:
 - If a M956 command selected only some axes to collect accelerometer data for, and the orientation was not 20, then some collected axis data might be all zeros or from the wrong axis
 - Pressure advance was reported incorrectly in the object model
 - Detection of initial heating failure did not happen for heaters with slow heating rates
+- Under some conditions (most likely with a short movement queue length and many short moves) the movement queue would stall and the machine came to a standstill. When this happened, it could be restarted by pausing and resuming the print.
 - [Duet 3 expansion/tool boards] If a PT1000 sensor was configured but not connected, RRF reported a crazy temperature
+- [Duet 3 tool boards] A small number of tool boards gave obviously inaccurate temperature readings when running tool board firmware 3.4.0beta2
 
 RepRapFirmware 3.4.0beta2
 =========================
