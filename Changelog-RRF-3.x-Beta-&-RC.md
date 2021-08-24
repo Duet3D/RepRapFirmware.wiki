@@ -28,7 +28,7 @@
 RepRapFirmware 3.4.0beta3 (in preparation)
 =========================
 
-New features:
+New features and changed behaviour:
 - Input shaping is supported experimentally on the Duet Maestro
 - The ACT LED on the Duet3 Mini is supported
 - The prototype EXP1HCL board is supported
@@ -36,6 +36,7 @@ New features:
 - M567 may now be used without a P parameter, in which case it defaults to the current tool
 - M569.7 (configure driver brake port) is supported, initially on the main board only
 - echo >"filename" ... and echo >>"filename" ... are now supported
+- When a fan is configured as thermostatic using M106, the S parameter is now ignored. If a single T value is given, then when the temperature is above the T parameter the fan will run at the PWM specified by the X (maximum PWM) parameter (default 1.0).
 
 Object model changes:
 - Added field canReverse to Spindle
@@ -44,6 +45,7 @@ Object model changes:
 - boards[].accelerometer is now added. It is null if there is no accelerometer connected to that board; otherwise it has fields "runs" and "points". "runs" is the number of runs commanded that completed or failed. "points" is the number of data points written to file when the last run completed, or usually 0 if the run failed.
 
 Bug fixes:
+- M106 proportional thermostatic control (i.e. using two T values) didn't work
 - M150 would hang if the LED type required bit-banging and the movement queue was not empty when it was executed
 - M505 did not report an error if the specified folder did not exist
 - M568 did not allow the P parameter to be omitted
@@ -53,6 +55,7 @@ Bug fixes:
 - Pressure advance was reported incorrectly in the object model
 - Detection of initial heating failure did not happen for heaters with slow heating rates
 - Under some conditions (most likely with a short movement queue length and many short moves) the movement queue would stall and the machine came to a standstill. When this happened, it could be restarted by pausing and resuming the print.
+- Local variables created within a job file were not cleared when the job completed or was cancelled
 - [Duet 3 expansion/tool boards] If a PT1000 sensor was configured but not connected, RRF reported a crazy temperature
 - [Duet 3 tool boards] A small number of tool boards gave obviously inaccurate temperature readings when running tool board firmware 3.4.0beta2
 
