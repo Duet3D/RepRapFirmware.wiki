@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.4.0beta2](#reprapfirmware-340beta3)
 - [RepRapFirmware 3.4.0beta2](#reprapfirmware-340beta2)
 - [RepRapFirmware 3.4.0beta1](#reprapfirmware-340beta1)
 - [RepRapFirmware 3.3RC3](#reprapfirmware-33rc3)
@@ -25,7 +26,7 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-RepRapFirmware 3.4.0beta3 (in preparation)
+RepRapFirmware 3.4.0beta3
 =========================
 
 New features and changed behaviour:
@@ -37,6 +38,7 @@ New features and changed behaviour:
 - M569.7 (configure driver brake port) is supported, initially on the main board only
 - echo >"filename" ... and echo >>"filename" ... are now supported
 - When a fan is configured as thermostatic using M106, the S parameter is now ignored. If a single T value is given, then when the temperature is above the T parameter the fan will run at the PWM specified by the X (maximum PWM) parameter (default 1.0).
+- The EXP1HCL closed loop driver board is now supported
 
 Object model changes:
 - Added field canReverse to Spindle
