@@ -31,6 +31,15 @@ List of connected boards
 
 *Note:* The first item represents the main board
 
+#### boards[].accelerometer
+Accelerometer of this board
+
+##### boards[].accelerometer.points
+Number of collected data points in the last run or 0 if it failed
+
+##### boards[].accelerometer.runs
+Number of completed sampling runs
+
 #### boards[].bootloaderFileName
 Filename of the firmware binary
 
@@ -135,6 +144,8 @@ Path to the menu directory
 Path to the scans directory
 
 #### directories.system
+*This field is maintained by DSF in SBC mode*
+
 Path to the system directory
 
 #### directories.web
@@ -431,6 +442,10 @@ Information about the current build or null if not available
 ##### job.build.currentObject
 Index of the current object being printed or -1 if unknown
 
+*Note:* This value may now be greater than the length of the job.build.objects array.
+This is because the size of job.build.objects is limited to conserve memory (to 20 on Duet 2 or 40 on Duet 3),
+whereas when M486 labelling is used, many more objects can be numbered and the first 64 can be cancelled individually
+
 ##### job.build.m486Names
 Whether M486 names are being used
 
@@ -453,7 +468,7 @@ X coordinates of the build object (in mm or null if not found)
 Y coordinates of the build object (in mm or null if not found)
 
 #### job.duration
-Total duration of the current job (in s or null)
+Total active duration of the current job file (in s or null)
 
 #### job.file
 Information about the file being processed
@@ -505,6 +520,11 @@ Width of thumbnail
 
 #### job.filePosition
 Current position in the file being processed (in bytes or null)
+
+#### job.firstLayerDuration
+*This field is obsolete and will be removed in the future: No longer used, will always return null*
+
+Duration of the first layer (in s or null)
 
 #### job.lastDuration
 Total duration of the last job (in s or null)
@@ -573,6 +593,11 @@ Time left based on filament consumption (in s or null)
 
 ##### job.timesLeft.file
 Time left based on file progress (in s or null)
+
+##### job.timesLeft.layer
+*This field is obsolete and will be removed in the future: No longer used, will always return null*
+
+Time left based on the layer progress (in s or null)
 
 ##### job.timesLeft.slicer
 Time left based on the slicer reports (see M73, in s or null)
@@ -702,7 +727,7 @@ List of the assigned drivers
 Whether or not the axis is homed
 
 ##### move.axes[].jerk
-Motor jerk (in mm/s)
+Motor jerk (in mm/min)
 
 ##### move.axes[].letter
 Letter of the axis (always upper-case)
@@ -731,8 +756,14 @@ Minimum travel of this axis (in mm)
 ##### move.axes[].minProbed
 Whether the axis minimum was probed
 
+##### move.axes[].percentCurrent
+Percentage applied to the motor current (0..100)
+
+##### move.axes[].percentStstCurrent
+Percentage applied to the motor current during standstill (0..100 or null if not supported)
+
 ##### move.axes[].speed
-Maximum speed (in mm/s)
+Maximum speed (in mm/min)
 
 ##### move.axes[].stepsPerMm
 Number of microsteps per mm
@@ -799,6 +830,36 @@ Probing radius for delta kinematics
 ##### move.compensation.liveGrid.spacings[]
 Spacings between the coordinates
 
+##### move.compensation.liveGrid.xMin
+*This field is obsolete and will be removed in the future: Use Mins instead*
+
+X start coordinate of the heightmap
+
+##### move.compensation.liveGrid.xMax
+*This field is obsolete and will be removed in the future: Use Maxs instead*
+
+X end coordinate of the heightmap
+
+##### move.compensation.liveGrid.xSpacing
+*This field is obsolete and will be removed in the future: Use Spacings instead*
+
+Spacing between the probe points in X direction
+
+##### move.compensation.liveGrid.yMin
+*This field is obsolete and will be removed in the future: Use Mins instead*
+
+Y start coordinate of the heightmap
+
+##### move.compensation.liveGrid.yMax
+*This field is obsolete and will be removed in the future: Use Maxs instead*
+
+Y end coordinate of the heightmap
+
+##### move.compensation.liveGrid.ySpacing
+*This field is obsolete and will be removed in the future: Use Spacings instead*
+
+Spacing between the probe points in Y direction
+
 ##### move.compensation.meshDeviation
 Deviations of the mesh grid or null if not applicable
 
@@ -825,6 +886,36 @@ Probing radius for delta kinematics
 
 ##### move.compensation.probeGrid.spacings[]
 Spacings between the coordinates
+
+##### move.compensation.probeGrid.xMin
+*This field is obsolete and will be removed in the future: Use Mins instead*
+
+X start coordinate of the heightmap
+
+##### move.compensation.probeGrid.xMax
+*This field is obsolete and will be removed in the future: Use Maxs instead*
+
+X end coordinate of the heightmap
+
+##### move.compensation.probeGrid.xSpacing
+*This field is obsolete and will be removed in the future: Use Spacings instead*
+
+Spacing between the probe points in X direction
+
+##### move.compensation.probeGrid.yMin
+*This field is obsolete and will be removed in the future: Use Mins instead*
+
+Y start coordinate of the heightmap
+
+##### move.compensation.probeGrid.yMax
+*This field is obsolete and will be removed in the future: Use Maxs instead*
+
+Y end coordinate of the heightmap
+
+##### move.compensation.probeGrid.ySpacing
+*This field is obsolete and will be removed in the future: Use Spacings instead*
+
+Spacing between the probe points in Y direction
 
 ##### move.compensation.skew
 Information about the configured orthogonal axis parameters
@@ -907,6 +998,12 @@ B coefficient in the extrusion formula
 
 ##### move.extruders[].nonlinear.upperLimit
 Upper limit of the nonlinear extrusion compensation
+
+##### move.extruders[].percentCurrent
+Percentage applied to the motor current (0..100)
+
+##### move.extruders[].percentStstCurrent
+Percentage applied to the motor current during standstill (0..100 or null if not supported)
 
 ##### move.extruders[].position
 Extruder position (in mm)
@@ -1055,7 +1152,7 @@ Damping factor
 ##### move.shaping.frequency
 Frequency (in Hz)
 
-##### move.shaping.minimumAcceleration
+##### move.shaping.minAcceleration
 Minimum acceleration (in mm/s)
 
 ##### move.shaping.type
@@ -1063,11 +1160,10 @@ Configured input shaping type
 
 This property may be one of the following:
 - none: None
-- ZVD: ZVD
-- ZVDD: ZVDD
-- EI2: EI2 (2-hump)
-- EI3: EI3 (3-hump)
-- DAA: DAA
+- zvd: ZVD
+- zvdd: ZVDD
+- ei2: EI2 (2-hump)
+- ei3: EI3 (3-hump)
 
 #### move.speedFactor
 Speed factor applied to every regular move (0.01..1 or greater)
@@ -1080,6 +1176,11 @@ Virtual total extruder position
 
 #### move.workplaceNumber
 Index of the currently selected workplace
+
+#### move.workspaceNumber
+*This field is obsolete and will be removed in the future: Use WorkplaceNumber instead*
+
+Index of the currently selected workspace
 
 ## network
 Information about connected network adapters
@@ -1469,12 +1570,6 @@ Sample distance (in mm)
 ##### sensors.filamentMonitors[].filamentPresent (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Indicates if a filament is present
 
-##### sensors.filamentMonitors[] (SimpleFilamentMonitor : FilamentMonitor)
-Representation of a simple filament monitor
-
-##### sensors.filamentMonitors[].filamentPresent (SimpleFilamentMonitor : FilamentMonitor)
-Indicates if a filament is present
-
 #### sensors.gpIn[]
 List of general-purpose input ports
 
@@ -1508,8 +1603,18 @@ X+Y offsets (in mm)
 ##### sensors.probes[].recoveryTime
 Recovery time (in s)
 
+##### sensors.probes[].speed
+*This field is obsolete and will be removed in the future: Use Speeds[0] instead*
+
+Probe speed (in mm/s)
+
 ##### sensors.probes[].speeds[]
 Fast and slow probing speeds (in mm/s)
+
+##### sensors.probes[].temperatureCoefficient
+*This field is obsolete and will be removed in the future: Use TemperatureCoefficients instead*
+
+First temperature coefficient
 
 ##### sensors.probes[].temperatureCoefficients[]
 List of temperature coefficients
@@ -1550,6 +1655,9 @@ List of configured CNC spindles
 
 #### spindles[].active
 Active RPM
+
+#### spindles[].canReverse
+Flags whether the spindle may spin in reverse direction
 
 #### spindles[].current
 Current RPM, negative if anticlockwise direction
@@ -1724,6 +1832,7 @@ This property may be one of the following:
 - pausing: The machine is about to pause a file job
 - paused: The machine has paused a file job
 - resuming: The machine is about to resume a paused file job
+- cancelling: Job file is being cancelled
 - processing: The machine is processing a file job
 - simulating: The machine is simulating a file job to determine its processing time
 - busy: The machine is busy doing something (e.g. moving)
@@ -1763,6 +1872,9 @@ Extruder drive index for resolving the tool filament (index or -1)
 
 #### tools[].heaters[]
 List of associated heaters (indices)
+
+#### tools[].isRetracted
+True if the filament has been firmware-retracted
 
 #### tools[].mix[]
 Mix ratios of the associated extruder drives
@@ -1844,6 +1956,17 @@ Origin of this session. For remote sessions, this equals the remote IP address
 #### userSessions[].originId
 Corresponding identifier of the origin.
 If it is a remote session, it is the remote port, else it defaults to the PID of the current process
+
+## userVariables[]
+*This field is obsolete and will be removed in the future: Do not use this field. The underlying type may be changed to MutableModelDictionary in a future update*
+
+List of user-defined variables
+
+#### userVariables[].name
+Name of the user variable
+
+#### userVariables[].value
+Value of the user variable
 
 ## volumes[]
 *This field is maintained by DSF in SBC mode*
