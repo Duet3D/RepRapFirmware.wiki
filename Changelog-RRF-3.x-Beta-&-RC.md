@@ -47,6 +47,7 @@ New features and changed behaviour:
 - echo >"filename" ... and echo >>"filename" ... are now supported
 - When a fan is configured as thermostatic using M106, the S parameter is now ignored. If a single T value is given, then when the temperature is above the T parameter the fan will run at the PWM specified by the X (maximum PWM) parameter (default 1.0).
 - The EXP1HCL closed loop driver board is now supported
+- The maximum number of fans supported on Duet 3 systems is now 20
 
 Object model changes:
 - Added field canReverse to Spindle
