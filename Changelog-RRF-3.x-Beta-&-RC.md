@@ -29,6 +29,9 @@
 RepRapFirmware 3.4.0beta4 (in preparation)
 =========================
 
+New features and changed behaviour:
+- When upgrading the main board firmware, if the IAP file is not found in /firmware then RRF looks for it in /sys
+
 Bug fixes:
 - Motor idle timeout did not work
 - M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
