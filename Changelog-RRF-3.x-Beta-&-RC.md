@@ -26,6 +26,14 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.4.0beta4 (in preparation)
+=========================
+
+Bug fixes:
+- Motor idle timeout did not work
+- M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
+- M106 without parameters reported the requested speed (last S parameter) when the fan was thermostatic, even though the S parameter is ignored for thermostatic fans
+
 RepRapFirmware 3.4.0beta3
 =========================
 
