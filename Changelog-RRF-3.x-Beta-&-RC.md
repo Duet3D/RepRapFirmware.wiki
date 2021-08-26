@@ -31,6 +31,11 @@ RepRapFirmware 3.4.0beta4 (in preparation)
 
 New features and changed behaviour:
 - When upgrading the main board firmware, if the IAP file is not found in /firmware then RRF looks for it in /sys
+- M80 now has an optional C parameter allowing the PS_ON port and polarity to be changed
+
+Object model changes:
+- state.atxPower is no longer flagged 'live'
+- state.atxPowerPort is added, present under the same conditions as atxPower
 
 Bug fixes:
 - Motor idle timeout did not work
