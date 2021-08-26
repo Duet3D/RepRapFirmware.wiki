@@ -34,7 +34,7 @@ New features and changed behaviour:
 - M80 now has an optional C parameter allowing the PS_ON port and polarity to be changed
 
 Object model changes:
-- state.atxPower is no longer flagged 'live'
+- state.atxPower is no longer flagged 'live'. It is present if at least one M80 or M81 command has been executed and the PS_ON port is valid.
 - state.atxPowerPort is added, present under the same conditions as atxPower
 
 Bug fixes:
