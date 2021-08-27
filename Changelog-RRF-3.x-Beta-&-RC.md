@@ -41,6 +41,7 @@ Bug fixes:
 - Motor idle timeout did not work
 - M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
 - M106 without parameters reported the requested speed (last S parameter) when the fan was thermostatic, even though the S parameter is ignored for thermostatic fans
+- M290 now fails with an error message if the specified axes have not been homed
 - M500 now automatically saves the G31 parameters if they were previously loaded from config-override.g or saved using M500 P31
 
 RepRapFirmware 3.4.0beta3
