@@ -55,6 +55,7 @@ New features and changed behaviour:
 - The option to append a re-only file system to the firmware binary an the end of the build process has been added
 - M567 may now be used without a P parameter, in which case it defaults to the current tool
 - M569.7 (configure driver brake port) is supported, initially on the main board only
+- M955 with parameters other than P no longer returns the accelerometer details if the command was successful. M955 with just the P parameter still does.
 - echo >"filename" ... and echo >>"filename" ... are now supported
 - When a fan is configured as thermostatic using M106, the S parameter is now ignored. If a single T value is given, then when the temperature is above the T parameter the fan will run at the PWM specified by the X (maximum PWM) parameter (default 1.0).
 - The EXP1HCL closed loop driver board is now supported
