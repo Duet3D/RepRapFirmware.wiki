@@ -44,6 +44,7 @@ Bug fixes:
 - M106 without parameters reported the requested speed (last S parameter) when the fan was thermostatic, even though the S parameter is ignored for thermostatic fans
 - M290 now fails with an error message if the specified axes have not been homed
 - M500 now automatically saves the G31 parameters if they were previously loaded from config-override.g or saved using M500 P31
+- Bed levelling (leadscrew adjustment) moves were delayed until a normal move command was executed
 
 RepRapFirmware 3.4.0beta3
 =========================
