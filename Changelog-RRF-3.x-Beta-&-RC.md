@@ -34,6 +34,7 @@ New features and changed behaviour:
 - When upgrading the main board firmware, if the IAP file is not found in /firmware then RRF looks for it in /sys
 - M80 now has an optional C parameter allowing the PS_ON port and polarity to be changed
 - M98 with R parameter but no P parameter is supported, to control whether pausing is permitted while macros are executed
+- M955 when the accelerometer is connected to an expansion board now behaves the same as for accelerometers connected to the main board, i.e. it no longer reports the configuration when a configuration command completes successfully
 
 Object model changes:
 - state.atxPower is no longer flagged 'live'. It is present if at least one M80 or M81 command has been executed and the PS_ON port is valid.
@@ -42,10 +43,11 @@ Object model changes:
 
 Bug fixes:
 - Motor idle timeout did not work
-- M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
+- M42 Jn C"nil" didn't release the port if it was on an expansion board (the fix is in the expansion board firmware)
 - M106 without parameters reported the requested speed (last S parameter) when the fan was thermostatic, even though the S parameter is ignored for thermostatic fans
 - M290 now fails with an error message if the specified axes have not been homed
 - M500 now automatically saves the G31 parameters if they were previously loaded from config-override.g or saved using M500 P31
+- M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
 - Bed levelling (leadscrew adjustment) moves were delayed until a normal move command was executed
 - String parameters to macros were sometimes rendered invalid
 
