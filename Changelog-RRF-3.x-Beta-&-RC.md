@@ -35,6 +35,8 @@ New features and changed behaviour:
 - M80 now has an optional C parameter allowing the PS_ON port and polarity to be changed
 - M98 with R parameter but no P parameter is supported, to control whether pausing is permitted while macros are executed
 - M955 when the accelerometer is connected to an expansion board now behaves the same as for accelerometers connected to the main board, i.e. it no longer reports the configuration when a configuration command completes successfully
+- In conditional GCode, the unary + operator can now be used to convert a value of type DateTime to a number of seconds from the datum.
+- In conditional GCode, function datetime(X) is added, to convert X (an integer, or a string with format yyyy-mm-ddThh_mm:ss) to type DateTime
 
 Object model changes:
 - state.atxPower is no longer flagged 'live'. It is present if at least one M80 or M81 command has been executed and the PS_ON port is valid.
