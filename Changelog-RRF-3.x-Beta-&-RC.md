@@ -36,12 +36,15 @@ New features and changed behaviour:
 - M98 with R parameter but no P parameter is supported, to control whether pausing is permitted while macros are executed
 - M955 when the accelerometer is connected to an expansion board now behaves the same as for accelerometers connected to the main board, i.e. it no longer reports the configuration when a configuration command completes successfully
 - In conditional GCode, the unary + operator can now be used to convert a value of type DateTime to a number of seconds from the datum.
-- In conditional GCode, function datetime(X) is added, to convert X (an integer, or a string with format yyyy-mm-ddThh_mm:ss) to type DateTime
+- In conditional GCode, function datetime(X) is added, to convert X (an integer, or a string with format yyyy-mm-ddThh:mm:ss) to type DateTime
+- M404 no longer supports the D (nozzle diameter) parameter
+- M309 (set/report heater feedforward) is supported
 
 Object model changes:
 - state.atxPower is no longer flagged 'live'. It is present if at least one M80 or M81 command has been executed and the PS_ON port is valid.
 - state.atxPowerPort is added, present under the same conditions as atxPower
 - state.macroRestarted is added. Its value is normally false, but when resuming a print that was paused while the file input stream was executing a macro, it is true at the start of the macro, until a regular G, M or T command (but not meta command) is executed. Therefore it can be tested at the start of a macro, to determine whether the macro was restarted after a pause or a power failure.
+- tools[].feedForward is added, giving the feedforward coefficient for each heater
 
 Bug fixes:
 - Motor idle timeout did not work
