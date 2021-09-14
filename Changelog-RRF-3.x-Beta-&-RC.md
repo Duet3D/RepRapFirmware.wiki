@@ -55,6 +55,8 @@ Bug fixes:
 - M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
 - Bed levelling (leadscrew adjustment) moves were delayed until a normal move command was executed
 - String parameters to macros were sometimes rendered invalid
+- When a line of received GCode included a line number and checksum, RRF ignored a bad checksum
+- When a GCode input channel was set up to require checksums (e.g. as is normal for a PanelDue port), if the checksum was missing then the line was executed in any case
 
 RepRapFirmware 3.4.0beta3
 =========================
