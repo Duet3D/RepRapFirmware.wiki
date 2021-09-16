@@ -1,7 +1,7 @@
 # List of RepRapFirmware JSON Responses
 
 This document describes the four big JSON responses which are used to report status and configuration details.
-For a list of HTTP-related JSON responses, see [HTTP requests](HTTP%20requests.md).
+For a list of HTTP-related JSON responses, see [HTTP requests](HTTP-requests).
 
 In these responses the following conditions apply:
 
