@@ -148,17 +148,17 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
     ||RepRapFirmware|Duet_5LC|
     |**Duet3**||
     ||CANlib|SAME70_RTOS|
-    ||CoreNG|SAME70|
+    ||CoreNG or CoreN2G|SAME70|
     ||FreeRTOS|SAME70|
     ||RRFLibraries|SAME70_RTOS|
     ||RepRapFirmware|Duet3_V06|
     |**Duet2** (DuetWifi and Duet Ethernet)||
-    ||CoreNG|SAM4E8E|
+    ||CoreNG or CoreN2G|SAM4E8E|
     ||FreeRTOS|SAM4E|
     ||RRFLibraries|SAM4E_RTOS|
     ||RepRapFirmware|Duet2_RTOS (or just Duet2 in version 3.2 and later)|
     |**Duet Maestro**||
-    ||CoreNG|SAM4S|
+    ||CoreNG or CoreN2G|SAM4S|
     ||FreeRTOS|SAM4S|
     ||RRFLibraries|SAM4S_RTOS|
     ||RepRapFirmware|DuetMaestro|
@@ -168,8 +168,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
     ||RepRapFirmware|Duet085| 
 
 16. Build order:  
-      1. CoreNG
-      2. CoreN2G (if needed)
+      1. CoreNG or CoreN2G (as appropriate)
       2. FreeRTOS  
       3. RRFLibraries  
       4. CANlib (if needed)  
@@ -185,16 +184,16 @@ https://caskroom.github.io/
 1. Download and install the gcc-arm-embedded: brew cask install
    gcc-arm-embedded
 2. Download and install Eclipse for C++ : brew cask install eclipse-cpp
-3. Download or clone the RepRapFirmware, CoreNG, FreeRTOS, RRFLibraries and
+3. Download or clone the RepRapFirmware, CoreNG or CoreN2G (as appropriate), FreeRTOS, RRFLibraries and
    DuetWiFiSocketServer projects into your workspace. Keep the folder names as
    is.
-4. Open Eclipse and import RepRapFirmware, FreeRTOS, RRFLibraries and CoreNG
+4. Open Eclipse and import RepRapFirmware, FreeRTOS, RRFLibraries and CoreNG or CoreN2G
    projects using File -> Open Projects from File System.
 5. The build depends on the Eclipse workspace variable **ArmGccPath** being set
    to the directory where your `arm-none-eabi-g++` compiler resides. To set it,
    go to Windows -> Preferences -> C/C++ -> Build -> Build Variables and
    click "Add..."
-6. Build CoreNG, FreeRTOS and RRFLibraries first, then RepRapFirmware. See the
+6. Build CoreNG or CoreN2G, FreeRTOS and RRFLibraries first, then RepRapFirmware. See the
    instructions for Windows (above), step 14ff, for the dependencies and configurations needed.
 
 ## Building under Debian Linux
