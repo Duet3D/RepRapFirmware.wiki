@@ -49,7 +49,7 @@ To build RepRapFirmware 3.4beta from the latest development sources, use the fol
 |[RepRapFirmware](https://github.com/Duet3D/RepRapFirmware)| 3.4-dev||
 |[CANlib](https://github.com/Duet3D/CANlib)| 3.4-dev | _only needed for Duet 3_ |
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.4-dev ||
-|[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.3-dev ||
+|[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.4-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.4-dev ||
 |[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev ||
 
