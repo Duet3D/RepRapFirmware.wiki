@@ -111,7 +111,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
     and project RRFLibraries from my github repo and add that project to the
     workspace.
 
-12. Load Eclipse and tell it to import the CoreNG and RepRapFirmware projects,
+12. Load Eclipse and tell it to import the CoreNG or CoreN2G (as appropriate) and RepRapFirmware projects,
     also CANlib, FreeRTOS, DuetWiFiSocketServer and RRFLibraries if you have included
     them.
 
