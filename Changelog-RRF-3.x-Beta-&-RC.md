@@ -43,7 +43,7 @@ New features and changed behaviour:
 - M569.2 is now implemented on CAN-connected expansion boards
 - All main board firmware files now include a version string which can be found via the vector table. Previoualy this was implemented in expansion board and bootloader firmware only.
 - When switching out of laser mode using M451 or M453 the port assigned to control the laser is released automatically
-- Babystepping is no longer permitted on an axis that has not been homed
+- M290 (babystepping) is no longer permitted on an axis that has not been homed
 - M122 B# and M115 B# where # is the CAN address of a tool board now include the tool board hardware version to the extent that it is known
 
 Object model changes:
@@ -51,15 +51,14 @@ Object model changes:
 - state.atxPowerPort is added, present under the same conditions as atxPower
 - state.macroRestarted is added. Its value is normally false, but when resuming a print that was paused while the file input stream was executing a macro, it is true at the start of the macro, until a regular G, M or T command (but not meta command) is executed. Therefore it can be tested at the start of a macro, to determine whether the macro was restarted after a pause or a power failure.
 - tools[].feedForward is added, giving the feedforward coefficient for each heater
-- [ATE mode only] magnetic filament monitors now provide additional fields: agc mag position
-- [ATE mode only] laser filament monitors now provide additional fields: brightness position shutter
+- [ATE mode only] Magnetic filament monitors now provide additional fields: agc mag position
+- [ATE mode only] Laser filament monitors now provide additional fields: brightness position shutter
 
 Bug fixes:
 - The step calculation for delta printers occasionally resulted in one microstep being taken in the wrong direction, resulting in leaning prints
 - Motor idle timeout did not work
 - M42 Jn C"nil" didn't release the port if it was on an expansion board (the fix is in the expansion board firmware)
 - M106 without parameters reported the requested speed (last S parameter) when the fan was thermostatic, even though the S parameter is ignored for thermostatic fans
-- M290 now fails with an error message if the specified axes have not been homed
 - M500 now automatically saves the G31 parameters if they were previously loaded from config-override.g or saved using M500 P31
 - M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
 - Bed levelling (leadscrew adjustment) moves were delayed until a normal move command was executed
