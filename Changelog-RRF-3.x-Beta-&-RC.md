@@ -40,6 +40,9 @@ New features and changed behaviour:
 - When updating PanelDue firmware, the firmware file is checked to make sure that it is not too large
 - The unique IDs of CAN-connected expansion boards are now included in the object model, in their boards[] entries
 
+Bug fixes:
+- In SBC mode expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
+
 Object model changes:
 - All boards[] objects now include the unique ID of the corresponding board if known. Previously, only the entry for the main board included the unique ID.
 
