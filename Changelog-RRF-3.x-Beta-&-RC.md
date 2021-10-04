@@ -34,6 +34,7 @@ RepRapFirmware 3.4.0beta5 (in preparation)
 New features and changed behaviour:
 - Hangprinter support has been improved, in particular Hangprinter 4 is supported by the Duet 3 MB6HC board + EXP1XD boards, using the secondary CAN bus to configure the ODrives (thanks Torbjørn Ludvigsen)
 - M280 commands to reset babystepping to absolute values (e.g. M290 R0 Z0.0) are once again permitted even when the axes concerned are flagged as not having been homed; however if the axes have not been homed then no movement will be performed
+- When updating PanelDue firmware, the firmware file is checked to make sure that it is not too large
 
 Internal changes:
 - FatFs has been upgraded from version 0.13c to 0.14b
