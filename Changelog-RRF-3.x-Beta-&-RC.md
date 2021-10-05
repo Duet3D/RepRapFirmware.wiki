@@ -39,12 +39,16 @@ New features and changed behaviour:
 - M280 commands to reset babystepping to absolute values (e.g. M290 R0 Z0.0) are once again permitted even when the axes concerned are flagged as not having been homed; however if the axes have not been homed then no movement will be performed
 - When updating PanelDue firmware, the firmware file is checked to make sure that it is not too large
 - The unique IDs of CAN-connected expansion boards are now included in the object model, in their boards[] entries
+- [Duet 3/3 Mini + CAN-connected expansion boards] M122 for expansion boards now returns min, current and max values for VIN and (if supported) V12. As for the main board, each use of M122 resets the min and max values.
 
 Bug fixes:
-- In SBC mode expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
+- [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
+- [EXP1HCL expansion board] When collecting data from the closed loop motion controller, the last variable that was requested to be collected was not collected properly
+- [Duet 3/3 Mini + CAN-connected expansion boards] In the object model the minimum values of VIN and V12 for expansion boards were always zero even if the board had been reset after power up
 
 Object model changes:
 - All boards[] objects now include the unique ID of the corresponding board if known. Previously, only the entry for the main board included the unique ID.
+- Expansion boards now have separate firmwareVersion and firmwareDate properties in the boards[] object. Previously, firmwareVersion held both the version and the build date. Both the main boards and the expansion boards need to run firmware 3.4.0beta5 for this to work correctly.
 
 Internal changes:
 - FatFs has been upgraded from version 0.13c to 0.14b
