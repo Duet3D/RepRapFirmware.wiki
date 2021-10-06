@@ -33,6 +33,7 @@ RepRapFirmware 3.4.0beta5 (in preparation)
 
 Upgrade notes:
 - If you upgrade tool or expansion board firmware without also upgrading the main board firmware, then the tool or expansion board will not appear in the object model in the "boards" array
+- [Duet 3 in standalone mode] The default MAC address for Duet 3 MB6HC and Duet 3 Mini boards will change in this release. This means that your router is likely to assign it a different IP address from the previous one. If you have a DHCP address reservation for the Duet configured in your router, you will need to update it.
 
 New features and changed behaviour:
 - Hangprinter support has been improved, in particular Hangprinter 4 is supported by the Duet 3 MB6HC board + EXP1XD boards, using the secondary CAN bus to configure the ODrives (thanks Torbjørn Ludvigsen)
@@ -43,8 +44,10 @@ New features and changed behaviour:
 
 Bug fixes:
 - [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
-- [EXP1HCL expansion board] When collecting data from the closed loop motion controller, the last variable that was requested to be collected was not collected properly
 - [Duet 3/3 Mini + CAN-connected expansion boards] In the object model the minimum values of VIN and V12 for expansion boards were always zero even if the board had been reset after power up
+- [Duet 3/3 Mini in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
+- [EXP1HCL expansion board] When collecting data from the closed loop motion controller, the last variable that was requested to be collected was not collected properly
+- [EXP1HCL expansion board] Tuning moves were executed too fast for some types of stepper motor
 
 Object model changes:
 - All boards[] objects now include the unique ID of the corresponding board if known. Previously, only the entry for the main board included the unique ID.
