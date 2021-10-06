@@ -59,6 +59,9 @@ Internal changes:
 RepRapFirmware 3.4.0beta4
 =========================
 
+Known issues:
+- [Duet + SBC] If a print is paused then in many cases the print will restart from the start of the file instead of from the paused position
+
 New features and changed behaviour:
 - When upgrading the main board firmware, if the IAP file is not found in /firmware then RRF looks for it in /sys
 - M80 now has an optional C parameter allowing the PS_ON port and polarity to be changed
