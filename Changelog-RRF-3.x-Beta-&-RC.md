@@ -42,6 +42,8 @@ New features and changed behaviour:
 - The unique IDs of CAN-connected expansion boards are now included in the object model, in their boards[] entries
 - [Duet 3/3 Mini + CAN-connected expansion boards] M122 for expansion boards now returns min, current and max values for VIN and (if supported) V12. As for the main board, each use of M122 resets the min and max values.
 - [EXP1HCL expansion board] The M569.5 command may now use higher sample rates. If using a high sample rate results in the sample buffer overflowing then sampling will be stopped at that point, data already collected will be written to the file, followed by "Buffer overflowed" on a new line.
+- [EXP1HCL expansion board] When the M569.5 commands includes a V parameter, the motor will be enabled automatically, as for the M569.6 command
+- [EXP1HCL expansion board] When executing a tuning move there is now a 100ms delay before starting the move, to allow the motor brake to be released and the driver to be enabled
 
 Bug fixes:
 - [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
