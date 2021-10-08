@@ -32,7 +32,7 @@ List of connected boards
 *Note:* The first item represents the main board
 
 #### boards[].accelerometer
-Accelerometer of this board
+Accelerometer of this board or null if unknown
 
 ##### boards[].accelerometer.points
 Number of collected data points in the last run or 0 if it failed
@@ -83,7 +83,7 @@ Maximum number of heaters this board can control
 Maximum number of motors this board can drive
 
 #### boards[].mcuTemp
-Minimum, maximum, and current temperatures of the MCU
+Minimum, maximum, and current temperatures of the MCU or null if unknown
 
 #### boards[].name
 Full name of the board
@@ -113,10 +113,10 @@ Indicates if this board supports external displays
 Unique identifier of the board
 
 #### boards[].v12
-Minimum, maximum, and current voltages on the 12V rail
+Minimum, maximum, and current voltages on the 12V rail or null if unknown
 
 #### boards[].vIn
-Minimum, maximum, and current voltages on the input rail
+Minimum, maximum, and current voltages on the input rail or null if unknown
 
 ## directories
 Information about the individual directories
@@ -308,9 +308,6 @@ This property may be one of the following:
 ##### heat.heaters[].monitors[].limit
 Limit threshold for this heater monitor
 
-##### heat.heaters[].name
-Name of the heater or null if unset
-
 ##### heat.heaters[].sensor
 Sensor number of this heater or -1 if not configured
 
@@ -395,6 +392,9 @@ Current feedrate in mm/s
 
 #### inputs[].inMacro
 Whether a macro file is being processed
+
+#### inputs[].macroRestartable
+Indicates if the current macro file can be restarted after a pause
 
 #### inputs[].name
 Name of this channel
@@ -1686,6 +1686,9 @@ Information about the machine state
 #### state.atxPower
 State of the ATX power pin (if controlled)
 
+#### state.atxPowerPort
+Port of the ATX power pin or null if not assigned
+
 #### state.beep
 Information about a requested beep or null if none is requested
 
@@ -1778,6 +1781,9 @@ This property may be one of the following:
 - CNC: Computer Numerical Control
 - Laser: Laser operation mode (e.g. laser cutters)
 
+#### state.macroRestarted
+Indicates if the current macro file was restarted after a pause
+
 #### state.msUpTime
 Millisecond fraction of
 
@@ -1866,6 +1872,9 @@ Extruder drives of this tool
 
 #### tools[].fans[]
 List of associated fans (indices)
+
+#### tools[].feedForward[]
+Feedforward coefficient to apply to the mapped heaters during extrusions
 
 #### tools[].filamentExtruder
 Extruder drive index for resolving the tool filament (index or -1)
@@ -1956,17 +1965,6 @@ Origin of this session. For remote sessions, this equals the remote IP address
 #### userSessions[].originId
 Corresponding identifier of the origin.
 If it is a remote session, it is the remote port, else it defaults to the PID of the current process
-
-## userVariables[]
-*This field is obsolete and will be removed in the future: Do not use this field. The underlying type may be changed to MutableModelDictionary in a future update*
-
-List of user-defined variables
-
-#### userVariables[].name
-Name of the user variable
-
-#### userVariables[].value
-Value of the user variable
 
 ## volumes[]
 *This field is maintained by DSF in SBC mode*
