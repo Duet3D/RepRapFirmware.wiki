@@ -29,6 +29,17 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.4.0beta6
+=========================
+
+Upgrade notes: none since beta 5
+
+New features and changed behaviour:
+- Input shaping type "mzv" is not support, in addition to the other types that were supported already
+
+Object model changes:
+- Field fans[].frequency is added (the PWM frequency). This was already shown by DWC, however as RRF did not report the value, DWC always displayed the default value of 250Hz.
+
 RepRapFirmware 3.4.0beta5
 =========================
 
