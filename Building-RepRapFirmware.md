@@ -15,7 +15,7 @@ To build RepRapFirmware v3.1.1, use the following tags:
 |[CoreNG](https://github.com/Duet3D/CoreNG)| 3.1.0||
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.1.0||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.1.0||
-| [DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)|| _not tagged, use master branch_|
+| [DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| master| _this project must be present but you don't need to build it_ |
 
  >**Note**: CoreNG, FreeRTOS, RRFLibraries do not have v3.1.1 tags because the  3.1.0 tagged releases are the base for v3.1.1 (no changes in the dependencies, only in RepRapFirmware) 
 
@@ -29,7 +29,7 @@ To build RepRapFirmware 3.2 from the latest development sources, use the followi
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| master | _only needed for Duet 3 Mini5+_ |
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| dev ||
-|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev ||
+|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
 To build RepRapFirmware 3.3 from the latest development sources, use the following branches:
 
@@ -40,18 +40,18 @@ To build RepRapFirmware 3.3 from the latest development sources, use the followi
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.3-dev ||
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.3-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.3-dev ||
-|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev ||
+|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
 To build RepRapFirmware 3.4beta from the latest development sources, use the following branches:
 
 | project | branch | notes | 
 | :-- | --: | --- |
-|[RepRapFirmware](https://github.com/Duet3D/RepRapFirmware)| 3.4-dev||
-|[CANlib](https://github.com/Duet3D/CANlib)| 3.4-dev | _only needed for Duet 3_ |
+|[RepRapFirmware](https://github.com/Duet3D/RepRapFirmware)| 3.4-dev ||
+|[CANlib](https://github.com/Duet3D/CANlib)| 3.4-dev | _after 3.4beta5 this is needed for Duet 2 as well as Duet 3_ |
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.4-dev ||
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.4-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.4-dev ||
-|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev ||
+|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
 ## Additional Tools
 
