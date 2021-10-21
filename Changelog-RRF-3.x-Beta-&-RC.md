@@ -35,10 +35,19 @@ RepRapFirmware 3.4.0beta6
 Upgrade notes: none since beta 5
 
 New features and changed behaviour:
-- Input shaping type "mzv" is not support, in addition to the other types that were supported already
+- Input shaping type "mzv" is now supported, in addition to the other types that were supported already
+- G68 is implemented on an experimental basis when the selected plane is the XY plane. Use this with caution until more testing has ben done. G69 is also implemented.
+- If an attached magnetic filament monitor running version 4 firmware is unable to start because of a magnet problem, RRF now shows the error in the M591 response and M122 report
 
 Object model changes:
 - Field fans[].frequency is added (the PWM frequency). This was already shown by DWC, however as RRF did not report the value, DWC always displayed the default value of 250Hz.
+- Fields move.shaping.amplitudes[] and move.shaping.durations[] are added
+
+Bug fixes:
+- Fixed typo in message "the height map was loaded when the current Z=0 datum was not determined **by** probing"
+- [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
+- Fixed issue with configuring a temperature sensor of type "thermocouple-max31856" on an expansion board (again).
+- On the Duet Maestro the Zprobe MOD pin went low after approx. 45ms after startup. This confused an attached BLTouch which was starting up, causing it to go into error mode. This delay has been reduced to about 20ms.
 
 RepRapFirmware 3.4.0beta5
 =========================
