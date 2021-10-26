@@ -35,22 +35,35 @@ RepRapFirmware 3.4.0beta6
 Upgrade notes: none since beta 5
 
 New features and changed behaviour:
-- Input shaping type "mzv" is now supported, in addition to the other types that were supported already
+- Input shaping types "mzv" and "zvddd" are now supported, in addition to the other types that were supported already
 - G68 is implemented on an experimental basis when the selected plane is the XY plane. Use this with caution until more testing has ben done. G69 is also implemented.
 - If an attached magnetic filament monitor running version 4 firmware is unable to start because of a magnet problem, RRF now shows the error in the M591 response and M122 report
+- When stall detection endstops are used, the acceleration of any move for which a stall detection endstop is enabled is reduced
+- G68 and G69 are implemented, but only in the XY plane. Caution: this has not been tested!
+- [Duet 3 MB6HC and 3 Mini] Heaters, fans and filament monitors are now supported on these boards when they are switched into expansion mode using M954. Caution: this has not been tested thoroughly!
+- [Duet 3 + expansion boards] Expansion boards now track the temperatures of all sensors in the system. This means that a thermostatic fan connected to an expansion board can now be controlled by sensor(s) on different expansion boards(s).
 
 Object model changes:
-- Field fans[].frequency is added (the PWM frequency). This was already shown by DWC, however as RRF did not report the value, DWC always displayed the default value of 250Hz.
+- Field fans[].frequency is added (the PWM frequency). This was already shown by DWC, however as RRF did not report the value DWC always displayed the default value of 250Hz.
 - Fields move.shaping.amplitudes[] and move.shaping.durations[] are added
 
 Bug fixes:
 - Fixed typo in message "the height map was loaded when the current Z=0 datum was not determined **by** probing"
-- [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
 - Fixed issue with configuring a temperature sensor of type "thermocouple-max31856" on an expansion board (again).
-- On the Duet Maestro the Zprobe MOD pin went low after approx. 45ms after startup. This confused an attached BLTouch which was starting up, causing it to go into error mode. This delay has been reduced to about 20ms.
+- The number of decimal places to which an expression was displayed in an echo command was sometimes lower than desirable if a division operation was involved in computing the value
+- M0 when not paused always turned the heaters off even if there was a stop.g file
+- G1 H2 moves involving only rotational axes did not always work
+- Possible race conditions in the filament monitor code have been fixed. This may reduce the occurrent of spurious paused due to reported under or over extrusion.
+- [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
+- [Duet 3 MB6HC] Fixed stall detection sensitivity change
+- [Duet 3 MB6HC with DotStar LED strip] If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
+- [Duet Maestro] The Zprobe MOD pin went low after approx. 45ms after startup. This confused an attached BLTouch which was starting up, causing it to go into error mode. This delay has been reduced to about 20ms.
 
 RepRapFirmware 3.4.0beta5
 =========================
+
+Known issues:
+- [Duet 3 MB6HC] The stall detection sensitivity has changed and it is harder to find settings that work. If you use stall homing with the MB6HC then you may wish to wait for the next beta. 
 
 Upgrade notes:
 - If you upgrade tool or expansion board firmware without also upgrading the main board firmware, then the tool or expansion board will not appear in the object model in the "boards" array
