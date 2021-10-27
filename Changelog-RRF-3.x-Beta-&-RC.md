@@ -46,6 +46,7 @@ New features and changed behaviour:
 Object model changes:
 - Field fans[].frequency is added (the PWM frequency). This was already shown by DWC, however as RRF did not report the value DWC always displayed the default value of 250Hz.
 - Fields move.shaping.amplitudes[] and move.shaping.durations[] are added
+- Fields move.rotation.angle and move.rotation.centre are added
 
 Bug fixes:
 - Fixed typo in message "the height map was loaded when the current Z=0 datum was not determined **by** probing"
