@@ -40,6 +40,7 @@ New features and changed behaviour:
 - If an attached magnetic filament monitor running version 4 firmware is unable to start because of a magnet problem, RRF now shows the error in the M591 response and M122 report
 - When stall detection endstops are used, the acceleration of any move for which a stall detection endstop is enabled is reduced
 - G68 and G69 are implemented, but only in the XY plane. Caution: this has not been tested!
+- M591 now reports whether all extruder movements or just printing moves are checked when using a Duet3D magnetic or laser filament monitor
 - [Duet 3 MB6HC and 3 Mini] Heaters, fans and filament monitors are now supported on these boards when they are switched into expansion mode using M954. Caution: this has not been tested thoroughly!
 - [Duet 3 + expansion boards] Expansion boards now track the temperatures of all sensors in the system. This means that a thermostatic fan connected to an expansion board can now be controlled by sensor(s) on different expansion boards(s).
 
@@ -47,6 +48,7 @@ Object model changes:
 - Field fans[].frequency is added (the PWM frequency). This was already shown by DWC, however as RRF did not report the value DWC always displayed the default value of 250Hz.
 - Fields move.shaping.amplitudes[] and move.shaping.durations[] are added
 - Fields move.rotation.angle and move.rotation.centre are added
+- For magnetic and laser filament monitors, field filamentMonitors[].configured.allMoves is added
 
 Bug fixes:
 - Fixed typo in message "the height map was loaded when the current Z=0 datum was not determined **by** probing"
@@ -54,7 +56,10 @@ Bug fixes:
 - The number of decimal places to which an expression was displayed in an echo command was sometimes lower than desirable if a division operation was involved in computing the value
 - M0 when not paused always turned the heaters off even if there was a stop.g file
 - G1 H2 moves involving only rotational axes did not always work
-- Possible race conditions in the filament monitor code have been fixed. This may reduce the occurrent of spurious paused due to reported under or over extrusion.
+- Short extruder movements caused magnetic, laser and pulsed filament monitors to report under-extrusion
+- Possible race conditions in the magnetic, laser and pulsed filament monitor code have been fixed. This may reduce the occurrent of spurious paused due to reported under or over extrusion.
+- DWC did not report the calibration figures magnetic, laser and pulsed filament monitors
+- The extruder position reported in the object model and by DWC was always zero
 - [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
 - [Duet 3 MB6HC] Fixed stall detection sensitivity change
 - [Duet 3 MB6HC with DotStar LED strip] If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
