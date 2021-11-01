@@ -60,6 +60,7 @@ Bug fixes:
 - Possible race conditions in the magnetic, laser and pulsed filament monitor code have been fixed. This may reduce the occurrent of spurious paused due to reported under or over extrusion.
 - DWC did not report the calibration figures magnetic, laser and pulsed filament monitors
 - The extruder position reported in the object model and by DWC was always zero
+- In laser mode, the laser could be left turned on for up to 5ms after the end of a move
 - [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
 - [Duet 3 MB6HC] Fixed stall detection sensitivity change
 - [Duet 3 MB6HC with DotStar LED strip] If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
