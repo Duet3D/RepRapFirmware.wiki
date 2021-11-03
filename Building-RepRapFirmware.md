@@ -166,4 +166,4 @@ See [this forum post](https://forum.duet3d.com/topic/11703/building-reprap-firmw
 ## Related projects
 
 - [DuetWebControl](https://github.com/Duet3D/DuetWebControl)
-- [unofficial LPC17xx port](https://github.com/gloomyandy/RepRapFirmware)
+- [Ports for LPC and STM processors](https://github.com/gloomyandy/RepRapFirmware)
