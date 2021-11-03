@@ -64,6 +64,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
 
 1. Download and install the gcc cross-compiler from
    [the ARM developer site](https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads): 
+   - To build firmware version 3.4 use version 10.3-2021.10
    - To build firmware version 3.3 use version 2020-q4-major
    - To build firmware version 3.2 use version 2020-q2-update
    - To build firmware version 2.03beta3 use version 2018-q4-major
@@ -71,15 +72,14 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
    - To build firmware version 1.20alpha3 use version 2017-q2-update
    - To build firmware version 1.20alpha2 and earlier use version arm-none-eabi-4.8.3-2014q1
 
-2. Download and install [Eclipse IDE for C/C++ Developers version 2018-09](http://www.eclipse.org/downloads/eclipse-packages/).
-   You do not need the Arduino add-on.
+2. Download and install [Eclipse IDE for C/C++ Developers](http://www.eclipse.org/downloads/eclipse-packages/).
+   You do not need the Arduino add-on. It's usually OK to use the latest available stable release.
 
 3. Download and install [GNU Arm Eclipse](https://sourceforge.net/projects/gnuarmeclipse/files/Build%20Tools/gnuarmeclipse-build-tools-win64-2.6-201507152002-setup.exe/download).
    This provides versions of make.exe, rm.exe and other tools without the
    8192-character command line limitation of some other versions.
 
-4. Modify your PATH environment variable to include the `bin` folder of the GNU
-   ARM Eclipse installation.
+4. Modify your PATH environment variable to include the `bin` folder of the GNU ARM Eclipse installation, and to include the path to crc32appender.exe (see earlier note).
 
 5. Run `which rm` and `which make` to make sure that rm and make will be
    fetched from that folder.
@@ -92,73 +92,43 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
    `C:/Eclipse/Firmware` in a Terminal and run `git clone
    https://github.com/Duet3D/ReprapFirmware.git -branch dev`
 
-8. Repeat the previous step for github project CoreNG. The folder name should
-   be left as CoreNG (or renamed from CoreNG-dev to CoreNG if you downloaded a
-   dev build).
+8. Repeat the previous step for all the other github projects needed as listed in the tables above.
 
-9. If you want to build version 1.19 or later of the Duet WiFi build of
-   RepRapFirmware then you also need to download and add project
-   [DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer). Alternatively, just download file
-   [`src/include/MessageFormats.h`](https://github.com/Duet3D/DuetWiFiSocketServer/blob/master/src/include/MessageFormats.h) 
-   from that project and put it somewhere on the
-   include path for RepRapFirmware.
+9. The build depends on the Eclipse workspace variable **ArmGccPath** being set to the directory where your arm-none-eabi-g++ compiler resides. For example `C:\Program Files (x86)\GNU Tools ARM Embedded\7 2018-q2-update\bin` on Windows (see step #1 for which compiler to use). To set it, go to **Windows -> Preferences -> C/C++ -> Build -> Build Variables** and click "Add..."
 
-10. If you want to build a RTOS-enabled configuration of the v2-dev branch,
-    also download project FreeRTOS from my github repo and add that project to
-    the workspace.
-
-11. If you want to build firmware versions later than 2.02RC1, also download
-    and project RRFLibraries from my github repo and add that project to the
-    workspace.
-
-12. Load Eclipse and tell it to import the CoreNG or CoreN2G (as appropriate) and RepRapFirmware projects,
-    also CANlib, FreeRTOS, DuetWiFiSocketServer and RRFLibraries if you have included
-    them.
-
-13. The build depends on the Eclipse workspace variable **ArmGccPath** being
-    set to the directory where your arm-none-eabi-g++ compiler resides. For
-    example `C:\Program Files (x86)\GNU Tools ARM Embedded\7 2018-q2-update\bin`
-    on Windows. To set it, go to **Windows -> Preferences -> C/C++ -> Build ->
-    Build Variables** and click "Add..."
-
-14. Build dependencies:
-    - Duet3 Mini builds depend on [CoreN2G](https://github.com/Duet3D/CoreN2G),
-      [FreeRTOS](https://github.com/Duet3D/FreeRTOS), and
+10. The build dependencies are already set up in the project files, so the following is for information only. The build dependencies are:
+    - Duet 3 Mini builds depend on [CoreN2G](https://github.com/Duet3D/CoreN2G),
+      [FreeRTOS](https://github.com/Duet3D/FreeRTOS),
+      [CANlib] (https://github.com/Duet3D/CANlib) and
       [RRFLibraries](https://github.com/Duet3D/RRFLibraries). They also
       require [DuetWifiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer),
       as outlined above.
-    - Duet3 builds depend on [CANlib](https://github.com/Duet3D/CANlib), 
-      [CoreNG](https://github.com/Duet3D/CoreNG) or [CoreN2G](https://github.com/Duet3D/CoreN2G), [FreeRTOS](https://github.com/Duet3D/FreeRTOS),
-      and [RRFLibraries](https://github.com/Duet3D/RRFLibraries).
-    - Duet2 builds depend on [CoreNG](https://github.com/Duet3D/CoreNG) or [CoreN2G](https://github.com/Duet3D/CoreN2G),
-      [FreeRTOS](https://github.com/Duet3D/FreeRTOS), and [RRFLibraries](https://github.com/Duet3D/RRFLibraries).
-      They also require [DuetWifiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer),
-      as outlined above.
-    - Duet Maestro builds depend on [CoreNG](https://github.com/Duet3D/CoreNG) or [CoreN2G](https://github.com/Duet3D/CoreN2G),
-      [FreeRTOS](https://github.com/Duet3D/FreeRTOS), and [RRFLibraries](https://github.com/Duet3D/RRFLibraries).
+    - Duet 3 MB6HC builds have the same dependencies as for Duet 3 Mini except that DuetWifiSocketServer does not need to be in the workspace.
+    - Duet 2 builds have the same dependencies as Duet 3 Mini, except that older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G/
+    - Duet Maestro builds have the same dependencies as Duet 3 Mini but do not need DuetWiFiSocketServer. Older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G/.
     - Duet085 builds (also running on Duet06) depend on [CoreNG](https://github.com/Duet3D/CoreNG) and [RRFLibraries](https://github.com/Duet3D/RRFLibraries). **Note:** Duet085 does not run RepRapFirmware 2 or later, the last official build is v1.26.
 
-15. Build configurations  
+11. The required build configurations  are already set up in the project file so the following is for information only. The buld configurations used by each target are:
     | Board | Project | Build Configuation|  
     | :-- | :-- | :-- |
     |**Duet3 Mini** (Wifi and Ethernet)||
     ||CoreN2G| SAME5X_RTOS|
     ||FreeRTOS | SAME51|
     ||RRFLibraries|SAME51_RTOS|
-    ||RepRapFirmware|Duet_5LC|
+    ||RepRapFirmware|Duet_5LC or Duet3Mini5plus|
     |**Duet3**||
     ||CANlib|SAME70_RTOS|
-    ||CoreNG or CoreN2G|SAME70|
+    ||CoreNG or CoreN2G|SAME70 or SAME70_CAN_SDHC_USB_RTOS|
     ||FreeRTOS|SAME70|
     ||RRFLibraries|SAME70_RTOS|
-    ||RepRapFirmware|Duet3_V06|
+    ||RepRapFirmware|Duet3_V06 or Duet3|
     |**Duet2** (DuetWifi and Duet Ethernet)||
-    ||CoreNG or CoreN2G|SAM4E8E|
+    ||CoreNG or CoreN2G|SAM4E8E or SAM4E_SDHC_USB_RTOS|
     ||FreeRTOS|SAM4E|
     ||RRFLibraries|SAM4E_RTOS|
     ||RepRapFirmware|Duet2_RTOS (or just Duet2 in version 3.2 and later)|
     |**Duet Maestro**||
-    ||CoreNG or CoreN2G|SAM4S|
+    ||CoreNG or CoreN2G|SAM4S or SAM4S_SDHC_USB_RTOS|
     ||FreeRTOS|SAM4S|
     ||RRFLibraries|SAM4S_RTOS|
     ||RepRapFirmware|DuetMaestro|
@@ -167,14 +137,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
     ||RRFLibraries|SAM3X|
     ||RepRapFirmware|Duet085| 
 
-16. Build order:  
-      1. CoreNG or CoreN2G (as appropriate)
-      2. FreeRTOS  
-      3. RRFLibraries  
-      4. CANlib (if needed)  
-      5. Build RepRapFirmware  
-
-  >**Note:** you do not need to build the DuetWiFiSocketServer project, but it does need to be in the workspace because the RepRapFirmware project uses one of its include fies.
+12. When you build RepRapFirmware, Eclipse will build the other projects that it depends on automatically; so the following is for information only. If you build manually then the only constraint is that you build all the other projects (except DuetWiFiSocketServer, which you do not need to build) before you build RepRapFirmware.
 
 ## Instructions for building under macOS
 
