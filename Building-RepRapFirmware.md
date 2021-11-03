@@ -97,15 +97,15 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
 9. The build depends on the Eclipse workspace variable **ArmGccPath** being set to the directory where your arm-none-eabi-g++ compiler resides. For example `C:\Program Files (x86)\GNU Tools ARM Embedded\7 2018-q2-update\bin` on Windows (see step #1 for which compiler to use). To set it, go to **Windows -> Preferences -> C/C++ -> Build -> Build Variables** and click "Add..."
 
 10. The build dependencies are already set up in the project files, so the following is for information only. The build dependencies are:
-    - Duet 3 Mini builds depend on [CoreN2G](https://github.com/Duet3D/CoreN2G),
+    - Duet 3 Mini builds depend on:
+      [CoreN2G](https://github.com/Duet3D/CoreN2G),
       [FreeRTOS](https://github.com/Duet3D/FreeRTOS),
-      [CANlib] (https://github.com/Duet3D/CANlib) and
-      [RRFLibraries](https://github.com/Duet3D/RRFLibraries). They also
-      require [DuetWifiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer),
-      as outlined above.
+      [CANlib](https://github.com/Duet3D/CANlib) and
+      [RRFLibraries](https://github.com/Duet3D/RRFLibraries).
+      They also require [DuetWifiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer) as outlined above.
     - Duet 3 MB6HC builds have the same dependencies as for Duet 3 Mini except that DuetWifiSocketServer does not need to be in the workspace.
-    - Duet 2 builds have the same dependencies as Duet 3 Mini, except that older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G/
-    - Duet Maestro builds have the same dependencies as Duet 3 Mini but do not need DuetWiFiSocketServer. Older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G/.
+    - Duet 2 builds have the same dependencies as Duet 3 Mini, except that older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G.
+    - Duet Maestro builds have the same dependencies as Duet 3 Mini but do not need DuetWiFiSocketServer. Older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G.
     - Duet085 builds (also running on Duet06) depend on [CoreNG](https://github.com/Duet3D/CoreNG) and [RRFLibraries](https://github.com/Duet3D/RRFLibraries). **Note:** Duet085 does not run RepRapFirmware 2 or later, the last official build is v1.26.
 
 11. The required build configurations  are already set up in the project file so the following is for information only. The buld configurations used by each target are:
