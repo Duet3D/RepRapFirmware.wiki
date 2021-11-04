@@ -48,6 +48,7 @@ Object model changes:
 - Field fans[].frequency is added (the PWM frequency). This was already shown by DWC, however as RRF did not report the value DWC always displayed the default value of 250Hz.
 - Fields move.shaping.amplitudes[] and move.shaping.durations[] are added
 - Fields move.rotation.angle and move.rotation.centre are added
+- Field move.kinematics.segmentation is added. It is null if the current kinematics is not using segmentation, else it has values segmentsPerSec and minSegmentlength.
 - For magnetic and laser filament monitors, field filamentMonitors[].configured.allMoves is added
 
 Bug fixes:
@@ -62,6 +63,8 @@ Bug fixes:
 - The extruder position reported in the object model and by DWC was always zero
 - In laser mode, the laser could be left turned on for up to 5ms after the end of a move
 - Z probe types 1,2,3 and 5 are only supported for Z probe 0 but no error message was generated if you tried to use one of these types for a Z probe other than probe 0
+- M669 for kinematics that are not usually segmented did not report the segmentation values if segmentation was enabled
+- Requests for ocsp-over-http were not recognised if the requested filename started with "ocsp" instead of "/ocsp"
 - [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
 - [Duet 3 MB6HC] Fixed stall detection sensitivity change
 - [Duet 3 MB6HC with DotStar LED strip] If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
