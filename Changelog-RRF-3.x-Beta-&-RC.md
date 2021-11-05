@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.4.0beta6](#reprapfirmware-340beta6)
 - [RepRapFirmware 3.4.0beta5](#reprapfirmware-340beta5)
 - [RepRapFirmware 3.4.0beta4](#reprapfirmware-340beta4)
 - [RepRapFirmware 3.4.0beta3](#reprapfirmware-340beta3)
@@ -32,15 +33,19 @@
 RepRapFirmware 3.4.0beta6
 =========================
 
-Upgrade notes: none since beta 5
+Upgrade notes:
+- **Important**! After changing tool, RRF no longer moves the new tool head to the coordinates at which the old tool head was at when the Tn command was actioned. In most situations this should not matter, because GCode generators usually generate commands to move to the correct XYZ position after generating a Tn command. Usually, they restore XY before Z. However, Cura does it the other way round, which risks dragging the tool head across the print. Therefore when using Cura, or in any other situations in which you want to restore the old behaviour, we suggest you add command G1 R2 X0 Y0 Z2 Fxxx followed by G1 R2 Z0 Fxxx to the end of your tpost#.g files, if you don't already use those or similar commands.
 
 New features and changed behaviour:
+- After a tool change, the new tool is no longer moved to the position that the old tool was at when the tool change started (see the Upgrade Notes section).
 - Input shaping types "mzv" and "zvddd" are now supported, in addition to the other types that were supported already
-- G68 is implemented on an experimental basis when the selected plane is the XY plane. Use this with caution until more testing has ben done. G69 is also implemented.
+- G68 is implemented on an experimental basis when the selected plane is the XY plane. Use this with caution until more testing has been done. G69 is also implemented.
 - If an attached magnetic filament monitor running version 4 firmware is unable to start because of a magnet problem, RRF now shows the error in the M591 response and M122 report
 - When stall detection endstops are used, the acceleration of any move for which a stall detection endstop is enabled is reduced
+- The reduced accelerations used by Z probing and stall homing moves can now be configured using command M201.1
 - G68 and G69 are implemented, but only in the XY plane. Caution: this has not been tested!
 - M591 now reports whether all extruder movements or just printing moves are checked when using a Duet3D magnetic or laser filament monitor
+- The maximum depth for nesting macro calls and M120/M121 has been increased from 7 to 10
 - [Duet 3 MB6HC and 3 Mini] Heaters, fans and filament monitors are now supported on these boards when they are switched into expansion mode using M954. Caution: this has not been tested thoroughly!
 - [Duet 3 + expansion boards] Expansion boards now track the temperatures of all sensors in the system. This means that a thermostatic fan connected to an expansion board can now be controlled by sensor(s) on different expansion boards(s).
 
@@ -64,7 +69,11 @@ Bug fixes:
 - In laser mode, the laser could be left turned on for up to 5ms after the end of a move
 - Z probe types 1,2,3 and 5 are only supported for Z probe 0 but no error message was generated if you tried to use one of these types for a Z probe other than probe 0
 - M669 for kinematics that are not usually segmented did not report the segmentation values if segmentation was enabled
+- M669 did not report the current A and F parameters when using Polar kinematics
 - Requests for ocsp-over-http were not recognised if the requested filename started with "ocsp" instead of "/ocsp"
+- The default M203 maximum speeds, M201 accelerations, M566 jerk rates and M558 speeds were not set correctly (this was a new bug in 3.4beta)
+- When using Polar kinematics the A and F parameters didn't work (this was a new bug in 3.4beta)
+- When using Polar kinematics, XY movement was not permitted until Z had been homed
 - [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
 - [Duet 3 MB6HC] Fixed stall detection sensitivity change
 - [Duet 3 MB6HC with DotStar LED strip] If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
