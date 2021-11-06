@@ -48,6 +48,7 @@ New features and changed behaviour:
 - M591 now reports whether all extruder movements or just printing moves are checked when using a Duet3D magnetic or laser filament monitor
 - The maximum depth for nesting macro calls and M120/M121 has been increased from 7 to 10
 - M81 now accepts a C parameter, allowing a PS_ON pin to be assigned in config.g while leaving VIN power turned off
+- The PS_ON pin is no longer allocated as a power control pin by default. See the upgrade notes.
 - [Duet 3 MB6HC and 3 Mini] Heaters, fans and filament monitors are now supported on these boards when they are switched into expansion mode using M954. Caution: this has not been tested thoroughly!
 - [Duet 3 + expansion boards] Expansion boards now track the temperatures of all sensors in the system. This means that a thermostatic fan connected to an expansion board can now be controlled by sensor(s) on different expansion boards(s).
 
