@@ -43,11 +43,10 @@ Known issues:
 New features and changed behaviour:
 - After a tool change, the new tool is no longer moved to the position that the old tool was at when the tool change started (see the Upgrade Notes section).
 - Input shaping types "mzv" and "zvddd" are now supported, in addition to the other types that were supported already
-- G68 is implemented on an experimental basis when the selected plane is the XY plane. Use this with caution until more testing has been done. G69 is also implemented.
+- G68 and G69 are implemented on an experimental basis when the selected plane is the XY plane. Use this with caution until more testing has been done.
 - If an attached magnetic filament monitor running version 4 firmware is unable to start because of a magnet problem, RRF now shows the error in the M591 response and M122 report
 - When stall detection endstops are used, the acceleration of any move for which a stall detection endstop is enabled is reduced
 - The reduced accelerations used by Z probing and stall homing moves can now be configured using command M201.1
-- G68 and G69 are implemented, but only in the XY plane. Caution: this has not been tested!
 - M591 now reports whether all extruder movements or just printing moves are checked when using a Duet3D magnetic or laser filament monitor
 - The maximum depth for nesting macro calls and M120/M121 has been increased from 7 to 10
 - M81 now accepts a C parameter, allowing a PS_ON pin to be assigned in config.g while leaving VIN power turned off
