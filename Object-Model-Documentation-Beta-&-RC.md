@@ -808,8 +808,6 @@ Information about the currently configured compensation options
 Effective height before the bed compensation is turned off (in mm) or null if not configured
 
 ##### move.compensation.file
-*This field is maintained by DSF in SBC mode*
-
 Full path to the currently used height map file or null if none is in use
 
 ##### move.compensation.liveGrid
@@ -1104,6 +1102,15 @@ This property may be one of the following:
 - Scara: SCARA
 - unknown: Unknown
 
+##### move.kinematics.segmentation (Kinematics)
+Segmentation parameters or null if not configured
+
+##### move.kinematics.segmentation.segmentsPerSec (Kinematics)
+Number of segments per second
+
+##### move.kinematics.segmentation.minSegmentLength (Kinematics)
+Minimum length of a segment (in mm)
+
 ##### move.kinematics (ScaraKinematics : ZLeadscrewKinematics)
 Kinematics class for SCARA kinematics
 
@@ -1143,11 +1150,26 @@ The minimum idle time before we should start a move (in s)
 ##### move.queue[].length
 Maximum number of moves that can be accomodated in the DDA ring
 
+#### move.rotation
+Parameters for centre rotation
+
+##### move.rotation.angle
+Angle of the centre rotatation (in deg)
+
+##### move.rotation.centre[]
+XY coordinates of the centre rotation
+
 #### move.shaping
 Parameters for input shaping
 
+##### move.shaping.amplitudes[]
+Amplitudes of the input shaper
+
 ##### move.shaping.damping
 Damping factor
+
+##### move.shaping.durations[]
+Input shaper durations (in s)
 
 ##### move.shaping.frequency
 Frequency (in Hz)
@@ -1160,8 +1182,10 @@ Configured input shaping type
 
 This property may be one of the following:
 - none: None
+- mzv: MZV
 - zvd: ZVD
 - zvdd: ZVDD
+- zvddd: ZVDDD
 - ei2: EI2 (2-hump)
 - ei3: EI3 (3-hump)
 
@@ -1489,6 +1513,9 @@ Total extruded distance (in mm)
 ##### sensors.filamentMonitors[].configured (LaserFilamentMonitor : FilamentMonitor)
 Configured properties of this filament monitor
 
+##### sensors.filamentMonitors[].configured.allMoves (LaserFilamentMonitor : FilamentMonitor)
+Whether all moves and not only printing moves are supposed to be checked
+
 ##### sensors.filamentMonitors[].configured.percentMax (LaserFilamentMonitor : FilamentMonitor)
 Maximum percentage (0..1 or greater)
 
@@ -1554,6 +1581,9 @@ Total extruded distance (in mm)
 
 ##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Configured properties of this filament monitor
+
+##### sensors.filamentMonitors[].configured.allMoves (RotatingMagnetFilamentMonitor : FilamentMonitor)
+Whether all moves and not only printing moves are supposed to be checked
 
 ##### sensors.filamentMonitors[].configured.mmPerRev (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Extruded distance per revolution (in mm)
