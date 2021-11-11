@@ -30,6 +30,27 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.4.0beta7 (in preparation)
+=========================
+
+Upgrade notes: none since 3.4.0beta6
+
+New features:
+- Increased maximum extruders to 8 on Duet 3 Mini
+
+Object model changes:
+- Field boards[].maxMotors is no longer flagged 'verbose'
+
+Bug fixes:
+- Fixed bug that caused the status to still be reported as "Changing tool" in some circumstances after a tool change had completed. This was a new bug in 3.4.0beta6.
+- Fixed an issue that could cause unpredictable behaviour when using a large number of mesh probe points (more than 416 points for most Duets)
+- Fixed an issue that caused extrusion to stop when the slicer generated a move so tiny that it would take less than 0.7 microseconds to execute
+- Added check that accelerometer interrupt signal is working when starting data collection from an accelerometer. Previously, if the interrupt signal was not working then the sample rate written to the .csv file was 0 or had an unusually large value. This affected accelerometers on tool boards as well as accelerometers connected to the main board.
+- When evaluating an expression of the form "A & B", if A was false but a subexpression within B contained an array indexing operation in which the index had an undefined value, error message "expected integer expression" was produced and execution terminated. Similarly for expressions of the form "A | B" when A was true. 
+- [Duet 3 Mini, tool board] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
+- [Duet + SBC] SBC file requests were not fully invalidated
+- [Duet 3 MB6HC + Hangprinter with ODrives] Fixes to the ODriver CAN interface
+
 RepRapFirmware 3.4.0beta6
 =========================
 
