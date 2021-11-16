@@ -33,7 +33,8 @@
 RepRapFirmware 3.4.0beta7 (in preparation)
 =========================
 
-Upgrade notes: none since 3.4.0beta6
+Upgrade notes:
+- Accelerometer data collection from tool boards may not work if only one of the tool board firmnare and the main board firmware has been updated to version 3.4.0beta7
 
 New features:
 - Increased maximum extruders to 8 on Duet 3 Mini
