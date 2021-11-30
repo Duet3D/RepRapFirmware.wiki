@@ -34,10 +34,17 @@ RepRapFirmware 3.4.0beta7 (in preparation)
 =========================
 
 Upgrade notes:
-- Accelerometer data collection from tool boards may not work if only one of the tool board firmnare and the main board firmware has been updated to version 3.4.0beta7
+- Accelerometer data collection from tool boards may not work if only one of the tool board firmware and the main board firmware has been updated to version 3.4.0beta7
 
-New features:
+New features and behaviour changes:
+- The heater model now includes non-Newtonian cooling to better predict the variation of cooling rate with temperature and the maximum temperature that would be reached at continuous full power
+- The algorithm used to detect a heater fault while heating up now averages the heating rate over a longer period of time, so that noise in the reading is less likely to trigger a spurious heater fault
 - Increased maximum extruders to 8 on Duet 3 Mini
+- The generated resurrect.g file no longer includes a T-1 P0 command. This is to aid print recovery on tool changers.
+- Collecting more than 65535 accelerometer samples in a single run is now permitted
+- When an accelerometer run is started, a check is made that the interrupt signal from the accelerometer is not stuck high
+- When using TMC2208/2209 drivers, the value of the chopper control register is now checked at frequent intervals against the value that should have been programmed
+- When collecting data from EXP1HCL closed loop driver boards, some fields in the .csv file have been renamed to match changes to the plugin
 
 Object model changes:
 - Field boards[].maxMotors is no longer flagged 'verbose'
@@ -47,10 +54,14 @@ Bug fixes:
 - Fixed an issue that could cause unpredictable behaviour when using a large number of mesh probe points (more than 416 points for most Duets)
 - Fixed an issue that caused extrusion to stop when the slicer generated a move so tiny that it would take less than 0.7 microseconds to execute
 - Added check that accelerometer interrupt signal is working when starting data collection from an accelerometer. Previously, if the interrupt signal was not working then the sample rate written to the .csv file was 0 or had an unusually large value. This affected accelerometers on tool boards as well as accelerometers connected to the main board.
-- When evaluating an expression of the form "A & B", if A was false but a subexpression within B contained an array indexing operation in which the index had an undefined value, error message "expected integer expression" was produced and execution terminated. Similarly for expressions of the form "A | B" when A was true. 
+- When evaluating an expression of the form "A & B", if A was false but a subexpression within B contained an array indexing operation in which the index had an undefined value, error message "expected integer expression" was produced and execution terminated. Similarly for expressions of the form "A | B" when A was true.
+- When M572 was used to change pressure advance, DWC and DSF were not informed that this part of the object model had changed, so the object model displayed in the DWC object mode browser showed the old value.
+- Field move.kinematics.inverseMatrix contained values from the forward matrix instead of the inverse matrix
+- [Duet 2 SBC build] Height maps were not saved to file in 3.4.0beta6
 - [Duet 3 Mini, tool board] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
 - [Duet + SBC] SBC file requests were not fully invalidated
 - [Duet 3 MB6HC + Hangprinter with ODrives] Fixes to the ODriver CAN interface
+- [Duet 3 using MB6HC or Duet 3 Mini as expansion board] Main boards used as expansion boards did not announce themselves to the master main board, so they did not appears in the 'boards' part of the object model
 
 RepRapFirmware 3.4.0beta6
 =========================
