@@ -47,6 +47,7 @@ New features and behaviour changes:
 - When collecting data from EXP1HCL closed loop driver boards, some fields in the .csv file have been renamed to match changes to the plugin
 
 Object model changes:
+- Fields gain, timeConstant and timeConstantFanOn of heaters[].model are removed. Fields coolingRate, coolingExp and fanCoolingRate are added. 
 - Field boards[].maxMotors is no longer flagged 'verbose'
 
 Bug fixes:
