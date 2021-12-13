@@ -34,6 +34,8 @@ RepRapFirmware 3.4.0beta7 (in preparation)
 =========================
 
 Upgrade notes:
+- The handling of filament errors have changed. When a filament error occurs, an event is created. To handle the event, RRF runs macro file filament_error.g without appending the extruder number to the file name and without pausing the print first. The extruder number is passed as param.D along with some other parameters. If filament_error.g is not found then the print is paused (running pause.g) and the error is reported.
+- In the M915 command there is no longer a distinction between R2 and R3. Both cause an event to be created when the driver stalls. To handle the event, RRF calls driver_stall.g passing the stalled local driver number in param.D and the CAN address of the board concerned in param.B. File rehome.g is no longer used. If file driver_stall.g is not found then the print is paused without running pause.g and the error is reported.
 - Accelerometer data collection from tool boards may not work if only one of the tool board firmware and the main board firmware has been updated to version 3.4.0beta7
 
 New features and behaviour changes:
@@ -46,6 +48,8 @@ New features and behaviour changes:
 - When using TMC2208/2209 drivers, the value of the chopper control register is now checked at frequent intervals against the value that should have been programmed
 - When collecting data from EXP1HCL closed loop driver boards, some fields in the .csv file have been renamed to match changes to the plugin
 - Build time comments in GCode files generates by REALvision slicer are now parsed
+- Handling of filament errors has changed - see the upgrade notes
+- Handling of driver stalls during prinitng has changed - see the upgrade notes
 
 Object model changes:
 - Fields gain, timeConstant and timeConstantFanOn of heaters[].model are removed. Fields coolingRate, coolingExp and fanCoolingRate are added. 
