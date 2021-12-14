@@ -35,7 +35,7 @@ RepRapFirmware 3.4.0beta7 (in preparation)
 
 Upgrade notes:
 - The handling of filament errors have changed. When a filament error occurs, an event is created. To handle the event, RRF runs macro file filament_error.g without appending the extruder number to the file name and without pausing the print first. The extruder number is passed as param.D along with some other parameters. If filament_error.g is not found then the print is paused (running pause.g) and the error is reported.
-- In the M915 command there is no longer a distinction between R2 and R3. Both cause an event to be created when the driver stalls. To handle the event, RRF calls driver_stall.g passing the stalled local driver number in param.D and the CAN address of the board concerned in param.B. File rehome.g is no longer used. If file driver_stall.g is not found then the print is paused without running pause.g and the error is reported.
+- The handling of driver stalls has changed. In the M915 command there is no longer a distinction between R2 and R3; both cause an event to be created when the driver stalls. To handle the event, RRF calls driver_stall.g passing the stalled local driver number in param.D and the CAN address of the board concerned in param.B. File rehome.g is no longer used. If file driver_stall.g is not found then the print is paused without running pause.g and the error is reported.
 - Accelerometer data collection from tool boards may not work if only one of the tool board firmware and the main board firmware has been updated to version 3.4.0beta7
 
 New features and behaviour changes:
@@ -49,7 +49,10 @@ New features and behaviour changes:
 - When collecting data from EXP1HCL closed loop driver boards, some fields in the .csv file have been renamed to match changes to the plugin
 - Build time comments in GCode files generates by REALvision slicer are now parsed
 - Handling of filament errors has changed - see the upgrade notes
-- Handling of driver stalls during prinitng has changed - see the upgrade notes
+- Handling of driver stalls during printing has changed - see the upgrade notes
+- Heater faults during printing now cause macro heater_fault.g in the system folder to be run it if exist, with the heater number passed in param.D. If it isn't found then the user is notified and the print is paused.
+- Heater faults that occur on expansion boards are now reported to the main board and treated in the same way as local heater faults.
+- Driver stalls, errors and warnings that occur on expansion boards are now reported to the main board and treated in the same way as local driver errors and warnings. System macro driver_stall.g, driver_error.g or driver_warning.g (as appropriate) is run, if it exists. The local driver number is passed as param.D, the CAN board address as param.B, the encoded driver status as param.P and the error or warning message as param.S.
 
 Object model changes:
 - Fields gain, timeConstant and timeConstantFanOn of heaters[].model are removed. Fields coolingRate, coolingExp and fanCoolingRate are added. 
