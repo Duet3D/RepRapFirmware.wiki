@@ -31,6 +31,20 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.4.0RC1 (in preparation)
+=========================
+
+Upgrade notes:
+- If you are upgrading from 3.4.0beta7 and you are using event handler macro files, note the name changes to the macro files (see below)
+
+New features and changed behaviour:
+- The macro files run after events are now heater-fault.g, filament-error.g (as in RRF 3.3), driver-error.g, driver-warning.g and driver-stall.g instead of these names with the '-' character replaced by '_'
+- [Duet 2] RRF now recognises whether an attached DueX board is version 0.11 or an earlier version. If version 0.11 then it shows that in the M115 response and adjusts the default M308 R parameter for thermistors and PT1000 sensors configured on ports E2TEMP to E6TEMP.
+
+Bug fixes:
+- [Duet 3 MB6HC, Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
+- [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
+
 RepRapFirmware 3.4.0beta7
 =========================
 
