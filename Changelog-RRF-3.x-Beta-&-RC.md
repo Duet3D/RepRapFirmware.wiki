@@ -46,6 +46,7 @@ New features and changed behaviour:
 - [Duet 2] RRF now recognises whether an attached DueX board is version 0.11 or an earlier version. If version 0.11 then it shows that in the M115 response and adjusts the default M308 R parameter for thermistors and PT1000 sensors configured on ports E2TEMP to E6TEMP.
 
 Bug fixes:
+- If you configured a "linear-analog" sensor with the F1 option on a port that does not support filtering then there was no warning and the computation of sensor reading was incorrect
 - [Duet 2 + DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
 - [Duet 3 MB6HC, Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
