@@ -5,6 +5,7 @@
 - [RepRapFirmware 3.4.0beta3](#reprapfirmware-340beta3)
 - [RepRapFirmware 3.4.0beta2](#reprapfirmware-340beta2)
 - [RepRapFirmware 3.4.0beta1](#reprapfirmware-340beta1)
+- [RepRapFirmware 3.4.0RC1](#reprapfirmware-340rc1)
 - [RepRapFirmware 3.3 post RC3](#reprapfirmware-33-post-rc3)
 - [RepRapFirmware 3.3RC3](#reprapfirmware-33rc3)
 - [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
@@ -31,8 +32,9 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
-RepRapFirmware 3.4.0RC1 (in preparation)
-=========================
+RepRapFirmware 3.4.0RC1
+=======================
+**This release is still in preparation. Further items may be added before the release.**
 
 Upgrade notes:
 - If you are upgrading from 3.4.0beta7 and you are using event handler macro files, note the name changes to the macro files (see below)
@@ -45,10 +47,13 @@ New features and changed behaviour:
 - The M36 command has been extended to provide information about thumbnail images embedded in the GCode file, and a new command M36.1 has been provided to retrieve thumbnail data. Similarly, HTTP command rr_fileinfo has been extended and rr_thumbnail has been added.
 - [Duet 3/3 Mini + expansion boards] When a motor connected to an expansion board is stopped by a probe or an endstop switch, any overshoot caused by CAN latency is now corrected. In particular this means that Z motors can be driven from expansion boards without the accuracy of bed probing being adversely affected.
 - [Duet 2] RRF now recognises whether an attached DueX board is version 0.11 or an earlier version. If version 0.11 then it shows that in the M115 response and adjusts the default M308 R parameter for thermistors and PT1000 sensors configured on ports E2TEMP to E6TEMP.
+- [Duet 3 MB6HC in standalone mode] It is now possible to use the external SD card on an attached PanelDue, using a special wiring scheme
 
 Bug fixes:
 - If you configured a "linear-analog" sensor with the F1 option on a port that does not support filtering then there was no warning and the computation of sensor reading was incorrect
 - When generating steps for an extruder the first 2, 4 or 8 microsteps were sometimes generated too rapidly, depending on the fraction of a microstep that was overdue from the previous move
+- If a heater was used and then turned off, and the heater temperature then fell to below 25C, then the heater might fail to turn on again, resulting in a heater fault
+- [Duet 3 MB6HC, Duet 3 Mini] If the M150 command was used to control RGBW Neopixels connected to the dedicated output, and the F1 option was used to set different LEDs to different colours, then the colours were incorrect
 - [Duet 2 + DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
 - [Duet 3 MB6HC, Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
