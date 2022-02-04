@@ -45,7 +45,7 @@ New features and changed behaviour:
 - The tolerance for the actual vs. expected heating rate of bed and chamber heaters has been widened further, to avoid spurious heater faults on bed heaters with poor coupling between the thermistor and the thermal mass of the bed
 - The response from M36 now includes details of any PNG- or QOI-encoded thumbnails found near the start of the GCode file
 - The M36 command has been extended to provide information about thumbnail images embedded in the GCode file, and a new command M36.1 has been provided to retrieve thumbnail data. Similarly, HTTP command rr_fileinfo has been extended and rr_thumbnail has been added.
-- [Duet 3/3 Mini + expansion boards] When a motor connected to an expansion board is stopped by a probe or an endstop switch, any overshoot caused by CAN latency is now corrected. In particular this means that Z motors can be driven from expansion boards without the accuracy of bed probing being adversely affected.
+- [Duet 3 with expansion/tool boards] When a motor connected to an expansion board is stopped by a probe or an endstop switch, any overshoot caused by CAN latency is now corrected. In particular this means that Z motors can be driven from expansion boards without the accuracy of bed probing being adversely affected.
 - [Duet 2] RRF now recognises whether an attached DueX board is version 0.11 or an earlier version. If version 0.11 then it shows that in the M115 response and adjusts the default M308 R parameter for thermistors and PT1000 sensors configured on ports E2TEMP to E6TEMP.
 - [Duet 3 MB6HC in standalone mode] It is now possible to use the external SD card on an attached PanelDue, using a special wiring scheme
 - [Duet 3 MB6XD prototypes] Support for these prototype boards has been added
@@ -54,7 +54,7 @@ Bug fixes:
 - If you configured a "linear-analog" sensor with the F1 option on a port that does not support filtering then there was no warning and the computation of sensor reading was incorrect
 - When generating steps for an extruder the first 2, 4 or 8 microsteps were sometimes generated too rapidly, depending on the fraction of a microstep that was overdue from the previous move
 - If a heater was used and then turned off, and the heater temperature then fell to below 25C, then the heater might fail to turn on again, resulting in a heater fault
-- [Duet 3 MB6HC, Duet 3 Mini] If the M150 command was used to control RGBW Neopixels connected to the dedicated output, and the F1 option was used to set different LEDs to different colours, then the colours were incorrect
+- [Duet 3] If the M150 command was used to control RGBW Neopixels connected to the dedicated output, and the F1 option was used to set different LEDs to different colours, then the colours were incorrect
 - [Duet 2 + DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
 - [Duet 3 MB6HC, Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
@@ -71,7 +71,7 @@ Upgrade notes:
 - The handling of driver stalls has changed. In the M915 command there is no longer a distinction between R2 and R3; both cause an event to be created when the driver stalls. To handle the event, RRF calls driver_stall.g passing the stalled local driver number in param.D and the CAN address of the board concerned in param.B. File rehome.g is no longer used. If file driver_stall.g is not found then the print is paused without running pause.g and the error is reported.
 - The handling of heater faults has changed. When a heater fault occurs, an event is created. To handle the event, RRF runs macro file heater_fault.g without pausing the print first. The heater number is passed as param.D along with some other parameters. If file heater_fault.g is not found then the print is paused and the user is notified. **Currently, RRF does not attempt to turn off power to the whole machine if the user does not respond to the heater fault.** We plan to reinstate this or a similar function in release 3.4.0RC1.
 - [Duet 3 with expansion/tool boards] Both the main board and expansion board firmware must updated to version 3.4.0beta7, otherwise some functions may not work e.g. accelerometer data collection from tool boards.
-- [Duet 3 with EXP1HCL closed loop board prototype] The Duet3Firmware-EXP1HCL.bin file is for the version 1.0 production boards, which are not widely available yet. File Duet3Firmware-EXP1HCLv0_3.bin is for the version 0.3 prototypes. If you have a version 0.3 prototype board then before updating the firmware on that board you must delete or rename Duet3Firmware-EXP1HCL.bin, and rename Duet3Firmware-EXP1HCLv0_3.bin to Duet3Firmware-EXP1HCL.bin.
+- [EXP1HCL] The Duet3Firmware-EXP1HCL.bin file is for the version 1.0 production boards, which are not widely available yet. File Duet3Firmware-EXP1HCLv0_3.bin is for the version 0.3 prototypes. If you have a version 0.3 prototype board then before updating the firmware on that board you must delete or rename Duet3Firmware-EXP1HCL.bin, and rename Duet3Firmware-EXP1HCLv0_3.bin to Duet3Firmware-EXP1HCL.bin.
 
 New features and behaviour changes:
 - The heater model now includes non-Newtonian cooling to better predict the variation of cooling rate with temperature and the maximum temperature that would be reached at continuous full power
@@ -103,18 +103,18 @@ Bug fixes:
 - When M572 was used to change pressure advance, DWC and DSF were not informed that this part of the object model had changed, so the object model displayed in the DWC object model browser showed the old value.
 - If GCode file generated by Superslicer had an estimated build time of a day or more, RRF parsed the build time comment incorrectly
 - Object model field move.kinematics.inverseMatrix contained values from the forward matrix instead of the inverse matrix
-- The code to limit speed and acceleration for polar kinematics didn't always work correctly
+- [Polar Kinematics]The code to limit speed and acceleration for polar kinematics didn't always work correctly
 - If M591 S# S1 was used to enable a filament monitor after printing has already started, the filament monitor data was reset. This could lead to a spurious "no data received" filament error.
 - [Duet with PanelDue] If a macro file was initiated from PanelDue, and that file used a M291 S3 command followed later by a M291 S2 command followed later by another command that took some time to execute (e.g. another M291 S3 command) then the M291 S2 message was not displayed
-- [Delta printers] Under some conditions, incorrect tower movement occurred (new bug in RRF 3.4beta series)
-- [Polar printers] Fixes to polar kinematics
-- [Duet 3 expansion and tool boards] If a Linear Analog sensor was configured on an expansion or tool board, the board crashed
-- [Duet 3, 3 Mini] If M122 was run when the printer was halted, the machine reset and recorded a Hard Fault
-- [Duet 2 SBC build] The aux port is now configured for a PanelDue at 57600 baud by default so that automatic test equipment can test the board when there is no SBC connected
-- [Duet 2 SBC build] Height maps were not saved to file in 3.4.0beta6
-- [Duet 3 Mini, tool board] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
+- [Delta Kinematics] Under some conditions, incorrect tower movement occurred (new bug in RRF 3.4beta series)
+- [Polar Kinematics] Fixes to polar kinematics
+- [Duet 3 expansion/tool boards] If a Linear Analog sensor was configured on an expansion or tool board, the board crashed
+- [Duet 3] If M122 was run when the printer was halted, the machine reset and recorded a Hard Fault
+- [Duet 2 SBC] The aux port is now configured for a PanelDue at 57600 baud by default so that automatic test equipment can test the board when there is no SBC connected
+- [Duet 2 SBC] Height maps were not saved to file in 3.4.0beta6
+- [Duet 3 Mini, TOOL1LC] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
 - [Duet + SBC] SBC file requests were not fully invalidated
-- [Duet 3 MB6HC + Hangprinter with ODrives] Fixes to the ODriver CAN interface
+- [Duet 3 MB6HC + Hangprinter Kinematics with ODrives] Fixes to the ODriver CAN interface
 - [Duet 3 using MB6HC or Duet 3 Mini as expansion board] Main boards used as expansion boards did not announce themselves to the master main board, so they did not appears in the 'boards' part of the object model
 
 RepRapFirmware 3.4.0beta6
@@ -138,7 +138,7 @@ New features and changed behaviour:
 - The maximum depth for nesting macro calls and M120/M121 has been increased from 7 to 10
 - M81 now accepts a C parameter, allowing a PS_ON pin to be assigned in config.g while leaving VIN power turned off
 - The PS_ON pin is no longer allocated as a power control pin by default. See the upgrade notes.
-- [Duet 3 MB6HC and 3 Mini] Heaters, fans and filament monitors are now supported on these boards when they are switched into expansion mode using M954. Caution: this has not been tested thoroughly!
+- [Duet 3] Heaters, fans and filament monitors are now supported on these boards when they are switched into expansion mode using M954. Caution: this has not been tested thoroughly!
 - [Duet 3 with expansion/tool boards] Expansion boards now track the temperatures of all sensors in the system. This means that a thermostatic fan connected to an expansion board can now be controlled by sensor(s) on different expansion boards(s).
 
 Object model changes:
@@ -164,8 +164,8 @@ Bug fixes:
 - M669 did not report the current A and F parameters when using Polar kinematics
 - Requests for ocsp-over-http were not recognised if the requested filename started with "ocsp" instead of "/ocsp"
 - The default M203 maximum speeds, M201 accelerations, M566 jerk rates and M558 speeds were not set correctly (this was a new bug in 3.4beta)
-- When using Polar kinematics the A and F parameters didn't work (this was a new bug in 3.4beta)
-- When using Polar kinematics, XY movement was not permitted until Z had been homed
+- [Polar Kinematics]When using Polar kinematics the A and F parameters didn't work (this was a new bug in 3.4beta)
+- [Polar Kinematics]When using Polar kinematics, XY movement was not permitted until Z had been homed
 - [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
 - [Duet 3 MB6HC] Fixed stall detection sensitivity change
 - [Duet 3 MB6HC with DotStar LED strip] If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
@@ -179,29 +179,29 @@ Known issues:
 
 Upgrade notes:
 - If you upgrade tool or expansion board firmware without also upgrading the main board firmware, then the tool or expansion board will not appear in the object model in the "boards" array
-- [Duet 3/3 Mini in standalone mode] The default MAC address will change in this release. This means that your router is likely to assign it a different IP address from the previous one. If you have a DHCP address reservation for the Duet configured in your router, you will need to update it for the new MAC address.
-- [EXP1HCL board] You will need to re-tune your PID parameters. High P and D values are more likely to cause oscillation than before. 
+- [Duet 3 in standalone mode] The default MAC address will change in this release. This means that your router is likely to assign it a different IP address from the previous one. If you have a DHCP address reservation for the Duet configured in your router, you will need to update it for the new MAC address.
+- [EXP1HCL] You will need to re-tune your PID parameters. High P and D values are more likely to cause oscillation than before. 
 
 New features and changed behaviour:
-- Hangprinter support has been improved, in particular Hangprinter 4 is supported by the Duet 3 MB6HC board + EXP1XD boards, using the secondary CAN bus to configure the ODrives (thanks Torbjørn Ludvigsen)
+- [Hangprinter Kinematics]Hangprinter support has been improved, in particular Hangprinter 4 is supported by the Duet 3 MB6HC board + EXP1XD boards, using the secondary CAN bus to configure the ODrives (thanks Torbjørn Ludvigsen)
 - M280 commands to reset babystepping to absolute values (e.g. M290 R0 Z0.0) are once again permitted even when the axes concerned are flagged as not having been homed; however if the axes have not been homed then no movement will be performed
 - When updating PanelDue firmware, the firmware file is checked to make sure that it is not too large
 - The unique IDs of CAN-connected expansion boards are now included in the object model, in their boards[] entries
-- [Duet 3/3 Mini + CAN-connected expansion boards] M122 for expansion boards now returns min, current and max values for VIN and (if supported) V12. As for the main board, each use of M122 resets the min and max values.
-- [EXP1HCL expansion board] The M569.5 command may now use higher sample rates. If using a high sample rate results in the sample buffer overflowing then sampling will be stopped at that point, data already collected will be written to the file, followed by "Buffer overflowed" on a new line.
-- [EXP1HCL expansion board] When the M569.5 commands includes a V parameter, the motor will be enabled automatically, as for the M569.6 command
-- [EXP1HCL expansion board] When executing a tuning move there is now a 100ms delay before starting the move, to allow the motor brake to be released and the driver to be enabled
-- [EXP1HCL expansion board] The number of tuning moves has been reduced to simplify tuning. V1 does basic tuning (polarity detection, zeroing for relative encoders, and CPR checking) and is needed after every power on regardless of the encoder type. It moves up to 4 full steps in either direction and returns to the original position. V2 performs calibration of magnetic motor angle sensors. It performs up to two complete motor resolutions. If successful then the calibration data is stored in non-volatile memory so that it need not be run again. No other tuning moves are supported at this time.
-- [EXP1HCL expansion board] In closed loop mode the minimum holding current in percent is now set by the M569.1 H parameter. In open loop mode, M917 is used as before.
+- [Duet 3 with expansion/tool boards] M122 for expansion boards now returns min, current and max values for VIN and (if supported) V12. As for the main board, each use of M122 resets the min and max values.
+- [EXP1HCL] The M569.5 command may now use higher sample rates. If using a high sample rate results in the sample buffer overflowing then sampling will be stopped at that point, data already collected will be written to the file, followed by "Buffer overflowed" on a new line.
+- [EXP1HCL] When the M569.5 commands includes a V parameter, the motor will be enabled automatically, as for the M569.6 command
+- [EXP1HCL] When executing a tuning move there is now a 100ms delay before starting the move, to allow the motor brake to be released and the driver to be enabled
+- [EXP1HCL] The number of tuning moves has been reduced to simplify tuning. V1 does basic tuning (polarity detection, zeroing for relative encoders, and CPR checking) and is needed after every power on regardless of the encoder type. It moves up to 4 full steps in either direction and returns to the original position. V2 performs calibration of magnetic motor angle sensors. It performs up to two complete motor resolutions. If successful then the calibration data is stored in non-volatile memory so that it need not be run again. No other tuning moves are supported at this time.
+- [EXP1HCL] In closed loop mode the minimum holding current in percent is now set by the M569.1 H parameter. In open loop mode, M917 is used as before.
 
 Bug fixes:
 - [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
 - [Duet 2 WiFi/Ethernet] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
-- [Duet 3/3 Mini + CAN-connected expansion boards] In the object model the minimum values of VIN and V12 for expansion boards were always zero even if the board had been reset after power up
-- [Duet 3/3 Mini in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
-- [EXP1HCL expansion board] When collecting data from the closed loop motion controller, the last variable that was requested to be collected was not collected properly
-- [EXP1HCL expansion board] Tuning moves were executed too fast for some types of stepper motor
-- [EXP3HC expansion board] The buffer used to store the sensor type name in a M308 command was too short to accommodate "thermocouple-max31855"
+- [Duet 3 with expansion/tool boards] In the object model the minimum values of VIN and V12 for expansion boards were always zero even if the board had been reset after power up
+- [Duet 3 in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
+- [EXP1HCL] When collecting data from the closed loop motion controller, the last variable that was requested to be collected was not collected properly
+- [EXP1HCL] Tuning moves were executed too fast for some types of stepper motor
+- [EXP3HC] The buffer used to store the sensor type name in a M308 command was too short to accommodate "thermocouple-max31855"
 
 Object model changes:
 - All boards[] objects now include the unique ID of the corresponding board if known. Previously, only the entry for the main board included the unique ID.
@@ -240,7 +240,7 @@ Object model changes:
 - [ATE mode only] Laser filament monitors now provide additional fields: brightness position shutter
 
 Bug fixes:
-- The step calculation for delta printers occasionally resulted in one microstep being taken in the wrong direction, resulting in leaning prints
+- [Delta Kinematics]The step calculation for delta printers occasionally resulted in one microstep being taken in the wrong direction, resulting in leaning prints
 - Motor idle timeout did not work
 - M42 Jn C"nil" didn't release the port if it was on an expansion board (the fix is in the expansion board firmware)
 - M106 without parameters reported the requested speed (last S parameter) when the fan was thermostatic, even though the S parameter is ignored for thermostatic fans
@@ -263,7 +263,6 @@ RepRapFirmware 3.4.0beta3
 New features and changed behaviour:
 - Input shaping is supported experimentally on the Duet Maestro
 - The ACT LED on the Duet3 Mini is supported
-- The prototype EXP1HCL board is supported
 - The option to append a re-only file system to the firmware binary an the end of the build process has been added
 - The H parameter of M0 is no longer supported. This means that if a print finishes with M0 and there is no stop.g file, all heaters will be turned off. Likewise, if a print is cancelled and there is no cancel.g file, all heaters will be turned off. Use a stop.g and/or cancel.g file if you want to leave heaters on.
 - M567 may now be used without a P parameter, in which case it defaults to the current tool
@@ -450,13 +449,13 @@ Bug fixes:
 - Limit accelerometer SPI frequencies to 500000 to 10000000 (500kHz to 10MHz)
 - Fixed M308 "string too long" message when configuring a thermocouple
 - Fixed memory protection fault or stack overflow crash when trying to pass macro parameters from DCS to RRF on Duet 3 MB6HC
-- When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
+- [Polar Kinematics, SCARA Kinematics, Hangprinter Kinematics]When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
 - When calling a macro, parameters to the macro could not be expressions that referred to local variables or to parameters that were passed to the calling macro
 - Added stack checks to recursive expression evaluation functions so that deeply nested expressions in user input abort gracefully instead of causing a reset
 - Using boards[n].shortName or boards[n].firmwareVersion in an echo command cleared any existing result string
-- Hangprinter kinematics reported itself as SCARA
-- Hangprinter kinematics needed segmentation for Z moves as well as XY moves, to maintain tension in all the cables
-- Rotary delta kinematics now uses segmented Z moves
+- [Hangprinter Kinematics]Hangprinter kinematics reported itself as SCARA
+- [Hangprinter Kinematics]Hangprinter kinematics needed segmentation for Z moves as well as XY moves, to maintain tension in all the cables
+- [Rotary Delta Kinematics]Rotary delta kinematics now uses segmented Z moves
 - M409 command now permits empty K and F parameters
 - If the pause.g file turned off the print cooling fan and deselected the tool (in either order) then the fan speed could not be restored in resume.g
 
@@ -470,9 +469,9 @@ Known issues:
 
 New features:
 - M595 supports a new optional Q parameter to allow the configuration of the secondary movement queue to be changed
-- M669 when using Hangprinter kinematics now allows the XY coordinates of the D anchor to be specified
+- [Hangprinter Kinematics]M669 when using Hangprinter kinematics now allows the XY coordinates of the D anchor to be specified
 - M955 supports a new optional Q parameter to allow the SPI frequency of the accelerometer to be changed
-- Hangprinter kinematics now supports line build-up compensation
+- [Hangprinter Kinematics]Hangprinter kinematics now supports line build-up compensation
 
 Bug fixes:
 - Thermocouple sensors could not be configured because M308 didn't accept more than 20 characters in the sensor type name
@@ -482,13 +481,13 @@ Bug fixes:
 - When using a mixing extruder, if multiple E values were provided in a G0..G3 command but fewer than the number of extruders used by the current tool, the additional extrusion amounts were undefined
 - When using two F values in M558 for fast-then-slow probing, if the A parameter was omitted or set to 1, then a G30 probe stopped after the fast probe and failed to set the Z height
 - When using two F values in M558 for fast-then-slow probing, if the Z axis had not already been homed, then after the fast probe Z would be moved to the original height instead of the dive height before doing the first slow probe
-- The Hangprinter kinematics code sometimes attempted to take the square root of a negative number
+- [Hangprinter Kinematics]The Hangprinter kinematics code sometimes attempted to take the square root of a negative number
 - When using an accelerometer, if data collection failed then the accelerometer data file would sometimes contain old GCode or other data that had been previously written to the SD card and subsequently deleted
 - [Duet + SBC] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
 - [Duet + SBC] Parameters were not set up when M98 was executed
 
 Object model changes:
-- The object model for Hangprinter kinematics had changed. Fields anchorA, anchorB, anchorC and anchorDz have been replaced by a single 4-element array called anchor.
+- [Hangprinter Kinematics]The object model for Hangprinter kinematics had changed. Fields anchorA, anchorB, anchorC and anchorDz have been replaced by a single 4-element array called anchor.
 
 RepRapFirmware 3.3beta3
 =======================
@@ -521,7 +520,7 @@ New features:
 - Added M569.2 which allows any TMC22xx or TMC51xx stepper driver register to be read or written
 - The delay before trying to open the daemon.g file has been increased from 1 to 10 seconds, except for the first time.
 - [Duet 3 Mini] As an experiment, the MCU temperature sensor has been enabled. The manufacturer's errata document states that the sensor is not supported and should not be used; however it does appear to give useful readings, on some samples at least.
-- [Duet 3 and 3 Mini with CAN-connected expansion boards] Endstops and Z probes connected to the main board can now stop motors connected to expansion boards, removing the previous limitation. However, a small amount of undetected overshoot may occur when a homing or probing move is stopped. Until this is resolved in a future release, we advise against repeated probing (e.g for mesh bed compensation) or measuring axis length using G1 H3 moves when the motors concerned are connected to expansion boards.
+- [Duet 3 with expansion/tool boards] Endstops and Z probes connected to the main board can now stop motors connected to expansion boards, removing the previous limitation. However, a small amount of undetected overshoot may occur when a homing or probing move is stopped. Until this is resolved in a future release, we advise against repeated probing (e.g for mesh bed compensation) or measuring axis length using G1 H3 moves when the motors concerned are connected to expansion boards.
 
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
@@ -590,7 +589,7 @@ New features and changed behaviour:
 - G31 has been extended to allow setting offsets for all axes (except Z)
 - M997 accepts a new parameter P"filename" to specify the filename to use for a firmware update. This can only be used when exactly one module is to be updated, i.e. it will not work with M997 S1:4
 - M669 S and T parameters are now supported on all kinematics. This allows segmentation to be used on Cartesian, CoreXY etc. and linear delta kinematics, for the purpose of allowing faster response to pause commands, M220 etc.
-- Auto calibration of rotary delta machines is supported experimentally
+- [Rotary Delta Kinematics] Auto calibration of rotary delta machines is supported experimentally
 - M486 now returns an error message if you try to cancel or resume an unknown object
 - Estimated print time provided by the slicer (using M73 commands if present) is now available, but not yet displayed by the current PanelDueFirmware.
 - Estimated print completion time based on layer progress has been removed (see under Upgrade notes)
@@ -869,13 +868,13 @@ Recommended compatible firmware:
 - Duet 3 expansion board and tool board firmware 3.01-RC5
 
 Upgrade notes:
-- Users of Duet 3 with attached SBC should upgrade to DSF 1.3.0 at the same time as upgrading to this release
+- [Duet 3 in SBC mode] Users of Duet 3 with attached SBC should upgrade to DSF 1.3.0 at the same time as upgrading to this release
 - If you were using M308 H or L parameters for thermistors attached to a Duet 3 main board, you will need to adjust those values
 - Reminders for those upgrading from version 2.x firmware: (1) you cannot upgrade to this release directly from 2.x, you must upgrade to the 3.0 release first; and (2) you will need to make substantial changes to your config.g file.
 
 New features/changed behaviour:
 - When pausing a job in CNC mode, the spindle speed is now saved in restore point 1
-- The M308 thermistor H and L parameters on Duet 3 main boards have been re-scaled to match the scaling used on Duet 3 expansion and tool boards.
+- [Duet 3]The M308 thermistor H and L parameters on Duet 3 main boards have been re-scaled to match the scaling used on Duet 3 expansion and tool boards.
 - M308 thermistor H and L parameters are now constrained to the range -128 to +127.
 
 Known issues
@@ -1157,7 +1156,7 @@ Bug fixes:
 - The M917 command didn't work on Duet 3 and Duet Maestro.
 - Fixed two instances of possible 1-character buffer overflow in class OutputBuffer
 - If no heaters were configured, one spurious heater was reported in the status response
-- On delta printers, M564 S0 didn't allow movement outside the print radius defined in M665
+- [Delta Kinematics] On delta printers, M564 S0 didn't allow movement outside the print radius defined in M665
 - On Duet 3 with attached SBC, when a job was paused and then cancelled, a spurious move sometimes occurred
 
 RepRapFirmware 3.0RC2
