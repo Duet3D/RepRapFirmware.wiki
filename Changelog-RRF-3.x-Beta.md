@@ -1,4 +1,4 @@
-- [RepRapFirmware 3.4.0 post beta7](#reprapfirmware-340-postbeta7)
+- [RepRapFirmware 3.4.0 post beta7](#reprapfirmware-340-post-beta7)
 - [RepRapFirmware 3.4.0beta7](#reprapfirmware-340beta7)
 - [RepRapFirmware 3.4.0beta6](#reprapfirmware-340beta6)
 - [RepRapFirmware 3.4.0beta5](#reprapfirmware-340beta5)
