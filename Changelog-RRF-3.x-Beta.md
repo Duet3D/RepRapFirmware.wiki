@@ -41,6 +41,13 @@ New features and changed behaviour:
 - [Duet 3 Mini] The maximum number of bed and chamber heaters has been increased to 4 of each (previously was 2 of each)
 - [Duet 3 MB6XD prototypes] Support for these prototype boards has been added
 
+Object model changes:
+- Field state.deferredPowerDown is added. It is only available after power switching has been enabled by M80 or M81. When provided it normally has value 0 normally and 1 when a deferred power down is pending.
+- Field state.thisInput is added. It is not a property of the machine, rather returns the channel number of the input from which the request is received. This allows you to use expression 'inputs[thisInput]' within a macro to retrieve the current parameters (e.g. feed fate) of the GCode source that is executing the macro.
+- Fields move.limitAxes and move.noMovesBeforeHoming are added
+- Field job.numLayers is added (zero if the total number of layers it not known)
+- Array job.thumbnails is added
+
 Bug fixes:
 - If you configured a "linear-analog" sensor with the F1 option on a port that does not support filtering then there was no warning and the computation of sensor reading was incorrect
 - When generating steps for an extruder the first 2, 4 or 8 microsteps were sometimes generated too rapidly, depending on the fraction of a microstep that was overdue from the previous move
@@ -55,13 +62,6 @@ Bug fixes:
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
 - [Duet with 12864 display] Adjusting the bed temperature using the live adjust facility did not turn the bed heater on
 - [Duet 3 used as expansion board] Added support for M915 and fixed various issues
-
-Object model changes:
-- Field state.deferredPowerDown is added. It is only available after power switching has been enabled by M80 or M81. When provided it normally has value 0 normally and 1 when a deferred power down is pending.
-- Field state.thisInput is added. It is not a property of the machine, rather returns the channel number of the input from which the request is received. This allows you to use expression 'inputs[thisInput]' within a macro to retrieve the current parameters (e.g. feed fate) of the GCode source that is executing the macro.
-- Fields move.limitAxes and move.noMovesBeforeHoming are added
-- Field job.numLayers is added (zero if the total number of layers it not known)
-- Array job.thumbnails is added
 
 RepRapFirmware 3.4.0beta7
 =========================
@@ -194,6 +194,13 @@ New features and changed behaviour:
 - [EXP1HCL] The number of tuning moves has been reduced to simplify tuning. V1 does basic tuning (polarity detection, zeroing for relative encoders, and CPR checking) and is needed after every power on regardless of the encoder type. It moves up to 4 full steps in either direction and returns to the original position. V2 performs calibration of magnetic motor angle sensors. It performs up to two complete motor resolutions. If successful then the calibration data is stored in non-volatile memory so that it need not be run again. No other tuning moves are supported at this time.
 - [EXP1HCL] In closed loop mode the minimum holding current in percent is now set by the M569.1 H parameter. In open loop mode, M917 is used as before.
 
+Object model changes:
+- All boards[] objects now include the unique ID of the corresponding board if known. Previously, only the entry for the main board included the unique ID.
+- Expansion boards now have separate firmwareVersion and firmwareDate properties in the boards[] object. Previously, firmwareVersion held both the version and the build date. Both the main boards and the expansion boards need to run firmware 3.4.0beta5 for this to work correctly.
+
+Internal changes:
+- FatFs has been upgraded from version 0.13c to 0.14b
+
 Bug fixes:
 - [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
 - [Duet 2 WiFi/Ethernet] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
@@ -202,13 +209,6 @@ Bug fixes:
 - [EXP1HCL] When collecting data from the closed loop motion controller, the last variable that was requested to be collected was not collected properly
 - [EXP1HCL] Tuning moves were executed too fast for some types of stepper motor
 - [EXP3HC] The buffer used to store the sensor type name in a M308 command was too short to accommodate "thermocouple-max31855"
-
-Object model changes:
-- All boards[] objects now include the unique ID of the corresponding board if known. Previously, only the entry for the main board included the unique ID.
-- Expansion boards now have separate firmwareVersion and firmwareDate properties in the boards[] object. Previously, firmwareVersion held both the version and the build date. Both the main boards and the expansion boards need to run firmware 3.4.0beta5 for this to work correctly.
-
-Internal changes:
-- FatFs has been upgraded from version 0.13c to 0.14b
 
 RepRapFirmware 3.4.0beta4
 =========================
@@ -239,6 +239,10 @@ Object model changes:
 - [ATE mode only] Magnetic filament monitors now provide additional fields: agc mag position
 - [ATE mode only] Laser filament monitors now provide additional fields: brightness position shutter
 
+Internal changes:
+- When bed probing using G29, method IsReachable now sets the Z coordinate of the coordinates parameter to the probe starting height. Any other axes are set to the current coordinates. This is to aid kinematics classes for which IsReachable needs to know the Z coordinate, e.g. Hangprinter.  Previously, the values of coordinates not included in the axes bitmap parameter was undefined.
+- [Duet + SBC] Filament handling is now done by RRF, not by the SBC
+
 Bug fixes:
 - [Delta Kinematics]The step calculation for delta printers occasionally resulted in one microstep being taken in the wrong direction, resulting in leaning prints
 - Motor idle timeout did not work
@@ -252,10 +256,6 @@ Bug fixes:
 - When a GCode input channel was set up to require checksums (e.g. as is normal for a PanelDue port), if the checksum was missing then the line was executed in any case
 - Heater fault detection was too sensitive during the heating up phase
 - When running tuning on a prototype EXP1HCL closed loop board, the processor was stuck while waiting for a response, and if tuning took more than 20 seconds then the main board would reset with a "Stuck in spin loop" error
-
-Internal changes:
-- When bed probing using G29, method IsReachable now sets the Z coordinate of the coordinates parameter to the probe starting height. Any other axes are set to the current coordinates. This is to aid kinematics classes for which IsReachable needs to know the Z coordinate, e.g. Hangprinter.  Previously, the values of coordinates not included in the axes bitmap parameter was undefined.
-- [Duet + SBC] Filament handling is now done by RRF, not by the SBC
 
 RepRapFirmware 3.4.0beta3
 =========================
@@ -318,6 +318,11 @@ New features and behaviour changes:
 - [Duet 3 with expansion/tool boards] Improved the reporting of clock jitter on CAN-connected expansion boards
 - [Duet 3 with expansion/tool boards] Implemented M569.2 for CAN-connected drives (needs new expansion/tool board firmware too)
 
+Object model changes:
+- The value of job.build.currentObject may now be greater than the length of the job.build.objects array. This is because the size of job.build.objects is limited to conserve memory (to 20 on Duet 2 or 40 on Duet 3), whereas when M486 labelling is used up to 64 objects can be numbered and individually cancelled.
+- Added field tools[N].isRetracted
+- The Z offset of a Z probe is now reported as the negative of the trigger height instead of always being zero
+
 Bug fixes:
 - If the slicer uses the M486 command to label objects in the GCode file, and there were more than 20 (Duet 2) or 40 (Duet 3) objects, then RRF crashed when printing the file
 - If you homed any axes or changed tools when workplace coordinates are in use, then any absolute moves in the homing or tool change files had workplace coordinate offsets applied; whereas they should not
@@ -327,11 +332,6 @@ Bug fixes:
 - [Duet 3 with expansion/tool boards] If a "stuck in spin loop" error occurred then RRF tried to turn off all heaters. This led to an assertion error if any of the configured heaters was connected to an expansion or tool board, so the details of the original error were not recorded in the software reset data.
 - [Duet 3 with expansion/tool boards] M569 and M569.1 did not wait for movement to stop when the P parameter was a remote driver
 - [Input shaping branch only] Several bugs related to input shaping have been fixed
-
-Object model changes:
-- The value of job.build.currentObject may now be greater than the length of the job.build.objects array. This is because the size of job.build.objects is limited to conserve memory (to 20 on Duet 2 or 40 on Duet 3), whereas when M486 labelling is used up to 64 objects can be numbered and individually cancelled.
-- Added field tools[N].isRetracted
-- The Z offset of a Z probe is now reported as the negative of the trigger height instead of always being zero
 
 RepRapFirmware 3.4.0beta1
 =========================
@@ -362,15 +362,15 @@ New features and changed behaviour:
 - If a G31 command specifies H and/or T parameters but they are not valid, the G31 command is no longer aborted and the remaining parameters are processed
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 
-Bug fixes:
-- M117 commands processed when the movement queue was not empty gave rise to "string too long" error messages
-- If the selected kinematics had both rotary and linear axes, and commanding movement of a rotary axes only required movement of a motor controlling a linear axis, then the feed rate calculation failed
-- [Duet 3 with expansion/tool boards] If some axes were driven using external drivers only, the main board could send moves too fast to the expansion board(s), which could eventually result in lost moves
-
 Object model changes:
 - Field heaters[].avgPwm is added
 - Field heaters[].model is no longer flagged 'verbose'
 - Fields job.file.firstLayerHeight and job.file.numLayers are removed
+
+Bug fixes:
+- M117 commands processed when the movement queue was not empty gave rise to "string too long" error messages
+- If the selected kinematics had both rotary and linear axes, and commanding movement of a rotary axes only required movement of a motor controlling a linear axis, then the feed rate calculation failed
+- [Duet 3 with expansion/tool boards] If some axes were driven using external drivers only, the main board could send moves too fast to the expansion board(s), which could eventually result in lost moves
 
 RepRapFirmware 3.3beta3
 =======================
@@ -405,6 +405,10 @@ New features:
 - [Duet 3 Mini] As an experiment, the MCU temperature sensor has been enabled. The manufacturer's errata document states that the sensor is not supported and should not be used; however it does appear to give useful readings, on some samples at least.
 - [Duet 3 with expansion/tool boards] Endstops and Z probes connected to the main board can now stop motors connected to expansion boards, removing the previous limitation. However, a small amount of undetected overshoot may occur when a homing or probing move is stopped. Until this is resolved in a future release, we advise against repeated probing (e.g for mesh bed compensation) or measuring axis length using G1 H3 moves when the motors concerned are connected to expansion boards.
 
+Internal changes:
+- A separate task is now used to finalise moves for execution
+- Data returned by TMC2209 drivers is now CRC checked
+
 Bug fixes:
 - M150 X parameter was broken in 3.3beta2
 - M954 command was broken in 3.3beta2
@@ -437,10 +441,6 @@ Bug fixes:
 - [Duet 3 MB6HC] The DotStar LED driver did not work because the brightness was always set to zero
 - [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
 - [SAMMYC21] The STEP output for an external stepper driver did not work in 3.3beta2
-
-Internal changes:
-- A separate task is now used to finalise moves for execution
-- Data returned by TMC2209 drivers is now CRC checked
 
 RepRapFirmware 3.3beta2
 =======================
