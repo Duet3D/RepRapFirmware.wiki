@@ -206,6 +206,7 @@ Bug fixes:
 - M500 now automatically saves the G31 parameters if they were previously loaded from config-override.g or saved using M500 P31
 - M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
 - String parameters to macros were sometimes rendered invalid
+- The maximum number of filament lengths parsed from a GCode file when reporting file information was limited to the number of extruders, which didn't allow for having more mixing tools than extruders
 - [Polar Kinematics] When using Polar kinematics, XY movement was not permitted until Z had been homed
 - [Polar Kinematics] The code to limit speed and acceleration for polar kinematics didn't always work correctly
 - [Polar kinematics] M669 did not report the current A and F parameters
