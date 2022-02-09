@@ -38,7 +38,7 @@ New features and changed behaviour:
 - Input shaping types ZVD, ZVDD, ZVDDD, EI2, EI3 and MZV are supported. See the M593 command in the Duet3D GCodes wiki page. DAA is no longer supported.
 - Thumbnail images encoded in GCode job files in QOI or PNG formats can now be provided to Duet Web Control and PanelDue (note: PanelDue can only use QOI format). This has been done by extending the response of the M36 command and the rr_fileinfo HTTP command, and adding new commands M36.1 and rr_thumbnail.
 - Heater feedforward is now supported and configured the M309 command, to increase heater power automatically in line with extrusion rate
-- Servos can now be used with user-settable refresh frequencies (previously, only 50Hz was supported)
+- Hobby servos can now be used with user-settable refresh frequencies (previously, only 50Hz was supported)
 - M291 commands are now executed as soon as they are processed. Previously, non-blocking M291 messages were delayed until previous movement commands had been completed.
 - M906, M913 and M917 commands with no parameters no longer wait for movement lock
 - When the Invert flag is used in the M307 heater model parameters, RRF no longer skips waiting for the requested temperature to be reached if the requested temperature is below 40C. Instead it skips waiting if the requested temperature is above 20C. This change has been made to better support Peltier devices used to cool a print bed below ambient temperature.
