@@ -33,6 +33,7 @@ New features and changed behaviour:
 - M291 commands are now executed as soon as they are processed. Previously, non-blocking M291 messages were delayed until previous movement commands had been completed.
 - M906, M913 and M917 commands with no parameters no longer wait for movement lock
 - When the Invert flag is used in the M307 heater model parameters, RRF no longer skips waiting for the requested temperature to be reached if the requested temperature is below 40C. Instead it skips waiting if the requested temperature is above 20C. This change has been made to better support Peltier devices used to cool a print bed below ambient temperature.
+- M573 is no longer supported. You can read a heater average PWM from the object model instead.
 - [Duet 3 Mini, Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
 - [Duet 2 WiFi, Duet 3 Mini WiFi] Added support for additional ESP reset codes in preparation for new WiFi module code
 - [Duet 3 with expansion/tool boards] When a motor connected to an expansion board is stopped by a probe or an endstop switch, any overshoot caused by CAN latency is now corrected. In particular this means that Z motors can be driven from expansion boards without the accuracy of bed probing being adversely affected.
