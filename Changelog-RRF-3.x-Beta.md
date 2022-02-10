@@ -21,9 +21,10 @@ RepRapFirmware 3.4.0 post beta7
 **These are the changes between 3.4.0beta7 and 3.4.0rc1**
 
 Upgrade notes:
-- [Duet 3 Mini, Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
 - If you are upgrading from 3.4.0beta7 and you are using event handler macro files, note the name changes to the macro files (see below)
-- If you are upgrading a prototype MB6XD board running in standalone mode then you will need to upload file Duet3_SDiap32_MB6XD.bin as well as Duet3Firmware_MB6XD.bin
+- [Duet 3 Mini with BLTouch or servo] **Known issue**: port io1.out does not work properly as a servo port. This will be fixed in the next RC. Ports io2.out and io3.out do work correctly (but note that io3.out is shared with the 12864 display backlight control).
+- [Duet 3 Mini, Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
+- [Duet 3 MB6XD in standalone mode] If you are upgrading a prototype MB6XD board running in standalone mode then you will need to upload file Duet3_SDiap32_MB6XD.bin as well as Duet3Firmware_MB6XD.bin
 
 New features and changed behaviour:
 - The macro files run after events are now heater-fault.g, filament-error.g (as in RRF 3.3), driver-error.g, driver-warning.g and driver-stall.g instead of these names with the '-' character replaced by '_'
