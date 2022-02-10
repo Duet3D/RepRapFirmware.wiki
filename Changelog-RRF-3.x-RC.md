@@ -104,6 +104,7 @@ New features and changed behaviour:
 - M955 with just a P parameter now reports the SPI frequency if the accelerometer is connected via SPI
 - The M573 command is no longer supported. Use an echo command to display the value of heat.heaters[N].avgPwm instead.
 - If a G31 command specifies H and/or T parameters but they are not valid, the G31 command is no longer aborted and the remaining parameters are processed
+- M573 is no longer supported. You can read a heater average PWM from the object model instead.
 - [Hangprinter Kinematics] Hangprinter support has been improved, in particular Hangprinter 4 is supported by the Duet 3 MB6HC board + EXP1XD boards, using the secondary CAN bus to configure the ODrives (thanks Torbjørn Ludvigsen)
 - [Duet 2] Increased maximum number of RGB NeoPixel LEDs from 60 to 80
 - [Duet 2] RRF now recognises whether an attached DueX board is version 0.11 or an earlier version. If version 0.11 then it shows that in the M115 response and adjusts the default M308 R parameter for thermistors and PT1000 sensors configured on ports E2TEMP to E6TEMP.
