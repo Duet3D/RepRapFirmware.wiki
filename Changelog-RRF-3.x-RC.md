@@ -1,4 +1,5 @@
 - [RepRapFirmware 3.4.0RC1](#reprapfirmware-340rc1)
+- [RepRapFirmware 3.4.0RC2](#reprapfirmware-340rc2)
 - [RepRapFirmware 3.3 post RC3](#reprapfirmware-33-post-rc3)
 - [RepRapFirmware 3.3RC3](#reprapfirmware-33rc3)
 - [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
@@ -15,6 +16,25 @@
 - [RepRapFirmware 3.01-RC1](#reprapfirmware-301-rc1)
 - [RepRapFirmware 3.0RC2](#reprapfirmware-30rc2)
 - [RepRapFirmware 3.0RC1](#reprapfirmware-30rc1)
+
+RepRapFirmware 3.4.0RC2
+=======================
+**This release is in preparation.**
+
+Upgrade notes: none since 3.4.0RC1
+
+New features and changed behaviour:
+- M39 now reports the partition size as well as the other SD card data
+
+Object model changes:
+- Field volumes[].partitionSize has been added
+
+Bug fixes:
+- If M915 was invoked with parameter R2 or R3 then no action was taken on a driver stall as if R0 had been used
+- The firmware did not recognise the ending comment for QOI thumbnails produced by recent PrusaSlicer builds. On PanelDue this resulted in the thumbnail having a ragged bottom edge. In DWC this resulted in the thumbnail not being displayed.
+- The M220 speed factor and M221 extrusion factor were output to only 2 significant digits in the object model, causing PanelDue and DWC to display values above 100% to the nearest 10%
+- [Duet 3 Mini] If pin io1.out was configured as a servo or PWM pin then only the first PWM or servo value sent to it worked
+- [EXP1HC version 1.0] The 12V rail voltage was reported to be about 50% higher than the actual value
 
 RepRapFirmware 3.4.0RC1
 =======================
