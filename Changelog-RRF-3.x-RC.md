@@ -25,6 +25,7 @@ Upgrade notes: none since 3.4.0RC1
 
 New features and changed behaviour:
 - M39 now reports the partition size as well as the other SD card data
+- [Duet + SBC] Added automatic defragmentation of the SBC code ring buffer to improve support for concurrent G-code streams
 
 Object model changes:
 - Field volumes[].partitionSize has been added
