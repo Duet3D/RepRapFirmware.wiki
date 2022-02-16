@@ -37,7 +37,7 @@ Bug fixes:
 - The M220 speed factor and M221 extrusion factor were output to only 2 significant digits in the object model, causing PanelDue and DWC to display values above 100% to the nearest 10%
 - [Duet 3 Mini] If pin io1.out was configured as a servo or PWM pin then only the first PWM or servo value sent to it worked
 - [EXP1HC version 1.0] The 12V rail voltage was reported to be about 50% higher than the actual value
-- [EXP1XD, EXP1HCL] After homing move or a probing move involving a motor driven by a EXP1XD or EXP1HCL board, the motor squeals or moves unpredictably
+- [EXP1XD, EXP1HCL] After homing move or a probing move involving a motor driven by a EXP1XD or EXP1HCL board, the motor squealed or moved unpredictably
 
 RepRapFirmware 3.4.0RC1
 =======================
