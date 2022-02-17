@@ -25,17 +25,21 @@ Upgrade notes: none since 3.4.0RC1
 
 New features and changed behaviour:
 - M39 now reports the partition size as well as the other SD card data
+- M575 now supports the S5 parameter, which is like S1 but a CRC is required instead of a checksum, except that a checksum is accepted for M408 commands. This is to support forthcoming PanelDue firmware.
 - [Duet + SBC] Added automatic defragmentation of the SBC code ring buffer to improve support for concurrent G-code streams
 - [Duet + 12864 display] The rotary encoder driver now has improved immunity to noise
 
 Object model changes:
 - Field volumes[].partitionSize has been added
+- [Duet 3 + EXP1HCL] Field boards[].closedLoop with members 'runs' and 'points' is added for those bard that support closed loop control. It reports the number of data collection runs done and the number of point in the most recent run.
 
 Bug fixes:
 - If M915 was invoked with parameter R2 or R3 then no action was taken on a driver stall as if R0 had been used
 - The firmware did not recognise the ending comment for QOI thumbnails produced by recent PrusaSlicer builds. On PanelDue this resulted in the thumbnail having a ragged bottom edge. In DWC this resulted in the thumbnail not being displayed.
 - The M220 speed factor and M221 extrusion factor were output to only 2 significant digits in the object model, causing PanelDue and DWC to display values above 100% to the nearest 10%
+- The p, i and d fields of object model field heat.heaters[].model.pid were reported to too few decimal places, which sometimes resulted in them being reported as zero. 
 - [Duet 3 Mini] If pin io1.out was configured as a servo or PWM pin then only the first PWM or servo value sent to it worked
+- [Duet 3 + expansion boards] If an axis motor was controlled by an expansion board then if the endstop switch was already triggered when a homing move was commanded, unexpected motion sometimes occurred
 - [EXP1HC version 1.0] The 12V rail voltage was reported to be about 50% higher than the actual value
 - [EXP1XD, EXP1HCL] After a homing move or a probing move involving a motor driven by a EXP1XD or EXP1HCL board, the motor squealed or moved unpredictably
 
