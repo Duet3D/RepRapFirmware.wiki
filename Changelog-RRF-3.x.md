@@ -59,7 +59,7 @@ New features:
 - If M106 is used with a R parameter but no P parameter, the R parameter value is now the restore point number to get the speed from. Previously there was only one saved value for the default print cooling fan.
 - For filament monitor types 4 (magnetic + switch) and 6 (laser + switch), M591 with just the extruder number parameter now reports the filament present/not present status
 - M595 supports a new optional Q parameter to allow the configuration of the secondary movement queue to be changed
-- [Hangprinter Kinematics]M669 when using Hangprinter kinematics now allows the XY coordinates of the D anchor to be specified
+- [Hangprinter Kinematics] M669 when using Hangprinter kinematics now allows the XY coordinates of the D anchor to be specified
 - [Hangprinter Kinematics] Hangprinter kinematics now supports line build-up compensation
 - The delay before trying to open the daemon.g file has been increased from 1 to 10 seconds, except for the first time. This reduces contention for the SD card.
 - The M122 report now includes the firmware date and time
@@ -67,7 +67,7 @@ New features:
 - New 'exists' function can be used to check whether a variable or parameter exists before using it
 - Accelerometers are supported, currently in standalone mode only (not in SBC mode). They can be connected directly to a main board via SPI, or connected to a SAMMYC21 via I2C.
 - RGBW NeoPixels LED strips are supported
-- Bit-banged NeoPixel LED strips are supported on Duet WiFi/Ethernet. On these boards RRF will wait stop movement while updating the LED strip, so M150 commands should not be issued while the machine is printing, other than at places where a short pause is acceptable such as at layer change and in the start and end scripts.
+- [Duet 2 WiFi/Ethernet] Bit-banged NeoPixel LED strips are supported on Duet 2 WiFi/Ethernet. On these boards RRF will wait stop movement while updating the LED strip, so M150 commands should not be issued while the machine is printing, other than at places where a short pause is acceptable such as at layer change and in the start and end scripts.
 - The maximum length of a NeoPixel strip is now 240 on Duet 3, 80 on Duet 3 Mini, and 60 on Duet 2
 - Tool offsets are now reported to 3 decimal places instead of 2 in G10 and in the object model
 - Object labelling in GCode files produced by Ideamaker are now recognised
@@ -98,7 +98,7 @@ New features:
 - Added M595 R parameter (thanks markmaker)
 - Increased the number of build plate objects tracked from 32 to 40 on Duet 3 and 3 Mini
 - [Duet 3 Mini] As an experiment, the MCU temperature sensor has been enabled. The manufacturer's errata document states that the sensor is not supported and should not be used; however it does appear to give useful readings, on some samples at least.
-- [Duet WiFi/Ethernet] When using extended step timings (M569 T parameter), maximum step pulse rates are improved a little
+- [Duet 2 WiFi/Ethernet] When using extended step timings (M569 T parameter), maximum step pulse rates are improved a little
 - [Duet 3 Mini] M954 is partially implemented, allowing a Duet 3 MB6HC or Duet 3 Mini to be used as an expansion board. In this mode it can support axis motors, extruder motors (but extruders with nonzero pressure advance has not been tested), thermistor, PT100 and thermocouple temperature sensors, GpIn and GpOut pins (including hobby servos). Heaters, fans, filament monitors, endstop switches, Z probes and other types of temperature sensor are not yet supported.
 - [Duet 3 MB6HC] The maximum number of axes supported on Duet 3 MB6HC is increased to 15. Axis letters abcdefghijkl may be used in addition to XYZUVWABCD. Because GCode is normally case insensitive, these must be prefixed with a single quote character in GCode commands. For example, M584 'A1.2 would assign axis 'a' to driver 1.2, and G1 'A10 would move the 'a' axis to the 10mm or 10 degree position (or by 10mm or 10 degrees if in relative mode).
 - [Duet 3 expansion/tool boards] Heater tuning is now implemented (M303) along with heater feedforward
@@ -143,7 +143,7 @@ Bug fixes:
 - Removed support for implicit G2/G3 commands because they is not part of the NIST GCode standard
 - Fixed M308 "string too long" message when configuring a thermocouple
 - Fixed memory protection fault or stack overflow crash when trying to pass macro parameters from DCS to RRF on Duet 3 MB6HC
-- [Polar Kinematics, SCARA Kinematics, Hangprinter Kinematics]When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
+- [Polar Kinematics],[SCARA Kinematics,[Hangprinter Kinematics] When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
 - Added stack checks to recursive expression evaluation functions so that deeply nested expressions in user input abort gracefully instead of causing a reset
 - Using boards[n].shortName or boards[n].firmwareVersion in an echo command cleared any existing result string
 - [Hangprinter Kinematics]Hangprinter kinematics reported itself as SCARA
@@ -186,9 +186,9 @@ Bug fixes:
 - When a sensor was configured on a CAN expansion board and M308 was subsequently used to create a sensor with the same number on a different board, the old sensor was not deleted
 - [Duet 3 Mini] The stall detection sensitivity register was set incorrectly
 - [Duet 3 Mini] DHT sensors did not work. DHT sensors on the Duet 3 Mini now require both an output pin and an input pin. Note, support for DHT11 is likely to be removed soon.
-- [Duet + SBC] It was not possible to update PaneDue firmware using M997 S4
+- [Duet with SBC] It was not possible to update PaneDue firmware using M997 S4
 - [Duet + 12864 display] The firmware would crash or behave unpredictably if in a 12864 display menu file an attempt was made to display an image at a position such that any row of the image was beyond the last row of the display
-- [Duet WiFi/Ethernet] Driver 11 connected to CONN_LCD did not work. It should now work provided that you have not configured a 12864 LCD.
+- [Duet 2 WiFi/Ethernet] Driver 11 connected to CONN_LCD did not work. It should now work provided that you have not configured a 12864 LCD.
 - [Duet 3 with expansion/tool boards] Laser, rotating magnet and pulsed filament sensors connected to expansion boards were active even when disabled by using S0 in the M591 command
 - [Duet 3 with expansion/tool boards] Under conditions of high movement density, a small number of motion commands might not be received by the expansion board
 - [Duet 3 expansion/tool boards] Under conditions of heavy load (e.g. a series of short moves at high step pulse rates), the board could stop responding to CAN commands and lose CAN sync
@@ -199,7 +199,7 @@ Bug fixes:
 - [Duet 3 MB6HC] The DotStar LED driver did not work because the brightness was always set to zero
 - [Duet 3 Mini] 'state.atxPower' was always reported as 'false' in the object model after an M80 or M81 command
 - [Duet 2 + DueX] If in the M652 command the laser was configured to use a fan or GPIO port on the DueX, the firmware crashed when the laser was used. It is no longer permitted to configure a laser on these ports.
-- [Duet 2 WiFi and Duet 3 Mini 5+ WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
+- [Duet 2 WiFi] and [Duet 3 Mini 5+ WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
 - [Duet 3 expansion/tool boards] When a tool/expansion board announced itself to the main board, it corrupted the sensors report message
 - [Duet 3 with expansion/tool boards] A M116 command at the start of a tpost#.g file might not wait for a tool heater connected to an expansion or tool board to reach temperature if the tool heater was off before the tool was selected
 - [Duet 3 with expansion/tool boards] Spurious CAN transmit timeouts were reported by main boards in the M122 report
@@ -226,9 +226,9 @@ Bug fixes:
 - If a G2 or G3 command with R parameter described an arc of exactly 180 degrees, then due to rounding error RRF might report "G2/G3: invalid combination of parameters".
 - Implemented a partial fix for G2/G3 moves on IDEX machines
 - [Duet 3 Mini] It was not possible to write to an external SD card
-- [Duet + SBC] Expressions were not supported in GCode parameters that accept an array of values. Expressions are now supported when only a single element needs to be provided.
-- [Duet 3 + expansion/tool boards] If DAA (M593) was used then motors connected to expansion or tool boards might lose steps
-- [Duet 3 + expansion/tool boards] The M591 E parameter was ignored for filament monitors connected to expansion or tool boards
+- [Duet in SBC Mode] Expressions were not supported in GCode parameters that accept an array of values. Expressions are now supported when only a single element needs to be provided.
+- [Duet 3 with expansion/tool boards] If DAA (M593) was used then motors connected to expansion or tool boards might lose steps
+- [Duet 3 with expansion/tool boards] The M591 E parameter was ignored for filament monitors connected to expansion or tool boards
 - [Duet 3 MB6HC] (regression in 3.2) DHT sensors did not work 
 - [Duet 3 MB6HC] (regression in 3.2) The minimum step pulse width time of the TMC5160 was not always met. This could lead to missed steps when high step rates were used.
 
@@ -247,16 +247,16 @@ Upgrade notes (see also Object Model Changes if you use conditional GCode):
 - The M307 heater model parameters have changed, however existing M307 commands will continue to work. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m307-set-or-report-heating-process-parameters
 - When new axes are created using M584, if no R parameter is specified then the default for axes ABCD is now rotational. Use the R0 parameter if you want them to be linear.
 - [DWC] If you are running DWC in a development environment (e.g. via 'npm run serve'), use M586 C"*" or similar to permit cross-origin HTTP access or similar to permit cross-origin HTTP access
-- [Duet + SBC] The SPI protocol has changed, therefore versions of DCS prior to 3.2RC1 will be unable to communicate with RRF 3.2
-- [Duet 3 + expansion/tool boards] You must update the expansion and/or tool board firmware to version 3.2 also
+- [Duet with SBC] The SPI protocol has changed, therefore versions of DCS prior to 3.2RC1 will be unable to communicate with RRF 3.2
+- [Duet 3 with expansion/tool boards] You must update the expansion and/or tool board firmware to version 3.2 also
 - [Duet 3 MB6HC] if using an attached DotStar LED strip then you now need to use M150 with the X parameter to specify the LED strip type. This is because the default type is now Neopixel.
 
 Known issues:
 - [Duet + SBC + 12864 display] Menu files are slow to load
-- [Duet 3 + expansion/tool boards] A small number of EXP3HC expansion boards and even fewer TOOL1LC boards take a long time to start up after power up when running 3.2 firmware. The most common symptom is that some of the configuration commands for them in config.g fail. In rare cases, the status light may remain off for some time before it starts flashing to indicate CAN sync (slow flash) or lack of sync (fast flash). As a workaround until we produce a fix that works in all cases, we recommend (1) use a G4 S1 delay command in config.g before the first command that refers to a motor or port on any expansion board, and (2) if in any doubt, run M98 P"config.g" from the console after power up and check there are no error messages.
-- [Duet 3 + expansion/tool boards] If you use DAA (M593 command) and you have any extruders connected to expansion boards then steps may be lost on the motors connected to those expansion boards. This issue is also present in previous firmware revisions and is fixed in 3.3beta firmware.
-- [Duet 3 + expansion/tool boards] When high step rates are demanded from motors connected to expansion and tool boards, the motors may get out of sync with the main board. This issue is also present in previous firmware revisions and is fixed in 3.3beta firmware.
-- [Duet 3 + expansion/tool boards] If a laser, magnetic or pulsed filament monitor is connected to an expansion or tool board, then any E parameter in the M591 command to configure it is ignored. Fixed in 3.3beta firmware.
+- [Duet 3 with expansion/tool boards] A small number of EXP3HC expansion boards and even fewer TOOL1LC boards take a long time to start up after power up when running 3.2 firmware. The most common symptom is that some of the configuration commands for them in config.g fail. In rare cases, the status light may remain off for some time before it starts flashing to indicate CAN sync (slow flash) or lack of sync (fast flash). As a workaround until we produce a fix that works in all cases, we recommend (1) use a G4 S1 delay command in config.g before the first command that refers to a motor or port on any expansion board, and (2) if in any doubt, run M98 P"config.g" from the console after power up and check there are no error messages.
+- [Duet 3 with expansion/tool boards] If you use DAA (M593 command) and you have any extruders connected to expansion boards then steps may be lost on the motors connected to those expansion boards. This issue is also present in previous firmware revisions and is fixed in 3.3beta firmware.
+- [Duet 3 with expansion/tool boards] When high step rates are demanded from motors connected to expansion and tool boards, the motors may get out of sync with the main board. This issue is also present in previous firmware revisions and is fixed in 3.3beta firmware.
+- [Duet 3 with expansion/tool boards] If a laser, magnetic or pulsed filament monitor is connected to an expansion or tool board, then any E parameter in the M591 command to configure it is ignored. Fixed in 3.3beta firmware.
 
 New features:
 - A default filename is no longer provided in the M559 and M560 commands, so the P parameter must always be used
@@ -295,12 +295,12 @@ New features:
 - Numeric literals in GCode meta commands and in expressions enclosed by { } can now be in hex (0x prefix) or binary (0b prefix)
 - Previously there was a minimum reading cutoff at -5C when measuring temperatures using any kind of thermistor. That cutoff is now relaxed when using a low-resistance thermistor, e.g. with resistance 1K or 10K @25C.
 - Support for connecting the Ethernet adapter socket of Duet Ethernet to SBC instead, using a separate firmware build
-- Support for ST7567-based 12864 displays on Duet Maestro and Duet WiFi (thanks to SchmartMaker for writing the ST7567 driver code)
-- Support for ST7920-based 12864 displays on Duet WiFi/Ethernet
+- [Duet Maestro] Support for ST7567-based 12864 displays on Duet Maestro and Duet WiFi (thanks to SchmartMaker for writing the ST7567 driver code)
+- [Duet 2 WiFi/Ethernet]Support for ST7920-based 12864 displays on Duet 2 WiFi/Ethernet
 - Supports PanelDue 3.2 better, in particular updating of displayed data while waiting for heating etc.
 - The M122 P102 and M122 P103 timing functions are more accurate and give more consistent results than in previous firmware versions
 - The M203 command now supports an optional S1 parameter which changes the units to mm/sec. The default is still mm/min.
-- The amount of free RAM has been increased. This should be sufficient to allow 12864 displays to be supported on Duet WiFi/Ethernet.
+- [Duet 2 WiFi/Ethernet] The amount of free RAM has been increased. This should be sufficient to allow 12864 displays to be supported on Duet 2 WiFi/Ethernet.
 - The minimum value for the P parameter of M584 is reduced from 3 to 2 so that the Z axis can be hidden
 - The number of DriveMovement objects pre-allocated is reduced to save memory. If the system runs out of DriveMovement objects, it will try to allocate new ones dynamically.
 - The order in which you use M307, M140, M141 and M143 is now immaterial
@@ -312,10 +312,10 @@ New features:
 - When new axes are created using M584, if no R parameter is specified then the default for axes ABCD is now rotational. Use the R0 parameter if you want them to be linear.
 - WiFi diagnostics now include the WiFi connection mode (needs DuetWiFiServer 1.25beta0)
 - Z probe trigger height second order temperature compensation is now supported. To use it, specify a 2-element array as the temperature coefficient, e.g. "M558 ... C0.01:0.0005".
-- [Duet + SBC] 12864 displays are now supported. Note, the 'files' menu item type is not supported in SBC mode.
-- [Duet + SBC] RepRapFirmware no longer goes into SBC mode if a SD card is inserted but can't be mounted, or if config.g is not found. This is to make diagnosis of SD card interface faults easier.
+- [Duet with SBC] 12864 displays are now supported. Note, the 'files' menu item type is not supported in SBC mode.
+- [Duet with SBC] RepRapFirmware no longer goes into SBC mode if a SD card is inserted but can't be mounted, or if config.g is not found. This is to make diagnosis of SD card interface faults easier.
 - [Duet 2 Ethernet/WiFi/Maestro] Duet 2 builds now permit port names to have a "0." prefix, e.g. "0.e0heat". The "0." prefix is ignored.
-- [Duet 3 + expansion/tool boards] Expansion and tool boards can now have their bootloaders updated via CAN using the command M997 B# S3 where # is the board address. The bootloader file is Duet3Bootloader-SAME5x.bin for the EXP3HC board, Duet3Bootloader-SAMC21.bin for the other expansion boards by Duet3D, and Duet3Bootloader-SAMMYC21.bin for the Sammy-C21 development board. These files are available at https://github.com/Duet3D/Duet3Bootloader/releases.
+- [Duet 3 with expansion/tool boards] Expansion and tool boards can now have their bootloaders updated via CAN using the command M997 B# S3 where # is the board address. The bootloader file is Duet3Bootloader-SAME5x.bin for the EXP3HC board, Duet3Bootloader-SAMC21.bin for the other expansion boards by Duet3D, and Duet3Bootloader-SAMMYC21.bin for the Sammy-C21 development board. These files are available at https://github.com/Duet3D/Duet3Bootloader/releases.
 - [Duet 3 with expansion/tool boards] Filament monitors are now supported on Duet 3 expansion and tool boards. A filament monitor must be connected to the board that drives the extruder that it monitors.
 - [Duet 3 expansion/tool boards] Added M122 P102, P1005 and P1006 functions
 - [Duet 3 expansion/tool boards] Increased performance, in particular the maximum step rate is higher than before
@@ -328,7 +328,7 @@ New features:
 - [Duet 3] Z probing is now abandoned if the probe is remote and cannot be contacted
 - [Duet Maestro and Duet 3] Added M308 S# H999 for open-circuit thermistor input calibration, and M308 S# L999 for short-circuit calibration. The calibration values are stored in non-volatile memory. See https://docs.duet3d.com/en/User_manual/Connecting_hardware/Temperature_connecting_thermistors_PT1000#temperature-calibration-and-adc-tuning.
 - [Duet Maestro] M308 L and H parameters are now supported.
-- [Duet + PanelDue] Status messages are sent to an attached PanelDue running firmware 3.2 during homing, heating tools etc.
+- [Duet with PanelDue] Status messages are sent to an attached PanelDue running firmware 3.2 during homing, heating tools etc.
 
 Object model changes:
 - Added calibrationFactor to the laser filament monitor object model
@@ -388,11 +388,11 @@ Bug fixes:
 - When a GCode file included very short moves, sometimes the print paused for a time (sometimes a very long time) at that point
 - When doing a simple G30 command the the probe type was BLTouch, the deploy and retract macro files were each run twice
 - When the machine was executing resume.g, the 'resuming' status was not reported in the object model
-- [Duet + SBC] Fixed several issues with communication between the Duet and the SBC
-- [Duet 2 or 3 with attached SBC only] The height map parameters passed by the SBC were not range-checked
-- [Duet 3 + SBC] When file daemon.g was requested, spurious warning messages could be displayed
-- [Duet 3 + expansion/tool boards] The idle timeout was not always applied to remote drives, in particular to extruder drives
-- [Duet 3 MB6HC + expansion/tool boards] Sometimes the main board would not receive status messages from expansion and tool boards after power up unless it was reset by M999 or emergency stop
+- [Duet with SBC] Fixed several issues with communication between the Duet and the SBC
+- [Duet with SBC] The height map parameters passed by the SBC were not range-checked
+- [Duet with SBC] When file daemon.g was requested, spurious warning messages could be displayed
+- [Duet 3 with expansion/tool boards] The idle timeout was not always applied to remote drives, in particular to extruder drives
+- [Duet 3 MB6HC with expansion/tool boards] Sometimes the main board would not receive status messages from expansion and tool boards after power up unless it was reset by M999 or emergency stop
 - [Duet 3 MB6HC] A watchdog timeout didn't save any software reset data
 - [Duet 3 MB6HC] Fixed an issue that very occasionally caused a MemoryProtectionFault from the Ethernet task
 - [Duet 3 MB6HC] The second aux port using the IO_1 connector did not work
@@ -402,10 +402,10 @@ Bug fixes:
 - [Duet 3] Fixed a bug that caused strange behaviour during homing in some configurations when axis motors were connected to expansion boards
 - [Duet 3] M915 with just P and/or axis parameters did not report the coolStep threshold (T parameter) correctly
 - [Duet 3] When using a LinearAnalog sensor, the readings returned were too high above the minimum reading by a factor of 4
-- [Duet 3 Mini + CAN, also EXP3HC] Fixed missing cache invalidate after receiving a CAN message
-- [Duet 3 + SBC] When attached to a SBC, M29 commands received locally are now sent to the SBC for processing
-- [Duet + SBC] A buffer overflow might occur in the SBC interface code under conditions of heavy traffic
-- [Duet + SBC] When nested macros were used, commands were sometimes executed out-of-order
+- [Duet 3 Mini] and[EXP3HC] Fixed missing cache invalidate after receiving a CAN message
+- [Duet with SBC] When attached to a SBC, M29 commands received locally are now sent to the SBC for processing
+- [Duet with SBC] A buffer overflow might occur in the SBC interface code under conditions of heavy traffic
+- [Duet with SBC] When nested macros were used, commands were sometimes executed out-of-order
 - [LPC/STM port, might affect Duets in rare situations] If hiccups occurred frequently and there was other activity in the system causing frequent high-priority interrupts, a watchdog timeout could occur
 
 Other improvements and changes:
@@ -481,7 +481,7 @@ New features:
 - M409 and a corresponding HTTP call rr_model have been added, to allow parts of the object model to be queried
 - The parameters to G- and M-commands can now be expressions and can use values retrieved from the object model
 - M486 object cancellation is now implemented. Object labels are read from comments in the file if provided. When printing from SD card the object model includes subtree "job.build" to describe the known objects, so that a future version of Duet Web Control will be able to offer an object cancellation interface. Caution: although the code has been designed to handle multi-tool machines, it has not yet been tested with prints that use more than one tool.
-- The PanelDue connector (or IO_0 on Duet 3) is no longer dedicated to PanelDue. When not used for PanelDue, its two pins are available for use by GPIO, endstops etc. On Duet WiFi/Ethernet/Maestro they are called "urx0" and "utx0".
+- The PanelDue connector (or IO_0 on Duet 3) is no longer dedicated to PanelDue. When not used for PanelDue, its two pins are available for use by GPIO, endstops etc. On Duet 2 WiFi/Ethernet/Maestro they are called "urx0" and "utx0".
 - The PanelDue port (or IO_0 on Duet 3) can now be configure to operate in raw (non-PanelDue) serial mode using command M575 P1 S2 B### where ### is the required baud rate. In this mode it will default to Marlin-type responses.
 - There is now a daemon GCode channel, which looks for and executes file sys/daemon.g. This can be used to execute regular tasks. If the end of the file is reached, or the file is not found, it delays for 1 second and starts again.
 - Experimental support for NeoPixel LED strips has been added for Duet 3. See the M150 X parameter.
@@ -500,7 +500,7 @@ Changed behaviour (major):
 - After a tool change, the user Z coordinate is restored immediately instead of by the end of the next G0 or G1 command. 
 - If a HTTP request is received but insufficient output buffers are available, a HTTP 503 error code is now returned immediately instead of waiting to see if buffers become available and/or discarding response messages. A client receiving a 503 request should call rr_reply to get and flush any pending responses before making any other type of request.
 - The "laser" field in the rr_status and M408 responses and in state.laserPwm in the object model are now the power that will be used for the next G1, G2 or G3 move instead of the current laser power. This is to allow user interfaces to warn that the laser will turn on as soon as movement starts. New object model field move.current.laserPwm gives the current laser PWM.
-- A default bed heater is never assigned. In previous 3.01 release candidates, heater 0 was the default bed heater in the Duet WiFi/Ethernet and Maestro builds.
+- A default bed heater is never assigned. In previous 3.01 release candidates, heater 0 was the default bed heater in the Duet 2 WiFi/Ethernet and Maestro builds.
 - When pausing a job in CNC mode, the spindle speed is now saved in restore point 1
 - The M308 thermistor H and L parameters on Duet 3 main boards have been re-scaled to match the scaling used on Duet 3 expansion and tool boards.
 - If the macro stack depth is exceeded, the current macros in the stack are abandoned; and if the macro was called from a GCode print file, that file is abandoned too
@@ -521,9 +521,9 @@ Changed behaviour (minor):
 - M575 P0 indicates whether the USB interface is in the connected state
 - M575 P1 says if the aux channel is disabled
 - M122 Telnet responder line now gives the number of Telnet sessions
-- On Duet WiFi/Ethernet the stepper driver microstep counters are checked and cleared whenever VIN power is applied or reapplied. This is to combat the phantom stepping that sometimes occurs.
+- [Duet 2 WiFi/Ethernet] the stepper driver microstep counters are checked and cleared whenever VIN power is applied or reapplied. This is to combat the phantom stepping that sometimes occurs.
 - HTTP command rr_gcode with no gcode parameter now returns the buffer space, and rr_gcode with an empty gcode parameter no longer adds an empty command to the buffer
-- Duet WiFi/Ethernet: added I2C transaction count and transactions/minute to M122 diagnostics
+- [Duet 2 WiFi/Ethernet]: added I2C transaction count and transactions/minute to M122 diagnostics
 - Added longest SD card read time (since last M122) to diagnostics
 - Longest SD card write time in diagnostics now excludes delays inserted by RRF between retries and the CRC calculation time
 - When in laser mode, at the end of a SD file print the laser power for the next move is set to zero automatically even if the job file didn't request it
@@ -531,22 +531,22 @@ Changed behaviour (minor):
 - Recent versions of S3D changed the print time comment when the print time is at least 1 hour but less than 2 hours. RRF now recognises the new format.
 - M308 thermistor H and L parameters are now constrained to the range -128 to +127.
 - M915 now reports the axis or extruder speed that corresponds to the fullsteps/second value of the H parameter
-- Increased maximum number of axes on Duet WiFi/Ethernet from 9 to 10
+- [Duet 2 WiFi/Ethernet] Increased maximum number of axes on Duet 2 WiFi/Ethernet from 9 to 10
 - Increased maximum stack/macro file depth from 5 to 7
 - Duet 3: an emergency stop now tries to stop all CAN-connected expansion boards and tool boards
 - When a GCode channel locks movement and waits for movement to stop, if there is no movement but moves have been queued, those moves are now executed immediately. Previously there could be a short delay before they were executed.
 - On Duet 3, increased maximum heaters per tool from 4 to 8, maximum extruders per tool from 6 to 8, maximum bed heaters from 9 to 12, maximum total heaters to 32 and maximum extra heater protection instances to 32
 
 Bug fixes:
-- Duet 3: the default value written to the TMC5160 PWMCONF register did not match the default value for that chip
-- Duet 3 with SBC: Fixed a very small memory leak when DCS sent a height map to RRF
-- Duet 3 with SBC: Fixed loss of output buffers when the USB interface became disconnected and generic messages were generated
-- Duet 3 with SBC: Array parameters in G- and M-commands were not bounds checked
-- Duet 3 with SBC: File-related commands sent from USB ior from a PanelDue connected to the Duet now work (if sending from a PanelDue then it must have firmware 1.24 or later)
+- [Duet 3]: the default value written to the TMC5160 PWMCONF register did not match the default value for that chip
+- [Duet 3 with SBC]: Fixed a very small memory leak when DCS sent a height map to RRF
+- [Duet 3 with SBC]: Fixed loss of output buffers when the USB interface became disconnected and generic messages were generated
+- [Duet 3 with SBC]: Array parameters in G- and M-commands were not bounds checked
+- [Duet 3 with SBC]: File-related commands sent from USB ior from a PanelDue connected to the Duet now work (if sending from a PanelDue then it must have firmware 1.24 or later)
 - Using the M591 (configure height following mode) command caused a firmware crash and reset in some configurations
-- Duet WiFi/Ethernet + DueX5: depending on the configuration, the response to a M122 command sent from DWC 2.1.5 might be discarded due to insufficient output buffers
-- Duet 3 + SBC: when sending commands from USB or a raw aux port on the Duet and in Marlin response mode, certain commands (e.g. G28, G32) did not return the "ok" response
-- Duet 3 + SBC: pauses commanded by filament monitors sometimes caused a system hang or other undesirable behaviour
+- [Duet 2 + DueX]: depending on the configuration, the response to a M122 command sent from DWC 2.1.5 might be discarded due to insufficient output buffers
+- [Duet in SBC mode]: when sending commands from USB or a raw aux port on the Duet and in Marlin response mode, certain commands (e.g. G28, G32) did not return the "ok" response
+- Duet in SBC mode]: pauses commanded by filament monitors sometimes caused a system hang or other undesirable behaviour
 - Pause and resume sometimes caused a small Z shift if bed compensation was in use and the tool had an X or Y offset
 - If you used the M581 C parameter and you had a C axis, it would trigger on changes to the state of the C endstop
 - Disabling a trigger response to an input or endstop using the C-1 parameter didn't work
