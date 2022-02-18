@@ -26,12 +26,12 @@ Upgrade notes: none since 3.4.0RC1
 New features and changed behaviour:
 - M39 now reports the partition size as well as the other SD card data
 - M575 now supports the S5 parameter, which is like S1 but a CRC is required instead of a checksum, except that a checksum is accepted for M408 commands. This is to support forthcoming PanelDue firmware.
-- [Duet + SBC] Added automatic defragmentation of the SBC code ring buffer to improve support for concurrent G-code streams
+- [Duet in SBC Mode] Added automatic defragmentation of the SBC code ring buffer to improve support for concurrent G-code streams
 - [Duet + 12864 display] The rotary encoder driver now has improved immunity to noise
 
 Object model changes:
 - Field volumes[].partitionSize has been added
-- [Duet 3 + EXP1HCL] Field boards[].closedLoop with members 'runs' and 'points' is added for those bard that support closed loop control. It reports the number of data collection runs done and the number of point in the most recent run.
+- [EXP1HCL] Field boards[].closedLoop with members 'runs' and 'points' is added for those bard that support closed loop control. It reports the number of data collection runs done and the number of point in the most recent run.
 
 Bug fixes:
 - If M915 was invoked with parameter R2 or R3 then no action was taken on a driver stall as if R0 had been used
@@ -39,7 +39,7 @@ Bug fixes:
 - The M220 speed factor and M221 extrusion factor were output to only 2 significant digits in the object model, causing PanelDue and DWC to display values above 100% to the nearest 10%
 - The p, i and d fields of object model field heat.heaters[].model.pid were reported to too few decimal places, which sometimes resulted in them being reported as zero. 
 - [Duet 3 Mini] If pin io1.out was configured as a servo or PWM pin then only the first PWM or servo value sent to it worked
-- [Duet 3 + expansion boards] If an axis motor was controlled by an expansion board then if the endstop switch was already triggered when a homing move was commanded, unexpected motion sometimes occurred
+- [Duet 3 with expansion boards] If an axis motor was controlled by an expansion board then if the endstop switch was already triggered when a homing move was commanded, unexpected motion sometimes occurred
 - [EXP1HC version 1.0] The 12V rail voltage was reported to be about 50% higher than the actual value
 - [EXP1XD, EXP1HCL] After a homing move or a probing move involving a motor driven by a EXP1XD or EXP1HCL board, the motor squealed or moved unpredictably
 
@@ -189,7 +189,7 @@ Internal changes:
 - FatFs has been upgraded from version 0.13c to 0.14b
 - When bed probing using G29, method IsReachable now sets the Z coordinate of the coordinates parameter to the probe starting height. Any other axes are set to the current coordinates. This is to aid kinematics classes for which IsReachable needs to know the Z coordinate, e.g. Hangprinter.  Previously, the values of coordinates not included in the axes bitmap parameter was undefined.
 - DHT21 and DHT22 sensors now use less RAM
-- [Duet + SBC] Filament handling is now done by RRF, not by the SBC
+- [Duet in SBC Mode] Filament handling is now done by RRF, not by the SBC
 
 Bug fixes:
 - M117 commands processed when the movement queue was not empty gave rise to "string too long" error messages
@@ -239,10 +239,10 @@ Bug fixes:
 - [Polar Kinematics] When using Polar kinematics, XY movement was not permitted until Z had been homed
 - [Polar Kinematics] The code to limit speed and acceleration for polar kinematics didn't always work correctly
 - [Polar kinematics] M669 did not report the current A and F parameters
-- [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
-- [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
-- [Duet + SBC] SBC file requests were not fully invalidated
-- [Duet 3 MB6HC, Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
+- [Duet in SBC Mode] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
+- [Duet in SBC Mode] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
+- [Duet in SBC Mode] SBC file requests were not fully invalidated
+- [Duet 3 MB6HC] and [Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
 - [Duet 2 WiFi/Ethernet] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
 - [Duet 3 in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
 - [Duet 3 MB6HC with DotStar LED strip] If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
@@ -269,7 +269,7 @@ New features:
 - Layer numbers are now deduced when printing GCode files generated by SuperSlicer
 - When a "Bad command" error message is generated, any non-printing characters in the received command are shown in hex to make sure that they are visible
 - Fan RPMs down to 160 are now reported correctly (the previous lower limit was 320)
-- [Duet + SBC] SBC interface diagnostics have been improved
+- [Duet in SBC Mode] SBC interface diagnostics have been improved
 
 Bug fixes:
 - If a tool heater was tuned using M303 with T parameter, and turning on the print cooling fan made no significant difference to the cooling rate, tuning would sometimes fail with a "bad curve fit" message
@@ -302,12 +302,12 @@ Bug fixes:
 - M3 and M4 commands with both P and S parameters didn't work correctly
 - If pause.g, filament-change.g or filament-error.g used M291 to display a message and wait for a response, movement resumed until the response was provided
 - If a reset occurred because of an assertion failure, out-of-memory error or uncaught exception, then the task name in the software reset data in a subsequent M122 report was often corrupted depending on which task it was
-- [Duet + SBC] RRF updated job.lastFileName as soon as the print started. This confused DSF, causing it not to append the simulated time info to the file when a simulation completed. RRF no longer reports job.lastFileName while a print is in progress.
+- [Duet in SBC Mode] RRF updated job.lastFileName as soon as the print started. This confused DSF, causing it not to append the simulated time info to the file when a simulation completed. RRF no longer reports job.lastFileName while a print is in progress.
 - [Duet 3 expansion/tool boards] The free system stack was always reported as zero
 - [Duet 3 expansion/tool boards] Occasionally the red status LED would briefly flash rapidly indicating loss of CAN sync, when in fact sync had not been lost
 - [Duet 3 with expansion/tool boards] When a motor on an expansion board was commanded to move when not already enabled, and other commands were being sent to expansion boards concurrently, "Discarded message" warnings were sometimes generated
 - [Duet 3 with expansion/tool boards] An expansion or tool board would very occasionally reset without warning because of a race condition. The software reset data in the M122 report for that board reported an assertion failure.
-- [Duet 2 WiFi and Duet 3 Mini 5+ WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
+- [Duet 2 WiFi] and [Duet 3 Mini WiFi] Using the C (channel number) parameter in M589 did not set the channel and caused loss of communication between the Duet and the WiFi module
 - [Duet 3 MB6HC with expansion/tool boards] There was excessive clock jitter on expansion/tool boards because the CAN timestamp counter in the MB6HC MCU does not always operate in accordance with the manufacturer's documentation
 
 RepRapFirmware 3.3RC2
@@ -339,7 +339,7 @@ Bug fixes:
 - Limit accelerometer SPI frequencies to 500000 to 10000000 (500kHz to 10MHz)
 - Fixed M308 "string too long" message when configuring a thermocouple
 - Fixed memory protection fault or stack overflow crash when trying to pass macro parameters from DCS to RRF on Duet 3 MB6HC
-- [Polar Kinematics, SCARA Kinematics, Hangprinter Kinematics]When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
+- [Polar Kinematics],[SCARA Kinematics],[Hangprinter Kinematics]When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
 - When calling a macro, parameters to the macro could not be expressions that referred to local variables or to parameters that were passed to the calling macro
 - Added stack checks to recursive expression evaluation functions so that deeply nested expressions in user input abort gracefully instead of causing a reset
 - Using boards[n].shortName or boards[n].firmwareVersion in an echo command cleared any existing result string
@@ -373,8 +373,8 @@ Bug fixes:
 - When using two F values in M558 for fast-then-slow probing, if the Z axis had not already been homed, then after the fast probe Z would be moved to the original height instead of the dive height before doing the first slow probe
 - [Hangprinter Kinematics]The Hangprinter kinematics code sometimes attempted to take the square root of a negative number
 - When using an accelerometer, if data collection failed then the accelerometer data file would sometimes contain old GCode or other data that had been previously written to the SD card and subsequently deleted
-- [Duet + SBC] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
-- [Duet + SBC] Parameters were not set up when M98 was executed
+- [Duet in SBC Mode] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
+- [Duet in SBC Mode] Parameters were not set up when M98 was executed
 
 Object model changes:
 - [Hangprinter Kinematics]The object model for Hangprinter kinematics had changed. Fields anchorA, anchorB, anchorC and anchorDz have been replaced by a single 4-element array called anchor.
@@ -399,7 +399,7 @@ Known issues and limitations:
 - Duet 3: additional limitations apply to systems with expansion and/or tool boards. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/CAN_limitations.
 
 New features/changed behaviour:
-- The PanelDue connector (or IO_0 on Duet 3) is no longer dedicated to PanelDue. When not used for PanelDue, its two pins are available for use by GPIO, endstops etc. On Duet WiFi/Ethernet/Maestro they are called "urx0" and "utx0".
+- The PanelDue connector (or IO_0 on Duet 3) is no longer dedicated to PanelDue. When not used for PanelDue, its two pins are available for use by GPIO, endstops etc. On Duet 2 WiFi/Ethernet/Maestro they are called "urx0" and "utx0".
 - Added 'move.virtualEPos' and 'boards[0].uniqueId' to object model
 - M486 without parameters now lists the known objects on the build plate
 - Previously, if a response for an over-long filename was received by the HTTP server, a "Filename too long" error message was generated and no response to the HTTP command was returned. Now, a 404 response is returned, and a message warning about a possible virus attack is generated unless the filename looks like an OCSP request.
@@ -408,10 +408,10 @@ New features/changed behaviour:
 Bug fixes:
 - Using the M591 (configure height following mode) command caused a firmware crash and reset in some configurations
 - When changes were made to the filament monitor configuration, DCS and DWC were not notified that the corresponding object mode subtree had changed
-- Duet WiFi/Ethernet/Maestro: the first time a M575 P1 command was used, the B parameter (baud rate) baud rate in that command was ignored, so the default baud rate of 57600 continued to be used
-- Duet WiFi/Ethernet + DueX5: depending on the configuration, the response to a M122 command sent from DWC 2.1.5 might be discarded due to insufficient output buffers
-- Duet 3 + SBC: when sending commands from USB or a raw aux port on the Duet and in Marlin response mode, certain commands (e.g. G28, G32) did not return the "ok" response
-- Duet 3 + SBC: pauses commanded by filament monitors sometimes caused a system hang or other undesirable behaviour
+- [Duet 2 WiFi/Ethernet/Maestro]: the first time a M575 P1 command was used, the B parameter (baud rate) baud rate in that command was ignored, so the default baud rate of 57600 continued to be used
+- [Duet 2 + DueX]: depending on the configuration, the response to a M122 command sent from DWC 2.1.5 might be discarded due to insufficient output buffers
+- [Duet in SBC mode]: when sending commands from USB or a raw aux port on the Duet and in Marlin response mode, certain commands (e.g. G28, G32) did not return the "ok" response
+- [Duet in SBC mode]: pauses commanded by filament monitors sometimes caused a system hang or other undesirable behaviour
 
 RepRapFirmware 3.01-RC11
 ========================
@@ -431,16 +431,16 @@ Upgrade notes:
 - Duet 2 users: if using a PanelDue with a baud rate other than 57600, see under Known Issues below.
 
 Known issues and limitations:
-- Duet WiFi/Ethernet/Maestro with PanelDue: if you use a PanelDue baud rate other than 57600 then the first M575 command to change the baud rate doesn't work. Workaround: use two identical M575 commands in config.g.
+- [Duet 2 WiFi/Ethernet/Maestro] with PanelDue: if you use a PanelDue baud rate other than 57600 then the first M575 command to change the baud rate doesn't work. Workaround: use two identical M575 commands in config.g.
 - See also known issues and limitations for 3.01-RC9
 
 New features/changed behaviour:
 - The M581 C parameter (condition) is now replaced by R, in order to allow triggering from a C endstop
-- Duet 3 only: the IO_0 connector is no longer dedicated to PanelDue
+- [Duet 3] The IO_0 connector is no longer dedicated to PanelDue
 - The PanelDue port (or IO_0 on Duet 3) can now be configure to operate in raw (non-PanelDue) serial mode using command M575 P1 S2 B### where ### is the required baud rate. In this mode it will default to Marlin-type responses.
 - HTTP command rr_gcode with no gcode parameter now returns the buffer space, and rr_gcode with an empty gcode parameter no longer adds an empty command to the buffer
 - Skew compensation parameters have been added to the object model, in move.compensation.skew
-- Duet WiFi/Ethernet: added I2C transaction count and transactions/minute to M122 diagnostics
+- [Duet 2 WiFi/Ethernet]: added I2C transaction count and transactions/minute to M122 diagnostics
 - Added longest SD card read time (since last M122) to diagnostics
 - Longest SD card write time in diagnostics now excludes delays inserted by RRF between retries and the CRC calculation time
 - The "unknown value" message when looking up object model values now includes the name of the unknown value
@@ -472,7 +472,7 @@ Upgrade notes:
 Known issues and limitations: as for 3.01-RC9
 
 New features and changed behaviour:
-- A default bed heater is never assigned. In previous 3.01 release candidates, heater 0 was the default bed heater in the Duet WiFi/Ethernet and Maestro builds.
+- A default bed heater is never assigned. In previous 3.01 release candidates, heater 0 was the default bed heater in the Duet 2 WiFi/Ethernet and Maestro builds.
 - The "laser" field in the rr_status and M408 responses and in state.laserPwm in the object model are now the power that will be used for the next G1, G2 or G3 move instead of the current laser power. This is to allow user interfaces to warn that the laser will turn on as soon as movement starts. New object model field move.current.laserPwm gives the current laser PWM.
 - When in laser mode, at the end of a SD file print the laser power for the next move is set to zero automatically even if the job file didn't request it
 - When parsing numbers in conditional GCode expressions, excessive numbers of digits no longer give rise to error messages
@@ -517,7 +517,7 @@ Bug fixes:
 - The fan blip time was longer than had been configured by a random time up to 500ms
 - Under some conditions a PanelDue or similar client might not fetch all the waiting responses, leading to responses being delayed or lost, or temporarily running out of output buffers
 - Empty responses to commands were being sent to PanelDue instead of being suppressed
-- Duet 3 + attached SBC: when file-related commands from PanelDue (e.g. M20, M36) were sent to DCS for processing, the JSON response sent to PanelDue was corrupted after the first 256 bytes. This meant that PanelDue was only able to retrieve file and macro lists when there were no more than about 9 files, and that file information displayed by PanelDue was often incomplete
+- [Duet in SBC Mode]: when file-related commands from PanelDue (e.g. M20, M36) were sent to DCS for processing, the JSON response sent to PanelDue was corrupted after the first 256 bytes. This meant that PanelDue was only able to retrieve file and macro lists when there were no more than about 9 files, and that file information displayed by PanelDue was often incomplete
 
 RepRapFirmware 3.01-RC7
 =======================
@@ -605,7 +605,7 @@ Upgrade notes:
 
 New features/changed behaviour:
 - G29 and G30 now accept an optional K parameter to specify which Z probe to use
-- On Duet WiFi/Ethernet the stepper driver microstep counters are checked and cleared whenever VIN power is applied or reapplied. This is to combat the phantom stepping that sometimes occurs.
+- [Duet 2 WiFi/Ethernet] the stepper driver microstep counters are checked and cleared whenever VIN power is applied or reapplied. This is to combat the phantom stepping that sometimes occurs.
 - M486 object cancellation is now implemented. Object labels are read from comments in the file if provided. When printing from SD card the object model has an extra subtree "job.build" to describe the known objects, so that a future version of Duet Web Control will be able to offer an object cancellation interface. Caution: although the code has been designed to handle multi-tool machines, it has not yet been tested with prints that use more than one tool.
 
 Known issues
@@ -657,7 +657,7 @@ New features/changed behaviour:
 - The M401 (deploy probe) and M402 (retract probe) commands now accept an optional P parameter which is the Z probe number to deploy mor retract, default 0.
 - The daemon GCode task is now enabled even on Duet 3 with attached SBC
 - The status no longer shows as Busy when the daemon macro file is running, if no other macro is running or movement in progress
-- Increased maximum number of axes on Duet WiFi/Ethernet from 9 to 10
+- Increased maximum number of axes on Duet 2 WiFi/Ethernet from 9 to 10
 
 Bug fixes:
 - If an array of items in the object model (e.g. heaters, sensors) included null entries because of gaps in the item numbers created, and an object model expression referred to a prioerty of such as null element, the firmware crashed
@@ -831,8 +831,8 @@ Feature changes since beta 12:
 - Duet 3 only: Switch-type endstops connected to expansion boards are supported
 - Current position is no longer shown for pulse-type filament monitors, because it was meaningless and nearly always zero
 - Calibration data for pulse-type filament monitors is no longer displayed by M122 (same as for laser and magnetic filament monitors). Use M591 to report the calibration data.
-- Max bed heaters increased to 9 on Duet 3, 2 on Duet Meastro (still 4 on Duet WiFi/Ethernet)
-- Max chamber heaters increased to 4 on Duet 3 and on Duet WiFi/Ethernet
+- Max bed heaters increased to 9 on Duet 3, 2 on Duet Maestro (still 4 on Duet 2 WiFi/Ethernet)
+- Max chamber heaters increased to 4 on Duet 3 and on Duet 2 WiFi/Ethernet
 - CRC calculation has been speeded up, which improves the speed of file uploads in standalone mode when CRC checking is enabled in DWC
 - G1 H1 E moves (stopping on motor stall) are now implemented
 - rr_config and M408 S5 responses now include field "sysdir" which is the system files folder set using M505
