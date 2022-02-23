@@ -19,7 +19,6 @@
 
 RepRapFirmware 3.4.0RC2
 =======================
-**This release is in preparation.**
 
 Upgrade notes: none since 3.4.0RC1
 
@@ -31,6 +30,8 @@ New features and changed behaviour:
 
 Object model changes:
 - Field volumes[].partitionSize has been added
+- Field boards[].name is populated for expansion boards (previously it was populated for the main board only)
+- The type of object model field state.deferredPowerDown is now Boolean (was previously integer)
 - [EXP1HCL] Field boards[].closedLoop with members 'runs' and 'points' is added for those bard that support closed loop control. It reports the number of data collection runs done and the number of point in the most recent run.
 
 Bug fixes:
