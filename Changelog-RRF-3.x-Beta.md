@@ -61,7 +61,7 @@ Bug fixes:
 - The maximum number of filament lengths parsed from a GCode file when reporting file information was limited to the number of extruders, which didn't allow for having more mixing tools than extruders
 - [Duet 3 with expansion/tool boards] The M280 command did not work with ports on expansion boards (new bug in 3.4.0beta7)
 - [Duet 3] If the M150 command was used to control RGBW Neopixels connected to the dedicated output, and the F1 option was used to set different LEDs to different colours, then the colours were incorrect
-- [Duet 2 + DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
+- [Duet 2 and DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
 - [Duet 3 MB6HC] and [Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
 - [Duet with 12864 display] Adjusting the bed temperature using the live adjust facility did not turn the bed heater on
