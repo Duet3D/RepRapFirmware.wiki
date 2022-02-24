@@ -40,11 +40,11 @@ Bug fixes:
 - The M220 speed factor and M221 extrusion factor were output to only 2 significant digits in the object model, causing PanelDue and DWC to display values above 100% to the nearest 10%
 - The p, i and d fields of object model field heat.heaters[].model.pid were reported to too few decimal places, which sometimes resulted in them being reported as zero.
 - The fields of move.compensation.meshDeviation in the object model were not updated when a height map is loaded (old bug)
-- [Duet + SBC] After a M80 or M81 command was used to configure the power supply control port, the type of variable 'state.deferredPowerDown' returned by RRF in the object model did not match the type expected by DSF. This caused the processing of other members of 'state' to be aborted. In particular this prevented M291 messages being displayed by DWC.
+- [Duet in SBC mode] After a M80 or M81 command was used to configure the power supply control port, the type of variable 'state.deferredPowerDown' returned by RRF in the object model did not match the type expected by DSF. This caused the processing of other members of 'state' to be aborted. In particular this prevented M291 messages being displayed by DWC.
 - [Duet 3 Mini] If pin io1.out was configured as a servo or PWM pin then only the first PWM or servo value sent to it worked
 - [Duet 3 with expansion boards] If an axis motor was controlled by an expansion board then if the endstop switch was already triggered when a homing move was commanded, unexpected motion sometimes occurred
 - [EXP1HC version 1.0] The 12V rail voltage was reported to be about 50% higher than the actual value
-- [EXP1XD, EXP1HCL] After a homing move or a probing move involving a motor driven by a EXP1XD or EXP1HCL board, the motor squealed or moved unpredictably
+- [EXP1XD] [EXP1HCL] After a homing move or a probing move involving a motor driven by a EXP1XD or EXP1HCL board, the motor squealed or moved unpredictably
 
 RepRapFirmware 3.4.0RC1
 =======================
@@ -261,7 +261,7 @@ Bug fixes:
 - [Duet 3] If M122 was run when the printer was halted, the machine reset and recorded a Hard Fault
 - [Duet 3 Mini, TOOL1LC] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
 - [Duet 3] If the M150 command was used to control RGBW Neopixels connected to the dedicated output, and the F1 option was used to set different LEDs to different colours, then the colours were incorrect
-- [Duet 2 + DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
+- [Duet 2 and DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
 - [Duet with 12864 display] Adjusting the bed temperature using the live adjust facility did not turn the bed heater on
 
@@ -280,7 +280,7 @@ Bug fixes:
 - It was not possible to use math operators with some unsigned object model fields e.g. job.filePosition and job.file.size
 - When a long-running command was initiated from PanelDue (e.g. mesh bed probing or delta auto calibration), "Bad command" and "Error parsing response" errors were sometimes reported on PanelDue
 - [Duet 2 WiFi/Ethernet/Maestro and Duet 3 MB6HC] The board would reset if a very long message was sent to a serial port
-- [Duet 2 + DueX] If in the M652 command the laser was configured to use a fan or GPIO port on the DueX, the firmware crashed when the laser was used. It is no longer permitted to configure a laser on these ports.
+- [Duet 2 and DueX] If in the M652 command the laser was configured to use a fan or GPIO port on the DueX, the firmware crashed when the laser was used. It is no longer permitted to configure a laser on these ports.
 - [Duet 3 MB6HC] The Aux1 port did not work
 - [Duet 3 expansion/tool boards] When a tool/expansion board announced itself to the main board, it corrupted the sensors report message
 - [Duet 3 with expansion/tool boards] Under some situations the Heat task stack overflowed, causing the main board to reset
@@ -412,7 +412,7 @@ Bug fixes:
 - Using the M591 (configure height following mode) command caused a firmware crash and reset in some configurations
 - When changes were made to the filament monitor configuration, DCS and DWC were not notified that the corresponding object mode subtree had changed
 - [Duet 2 WiFi/Ethernet/Maestro]: the first time a M575 P1 command was used, the B parameter (baud rate) baud rate in that command was ignored, so the default baud rate of 57600 continued to be used
-- [Duet 2 + DueX]: depending on the configuration, the response to a M122 command sent from DWC 2.1.5 might be discarded due to insufficient output buffers
+- [Duet 2 and DueX]: depending on the configuration, the response to a M122 command sent from DWC 2.1.5 might be discarded due to insufficient output buffers
 - [Duet in SBC mode]: when sending commands from USB or a raw aux port on the Duet and in Marlin response mode, certain commands (e.g. G28, G32) did not return the "ok" response
 - [Duet in SBC mode]: pauses commanded by filament monitors sometimes caused a system hang or other undesirable behaviour
 
