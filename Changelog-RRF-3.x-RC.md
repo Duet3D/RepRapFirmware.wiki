@@ -17,6 +17,20 @@
 - [RepRapFirmware 3.0RC2](#reprapfirmware-30rc2)
 - [RepRapFirmware 3.0RC1](#reprapfirmware-30rc1)
 
+RepRapFirmware 3.4.0 stable (changes since RC2)
+===============================================
+
+Upgrade notes:
+- If you create additional axes whose names are lowercase letters, the corresponding homing files for those axes now have a single-quote character in front of the axis letter in the filename. For example, after "M584 'a3" the homing file for axis "a" is "home'a.g". This is to distinguish them from the names of homing files for axes whose names are uppercase letters.
+
+New features and changed behaviour:
+- When M575 P1 Bxxxx S4 or S5 is used to ignore incoming commands that do not have a valid CRC, M409 commands are no longer exempted from this requirement.
+- When homing fails, the axes that have not been homed are listed in the error message
+
+Bug fixes:
+- If a blocking M291 command was used within a homing file, on completion of that file homing was aborted with a "Homing failed" message. Any remaining un-homed axes were not homed.
+- [Hangprinter kinematics] When generating a resurrect.g file the M669 command was incomplete
+
 RepRapFirmware 3.4.0RC2
 =======================
 
