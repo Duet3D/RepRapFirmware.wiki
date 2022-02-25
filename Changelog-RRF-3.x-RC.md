@@ -29,6 +29,7 @@ New features and changed behaviour:
 
 Bug fixes:
 - If a blocking M291 command was used within a homing file, on completion of that file homing was aborted with a "Homing failed" message. Any remaining un-homed axes were not homed.
+- An object model query for tools[N].fans[M] caused the firmware to terminate and reset
 - [Hangprinter kinematics] When generating a resurrect.g file the M669 command was incomplete
 - [Duet + SBC] When the SBC commanded the Duet to reset it did not turn off heaters or drivers and did not notify expansion boards. As a result the firmware did not have the correct expansion board data after restarting.
 
