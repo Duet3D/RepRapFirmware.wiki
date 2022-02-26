@@ -117,7 +117,7 @@ Bug fixes:
 - [Duet 2 SBC] The aux port is now configured for a PanelDue at 57600 baud by default so that automatic test equipment can test the board when there is no SBC connected
 - [Duet 2 SBC] Height maps were not saved to file in 3.4.0beta6
 - [Duet 3 Mini, TOOL1LC] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
-- [Duet in SBC Mode] SBC file requests were not fully invalidated
+- [Duet + SBC] SBC file requests were not fully invalidated
 - [Duet 3 MB6HC + Hangprinter Kinematics with ODrives] Fixes to the ODriver CAN interface
 - [Duet 3] Duet 3 Main boards used as expansion boards did not announce themselves to the master main board, so they did not appears in the 'boards' part of the object model
 
@@ -170,7 +170,7 @@ Bug fixes:
 - The default M203 maximum speeds, M201 accelerations, M566 jerk rates and M558 speeds were not set correctly (this was a new bug in 3.4beta)
 - [Polar Kinematics]When using Polar kinematics the A and F parameters didn't work (this was a new bug in 3.4beta)
 - [Polar Kinematics]When using Polar kinematics, XY movement was not permitted until Z had been homed
-- [Duet in SBC Mode] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
+- [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
 - [Duet 3 MB6HC] Fixed stall detection sensitivity change
 - [Duet 3 MB6HC with DotStar LED strip] If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
 - [Duet Maestro] The Zprobe MOD pin went low after approx. 45ms after startup. This confused an attached BLTouch which was starting up, causing it to go into error mode. This delay has been reduced to about 20ms.
@@ -206,7 +206,7 @@ Internal changes:
 - FatFs has been upgraded from version 0.13c to 0.14b
 
 Bug fixes:
-- [Duet in SBC Mode] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
+- [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
 - [Duet 2 WiFi/Ethernet] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
 - [Duet 3 with expansion/tool boards] In the object model the minimum values of VIN and V12 for expansion boards were always zero even if the board had been reset after power up
 - [Duet 3 in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
@@ -218,7 +218,7 @@ RepRapFirmware 3.4.0beta4
 =========================
 
 Known issues:
-- [Duet in SBC Mode] If a print is paused then in many cases the print will restart from the start of the file instead of from the paused position
+- [Duet + SBC] If a print is paused then in many cases the print will restart from the start of the file instead of from the paused position
 
 New features and changed behaviour:
 - When upgrading the main board firmware, if the IAP file is not found in /firmware then RRF looks for it in /sys
@@ -245,7 +245,7 @@ Object model changes:
 
 Internal changes:
 - When bed probing using G29, method IsReachable now sets the Z coordinate of the coordinates parameter to the probe starting height. Any other axes are set to the current coordinates. This is to aid kinematics classes for which IsReachable needs to know the Z coordinate, e.g. Hangprinter.  Previously, the values of coordinates not included in the axes bitmap parameter was undefined.
-- [Duet in SBC Mode] Filament handling is now done by RRF, not by the SBC
+- [Duet + SBCe] Filament handling is now done by RRF, not by the SBC
 
 Bug fixes:
 - [Delta Kinematics]The step calculation for delta printers occasionally resulted in one microstep being taken in the wrong direction, resulting in leaning prints
@@ -347,7 +347,7 @@ Known issues:
 - Sending a M956 command that refers to an accelerometer on a CAN-connected board via the Pi (e.g.rom DWC) does not work and report that the accelerometer was not found. Workaround: send the command to the Duet from a PanelDue or via USB instead. [This will need to be fixed in DSF]
 
 Upgrade notes and behaviour changes:
-- [Duet in SBC Mode] This version of RepRapFirmware requires Duet Software Framework version 3.4.0beta1
+- [Duet + SBC] This version of RepRapFirmware requires Duet Software Framework version 3.4.0beta1
 - M106 with both P and R parameters is no longer supported. M106 with R parameter but no P parameter works as in release 3.3.
 - DHT11 temperature/humidity sensors are no longer supported. DHT21 and DHT22 sensors continue to be supported.
 - Previously, if a G- or M-code did not have any variants with fractional parts, any fractional parts would be ignored. For example, M114.1 would be treated the same as M114. Now, M114.1 will provoke a "not implemented" warning; but M114.0 will still be treated the same as M114.
@@ -563,7 +563,7 @@ Bug fixes:
 - [Duet 3 Mini] DHT sensors did not work. DHT sensors on the Duet 3 Mini now require both an output pin and an input pin. Note, support for DHT11 is likely to be removed soon.
 - [Duet 3 expansion/tool boards] Under certain conditions, moves could be omitted. We have only been able to reproduce this when using high step pulse rates.
 - [Duet 3 expansion/tool boards] Under conditions of heavy load (e.g. a series of short moves at high step pulse rates), the board could stop responding to CAN commands and lose CAN sync
-- [Duet in SBC mode] It was not possible to update PaneDue firmware using M997 S4
+- [Duet + SBC] It was not possible to update PaneDue firmware using M997 S4
 
 RepRapFirmware 3.01-beta3
 =========================
