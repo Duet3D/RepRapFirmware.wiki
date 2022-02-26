@@ -41,7 +41,7 @@ Upgrade notes: none since 3.4.0RC1
 New features and changed behaviour:
 - M39 now reports the partition size as well as the other SD card data
 - M575 now supports the S5 parameter, which is like S1 but a CRC is required instead of a checksum, except that a checksum is accepted for M408 commands. This is to support forthcoming PanelDue firmware.
-- [Duet in SBC Mode] Added automatic defragmentation of the SBC code ring buffer to improve support for concurrent G-code streams
+- [Duet + SBC] Added automatic defragmentation of the SBC code ring buffer to improve support for concurrent G-code streams
 - [Duet + 12864 display] The rotary encoder driver now has improved immunity to noise
 
 Object model changes:
@@ -56,7 +56,7 @@ Bug fixes:
 - The M220 speed factor and M221 extrusion factor were output to only 2 significant digits in the object model, causing PanelDue and DWC to display values above 100% to the nearest 10%
 - The p, i and d fields of object model field heat.heaters[].model.pid were reported to too few decimal places, which sometimes resulted in them being reported as zero.
 - The fields of move.compensation.meshDeviation in the object model were not updated when a height map is loaded (old bug)
-- [Duet in SBC mode] After a M80 or M81 command was used to configure the power supply control port, the type of variable 'state.deferredPowerDown' returned by RRF in the object model did not match the type expected by DSF. This caused the processing of other members of 'state' to be aborted. In particular this prevented M291 messages being displayed by DWC.
+- [Duet + SBC] After a M80 or M81 command was used to configure the power supply control port, the type of variable 'state.deferredPowerDown' returned by RRF in the object model did not match the type expected by DSF. This caused the processing of other members of 'state' to be aborted. In particular this prevented M291 messages being displayed by DWC.
 - [Duet 3 Mini] If pin io1.out was configured as a servo or PWM pin then only the first PWM or servo value sent to it worked
 - [Duet 3 with expansion boards] If an axis motor was controlled by an expansion board then if the endstop switch was already triggered when a homing move was commanded, unexpected motion sometimes occurred
 - [EXP1HC version 1.0] The 12V rail voltage was reported to be about 50% higher than the actual value
@@ -208,7 +208,7 @@ Internal changes:
 - FatFs has been upgraded from version 0.13c to 0.14b
 - When bed probing using G29, method IsReachable now sets the Z coordinate of the coordinates parameter to the probe starting height. Any other axes are set to the current coordinates. This is to aid kinematics classes for which IsReachable needs to know the Z coordinate, e.g. Hangprinter.  Previously, the values of coordinates not included in the axes bitmap parameter was undefined.
 - DHT21 and DHT22 sensors now use less RAM
-- [Duet in SBC Mode] Filament handling is now done by RRF, not by the SBC
+- [Duet + SBC] Filament handling is now done by RRF, not by the SBC
 
 Bug fixes:
 - M117 commands processed when the movement queue was not empty gave rise to "string too long" error messages
@@ -258,9 +258,9 @@ Bug fixes:
 - [Polar Kinematics] When using Polar kinematics, XY movement was not permitted until Z had been homed
 - [Polar Kinematics] The code to limit speed and acceleration for polar kinematics didn't always work correctly
 - [Polar kinematics] M669 did not report the current A and F parameters
-- [Duet in SBC Mode] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
-- [Duet in SBC Mode] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
-- [Duet in SBC Mode] SBC file requests were not fully invalidated
+- [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
+- [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
+- [Duet + SBC] SBC file requests were not fully invalidated
 - [Duet 3 MB6HC] and [Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
 - [Duet 2 WiFi/Ethernet] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
 - [Duet 3 in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
@@ -288,7 +288,7 @@ New features:
 - Layer numbers are now deduced when printing GCode files generated by SuperSlicer
 - When a "Bad command" error message is generated, any non-printing characters in the received command are shown in hex to make sure that they are visible
 - Fan RPMs down to 160 are now reported correctly (the previous lower limit was 320)
-- [Duet in SBC Mode] SBC interface diagnostics have been improved
+- [Duet + SBC] SBC interface diagnostics have been improved
 
 Bug fixes:
 - If a tool heater was tuned using M303 with T parameter, and turning on the print cooling fan made no significant difference to the cooling rate, tuning would sometimes fail with a "bad curve fit" message
@@ -321,7 +321,7 @@ Bug fixes:
 - M3 and M4 commands with both P and S parameters didn't work correctly
 - If pause.g, filament-change.g or filament-error.g used M291 to display a message and wait for a response, movement resumed until the response was provided
 - If a reset occurred because of an assertion failure, out-of-memory error or uncaught exception, then the task name in the software reset data in a subsequent M122 report was often corrupted depending on which task it was
-- [Duet in SBC Mode] RRF updated job.lastFileName as soon as the print started. This confused DSF, causing it not to append the simulated time info to the file when a simulation completed. RRF no longer reports job.lastFileName while a print is in progress.
+- [Duet + SBC] RRF updated job.lastFileName as soon as the print started. This confused DSF, causing it not to append the simulated time info to the file when a simulation completed. RRF no longer reports job.lastFileName while a print is in progress.
 - [Duet 3 expansion/tool boards] The free system stack was always reported as zero
 - [Duet 3 expansion/tool boards] Occasionally the red status LED would briefly flash rapidly indicating loss of CAN sync, when in fact sync had not been lost
 - [Duet 3 with expansion/tool boards] When a motor on an expansion board was commanded to move when not already enabled, and other commands were being sent to expansion boards concurrently, "Discarded message" warnings were sometimes generated
@@ -392,8 +392,8 @@ Bug fixes:
 - When using two F values in M558 for fast-then-slow probing, if the Z axis had not already been homed, then after the fast probe Z would be moved to the original height instead of the dive height before doing the first slow probe
 - [Hangprinter Kinematics]The Hangprinter kinematics code sometimes attempted to take the square root of a negative number
 - When using an accelerometer, if data collection failed then the accelerometer data file would sometimes contain old GCode or other data that had been previously written to the SD card and subsequently deleted
-- [Duet in SBC Mode] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
-- [Duet in SBC Mode] Parameters were not set up when M98 was executed
+- [Duet + SBC] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
+- [Duet + SBC] Parameters were not set up when M98 was executed
 
 Object model changes:
 - [Hangprinter Kinematics]The object model for Hangprinter kinematics had changed. Fields anchorA, anchorB, anchorC and anchorDz have been replaced by a single 4-element array called anchor.
@@ -429,8 +429,8 @@ Bug fixes:
 - When changes were made to the filament monitor configuration, DCS and DWC were not notified that the corresponding object mode subtree had changed
 - [Duet 2 WiFi/Ethernet/Maestro]: the first time a M575 P1 command was used, the B parameter (baud rate) baud rate in that command was ignored, so the default baud rate of 57600 continued to be used
 - [Duet 2 and DueX]: depending on the configuration, the response to a M122 command sent from DWC 2.1.5 might be discarded due to insufficient output buffers
-- [Duet in SBC mode]: when sending commands from USB or a raw aux port on the Duet and in Marlin response mode, certain commands (e.g. G28, G32) did not return the "ok" response
-- [Duet in SBC mode]: pauses commanded by filament monitors sometimes caused a system hang or other undesirable behaviour
+- [Duet + SBC]: when sending commands from USB or a raw aux port on the Duet and in Marlin response mode, certain commands (e.g. G28, G32) did not return the "ok" response
+- [Duet + SBC]: pauses commanded by filament monitors sometimes caused a system hang or other undesirable behaviour
 
 RepRapFirmware 3.01-RC11
 ========================
@@ -536,7 +536,7 @@ Bug fixes:
 - The fan blip time was longer than had been configured by a random time up to 500ms
 - Under some conditions a PanelDue or similar client might not fetch all the waiting responses, leading to responses being delayed or lost, or temporarily running out of output buffers
 - Empty responses to commands were being sent to PanelDue instead of being suppressed
-- [Duet in SBC Mode]: when file-related commands from PanelDue (e.g. M20, M36) were sent to DCS for processing, the JSON response sent to PanelDue was corrupted after the first 256 bytes. This meant that PanelDue was only able to retrieve file and macro lists when there were no more than about 9 files, and that file information displayed by PanelDue was often incomplete
+- [Duet + SBC]: when file-related commands from PanelDue (e.g. M20, M36) were sent to DCS for processing, the JSON response sent to PanelDue was corrupted after the first 256 bytes. This meant that PanelDue was only able to retrieve file and macro lists when there were no more than about 9 files, and that file information displayed by PanelDue was often incomplete
 
 RepRapFirmware 3.01-RC7
 =======================
