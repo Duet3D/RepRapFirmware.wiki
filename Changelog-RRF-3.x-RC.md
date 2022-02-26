@@ -279,7 +279,7 @@ Bug fixes:
 - [Duet 3] If the M150 command was used to control RGBW Neopixels connected to the dedicated output, and the F1 option was used to set different LEDs to different colours, then the colours were incorrect
 - [Duet 2 and DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
-- [Duet with 12864 display] Adjusting the bed temperature using the live adjust facility did not turn the bed heater on
+- [Duet + 12864 display] Adjusting the bed temperature using the live adjust facility did not turn the bed heater on
 
 RepRapFirmware 3.3 post RC3
 ===========================
