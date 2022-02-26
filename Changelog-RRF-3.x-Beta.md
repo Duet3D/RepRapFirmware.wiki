@@ -318,7 +318,7 @@ New features and behaviour changes:
 - Values of type DateTime can now be compared using equality and comparison operators
 - The F parameter of the M563 command can now be F-1 meaning there are no print cooling fans for this tool
 - New state "Cancelling" (meaning that the print has been cancelled and cancel.g is executing) is reported in the object model and displayed by DWC
-- [Duet with attached SBC] Resume after power fail and resume after pause/power down are now supported
+- [Duet + SBC] Resume after power fail and resume after pause/power down are now supported
 - [Duet 3 with expansion/tool boards] Improved the reporting of clock jitter on CAN-connected expansion boards
 - [Duet 3 with expansion/tool boards] Implemented M569.2 for CAN-connected drives (needs new expansion/tool board firmware too)
 
