@@ -186,7 +186,7 @@ Bug fixes:
 - When a sensor was configured on a CAN expansion board and M308 was subsequently used to create a sensor with the same number on a different board, the old sensor was not deleted
 - [Duet 3 Mini] The stall detection sensitivity register was set incorrectly
 - [Duet 3 Mini] DHT sensors did not work. DHT sensors on the Duet 3 Mini now require both an output pin and an input pin. Note, support for DHT11 is likely to be removed soon.
-- [Duet with SBC] It was not possible to update PaneDue firmware using M997 S4
+- [Duet + SBC] It was not possible to update PaneDue firmware using M997 S4
 - [Duet + 12864 display] The firmware would crash or behave unpredictably if in a 12864 display menu file an attempt was made to display an image at a position such that any row of the image was beyond the last row of the display
 - [Duet 2 WiFi/Ethernet] Driver 11 connected to CONN_LCD did not work. It should now work provided that you have not configured a 12864 LCD.
 - [Duet 3 with expansion/tool boards] Laser, rotating magnet and pulsed filament sensors connected to expansion boards were active even when disabled by using S0 in the M591 command
@@ -247,7 +247,7 @@ Upgrade notes (see also Object Model Changes if you use conditional GCode):
 - The M307 heater model parameters have changed, however existing M307 commands will continue to work. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m307-set-or-report-heating-process-parameters
 - When new axes are created using M584, if no R parameter is specified then the default for axes ABCD is now rotational. Use the R0 parameter if you want them to be linear.
 - [DWC] If you are running DWC in a development environment (e.g. via 'npm run serve'), use M586 C"*" or similar to permit cross-origin HTTP access or similar to permit cross-origin HTTP access
-- [Duet with SBC] The SPI protocol has changed, therefore versions of DCS prior to 3.2RC1 will be unable to communicate with RRF 3.2
+- [Duet + SBC] The SPI protocol has changed, therefore versions of DCS prior to 3.2RC1 will be unable to communicate with RRF 3.2
 - [Duet 3 with expansion/tool boards] You must update the expansion and/or tool board firmware to version 3.2 also
 - [Duet 3 MB6HC] if using an attached DotStar LED strip then you now need to use M150 with the X parameter to specify the LED strip type. This is because the default type is now Neopixel.
 
@@ -312,8 +312,8 @@ New features:
 - When new axes are created using M584, if no R parameter is specified then the default for axes ABCD is now rotational. Use the R0 parameter if you want them to be linear.
 - WiFi diagnostics now include the WiFi connection mode (needs DuetWiFiServer 1.25beta0)
 - Z probe trigger height second order temperature compensation is now supported. To use it, specify a 2-element array as the temperature coefficient, e.g. "M558 ... C0.01:0.0005".
-- [Duet with SBC] 12864 displays are now supported. Note, the 'files' menu item type is not supported in SBC mode.
-- [Duet with SBC] RepRapFirmware no longer goes into SBC mode if a SD card is inserted but can't be mounted, or if config.g is not found. This is to make diagnosis of SD card interface faults easier.
+- [Duet + SBC] 12864 displays are now supported. Note, the 'files' menu item type is not supported in SBC mode.
+- [Duet + SBC] RepRapFirmware no longer goes into SBC mode if a SD card is inserted but can't be mounted, or if config.g is not found. This is to make diagnosis of SD card interface faults easier.
 - [Duet 2 Ethernet/WiFi/Maestro] Duet 2 builds now permit port names to have a "0." prefix, e.g. "0.e0heat". The "0." prefix is ignored.
 - [Duet 3 with expansion/tool boards] Expansion and tool boards can now have their bootloaders updated via CAN using the command M997 B# S3 where # is the board address. The bootloader file is Duet3Bootloader-SAME5x.bin for the EXP3HC board, Duet3Bootloader-SAMC21.bin for the other expansion boards by Duet3D, and Duet3Bootloader-SAMMYC21.bin for the Sammy-C21 development board. These files are available at https://github.com/Duet3D/Duet3Bootloader/releases.
 - [Duet 3 with expansion/tool boards] Filament monitors are now supported on Duet 3 expansion and tool boards. A filament monitor must be connected to the board that drives the extruder that it monitors.
@@ -388,9 +388,9 @@ Bug fixes:
 - When a GCode file included very short moves, sometimes the print paused for a time (sometimes a very long time) at that point
 - When doing a simple G30 command the the probe type was BLTouch, the deploy and retract macro files were each run twice
 - When the machine was executing resume.g, the 'resuming' status was not reported in the object model
-- [Duet with SBC] Fixed several issues with communication between the Duet and the SBC
-- [Duet with SBC] The height map parameters passed by the SBC were not range-checked
-- [Duet with SBC] When file daemon.g was requested, spurious warning messages could be displayed
+- [Duet + SBC] Fixed several issues with communication between the Duet and the SBC
+- [Duet + SBC] The height map parameters passed by the SBC were not range-checked
+- [Duet + SBC] When file daemon.g was requested, spurious warning messages could be displayed
 - [Duet 3 with expansion/tool boards] The idle timeout was not always applied to remote drives, in particular to extruder drives
 - [Duet 3 MB6HC with expansion/tool boards] Sometimes the main board would not receive status messages from expansion and tool boards after power up unless it was reset by M999 or emergency stop
 - [Duet 3 MB6HC] A watchdog timeout didn't save any software reset data
@@ -403,9 +403,9 @@ Bug fixes:
 - [Duet 3] M915 with just P and/or axis parameters did not report the coolStep threshold (T parameter) correctly
 - [Duet 3] When using a LinearAnalog sensor, the readings returned were too high above the minimum reading by a factor of 4
 - [Duet 3 Mini] and[EXP3HC] Fixed missing cache invalidate after receiving a CAN message
-- [Duet with SBC] When attached to a SBC, M29 commands received locally are now sent to the SBC for processing
-- [Duet with SBC] A buffer overflow might occur in the SBC interface code under conditions of heavy traffic
-- [Duet with SBC] When nested macros were used, commands were sometimes executed out-of-order
+- [Duet + SBC] When attached to a SBC, M29 commands received locally are now sent to the SBC for processing
+- [Duet + SBC] A buffer overflow might occur in the SBC interface code under conditions of heavy traffic
+- [Duet + SBC] When nested macros were used, commands were sometimes executed out-of-order
 - [LPC/STM port, might affect Duets in rare situations] If hiccups occurred frequently and there was other activity in the system causing frequent high-priority interrupts, a watchdog timeout could occur
 
 Other improvements and changes:
