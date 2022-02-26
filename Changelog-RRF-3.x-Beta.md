@@ -64,7 +64,7 @@ Bug fixes:
 - [Duet 2 and DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
 - [Duet 3 MB6HC] and [Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
-- [Duet with 12864 display] Adjusting the bed temperature using the live adjust facility did not turn the bed heater on
+- [Duet + 12864 display] Adjusting the bed temperature using the live adjust facility did not turn the bed heater on
 - [Duet 3 used as expansion board] Added support for M915 and fixed various issues
 
 RepRapFirmware 3.4.0beta7
