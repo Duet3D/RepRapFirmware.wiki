@@ -163,7 +163,7 @@ New features and changed behaviour:
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 - [Duet 3 MB6XD] Support for these prototype boards has been added
 - [Duet 3] Heaters, fans and filament monitors are now supported on these boards when they are switched into expansion mode using M954. Caution: this has not been tested thoroughly!
-- [Duet with attached SBC] Resume after power fail and resume after pause/power down are now supported
+- [Duet + SBC] Resume after power fail and resume after pause/power down are now supported
 - [Duet 3 with expansion/tool boards] When a motor connected to an expansion board is stopped by a probe or an endstop switch, any overshoot caused by CAN latency is now corrected. In particular this means that Z motors can be driven from expansion boards without the accuracy of bed probing being adversely affected.
 - [Duet 3 with expansion/tool boards] M122 for expansion boards now returns min, current and max values for VIN and (if supported) V12. As for the main board, each use of M122 resets the min and max values.
 - [Duet 3 with expansion/tool boards] Improved the reporting of clock jitter on CAN-connected expansion boards
