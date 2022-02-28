@@ -59,7 +59,7 @@ Bug fixes:
 - [Duet + SBC] After a M80 or M81 command was used to configure the power supply control port, the type of variable 'state.deferredPowerDown' returned by RRF in the object model did not match the type expected by DSF. This caused the processing of other members of 'state' to be aborted. In particular this prevented M291 messages being displayed by DWC.
 - [Duet 3 Mini] If pin io1.out was configured as a servo or PWM pin then only the first PWM or servo value sent to it worked
 - [Duet 3 with expansion/tool boards] If an axis motor was controlled by an expansion board then if the endstop switch was already triggered when a homing move was commanded, unexpected motion sometimes occurred
-- [EXP1HC version 1.0] The 12V rail voltage was reported to be about 50% higher than the actual value
+- [EXP1HCL version 1.0] The 12V rail voltage was reported to be about 50% higher than the actual value
 - [EXP1XD] [EXP1HCL] After a homing move or a probing move involving a motor driven by a EXP1XD or EXP1HCL board, the motor squealed or moved unpredictably
 
 RepRapFirmware 3.4.0RC1
