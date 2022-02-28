@@ -207,7 +207,7 @@ Internal changes:
 
 Bug fixes:
 - [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
-- [Duet 2 WiFi/Ethernet] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
+- [Duet 2] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
 - [Duet 3 with expansion/tool boards] In the object model the minimum values of VIN and V12 for expansion boards were always zero even if the board had been reset after power up
 - [Duet 3 in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
 - [EXP1HCL] When collecting data from the closed loop motion controller, the last variable that was requested to be collected was not collected properly
@@ -362,7 +362,7 @@ New features and changed behaviour:
 - When creating a heater using M950 with H parameter, multiple output ports can now be used
 - M955 with just a P parameter now reports the SPI frequency if the accelerometer is connected via SPI
 - Added M956 F"filename" parameter
-- [Duet 2 WiFi/Ethernet] Increased maximum number of RGB NeoPixel LEDs on Duet 2 WiFi/Ethernet from 60 to 80
+- [Duet 2] Increased maximum number of RGB NeoPixel LEDs on Duet 2 WiFi/Ethernet from 60 to 80
 - If a G31 command specifies H and/or T parameters but they are not valid, the G31 command is no longer aborted and the remaining parameters are processed
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 
@@ -398,7 +398,7 @@ New features:
 - New 'exists' function can be used to check whether a variable or parameter exists before using it
 - Accelerometers are supported, currently in standalone mode only (not in SBC mode). They can be connected directly to a main board via SPI, or connected to a SAMMYC21 via I2C.
 - RGBW NeoPixels LED strips are supported on Duet 3 and Duet 3 Mini
-- [Duet 2 WiFi/Ethernet] Bit-banged NeoPixel LED strips are supported on Duet 2 WiFi/Ethernet. On these boards RRF will wait stop movement while updating the LED strip, so M150 commands should not be issued while the machine is printing, other than at places where a short pause is acceptable such as at layer change and in the start and end scripts.
+- [Duet 2] Bit-banged NeoPixel LED strips are supported on Duet 2 WiFi/Ethernet. On these boards RRF will wait stop movement while updating the LED strip, so M150 commands should not be issued while the machine is printing, other than at places where a short pause is acceptable such as at layer change and in the start and end scripts.
 - The maximum length of a NeoPixel strip is now 240 on Duet 3, 80 on Duet 3 Mini, and 60 on Duet 2
 - Tool offsets are now reported to 3 decimal places instead of 2 in G10 and in the object model
 - Object labelling in GCode files produced by Ideamaker are now recognised
@@ -515,7 +515,7 @@ Bug fixes:
 - Some commands (e.g. M950) did not accept an expression when reading a pin name parameter
 - When waiting for a heater to reach temperature with M109 there were no more updates sent to PanelDue
 - [Duet Maestro] The encoder on a 12864 display didn't work [new bug in 3.3beta1]
-- [Duet 2 WiFi/Ethernet] Driver 11 connected to CONN_LCD did not work. It should now work provided that you have not configured a 12864 LCD.
+- [Duet 2] Driver 11 connected to CONN_LCD did not work. It should now work provided that you have not configured a 12864 LCD.
 - [Duet 3 with expansion/tool boards] Laser, rotating magnet and pulsed filament sensors connected to expansion boards were active even when disabled by using S0 in the M591 command
 - [Duet 3 with expansion/tool boards] Under conditions of high movement density, a small number of motion commands might not be received by the expansion board. In 3.3beta 1 these were indicated by CAN send timeouts in the main board M122 report and nonzero CAN 'oos' error counts in the expansion board M122 report
 - [Duet 3 with expansion/tool boards] The expansion board M122 report incorrectly recorded nonzero CAN 'bm' and 'wbm' error counts after executing G1 H1 or G1 H3 moves involving motors attached to expansion boards
@@ -545,7 +545,7 @@ New features:
 - Print time in GCode files sliced by IdeaMaker is now recognised
 - Added M595 R parameter (thanks markmaker)
 - Increased the number of build plate objects tracked from 32 to 40 on Duet 3 and 3 Mini
-- [Duet 2 WiFi/Ethernet] When using extended step timings (M569 T parameter), maximum step pulse rates are improved a little
+- [Duet 2] When using extended step timings (M569 T parameter), maximum step pulse rates are improved a little
 - [Duet 3 Mini] M954 is partially implemented. A Duet 3 Mini used as an expansion board can support axis motors, extruder motors (but extruders with nonzero pressure advance has not been tested), thermistor, PT100 and thermocouple temperature sensors, GpIn and GpOut pins (including hobby servos). Heaters, fans, filament monitors, endstop switches, Z probes and other types of temperature sensor are not yet supported.
 - [Duet 3 MB6HC] The maximum number of axes supported on Duet 3 MB6HC is increased to 15. Axis letters abcdefghijkl may be used in addition to XYZUVWABCD. Because GCode is normally case insensitive, these must be prefixed with a single quote character in GCode commands. For example, M584 'A1.2 would assign axis 'a' to driver 1.2, and G1 'A10 would move the 'a' axis to the 10mm or 10 degree position (or by 10mm or 10 degrees if in relative mode).
 - [Duet 3] M122 now reports the peak CAN time sync message transmit delay
@@ -632,7 +632,7 @@ Recommended compatible firmware:
 
 Upgrade notes:
 - You cannot upgrade a Duet WiFi, Ethernet or Maestro direct to this release from RRF 1.x or 2.x because the firmware binary is too large for the old IAP. You must upgrade to version 3.0 first, then from 3.0 you can upgrade to this release.
-- [Duet 2 WiFi/Ethernet/Maestro]If upgrading a Duet 2 WiFi/Ethernet/Maestro from the 3.0 release, note that default fans are no longer created. Unless your config.g file already used M950 to create the fans explicitly, add commands M950 F0 C"fan0", M950 F1 C"fan1" and M950 F2 C"fan2" to config.g before your M106 commands. Likewise, default endstop switches are not set up, so you will need to set up X and Y endstops (and Z if needed) explicitly, using one M574 line for each, and specifying the port name. Example: M574 X1 S1 P"xstop".
+- [Duet 2] and [Duet Maestro] If upgrading a Duet 2 WiFi/Ethernet/Maestro from the 3.0 release, note that default fans are no longer created. Unless your config.g file already used M950 to create the fans explicitly, add commands M950 F0 C"fan0", M950 F1 C"fan1" and M950 F2 C"fan2" to config.g before your M106 commands. Likewise, default endstop switches are not set up, so you will need to set up X and Y endstops (and Z if needed) explicitly, using one M574 line for each, and specifying the port name. Example: M574 X1 S1 P"xstop".
 
 Limitations:
 - The new conditional GCode commands and expressions and parameters in GCode commands will not work on Duet 3 with a Raspberry Pi or other SBC attached, until this support has been added to Duet Software Framework
