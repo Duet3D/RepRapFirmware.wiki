@@ -392,7 +392,7 @@ Bug fixes:
 - [Duet + SBC] The height map parameters passed by the SBC were not range-checked
 - [Duet + SBC] When file daemon.g was requested, spurious warning messages could be displayed
 - [Duet 3 with expansion/tool boards] The idle timeout was not always applied to remote drives, in particular to extruder drives
-- [Duet 3 MB6HC with expansion/tool boards] Sometimes the main board would not receive status messages from expansion and tool boards after power up unless it was reset by M999 or emergency stop
+- [Duet 3 MB6HC + expansion/tool boards] Sometimes the main board would not receive status messages from expansion and tool boards after power up unless it was reset by M999 or emergency stop
 - [Duet 3 MB6HC] A watchdog timeout didn't save any software reset data
 - [Duet 3 MB6HC] Fixed an issue that very occasionally caused a MemoryProtectionFault from the Ethernet task
 - [Duet 3 MB6HC] The second aux port using the IO_1 connector did not work
