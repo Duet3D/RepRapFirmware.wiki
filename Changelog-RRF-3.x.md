@@ -67,7 +67,7 @@ New features:
 - New 'exists' function can be used to check whether a variable or parameter exists before using it
 - Accelerometers are supported, currently in standalone mode only (not in SBC mode). They can be connected directly to a main board via SPI, or connected to a SAMMYC21 via I2C.
 - RGBW NeoPixels LED strips are supported
-- [Duet 2 WiFi/Ethernet] Bit-banged NeoPixel LED strips are supported on Duet 2 WiFi/Ethernet. On these boards RRF will wait stop movement while updating the LED strip, so M150 commands should not be issued while the machine is printing, other than at places where a short pause is acceptable such as at layer change and in the start and end scripts.
+- [Duet 2] Bit-banged NeoPixel LED strips are supported on Duet 2 WiFi/Ethernet. On these boards RRF will wait stop movement while updating the LED strip, so M150 commands should not be issued while the machine is printing, other than at places where a short pause is acceptable such as at layer change and in the start and end scripts.
 - The maximum length of a NeoPixel strip is now 240 on Duet 3, 80 on Duet 3 Mini, and 60 on Duet 2
 - Tool offsets are now reported to 3 decimal places instead of 2 in G10 and in the object model
 - Object labelling in GCode files produced by Ideamaker are now recognised
@@ -98,7 +98,7 @@ New features:
 - Added M595 R parameter (thanks markmaker)
 - Increased the number of build plate objects tracked from 32 to 40 on Duet 3 and 3 Mini
 - [Duet 3 Mini] As an experiment, the MCU temperature sensor has been enabled. The manufacturer's errata document states that the sensor is not supported and should not be used; however it does appear to give useful readings, on some samples at least.
-- [Duet 2 WiFi/Ethernet] When using extended step timings (M569 T parameter), maximum step pulse rates are improved a little
+- [Duet 2] When using extended step timings (M569 T parameter), maximum step pulse rates are improved a little
 - [Duet 3 Mini] M954 is partially implemented, allowing a Duet 3 MB6HC or Duet 3 Mini to be used as an expansion board. In this mode it can support axis motors, extruder motors (but extruders with nonzero pressure advance has not been tested), thermistor, PT100 and thermocouple temperature sensors, GpIn and GpOut pins (including hobby servos). Heaters, fans, filament monitors, endstop switches, Z probes and other types of temperature sensor are not yet supported.
 - [Duet 3 MB6HC] The maximum number of axes supported on Duet 3 MB6HC is increased to 15. Axis letters abcdefghijkl may be used in addition to XYZUVWABCD. Because GCode is normally case insensitive, these must be prefixed with a single quote character in GCode commands. For example, M584 'A1.2 would assign axis 'a' to driver 1.2, and G1 'A10 would move the 'a' axis to the 10mm or 10 degree position (or by 10mm or 10 degrees if in relative mode).
 - [Duet 3 expansion/tool boards] Heater tuning is now implemented (M303) along with heater feedforward
@@ -188,7 +188,7 @@ Bug fixes:
 - [Duet 3 Mini] DHT sensors did not work. DHT sensors on the Duet 3 Mini now require both an output pin and an input pin. Note, support for DHT11 is likely to be removed soon.
 - [Duet + SBC] It was not possible to update PaneDue firmware using M997 S4
 - [Duet + 12864 display] The firmware would crash or behave unpredictably if in a 12864 display menu file an attempt was made to display an image at a position such that any row of the image was beyond the last row of the display
-- [Duet 2 WiFi/Ethernet] Driver 11 connected to CONN_LCD did not work. It should now work provided that you have not configured a 12864 LCD.
+- [Duet 2] Driver 11 connected to CONN_LCD did not work. It should now work provided that you have not configured a 12864 LCD.
 - [Duet 3 with expansion/tool boards] Laser, rotating magnet and pulsed filament sensors connected to expansion boards were active even when disabled by using S0 in the M591 command
 - [Duet 3 with expansion/tool boards] Under conditions of high movement density, a small number of motion commands might not be received by the expansion board
 - [Duet 3 expansion/tool boards] Under conditions of heavy load (e.g. a series of short moves at high step pulse rates), the board could stop responding to CAN commands and lose CAN sync
@@ -296,11 +296,11 @@ New features:
 - Previously there was a minimum reading cutoff at -5C when measuring temperatures using any kind of thermistor. That cutoff is now relaxed when using a low-resistance thermistor, e.g. with resistance 1K or 10K @25C.
 - Support for connecting the Ethernet adapter socket of Duet Ethernet to SBC instead, using a separate firmware build
 - [Duet Maestro] Support for ST7567-based 12864 displays on Duet Maestro and Duet WiFi (thanks to SchmartMaker for writing the ST7567 driver code)
-- [Duet 2 WiFi/Ethernet]Support for ST7920-based 12864 displays on Duet 2 WiFi/Ethernet
+- [Duet 2]Support for ST7920-based 12864 displays on Duet 2 WiFi/Ethernet
 - Supports PanelDue 3.2 better, in particular updating of displayed data while waiting for heating etc.
 - The M122 P102 and M122 P103 timing functions are more accurate and give more consistent results than in previous firmware versions
 - The M203 command now supports an optional S1 parameter which changes the units to mm/sec. The default is still mm/min.
-- [Duet 2 WiFi/Ethernet] The amount of free RAM has been increased. This should be sufficient to allow 12864 displays to be supported on Duet 2 WiFi/Ethernet.
+- [Duet 2] The amount of free RAM has been increased. This should be sufficient to allow 12864 displays to be supported on Duet 2 WiFi/Ethernet.
 - The minimum value for the P parameter of M584 is reduced from 3 to 2 so that the Z axis can be hidden
 - The number of DriveMovement objects pre-allocated is reduced to save memory. If the system runs out of DriveMovement objects, it will try to allocate new ones dynamically.
 - The order in which you use M307, M140, M141 and M143 is now immaterial
@@ -521,9 +521,9 @@ Changed behaviour (minor):
 - M575 P0 indicates whether the USB interface is in the connected state
 - M575 P1 says if the aux channel is disabled
 - M122 Telnet responder line now gives the number of Telnet sessions
-- [Duet 2 WiFi/Ethernet] the stepper driver microstep counters are checked and cleared whenever VIN power is applied or reapplied. This is to combat the phantom stepping that sometimes occurs.
+- [Duet 2] the stepper driver microstep counters are checked and cleared whenever VIN power is applied or reapplied. This is to combat the phantom stepping that sometimes occurs.
 - HTTP command rr_gcode with no gcode parameter now returns the buffer space, and rr_gcode with an empty gcode parameter no longer adds an empty command to the buffer
-- [Duet 2 WiFi/Ethernet]: added I2C transaction count and transactions/minute to M122 diagnostics
+- [Duet 2]: added I2C transaction count and transactions/minute to M122 diagnostics
 - Added longest SD card read time (since last M122) to diagnostics
 - Longest SD card write time in diagnostics now excludes delays inserted by RRF between retries and the CRC calculation time
 - When in laser mode, at the end of a SD file print the laser power for the next move is set to zero automatically even if the job file didn't request it
@@ -531,7 +531,7 @@ Changed behaviour (minor):
 - Recent versions of S3D changed the print time comment when the print time is at least 1 hour but less than 2 hours. RRF now recognises the new format.
 - M308 thermistor H and L parameters are now constrained to the range -128 to +127.
 - M915 now reports the axis or extruder speed that corresponds to the fullsteps/second value of the H parameter
-- [Duet 2 WiFi/Ethernet] Increased maximum number of axes on Duet 2 WiFi/Ethernet from 9 to 10
+- [Duet 2] Increased maximum number of axes on Duet 2 WiFi/Ethernet from 9 to 10
 - Increased maximum stack/macro file depth from 5 to 7
 - Duet 3: an emergency stop now tries to stop all CAN-connected expansion boards and tool boards
 - When a GCode channel locks movement and waits for movement to stop, if there is no movement but moves have been queued, those moves are now executed immediately. Previously there could be a short delay before they were executed.
