@@ -143,7 +143,7 @@ Bug fixes:
 - Removed support for implicit G2/G3 commands because they is not part of the NIST GCode standard
 - Fixed M308 "string too long" message when configuring a thermocouple
 - Fixed memory protection fault or stack overflow crash when trying to pass macro parameters from DCS to RRF on Duet 3 MB6HC
-- [Polar Kinematics],[SCARA Kinematics,[Hangprinter Kinematics] When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
+- [Polar Kinematics] [SCARA Kinematics] [Hangprinter Kinematics] When using polar, SCARA or Hangprinter kinematics the default segment length was not set up correctly, leading to the wrong size segments unless M669 was used with a T parameter
 - Added stack checks to recursive expression evaluation functions so that deeply nested expressions in user input abort gracefully instead of causing a reset
 - Using boards[n].shortName or boards[n].firmwareVersion in an echo command cleared any existing result string
 - [Hangprinter Kinematics]Hangprinter kinematics reported itself as SCARA
@@ -207,7 +207,7 @@ Bug fixes:
 - [Duet 3 expansion/tool boards] Occasionally the red status LED would briefly flash rapidly indicating loss of CAN sync, when in fact sync had not been lost
 - [Duet 3 with expansion/tool boards] When a motor on an expansion board was commanded to move when not already enabled, and other commands were being sent to expansion boards concurrently, "Discarded message" warnings were sometimes generated
 - [Duet 3 with expansion/tool boards] An expansion or tool board would very occasionally reset without warning because of a race condition. The software reset data in the M122 report for that board reported an assertion failure.
-- [Duet 3 MB6HC with expansion/tool boards] There was excessive clock jitter on expansion/tool boards because the CAN timestamp counter in the MB6HC MCU does not always operate in accordance with the manufacturer's documentation
+- [Duet 3 MB6HC + expansion/tool boards] There was excessive clock jitter on expansion/tool boards because the CAN timestamp counter in the MB6HC MCU does not always operate in accordance with the manufacturer's documentation
 - [Duet + SBC] RRF updated job.lastFileName as soon as the print started. RRF no longer reports job.lastFileName while a print is in progress.
 - [Duet + SBC] The SBC task stack might overflow when a 'set' command was received from the SBC and executed
 
@@ -328,7 +328,7 @@ New features:
 - [Duet 3] Z probing is now abandoned if the probe is remote and cannot be contacted
 - [Duet Maestro and Duet 3] Added M308 S# H999 for open-circuit thermistor input calibration, and M308 S# L999 for short-circuit calibration. The calibration values are stored in non-volatile memory. See https://docs.duet3d.com/en/User_manual/Connecting_hardware/Temperature_connecting_thermistors_PT1000#temperature-calibration-and-adc-tuning.
 - [Duet Maestro] M308 L and H parameters are now supported.
-- [Duet with PanelDue] Status messages are sent to an attached PanelDue running firmware 3.2 during homing, heating tools etc.
+- [Duet] With PanelDue, status messages are sent to an attached PanelDue running firmware 3.2 during homing, heating tools etc.
 
 Object model changes:
 - Added calibrationFactor to the laser filament monitor object model
