@@ -262,7 +262,7 @@ Bug fixes:
 - [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
 - [Duet + SBC] SBC file requests were not fully invalidated
 - [Duet 3 MB6HC] and [Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
-- [Duet 2 WiFi/Ethernet] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
+- [Duet 2] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
 - [Duet 3 in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
 - [Duet 3 MB6HC] Using a with DotStar LED strip. If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
 - [Duet 3 with expansion/tool boards] If some axes were driven using external drivers only, the main board could send moves too fast to the expansion board(s), which could eventually result in lost moves
@@ -295,7 +295,7 @@ Bug fixes:
 - If a macro was aborted because a movement command failed, the error message was lost
 - It was not possible to use math operators with some unsigned object model fields e.g. job.filePosition and job.file.size
 - When a long-running command was initiated from PanelDue (e.g. mesh bed probing or delta auto calibration), "Bad command" and "Error parsing response" errors were sometimes reported on PanelDue
-- [Duet 2 WiFi/Ethernet/Maestro and Duet 3 MB6HC] The board would reset if a very long message was sent to a serial port
+- [Duet 2] [Duet Maestro] and [Duet 3 MB6HC] The board would reset if a very long message was sent to a serial port
 - [Duet 2 and DueX] If in the M652 command the laser was configured to use a fan or GPIO port on the DueX, the firmware crashed when the laser was used. It is no longer permitted to configure a laser on these ports.
 - [Duet 3 MB6HC] The Aux1 port did not work
 - [Duet 3 expansion/tool boards] When a tool/expansion board announced itself to the main board, it corrupted the sensors report message
@@ -427,7 +427,7 @@ New features/changed behaviour:
 Bug fixes:
 - Using the M591 (configure height following mode) command caused a firmware crash and reset in some configurations
 - When changes were made to the filament monitor configuration, DCS and DWC were not notified that the corresponding object mode subtree had changed
-- [Duet 2 WiFi/Ethernet/Maestro]: the first time a M575 P1 command was used, the B parameter (baud rate) baud rate in that command was ignored, so the default baud rate of 57600 continued to be used
+- [Duet 2] and [Duet Maestro]: the first time a M575 P1 command was used, the B parameter (baud rate) baud rate in that command was ignored, so the default baud rate of 57600 continued to be used
 - [Duet 2 and DueX]: depending on the configuration, the response to a M122 command sent from DWC 2.1.5 might be discarded due to insufficient output buffers
 - [Duet + SBC]: when sending commands from USB or a raw aux port on the Duet and in Marlin response mode, certain commands (e.g. G28, G32) did not return the "ok" response
 - [Duet + SBC]: pauses commanded by filament monitors sometimes caused a system hang or other undesirable behaviour
@@ -450,7 +450,7 @@ Upgrade notes:
 - Duet 2 users: if using a PanelDue with a baud rate other than 57600, see under Known Issues below.
 
 Known issues and limitations:
-- [Duet 2 WiFi/Ethernet/Maestro] with PanelDue: if you use a PanelDue baud rate other than 57600 then the first M575 command to change the baud rate doesn't work. Workaround: use two identical M575 commands in config.g.
+- [Duet 2] and [Duet Maestro] with PanelDue: if you use a PanelDue baud rate other than 57600 then the first M575 command to change the baud rate doesn't work. Workaround: use two identical M575 commands in config.g.
 - See also known issues and limitations for 3.01-RC9
 
 New features/changed behaviour:
@@ -459,7 +459,7 @@ New features/changed behaviour:
 - The PanelDue port (or IO_0 on Duet 3) can now be configure to operate in raw (non-PanelDue) serial mode using command M575 P1 S2 B### where ### is the required baud rate. In this mode it will default to Marlin-type responses.
 - HTTP command rr_gcode with no gcode parameter now returns the buffer space, and rr_gcode with an empty gcode parameter no longer adds an empty command to the buffer
 - Skew compensation parameters have been added to the object model, in move.compensation.skew
-- [Duet 2 WiFi/Ethernet]: added I2C transaction count and transactions/minute to M122 diagnostics
+- [Duet 2]: added I2C transaction count and transactions/minute to M122 diagnostics
 - Added longest SD card read time (since last M122) to diagnostics
 - Longest SD card write time in diagnostics now excludes delays inserted by RRF between retries and the CRC calculation time
 - The "unknown value" message when looking up object model values now includes the name of the unknown value
@@ -624,7 +624,7 @@ Upgrade notes:
 
 New features/changed behaviour:
 - G29 and G30 now accept an optional K parameter to specify which Z probe to use
-- [Duet 2 WiFi/Ethernet] the stepper driver microstep counters are checked and cleared whenever VIN power is applied or reapplied. This is to combat the phantom stepping that sometimes occurs.
+- [Duet 2] the stepper driver microstep counters are checked and cleared whenever VIN power is applied or reapplied. This is to combat the phantom stepping that sometimes occurs.
 - M486 object cancellation is now implemented. Object labels are read from comments in the file if provided. When printing from SD card the object model has an extra subtree "job.build" to describe the known objects, so that a future version of Duet Web Control will be able to offer an object cancellation interface. Caution: although the code has been designed to handle multi-tool machines, it has not yet been tested with prints that use more than one tool.
 
 Known issues
