@@ -26,7 +26,6 @@ Upgrade notes:
 New features and changed behaviour:
 - When M575 P1 Bxxxx S4 or S5 is used to ignore incoming commands that do not have a valid CRC, M409 commands are no longer exempted from this requirement.
 - When homing fails, the axes that have not been homed are listed in the error message
-- When M575 P1 S4 is used to require CRCs on commands received from PanelDue, M409 commands are not longer exempted from this requirement
 - Empty responses to GCode commands are no longer sent to PanelDue, as was the case before RRF 3.3
 - [Duet 3 MB6XD] The response to M569 p# where # is a drive designator not includes the actual step timings used as well as the requested step timings
 
