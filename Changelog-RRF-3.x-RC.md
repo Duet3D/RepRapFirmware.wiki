@@ -27,12 +27,14 @@ New features and changed behaviour:
 - When M575 P1 Bxxxx S4 or S5 is used to ignore incoming commands that do not have a valid CRC, M409 commands are no longer exempted from this requirement.
 - When homing fails, the axes that have not been homed are listed in the error message
 - When M575 P1 S4 is used to require CRCs on commands received from PanelDue, M409 commands are not longer exempted from this requirement
+- Empty responses to GCode commands are no longer sent to PanelDue, as was the case before RRF 3.3
 - [Duet 3 MB6XD] The response to M569 p# where # is a drive designator not includes the actual step timings used as well as the requested step timings
 
 Bug fixes:
 - If a blocking M291 command was used within a homing file, on completion of that file homing was aborted with a "Homing failed" message. Any remaining un-homed axes were not homed.
 - An object model query for tools[N].fans[M] caused the firmware to terminate and reset
 - In the M122 report the per-driver data included a 'pos' value, however this was the position of the drivers for axis N instead of the position of driver N. This field has been removed.
+- [Duet + 12864 display] Value field codes N538 (current move requested speed) and N539 (current move top speed) always printed as zero
 - [Hangprinter kinematics] When generating a resurrect.g file the M669 command was incomplete
 - [Duet + SBC] When the SBC commanded the Duet to reset it did not turn off heaters or drivers and did not notify expansion boards. As a result the firmware did not have the correct expansion board data after restarting.
 - [Duet + SBC] M291 S3 could block an input channel when it didn't originate from a file and cancel was pressed
