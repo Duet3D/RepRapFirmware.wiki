@@ -16,6 +16,18 @@
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
 
+RepRapFirmware 3.5.0 beta1 (in preparation)
+===========================================
+
+Upgrade notes:
+- M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
+
+New features and changed behaviour: TBC
+
+Internal changes: TBC
+
+Bug fixes: TBC
+
 RepRapFirmware 3.4.0 post beta7
 ===============================
 **These are the changes between 3.4.0beta7 and 3.4.0rc1**
