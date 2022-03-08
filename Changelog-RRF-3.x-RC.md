@@ -27,9 +27,12 @@ New features and changed behaviour:
 - When M575 P1 Bxxxx S4 or S5 is used to ignore incoming commands that do not have a valid CRC, M409 commands are no longer exempted from this requirement.
 - When homing fails, the axes that have not been homed are listed in the error message
 - Empty responses to GCode commands are no longer sent to PanelDue, as was the case before RRF 3.3
+- Maximum GCode command length when running in standalone mode or for input from USB or serial is increased from 200 to 255 characters
 - [Duet 3 MB6XD] The response to M569 p# where # is a drive designator not includes the actual step timings used as well as the requested step timings
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Maximum extruders per tool is increased to 10 and maximum heaters per tool to 20
 
 Bug fixes:
+- The heater feedforward when the print cooling fan speed was changed was incorrect, resulting in the heater temperature rising when the fan speed was changed
 - If a blocking M291 command was used within a homing file, on completion of that file homing was aborted with a "Homing failed" message. Any remaining un-homed axes were not homed.
 - An object model query for tools[N].fans[M] caused the firmware to terminate and reset
 - In the M122 report the per-driver data included a 'pos' value, however this was the position of the drivers for axis N instead of the position of driver N. This field has been removed.
