@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.4.0 (changes since RC2)](#reprapfirmware-340-stable-changes-since-rc2)
 - [RepRapFirmware 3.4.0RC2](#reprapfirmware-340rc2)
 - [RepRapFirmware 3.4.0RC1](#reprapfirmware-340rc1)
 - [RepRapFirmware 3.3 post RC3](#reprapfirmware-33-post-rc3)
@@ -38,12 +39,16 @@ Bug fixes:
 - In the M122 report the per-driver data included a 'pos' value, however this was the position of the drivers for axis N instead of the position of driver N. This field has been removed.
 - If M929 was used to enable logging but the log file could not be created, no error message was generated
 - When M104, M568 or G10 was used to change the temperature of a tool when a different tool was active, under rare conditions the temperature change was not passed to the heater (it should be passed to the heater if the active tool does not use that heater)
+- When driver stall logging was enabled the stall messages reported to the console were not terminated with newline
 - [Duet + 12864 display] Value field codes N538 (current move requested speed) and N539 (current move top speed) always printed as zero
 - [Hangprinter kinematics] When generating a resurrect.g file the M669 command was incomplete
 - [Duet + SBC] When the SBC commanded the Duet to reset it did not turn off heaters or drivers and did not notify expansion boards. As a result the firmware did not have the correct expansion board data after restarting.
 - [Duet + SBC] M291 S3 could block an input channel when it didn't originate from a file and cancel was pressed
 - [Duet + SBC] Under rare circumstances, the updated code buffer space wasn't announced
 - [Duet + SBC] Message acknowledgment wasn't always working as intended
+- [EXP1HCL] Data capture is now supported even in open loop mode
+- [EXP1HCL] Failure to maintain the desired position is now reported to the main board
+- [EXP1HCL] Failure to maintain desire position is now reported even in open loop mode, provided that closed loop basic tuning has been done
 
 RepRapFirmware 3.4.0RC2
 =======================
