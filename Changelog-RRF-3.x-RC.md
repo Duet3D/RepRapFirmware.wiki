@@ -40,6 +40,7 @@ Bug fixes:
 - If M929 was used to enable logging but the log file could not be created, no error message was generated
 - When M104, M568 or G10 was used to change the temperature of a tool when a different tool was active, under rare conditions the temperature change was not passed to the heater (it should be passed to the heater if the active tool does not use that heater)
 - When driver stall logging was enabled the stall messages reported to the console were not terminated with newline
+- In CNC and laser mode it is permitted to omit G0/G1 at the start of a line of GCode and just provide parameters, provided that the previous command was G0 or G1. However, only parameter letters that were present in that previous G0/G1 command were recognised.
 - [Duet + 12864 display] Value field codes N538 (current move requested speed) and N539 (current move top speed) always printed as zero
 - [Hangprinter kinematics] When generating a resurrect.g file the M669 command was incomplete
 - [Duet + SBC] When the SBC commanded the Duet to reset it did not turn off heaters or drivers and did not notify expansion boards. As a result the firmware did not have the correct expansion board data after restarting.
