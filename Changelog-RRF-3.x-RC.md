@@ -66,7 +66,7 @@ Object model changes:
 - Field volumes[].partitionSize has been added
 - Field boards[].name is populated for expansion boards (previously it was populated for the main board only)
 - The type of object model field state.deferredPowerDown is now Boolean (was previously integer)
-- [EXP1HCL] Field boards[].closedLoop with members 'runs' and 'points' is added for those bard that support closed loop control. It reports the number of data collection runs done and the number of point in the most recent run.
+- [EXP1HCL] Field boards[].closedLoop with members 'runs' and 'points' is added for those boards that support closed loop control. It reports the number of data collection runs done and the number of point in the most recent run.
 
 Bug fixes:
 - If M915 was invoked with parameter R2 or R3 then no action was taken on a driver stall as if R0 had been used (new bug in 3.4.0beta7/3.4.0RC1)
