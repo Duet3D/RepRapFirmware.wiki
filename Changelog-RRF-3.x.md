@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.4.0](#reprapfirmware-340)
 - [RepRapFirmware 3.3](#reprapfirmware-33)
 - [RepRapFirmware 3.2.2](#reprapfirmware-322)
 - [RepRapFirmware 3.2](#reprapfirmware-32)
@@ -6,6 +7,254 @@
 - [RepRapFirmware 3.0](#reprapfirmware-30)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+RepRapFirmware 3.4.0
+====================
+
+Upgrade notes:
+- The handling of filament errors have changed. When a filament error occurs, an event is created. To handle the event, RRF runs macro file filament-error.g without appending the extruder number to the file name and without pausing the print first. The extruder number is passed as param.D along with some other parameters. If filament-error.g is not found then the print is paused (running pause.g) and the error is reported.
+- The handling of driver stalls has changed. In the M915 command there is no longer a distinction between R2 and R3; both cause an event to be created when the driver stalls. To handle the event, RRF calls driver-stall.g passing the stalled local driver number in param.D and the CAN address of the board concerned in param.B. File rehome.g is no longer used. If file driver-stall.g is not found then the print is paused without running pause.g and the error is reported.
+- The handling of heater faults has changed. When a heater fault occurs, an event is created. To handle the event, RRF runs macro file heater-fault.g without pausing the print first. The heater number is passed as param.D along with some other parameters. If file heater-fault.g is not found then the print is paused and the user is notified. **Currently, RRF does not attempt to turn off power to the whole machine if the user does not respond to the heater fault.** We plan to reinstate this or a similar function in release 3.5.0.
+- After changing tool, RRF no longer moves the new tool head to the coordinates at which the old tool head was at when the Tn command was actioned. In most situations this should not matter, because GCode generators usually generate commands to move to the correct XYZ position after generating a Tn command. Usually, they restore XY before Z. However, Cura does it the other way round, which risks dragging the tool head across the print. Therefore when using Cura, or in any other situations in which you want to restore the old behaviour, we suggest you add command G1 R2 X0 Y0 Z2 Fxxx followed by G1 R2 Z0 Fxxx to the end of your tpost#.g files, if you don't already use those or similar commands.
+- There is no longer a power supply control pin assigned by default (in previous firmware versions, PS_ON was assigned by default). Therefore, M80 and M81 will not work until you have assigned a power control pin. If you want to control the power supply, you should use assign a pin using either M80 or M81 with the C parameter in config.g. Use M80 if you want to start with power on, or M81 if you provide separate 5V power and you want to start with VIN power off.
+- Where a GCode parameter accepts multiple values, you can no longer use a mixture of literals and expressions (which was previously supported in standalone mode only). However, the whole parameter can now be an array expression, in both standalone and SBC modes. For example, M92 E{var.e1}:400:{var.e3} will no longer work and must be replaced by M92 E{var.e1,400,var.e3}.
+- The H parameter of the M0 and M1 commands has been removed. Heaters will always be turned off when these commands are executed; except that if M1 is used to cancel a print that is paused and file cancel.g exists, cancel.g will be run and heaters will remain on unless cancel.g turned them off. Previously, M0 H1 or M1 H1 would leave heaters turned on.
+- M106 with both P and R parameters is no longer supported. M106 with R parameter but no P parameter works as in release 3.3.
+- DHT11 temperature/humidity sensors are no longer supported. DHT21 and DHT22 sensors continue to be supported.
+- DAA input shaping is no longer supported in M593, so if you are using it you will need to switch to one of the new supported types of input shaping
+- If you create additional axes whose names are lowercase letters, the corresponding homing files for those axes now have a single-quote character in front of the axis letter in the filename. For example, after "M584 'a3" the homing file for axis "a" is "home'a.g". This is to distinguish them from the names of homing files for axes whose names are uppercase letters.
+- Previously, if a G- or M-code did not have any variants with fractional parts, any fractional parts would be ignored. For example, M114.1 would be treated the same as M114. Now, M114.1 will provoke a "not implemented" warning; but M114.0 will still be treated the same as M114.
+- [Duet 3 Mini] With BLTouch or servo **Known issue**: port io1.out does not work properly as a servo port. This will be fixed in the next RC. Ports io2.out and io3.out work correctly (note that io3.out is shared with the 12864 display backlight control).
+- [Duet 3 MB6HC in standalone mode] [Duet 3 Mini Ethernet in standalone mode] The default MAC address will change in this release. This means that your router is likely to assign it a different IP address from the previous one. If you have a DHCP address reservation for the Duet configured in your router, you will need to update it for the new MAC address.
+- [Duet 3 Mini] [Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
+
+New features and changed behaviour:
+- Input shaping types ZVD, ZVDD, ZVDDD, EI2, EI3 and MZV are supported. See the M593 command in the Duet3D GCodes wiki page. DAA is no longer supported.
+- Thumbnail images encoded in GCode job files in QOI or PNG formats can now be provided to Duet Web Control and PanelDue (note: PanelDue can only use QOI format). This has been done by extending the response of the M36 command and the rr_fileinfo HTTP command, and adding new commands M36.1 and rr_thumbnail.
+- Heater feedforward is now supported and configured the M309 command, to increase heater power automatically in line with extrusion rate
+- Hobby servos can now be used with user-settable refresh frequencies (previously, only 50Hz was supported)
+- M291 commands are now executed as soon as they are processed. Previously, non-blocking M291 messages were delayed until previous movement commands had been completed.
+- M906, M913 and M917 commands with no parameters no longer wait for movement lock
+- When the Invert flag is used in the M307 heater model parameters, RRF no longer skips waiting for the requested temperature to be reached if the requested temperature is below 40C. Instead it skips waiting if the requested temperature is above 20C. This change has been made to better support Peltier devices used to cool a print bed below ambient temperature.
+- The tolerance for the actual vs. expected heating rate of bed and chamber heaters has been widened, to avoid spurious heater faults on bed heaters with poor coupling between the thermistor and the thermal mass of the bed
+- The heater model now includes non-Newtonian cooling to better predict the variation of cooling rate with temperature and the maximum temperature that would be reached at continuous full power
+- The algorithm used to detect a heater fault while heating up now averages the heating rate over a longer period of time, so that noise in the reading is less likely to trigger a spurious heater fault
+- Increased maximum extruders to 8 on Duet 3 Mini
+- The generated resurrect.g file no longer includes a T-1 P0 command. This is to aid print recovery on tool changers.
+- Collecting more than 65535 accelerometer samples in a single run is now supported
+- When an accelerometer run is started, a check is made that the interrupt signal from the accelerometer is not stuck high
+- When using TMC2208/2209 drivers, the value of the chopper control register is now checked at frequent intervals against the value that should have been programmed
+- Build time comments in GCode files generates by REALvision slicer are now parsed
+- Handling of filament errors has changed - see the upgrade notes
+- Handling of driver stalls during printing has changed - see the upgrade notes
+- Heater faults during printing now cause macro heater-fault.g in the system folder to be run it if exist, with the heater number passed in param.D. If this file isn't found then the user is notified and the print is paused.
+- Heater faults that occur on expansion boards are now reported to the main board and treated in the same way as local heater faults.
+- Driver stalls, errors and warnings that occur on expansion boards are now reported to the main board and treated in the same way as local driver errors and warnings. System macro file driver-stall.g, driver-error.g or driver-warning.g (as appropriate) is run if it exists. The local driver number is passed as param.D, the CAN board address as param.B, the encoded driver status as param.P and the error or warning message as param.S.
+- When a M291 S2 or S3 command is executed in a macro initiated from PanelDue, RRF now notifies PanelDue if the message is cleared from another source, for example from DWC. PanelDueFirmware will need to be updated to clear the message box when it receives this notification.
+- After a tool change, the new tool is no longer moved to the position that the old tool was at when the tool change started (see the Upgrade Notes section).
+- G68 and G69 are implemented on an experimental basis when the selected plane is the XY plane. Use this with caution until more testing has been done.
+- If an attached magnetic filament monitor running version 4 firmware is unable to start because of a magnet problem, RRF now shows the error in the M591 response and M122 report
+- When stall detection endstops are used, the acceleration of any move for which a stall detection endstop is enabled is reduced
+- The reduced accelerations used by Z probing and stall homing moves can now be configured using command M201.1
+- M591 now reports whether all extruder movements or just printing moves are checked when using a Duet3D magnetic or laser filament monitor
+- The maximum depth for nesting macro calls and M120/M121 has been increased from 7 to 10
+- The PS_ON pin is no longer allocated as a power control pin by default. M80 and M81 now have an optional C parameter allowing the PS_ON port and polarity to be changed. See the upgrade notes.
+- When updating PanelDue firmware, the firmware file is checked to make sure that it is not too large
+- The unique IDs of CAN-connected expansion boards are now included in the object model, in their boards[] entries
+- When upgrading the main board firmware, if the IAP file is not found in /firmware then RRF looks for it in /sys
+- M39 now reports the partition size as well as the other SD card data
+- M98 with R parameter but no P parameter is supported, to control whether pausing is permitted while macros are executed
+- M955 when the accelerometer is connected to an expansion board now behaves the same as for accelerometers connected to the main board, i.e. it no longer reports the configuration when a configuration command completes successfully
+- In conditional GCode, the unary + operator can now be used to convert a value of type DateTime to a number of seconds from the datum.
+- In conditional GCode, function datetime(X) is added, to convert X (an integer, or a string with format yyyy-mm-ddThh:mm:ss) to type DateTime
+- M404 no longer supports the D (nozzle diameter) parameter because it was not used by anything
+- M569.2 is now implemented on CAN-connected expansion boards
+- All main board firmware files now include a version string which can be found via the vector table. Previously this was implemented in expansion board and bootloader firmware only.
+- When switching out of laser mode using M451 or M453 the port assigned to control the laser is released automatically
+- M290 (babystepping) using relative mode is no longer permitted on an axis that has not been homed. Use of M290 t set absolute babystepping (e.g. to zero) is still permitted when the axis hasn't been homed.
+- M122 B# and M115 B# where # is the CAN address of a tool board now include the tool board hardware version to the extent that it is known
+- The ACT LED on the Duet3 Mini is supported
+- The option to append a read-only file system to the firmware binary an the end of the build process has been added
+- The H parameter of M0 is no longer supported. This means that if a print finishes with M0 and there is no stop.g file, all heaters will be turned off. Likewise, if a print is cancelled and there is no cancel.g file, all heaters will be turned off. Use a stop.g and/or cancel.g file if you want to leave heaters on.
+- M567 may now be used without a P parameter, in which case it defaults to the current tool
+- M569.7 (configure driver brake port) is supported, initially on the main board only
+- M955 with parameters other than P no longer returns the accelerometer details if the command was successful. M955 with just the P parameter still does.
+- echo >"filename" ... and echo >>"filename" ... are now supported
+- When a fan is configured as thermostatic using M106, the S parameter is now ignored. If a single T value is given, then when the temperature is above the T parameter the fan will run at the PWM specified by the X (maximum PWM) parameter (default 1.0).
+- The maximum number of fans supported on Duet 3 systems is now 20
+- A floating point expression can now be used where a driver ID is expected, provided that the value of the expression is close to a whole number plus a whole number of tenths
+- Array expressions are now supported in GCode parameters that expect multiple values, both in standalone and SBC modes using syntax { expression, expression, ... }. For example: M92 E{var.e1,var.e2}
+- Files with extension .nc are now assumed to be GCode files and parsed for all the usual parameters
+- Improved the speed of display refresh on 12864 displays with ST7567 controllers
+- LIS3DSH accelerometers are now supported in addition to LIS3DH (for accelerometers connected to SAMMYC21 boards, needs new SAMMYC21 firmware too)
+- The M956 command now accepts an optional F (filename) parameter
+- G10 L2 and G10 L20 commands now accept the P0 parameter, meaning use the current coordinate system (LinuxCNC extension)
+- Values of type DateTime can now be compared using equality and comparison operators
+- The F parameter of the M563 command can now be F-1 meaning there are no print cooling fans for this tool
+- New state "Cancelling" (meaning that the print has been cancelled and cancel.g is executing) is reported in the object model and displayed by DWC
+- Collection of accelerometer data is now supported in SBC mode
+- The first layer height of the file being printed is no longer reported in the object model or by M408
+- G- and M-codes with fractional parts in the code number can now be implemented using macro files. For example, if RRF received command M1134.1 then it will look for file M1134.g. This works even if the main code without fractional parts is already implemented by RRF; for example, you could provide file M114.1.g to implement code M114.1.
+- When creating a heater using M950 with H parameter, multiple output ports can now be used
+- M955 with just a P parameter now reports the SPI frequency if the accelerometer is connected via SPI
+- The M573 command is no longer supported. Use an echo command to display the value of heat.heaters[N].avgPwm instead.
+- If a G31 command specifies H and/or T parameters but they are not valid, the G31 command is no longer aborted and the remaining parameters are processed
+- M573 is no longer supported. You can read a heater average PWM from the object model instead.
+- M575 now supports the S5 parameter, which is like S1 but a CRC is required instead of a checksum, except that a checksum is accepted for M408 commands. This is to support forthcoming PanelDue firmware.
+- When homing fails, the axes that have not been homed are listed in the error message
+- Empty responses to GCode commands are no longer sent to PanelDue, as was the case before RRF 3.3
+- Maximum GCode command length when running in standalone mode or for input from USB or serial is increased from 200 to 255 characters
+- [Duet + SBC] Added automatic defragmentation of the SBC code ring buffer to improve support for concurrent G-code streams
+- [Duet + 12864 display] The rotary encoder driver now has improved immunity to noise
+- [Hangprinter Kinematics] Hangprinter support has been improved, in particular Hangprinter 4 is supported by the Duet 3 MB6HC board + EXP1XD boards, using the secondary CAN bus to configure the ODrives (thanks Torbjørn Ludvigsen)
+- [Duet 2] Increased maximum number of RGB NeoPixel LEDs from 60 to 80
+- [Duet 2] RRF now recognises whether an attached DueX board is version 0.11 or an earlier version. If version 0.11 then it shows that in the M115 response and adjusts the default M308 R parameter for thermistors and PT1000 sensors configured on ports E2TEMP to E6TEMP.
+- [Duet 2 SBC] The aux port is now configured for a PanelDue at 57600 baud by default so that automatic test equipment can test the board when there is no SBC connected
+- [Duet 3 Mini][Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
+- [Duet 3 Mini] The maximum number of bed and chamber heaters has been increased to 4 of each (previously was 2 of each)
+- [Duet 2 WiFi][Duet 3 Mini WiFi] Added support for additional ESP reset codes in preparation for new WiFi module code
+- [Duet 3 MB6HC in standalone mode] It is now possible to use the external SD card on an attached PanelDue, using a special wiring scheme
+- [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
+- [Duet 3 MB6XD] Support for the the Duet 3 MB6XD board has been added
+- [EXP1HCL] The EXP1HCL closed loop driver board is now supported
+- [Duet 3] Heaters, fans and filament monitors are now supported on these boards when they are switched into expansion mode using M954. Caution: this has not been tested thoroughly!
+- [Duet + SBC] Resume after power fail and resume after pause/power down are now supported
+- [Duet 3 with expansion/tool boards] When a motor connected to an expansion board is stopped by a probe or an endstop switch, any overshoot caused by CAN latency is now corrected. In particular this means that Z motors can be driven from expansion boards without the accuracy of bed probing being adversely affected.
+- [Duet 3 with expansion/tool boards] M122 for expansion boards now returns min, current and max values for VIN and (if supported) V12. As for the main board, each use of M122 resets the min and max values.
+- [Duet 3 with expansion/tool boards] Improved the reporting of clock jitter on CAN-connected expansion boards
+- [Duet 3 with expansion/tool boards] Implemented M569.2 for CAN-connected drives
+- [Duet 3 with expansion/tool boards] Expansion boards now track the temperatures of all sensors in the system. This means that a thermostatic fan connected to an expansion board can now be controlled by sensor(s) on different expansion boards(s).
+- [Duet 3 MB6HC] Maximum extruders per tool is increased to 10 and maximum heaters per tool to 20
+
+Object model changes:
+- A new flag 'important' has been added to some object model fields, notably state.messageBox and the fields it contains. The "i" flag in the object model request flag indicates that these fields should be returned even if they would not normally be returned (for example because the "v" flag is also used) and that these fields should be return even when they have null values. The main purpose of this is to notify PanelDue of these fields when the Aux GCode channel is unable to make object model requests because it is executing a macro.
+- All boards[] objects now include the unique ID of the corresponding board if known. Previously, only the entry for the main board included the unique ID.
+- Field boards[].maxMotors is no longer flagged 'verbose'
+- Expansion boards now have separate firmwareVersion and firmwareDate properties in the boards[] object. Previously, firmwareVersion held both the version and the build date.
+- boards[].vin, boards[].v12 and boards[].mcuTemp for CAN-connected expansion boards are now populated if known and null if unknown
+- boards[].accelerometer is now added. It is null if there is no accelerometer connected to that board; otherwise it has fields "runs" and "points". "runs" is the number of runs commanded that completed or failed. "points" is the number of data points written to file when the last run completed, or usually 0 if the run failed.
+- Field fans[].frequency is added (the PWM frequency). This was already shown by DWC, however as RRF did not report the value DWC always displayed the default value of 250Hz.
+- For magnetic and laser filament monitors, field filamentMonitors[].configured.allMoves is added
+- [ATE mode only] Magnetic filament monitors now provide additional fields: agc mag position
+- [ATE mode only] Laser filament monitors now provide additional fields: brightness position shutter
+- Field heaters[].avgPwm is added
+- Field heaters[].model is no longer flagged 'verbose'
+- In heaters[].model fields gain, timeConstant and timeConstantFanOn are removed. Fields coolingRate, coolingExp and fanCoolingRate are added. 
+- Field job.numLayers is added (zero if the total number of layers it not known)
+- Array job.thumbnails is added
+- Field job.file.firstLayerHeight is removed
+- The value of job.build.currentObject may now be greater than the length of the job.build.objects array. This is because the size of job.build.objects is limited to conserve memory (to 20 on Duet 2 or 40 on Duet 3), whereas when M486 labelling is used up to 64 objects can be numbered and individually cancelled.
+- Fields move.limitAxes and move.noMovesBeforeHoming are added
+- Fields move.shaping.amplitudes[] and move.shaping.durations[] are added
+- Fields move.rotation.angle and move.rotation.centre are added
+- Field move.kinematics.segmentation is added. It is null if the current kinematics is not using segmentation, else it has values segmentsPerSec and minSegmentlength.
+- Added fields percentCurrent and percentStstCurrent to move.axes[] and move.extruders[]
+- Added field canReverse to Spindle
+- Field state.deferredPowerDown is added. It is only available after power switching has been enabled by M80 or M81. When provided it normally has value 0 normally and 1 when a deferred power down is pending.
+- Field state.thisInput is added. It is not a property of the machine, rather returns the channel number of the input from which the request is received. This allows you to use expression 'inputs[thisInput]' within a macro to retrieve the current parameters (e.g. feed fate) of the GCode source that is executing the macro.
+- state.atxPower is no longer flagged 'live'. It is present if at least one M80 or M81 command has been executed and the PS_ON port is valid.
+- state.atxPowerPort is added, present under the same conditions as atxPower
+- state.macroRestarted is added. Its value is normally false, but when resuming a print that was paused while the file input stream was executing a macro, it is true at the start of the macro, until a regular G, M or T command (but not meta command) is executed. Therefore it can be tested at the start of a macro, to determine whether the macro was restarted after a pause or a power failure.
+- tools[].feedForward is added, giving the feedforward coefficient for each heater
+- Added field tools[].isRetracted to indicate whether a G10 firmware retraction command has been executed and not yet cancelled by G11
+- The Z offset of a Z probe is now reported as the negative of the trigger height instead of always being zero
+- Field volumes[].partitionSize has been added
+- Field boards[].name is populated for expansion boards (previously it was populated for the main board only)
+- The type of object model field state.deferredPowerDown is now Boolean (was previously integer)
+- [EXP1HCL] Field boards[].closedLoop with members 'runs' and 'points' is added for those boards that support closed loop control. It reports the number of data collection runs done and the number of point in the most recent run.
+
+Internal changes:
+- FatFs has been upgraded from version 0.13c to 0.14b
+- When bed probing using G29, method IsReachable now sets the Z coordinate of the coordinates parameter to the probe starting height. Any other axes are set to the current coordinates. This is to aid kinematics classes for which IsReachable needs to know the Z coordinate, e.g. Hangprinter.  Previously, the values of coordinates not included in the axes bitmap parameter was undefined.
+- DHT21 and DHT22 sensors now use less RAM
+- [Duet + SBC] Filament handling is now done by RRF, not by the SBC
+
+Bug fixes:
+- M117 commands processed when the movement queue was not empty gave rise to "string too long" error messages
+- If the selected kinematics had both rotary and linear axes, and commanding movement of a rotary axes only required movement of a motor controlling a linear axis, then the feed rate calculation failed
+- If M591 P# S1 was used to enable a filament monitor after printing has already started, the filament monitor data was reset. This could lead to a spurious "no data received" filament error.
+- If the slicer uses the M486 command to label objects in the GCode file, and there were more than 20 (Duet 2) or 40 (Duet 3) objects, then RRF crashed when printing the file
+- If you homed any axes or changed tools when workplace coordinates are in use, then any absolute moves in the homing or tool change files had workplace coordinate offsets applied; whereas they should not
+- When M955 reported the configuration of an accelerometer that is connected to the main board using SPI, the orientation was always reported as 20 even if a different orientation had been selected by means of the M955 I parameter
+- The subtraction operator between two values of type DateTime errored out
+- When using the & operator in conditional GCode, if the first operand was false then an error might be reported and the macro aborted when parsing the second operand. Similarly if the first operand of | was true.
+- M106 proportional thermostatic control (i.e. using two T values) didn't work
+- M150 would hang if the LED type required bit-banging and the movement queue was not empty when it was executed
+- M505 did not report an error if the specified folder did not exist
+- M568 did not allow the P parameter to be omitted
+- The M584 command did not accept an array expression as a parameter value
+- M600 did not work in SBC mode
+- If a M956 command selected only some axes to collect accelerometer data for, and the orientation was not 20, then some collected axis data might be all zeros or from the wrong axis
+- Pressure advance was reported incorrectly in the object model
+- Detection of initial heating failure did not happen for heaters with slow heating rates
+- Under some conditions (most likely with a short movement queue length and many short moves) the movement queue would stall and the machine came to a standstill. When this happened, it could be restarted by pausing and resuming the print.
+- Local variables created within a job file were not cleared when the job completed or was cancelled
+- Unpredictable behaviour might occur when using a large number of mesh probe points (more than 416 points for most Duets)
+- When M572 was used to change pressure advance, DWC and DSF were not informed that this part of the object model had changed, so the object model displayed in the DWC object model browser showed the old value.
+- If GCode file generated by Superslicer had an estimated build time of a day or more, RRF parsed the build time comment incorrectly
+- Object model field move.kinematics.inverseMatrix contained values from the forward matrix instead of the inverse matrix
+- If you configured a "linear-analog" sensor with the F1 option on a port that does not support filtering then there was no warning and the computation of sensor reading was incorrect
+- If a macro file used a non-blocking M291 command and later used a blocking M291 command then the blocking message popup might be displayed first and then be overwritten by the non-blocking message popup
+- M574 with S3 parameter did not work correctly. All motors stopped as soon as one of them stalled (as for S2) instead of each motor continuing to move until stalled.
+- If the print was paused during a segmented move (including any G2 or G3 move) then when the print was resumed there was often a delay of many seconds before movement resumed
+- Fixed typo in message "the height map was loaded when the current Z=0 datum was not determined **by** probing"
+- The number of decimal places to which an expression was displayed in an echo command was sometimes lower than desirable if a division operation was involved in computing the value
+- G1 H2 moves involving only rotational axes did not always work
+- Short extruder movements caused magnetic, laser and pulsed filament monitors to report under-extrusion
+- Possible race conditions in the magnetic, laser and pulsed filament monitor code have been fixed. This may reduce the occurrence of spurious paused due to reported under or over extrusion.
+- DWC did not report the calibration figures for magnetic, laser and pulsed filament monitors
+- The extruder position reported in the object model and by DWC was always zero
+- In laser mode, the laser could be left turned on for up to 5ms after the end of a move
+- Z probe types 1,2,3 and 5 are only supported for Z probe 0 but no error message was generated if you tried to use one of these types for a Z probe other than probe 0
+- M669 for kinematics that are not usually segmented did not report the segmentation values if segmentation was enabled
+- Requests for ocsp-over-http were not recognised if the requested filename started with "ocsp" instead of "/ocsp"
+- M42 Jn C"nil" didn't release the port if it was on an expansion board
+- M106 without parameters reported the requested speed (last S parameter) when the fan was thermostatic, even though the S parameter is ignored for thermostatic fans
+- M500 now automatically saves the G31 parameters if they were previously loaded from config-override.g or saved using M500 P31
+- M906, M913 and M913 updated the object model but did not increment the corresponding sequence number. This meant that the corresponding values in DWC and DSF were sometimes out of date.
+- String parameters to macros were sometimes rendered invalid
+- The maximum number of filament lengths parsed from a GCode file when reporting file information was limited to the number of extruders, which didn't allow for having more mixing tools than extruders
+- The fields of move.compensation.meshDeviation in the object model were not updated when a height map is loaded
+- If a blocking M291 command was used within a homing file, on completion of that file homing was aborted with a "Homing failed" message. Any remaining un-homed axes were not homed.
+- An object model query for tools[N].fans[M] caused the firmware to terminate and reset
+- In the M122 report the per-driver data included a 'pos' value, however this was the position of the drivers for axis N instead of the position of driver N. This field has been removed.
+- If M929 was used to enable logging but the log file could not be created, no error message was generated
+- When M104, M568 or G10 was used to change the temperature of a tool when a different tool was active, under rare conditions the temperature change was not passed to the heater (it should be passed to the heater if the active tool does not use that heater)
+- When driver stall logging was enabled the stall messages reported to the console were not terminated with newline
+- In CNC and laser mode it is permitted to omit G0/G1 at the start of a line of GCode and just provide parameters, provided that the previous command was G0 or G1. However, only parameter letters that were present in that previous G0/G1 command were recognised.
+- [Hangprinter kinematics] When generating a resurrect.g file the M669 command was incomplete
+- [Polar Kinematics] When using Polar kinematics, XY movement was not permitted until Z had been homed
+- [Polar Kinematics] The code to limit speed and acceleration for polar kinematics didn't always work correctly
+- [Polar kinematics] M669 did not report the current A and F parameters
+- [Duet + SBC] Expressions such as "abs(move.calibration.initial.deviation - move.calibration.final.deviation) < 0.000" resulted in a "Expression nesting too deep" error
+- [Duet + SBC] Object model variables that represented a date and time, a processor unique ID or a port name could not be passed to DSF. One consequence of this is that they could not be used in echo commands, except as part of a larger expression.
+- [Duet + SBC] SBC file requests were not fully invalidated
+- [Duet 3 MB6HC] and [Duet 3 Mini Ethernet] File uploads over Ethernet sometimes failed with CRC errors
+- [Duet 2] If a TMC2660 driver was removed from the Duet or Duex then none of the TMC2660 drivers would start up
+- [Duet 3 in standalone mode] When generating default MAC address, the last byte of the processor unique ID was not used. This could lead to MAC address clashes when two boards from the same manufacturing batch were used on the same network.
+- [Duet 3 MB6HC] Using a with DotStar LED strip. If the brightness M150 P parameter (brightness) was not a multiple of 8 then the blue LED level was incorrect
+- [Duet 3 with expansion/tool boards] If some axes were driven using external drivers only, the main board could send moves too fast to the expansion board(s), which could eventually result in lost moves
+- [Duet 3 with expansion/tool boards] If a "stuck in spin loop" error occurred then RRF tried to turn off all heaters. This led to an assertion error if any of the configured heaters was connected to an expansion or tool board, so the details of the original error were not recorded in the software reset data.
+- [Duet 3 with expansion/tool boards] M569 and M569.1 did not wait for movement to stop when the P parameter was a remote driver
+- [Duet 3 with expansion/tool boards] In the object model the minimum values of VIN and V12 for expansion boards were always zero even if the board had been reset after power up
+- [Duet 3 expansion/tool boards] If a PT1000 sensor was configured but not connected, RRF reported a crazy temperature
+- [EXP3HC] The buffer used to store the sensor type name in a M308 command was too short to accommodate "thermocouple-max31855" or "thermocouple-max31856"
+- [Duet Maestro] The Zprobe MOD pin went low after approx. 45ms after startup. This confused an attached BLTouch which was starting up, causing it to go into error mode. This delay has been reduced to about 20ms.
+- [Duet] With PanelDue, if a macro file was initiated from PanelDue, and that file used a M291 S3 command followed later by a M291 S2 command followed later by another command that took some time to execute (e.g. another M291 S3 command) then the M291 S2 message was not displayed
+- [Duet 3 expansion/tool boards] If a Linear Analog sensor was configured on an expansion or tool board, the board crashed
+- [Duet 3] If M122 was run when the printer was halted, the machine reset and recorded a Hard Fault
+- [Duet 3 Mini][TOOL1LC] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
+- [Duet 3] If the M150 command was used to control RGBW Neopixels connected to the dedicated output, and the F1 option was used to set different LEDs to different colours, then the colours were incorrect
+- [Duet 2 and DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
+- [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
+- [Duet + 12864 display] Adjusting the bed temperature using the live adjust facility did not turn the bed heater on
+- [Duet + SBC] When the SBC commanded the Duet to reset it did not turn off heaters or drivers and did not notify expansion boards. As a result the firmware did not have the correct expansion board data after restarting.
+- [Duet + SBC] M291 S3 could block an input channel when it didn't originate from a file and cancel was pressed
+- [Duet + SBC] Under rare circumstances, the updated code buffer space wasn't announced
+- [Duet + SBC] Message acknowledgment wasn't always working as intended
+- [EXP1HCL] Data capture is now supported even in open loop mode
+- [EXP1HCL] Failure to maintain the desired position is now reported to the main board
+- [EXP1HCL] Failure to maintain desire position is now reported even in open loop mode, provided that closed loop basic tuning has been done
 
 RepRapFirmware 3.3
 ==================
