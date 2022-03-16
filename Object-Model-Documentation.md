@@ -1,9 +1,9 @@
 # Overview
 
 **This page is auto-generated. If you find any errors, please report them on the [forum](https://forum.duet3d.com) and DO NOT EDIT this page!**
-If you are capable of editing source code, it is encouraged to make pull requests for the original [DSF API code](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.3-dev/src/DuetAPI/ObjectModel) instead.
+If you are capable of editing source code, it is encouraged to make pull requests for the original [DSF API code](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.4-dev/src/DuetAPI/ObjectModel) instead.
 
-This page refers to version 3.3 of the Object Model.
+This page refers to version 3.4 of the Object Model.
 
 All Duet software projects share the same object model to store configuration and sensor data.
 This page provides documentation about the different object model keys and associated properties.
@@ -31,11 +31,29 @@ List of connected boards
 
 *Note:* The first item represents the main board
 
+#### boards[].accelerometer
+Accelerometer of this board or null if unknown
+
+##### boards[].accelerometer.points
+Number of collected data points in the last run or 0 if it failed
+
+##### boards[].accelerometer.runs
+Number of completed sampling runs
+
 #### boards[].bootloaderFileName
-Filename of the firmware binary
+Filename of the bootloader binary or null if unknown
 
 #### boards[].canAddress
 CAN address of this board or null if not applicable
+
+#### boards[].closedLoop
+Closed loop data of this board or null if unknown
+
+##### boards[].closedLoop.points
+Number of collected data points in the last run or 0 if it failed
+
+##### boards[].closedLoop.runs
+Number of completed sampling runs
 
 #### boards[].directDisplay
 Details about a connected display or null if none is connected
@@ -64,8 +82,12 @@ Version of the firmware build
 #### boards[].iapFileNameSBC
 Filename of the IAP binary that is used for updates from the SBC or null if unsupported
 
+*Note:* This is only available for the mainboard (first board item)
+
 #### boards[].iapFileNameSD
 Filename of the IAP binary that is used for updates from the SD card or null if unsupported
+
+*Note:* This is only available for the mainboard (first board item)
 
 #### boards[].maxHeaters
 Maximum number of heaters this board can control
@@ -74,7 +96,7 @@ Maximum number of heaters this board can control
 Maximum number of motors this board can drive
 
 #### boards[].mcuTemp
-Minimum, maximum, and current temperatures of the MCU
+Minimum, maximum, and current temperatures of the MCU or null if unknown
 
 #### boards[].name
 Full name of the board
@@ -93,19 +115,21 @@ This property may be one of the following:
 - running: Board is up and running
 
 #### boards[].supports12864
+*This field is obsolete and will be removed in the future: Replaced with SupportsDirectDisplay*
+
 Indicates if this board supports external 12864 displays
 
 #### boards[].supportsDirectDisplay
 Indicates if this board supports external displays
 
 #### boards[].uniqueId
-Unique identifier of the board
+Unique identifier of the board or null if unknown
 
 #### boards[].v12
-Minimum, maximum, and current voltages on the 12V rail
+Minimum, maximum, and current voltages on the 12V rail or null if unknown
 
 #### boards[].vIn
-Minimum, maximum, and current voltages on the input rail
+Minimum, maximum, and current voltages on the input rail or null if unknown
 
 ## directories
 Information about the individual directories
@@ -133,6 +157,8 @@ Path to the menu directory
 Path to the scans directory
 
 #### directories.system
+*This field is maintained by DSF in SBC mode*
+
 Path to the system directory
 
 #### directories.web
@@ -207,6 +233,9 @@ List of configured heaters
 ##### heat.heaters[].active
 Active temperature of the heater (in C)
 
+##### heat.heaters[].avgPwm
+Average heater PWM value (0..1)
+
 ##### heat.heaters[].current
 Current temperature of the heater (in C)
 
@@ -223,14 +252,20 @@ Minimum temperature allowed for this heater (in C)
 ##### heat.heaters[].model
 Information about the heater model
 
+##### heat.heaters[].model.coolingExp
+Cooling rate exponent
+
+##### heat.heaters[].model.coolingRate
+Cooling rate (in K/s)
+
 ##### heat.heaters[].model.deadTime
-Dead time
+Dead time (in s)
 
 ##### heat.heaters[].model.enabled
 Indicates if this heater is enabled
 
-##### heat.heaters[].model.gain
-Gain value
+##### heat.heaters[].model.fanCoolingRate
+Cooling rate with the fan on (in K/s)
 
 ##### heat.heaters[].model.heatingRate
 Heating rate (in K/s)
@@ -244,29 +279,23 @@ Maximum PWM value
 ##### heat.heaters[].model.pid
 Details about the PID controller
 
+##### heat.heaters[].model.pid.d
+Derivative value of the PID regulator
+
+##### heat.heaters[].model.pid.i
+Integral value of the PID regulator
+
 ##### heat.heaters[].model.pid.overridden
 Indicates if custom PID values are used
 
 ##### heat.heaters[].model.pid.p
 Proportional value of the PID regulator
 
-##### heat.heaters[].model.pid.i
-Integral value of the PID regulator
-
-##### heat.heaters[].model.pid.d
-Derivative value of the PID regulator
-
 ##### heat.heaters[].model.pid.used
 Indicates if PID control is being used
 
 ##### heat.heaters[].model.standardVoltage
 Standard voltage or null if unknown
-
-##### heat.heaters[].model.timeConstant
-Time constant
-
-##### heat.heaters[].model.timeConstantFansOn
-Time constant with the fans on
 
 ##### heat.heaters[].monitors[]
 Monitors of this heater
@@ -287,13 +316,9 @@ This property may be one of the following:
 - disabled: Heater monitor is disabled
 - tooHigh: Limit temperature has been exceeded
 - tooLow: Limit temperature is too low
-- undefined: Unknown condition
 
 ##### heat.heaters[].monitors[].limit
 Limit threshold for this heater monitor
-
-##### heat.heaters[].name
-Name of the heater or null if unset
 
 ##### heat.heaters[].sensor
 Sensor number of this heater or -1 if not configured
@@ -313,7 +338,7 @@ This property may be one of the following:
 - offline: Heater is offline
 
 ## httpEndpoints[]
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 List of registered third-party HTTP endpoints
 
@@ -380,6 +405,9 @@ Current feedrate in mm/s
 #### inputs[].inMacro
 Whether a macro file is being processed
 
+#### inputs[].macroRestartable
+Indicates if the current macro file can be restarted after a pause
+
 #### inputs[].name
 Name of this channel
 
@@ -426,6 +454,10 @@ Information about the current build or null if not available
 ##### job.build.currentObject
 Index of the current object being printed or -1 if unknown
 
+*Note:* This value may now be greater than the length of the job.build.objects array.
+This is because the size of job.build.objects is limited to conserve memory (to 20 on Duet 2 or 40 on Duet 3),
+whereas when M486 labelling is used, many more objects can be numbered and the first 64 can be cancelled individually
+
 ##### job.build.m486Names
 Whether M486 names are being used
 
@@ -448,7 +480,7 @@ X coordinates of the build object (in mm or null if not found)
 Y coordinates of the build object (in mm or null if not found)
 
 #### job.duration
-Total duration of the current job (in s or null)
+Total active duration of the current job file (in s or null)
 
 #### job.file
 Information about the file being processed
@@ -458,9 +490,6 @@ Filament consumption per extruder drive (in mm)
 
 ##### job.file.fileName
 The filename of the G-code file
-
-##### job.file.firstLayerHeight
-Height of the first layer or 0 if not found (in mm)
 
 ##### job.file.generatedBy
 Name of the application that generated this file
@@ -487,19 +516,42 @@ Estimated print time from G-code simulation (in s)
 Size of the file
 
 ##### job.file.thumbnails[]
+*This field is maintained by DSF in SBC mode*
+
 Collection of thumbnails parsed from Gcode
 
-##### job.file.thumbnails[].encodedImage
-base64 encoded thumbnail
+##### job.file.thumbnails[].data
+Base64-encoded thumbnail or null if invalid or not requested
+
+*Note:* This property is not provided by RepRapFirmware fileinfo results and it may be null if no thumbnail content is requested
+
+##### job.file.thumbnails[].format
+Format of this thumbnail
+
+This property may be one of the following:
+- jpeg: Joint Photographic Experts Group
+- png: Portable Network Graphics
+- qoi: Quite OK Image
 
 ##### job.file.thumbnails[].height
-Height of thumbnail
+Height of this thumbnail
+
+##### job.file.thumbnails[].offset
+File offset of this thumbnail
+
+##### job.file.thumbnails[].size
+Size of this thumbnail
 
 ##### job.file.thumbnails[].width
-Width of thumbnail
+Width of this thumbnail
 
 #### job.filePosition
 Current position in the file being processed (in bytes or null)
+
+#### job.firstLayerDuration
+*This field is obsolete and will be removed in the future: No longer used, will always return null*
+
+Duration of the first layer (in s or null)
 
 #### job.lastDuration
 Total duration of the last job (in s or null)
@@ -508,17 +560,17 @@ Total duration of the last job (in s or null)
 Name of the last file processed or null if none
 
 #### job.lastFileAborted
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Indicates if the last file was aborted (unexpected cancellation)
 
 #### job.lastFileCancelled
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Indicates if the last file was cancelled (user cancelled)
 
 #### job.lastFileSimulated
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Indicates if the last file processed was simulated
 
@@ -528,7 +580,7 @@ Indicates if the last file processed was simulated
 Number of the current layer or null not available
 
 #### job.layers[]
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Information about the past layers
 
@@ -568,6 +620,11 @@ Time left based on filament consumption (in s or null)
 
 ##### job.timesLeft.file
 Time left based on file progress (in s or null)
+
+##### job.timesLeft.layer
+*This field is obsolete and will be removed in the future: No longer used, will always return null*
+
+Time left based on the layer progress (in s or null)
 
 ##### job.timesLeft.slicer
 Time left based on the slicer reports (see M73, in s or null)
@@ -654,10 +711,15 @@ Maximum number of Z-probe programming bytes or null if unknown
 Maximum number of Z-probes or null if unknown
 
 ## messages[]
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Generic messages that do not belong explicitly to codes being executed.
 This includes status messages, generic errors and outputs generated by M118
+
+#### messages[].content
+Content of this message
+
+*Note:* May be empty but not null
 
 #### messages[].time
 Time at which the message was generated
@@ -669,11 +731,6 @@ This property may be one of the following:
 - 0: This is a success message
 - 1: This is a warning message
 - 2: This is an error message
-
-#### messages[].content
-Content of this message
-
-*Note:* May be empty but not null
 
 ## move
 Information about the move subsystem
@@ -697,10 +754,10 @@ List of the assigned drivers
 Whether or not the axis is homed
 
 ##### move.axes[].jerk
-Motor jerk (in mm/s)
+Motor jerk (in mm/min)
 
 ##### move.axes[].letter
-Letter of the axis (always upper-case)
+Letter of this axis
 
 ##### move.axes[].machinePosition
 Current machine position (in mm) or null if unknown/unset
@@ -726,8 +783,14 @@ Minimum travel of this axis (in mm)
 ##### move.axes[].minProbed
 Whether the axis minimum was probed
 
+##### move.axes[].percentCurrent
+Percentage applied to the motor current (0..100)
+
+##### move.axes[].percentStstCurrent
+Percentage applied to the motor current during standstill (0..100 or null if not supported)
+
 ##### move.axes[].speed
-Maximum speed (in mm/s)
+Maximum speed (in mm/min)
 
 ##### move.axes[].stepsPerMm
 Number of microsteps per mm
@@ -772,9 +835,55 @@ Information about the currently configured compensation options
 Effective height before the bed compensation is turned off (in mm) or null if not configured
 
 ##### move.compensation.file
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
-
 Full path to the currently used height map file or null if none is in use
+
+##### move.compensation.liveGrid
+Grid settings of the loaded heightmap or null if no heightmap is loaded
+
+##### move.compensation.liveGrid.axes[]
+Axis letters of this heightmap
+
+##### move.compensation.liveGrid.maxs[]
+End coordinates of the heightmap
+
+##### move.compensation.liveGrid.mins[]
+Start coordinates of the heightmap
+
+##### move.compensation.liveGrid.radius
+Probing radius for delta kinematics
+
+##### move.compensation.liveGrid.spacings[]
+Spacings between the coordinates
+
+##### move.compensation.liveGrid.xMin
+*This field is obsolete and will be removed in the future: Use Mins instead*
+
+X start coordinate of the heightmap
+
+##### move.compensation.liveGrid.xMax
+*This field is obsolete and will be removed in the future: Use Maxs instead*
+
+X end coordinate of the heightmap
+
+##### move.compensation.liveGrid.xSpacing
+*This field is obsolete and will be removed in the future: Use Spacings instead*
+
+Spacing between the probe points in X direction
+
+##### move.compensation.liveGrid.yMin
+*This field is obsolete and will be removed in the future: Use Mins instead*
+
+Y start coordinate of the heightmap
+
+##### move.compensation.liveGrid.yMax
+*This field is obsolete and will be removed in the future: Use Maxs instead*
+
+Y end coordinate of the heightmap
+
+##### move.compensation.liveGrid.ySpacing
+*This field is obsolete and will be removed in the future: Use Spacings instead*
+
+Spacing between the probe points in Y direction
 
 ##### move.compensation.meshDeviation
 Deviations of the mesh grid or null if not applicable
@@ -786,7 +895,7 @@ RMS deviation (in mm)
 Mean deviation (in mm)
 
 ##### move.compensation.probeGrid
-Settings of the current probe grid
+Probe grid settings as defined by M557
 
 ##### move.compensation.probeGrid.axes[]
 Axis letters of this heightmap
@@ -803,11 +912,41 @@ Probing radius for delta kinematics
 ##### move.compensation.probeGrid.spacings[]
 Spacings between the coordinates
 
+##### move.compensation.probeGrid.xMin
+*This field is obsolete and will be removed in the future: Use Mins instead*
+
+X start coordinate of the heightmap
+
+##### move.compensation.probeGrid.xMax
+*This field is obsolete and will be removed in the future: Use Maxs instead*
+
+X end coordinate of the heightmap
+
+##### move.compensation.probeGrid.xSpacing
+*This field is obsolete and will be removed in the future: Use Spacings instead*
+
+Spacing between the probe points in X direction
+
+##### move.compensation.probeGrid.yMin
+*This field is obsolete and will be removed in the future: Use Mins instead*
+
+Y start coordinate of the heightmap
+
+##### move.compensation.probeGrid.yMax
+*This field is obsolete and will be removed in the future: Use Maxs instead*
+
+Y end coordinate of the heightmap
+
+##### move.compensation.probeGrid.ySpacing
+*This field is obsolete and will be removed in the future: Use Spacings instead*
+
+Spacing between the probe points in Y direction
+
 ##### move.compensation.skew
 Information about the configured orthogonal axis parameters
 
 ##### move.compensation.skew.compensateXY
-Indicates if the  value is applied to the X or Y axis value
+Indicates if the TanXY value is used to compensate X when Y moves (else Y when X moves)
 
 ##### move.compensation.skew.tanXY
 Tangent of the skew angle for the XY or YX axes
@@ -885,6 +1024,12 @@ B coefficient in the extrusion formula
 ##### move.extruders[].nonlinear.upperLimit
 Upper limit of the nonlinear extrusion compensation
 
+##### move.extruders[].percentCurrent
+Percentage applied to the motor current (0..100)
+
+##### move.extruders[].percentStstCurrent
+Percentage applied to the motor current during standstill (0..100 or null if not supported)
+
 ##### move.extruders[].position
 Extruder position (in mm)
 
@@ -903,11 +1048,11 @@ Number of microsteps per mm
 #### move.idle
 Idle current reduction parameters
 
-##### move.idle.timeout
-Idle timeout after which the stepper motor currents are reduced (in s)
-
 ##### move.idle.factor
 Motor current reduction factor (0..1)
+
+##### move.idle.timeout
+Idle timeout after which the stepper motor currents are reduced (in s)
 
 #### move.kinematics
 Configured kinematics options
@@ -984,6 +1129,18 @@ This property may be one of the following:
 - Scara: SCARA
 - unknown: Unknown
 
+##### move.kinematics.segmentation (Kinematics)
+Segmentation parameters or null if not configured
+
+##### move.kinematics.segmentation.segmentsPerSec (Kinematics)
+Number of segments per second
+
+##### move.kinematics.segmentation.minSegmentLength (Kinematics)
+Minimum length of a segment (in mm)
+
+##### move.kinematics (PolarKinematics : Kinematics)
+Kinematics class for polar kinematics
+
 ##### move.kinematics (ScaraKinematics : ZLeadscrewKinematics)
 Kinematics class for SCARA kinematics
 
@@ -1011,6 +1168,12 @@ X positions of the leadscrews (in mm)
 ##### move.kinematics.tiltCorrection.screwY[] (ZLeadscrewKinematics : Kinematics)
 Y positions of the leadscrews (in mm)
 
+#### move.limitAxes
+Limit axis positions by their minima and maxima
+
+#### move.noMovesBeforeHoming
+Indicates if standard moves are forbidden if the corresponding axis is not homed
+
 #### move.printingAcceleration
 Maximum acceleration allowed while printing (in mm/s^2)
 
@@ -1023,16 +1186,31 @@ The minimum idle time before we should start a move (in s)
 ##### move.queue[].length
 Maximum number of moves that can be accomodated in the DDA ring
 
+#### move.rotation
+Parameters for centre rotation
+
+##### move.rotation.angle
+Angle of the centre rotatation (in deg)
+
+##### move.rotation.centre[]
+XY coordinates of the centre rotation
+
 #### move.shaping
 Parameters for input shaping
+
+##### move.shaping.amplitudes[]
+Amplitudes of the input shaper
 
 ##### move.shaping.damping
 Damping factor
 
+##### move.shaping.durations[]
+Input shaper durations (in s)
+
 ##### move.shaping.frequency
 Frequency (in Hz)
 
-##### move.shaping.minimumAcceleration
+##### move.shaping.minAcceleration
 Minimum acceleration (in mm/s)
 
 ##### move.shaping.type
@@ -1040,10 +1218,12 @@ Configured input shaping type
 
 This property may be one of the following:
 - none: None
-- ZVD: ZVD
-- ZVDD: ZVDD
-- EI2: EI2
-- DAA: DAA
+- mzv: MZV
+- zvd: ZVD
+- zvdd: ZVDD
+- zvddd: ZVDDD
+- ei2: EI2 (2-hump)
+- ei3: EI3 (3-hump)
 
 #### move.speedFactor
 Speed factor applied to every regular move (0.01..1 or greater)
@@ -1057,11 +1237,16 @@ Virtual total extruder position
 #### move.workplaceNumber
 Index of the currently selected workplace
 
+#### move.workspaceNumber
+*This field is obsolete and will be removed in the future: Use WorkplaceNumber instead*
+
+Index of the currently selected workspace
+
 ## network
 Information about connected network adapters
 
 #### network.corsSite
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is maintained by DSF in SBC mode*
 
 If this is set, the web server will allow cross-origin requests via the Access-Control-Allow-Origin header
 
@@ -1069,7 +1254,7 @@ If this is set, the web server will allow cross-origin requests via the Access-C
 Hostname of the machine
 
 #### network.interfaces[]
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is maintained by DSF in SBC mode*
 
 List of available network interfaces
 
@@ -1119,14 +1304,14 @@ Subnet of the network adapter
 Type of this network interface
 
 This property may be one of the following:
-- wifi: Wireless network interface
 - lan: Wired network interface
+- wifi: Wireless network interface
 
 #### network.name
 Name of the machine
 
 ## plugins
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Dictionary of SBC plugins where each key is the plugin identifier
 
@@ -1171,11 +1356,11 @@ Filename in the dsf directory used to start the plugin
 *Note:* A plugin may provide different binaries in subdirectories per architecture.
 Supported architectures are: arm, arm64, x86, x86_64
 
-#### plugins\{\}.sbcExtraExecutables[] (PluginManifest)
-List of other filenames in the dsf directory that should be executable
-
 #### plugins\{\}.sbcExecutableArguments (PluginManifest)
 Command-line arguments for the executable
+
+#### plugins\{\}.sbcExtraExecutables[] (PluginManifest)
+List of other filenames in the dsf directory that should be executable
 
 #### plugins\{\}.sbcOutputRedirected (PluginManifest)
 Defines if messages from stdout/stderr are output as generic messages
@@ -1211,9 +1396,14 @@ This property may be one of the following:
 - launchProcesses: Launch new processes
 - networkAccess: Communicate over the network (stand-alone)
 - superUser: Launch process as root user (for full device control - potentially dangerous)
+- webcamAccess: Access /dev/video* devices
+- gpioAccess: Access /dev/gpio*, /dev/i2c*, and /dev/spidev* devices
 
 #### plugins\{\}.sbcPackageDependencies[] (PluginManifest)
 List of packages this plugin depends on (apt packages in the case of DuetPi)
+
+#### plugins\{\}.sbcPythonDependencies[] (PluginManifest)
+List of Python packages this plugin depends on
 
 #### plugins\{\}.sbcPluginDependencies[] (PluginManifest)
 List of SBC plugins this plugin depends on. Circular dependencies are not supported
@@ -1241,7 +1431,7 @@ List of files to be installed to the (virtual) SD excluding web files
 Process ID of the plugin or -1 if not started. It is set to 0 while the plugin is being shut down
 
 ## scanner
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is maintained by DSF in SBC mode*
 
 Information about the 3D scanner subsystem
 
@@ -1364,6 +1554,9 @@ Total extruded distance (in mm)
 ##### sensors.filamentMonitors[].configured (LaserFilamentMonitor : FilamentMonitor)
 Configured properties of this filament monitor
 
+##### sensors.filamentMonitors[].configured.allMoves (LaserFilamentMonitor : FilamentMonitor)
+Whether all moves and not only printing moves are supposed to be checked
+
 ##### sensors.filamentMonitors[].configured.percentMax (LaserFilamentMonitor : FilamentMonitor)
 Maximum percentage (0..1 or greater)
 
@@ -1430,6 +1623,9 @@ Total extruded distance (in mm)
 ##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Configured properties of this filament monitor
 
+##### sensors.filamentMonitors[].configured.allMoves (RotatingMagnetFilamentMonitor : FilamentMonitor)
+Whether all moves and not only printing moves are supposed to be checked
+
 ##### sensors.filamentMonitors[].configured.mmPerRev (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Extruded distance per revolution (in mm)
 
@@ -1441,15 +1637,6 @@ Minimum percentage (0..1)
 
 ##### sensors.filamentMonitors[].configured.sampleDistance (RotatingMagnetFilamentMonitor : FilamentMonitor)
 Sample distance (in mm)
-
-##### sensors.filamentMonitors[].filamentPresent (RotatingMagnetFilamentMonitor : FilamentMonitor)
-Indicates if a filament is present
-
-##### sensors.filamentMonitors[] (SimpleFilamentMonitor : FilamentMonitor)
-Representation of a simple filament monitor
-
-##### sensors.filamentMonitors[].filamentPresent (SimpleFilamentMonitor : FilamentMonitor)
-Indicates if a filament is present
 
 #### sensors.gpIn[]
 List of general-purpose input ports
@@ -1484,8 +1671,18 @@ X+Y offsets (in mm)
 ##### sensors.probes[].recoveryTime
 Recovery time (in s)
 
+##### sensors.probes[].speed
+*This field is obsolete and will be removed in the future: Use Speeds[0] instead*
+
+Probe speed (in mm/s)
+
 ##### sensors.probes[].speeds[]
 Fast and slow probing speeds (in mm/s)
+
+##### sensors.probes[].temperatureCoefficient
+*This field is obsolete and will be removed in the future: Use TemperatureCoefficients instead*
+
+First temperature coefficient
 
 ##### sensors.probes[].temperatureCoefficients[]
 List of temperature coefficients
@@ -1527,6 +1724,9 @@ List of configured CNC spindles
 #### spindles[].active
 Active RPM
 
+#### spindles[].canReverse
+Flags whether the spindle may spin in reverse direction
+
 #### spindles[].current
 Current RPM, negative if anticlockwise direction
 
@@ -1554,6 +1754,9 @@ Information about the machine state
 #### state.atxPower
 State of the ATX power pin (if controlled)
 
+#### state.atxPowerPort
+Port of the ATX power pin or null if not assigned
+
 #### state.beep
 Information about a requested beep or null if none is requested
 
@@ -1566,21 +1769,29 @@ Frequency of the requested beep (in Hz)
 #### state.currentTool
 Number of the currently selected tool or -1 if none is selected
 
+#### state.deferredPowerDown
+When provided it normally has value 0 normally and 1 when a deferred power down is pending
+
+*Note:* It is only available after power switching has been enabled by M80 or M81
+
 #### state.displayMessage
 Persistent message to display (see M117)
 
 #### state.dsfVersion
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is obsolete and will be removed in the future: This field will be removed in favour of a new dsf main key in v3.5*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Version of the Duet Software Framework package
 
 #### state.dsfPluginSupport
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is obsolete and will be removed in the future: This field will be removed in favour of a new dsf main key in v3.5*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Indicates if DSF allows the installation and usage of third-party plugins
 
 #### state.dsfRootPluginSupport
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is obsolete and will be removed in the future: This field will be removed in favour of a new dsf main key in v3.5*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Indicates if DSF allows the installation and usage of third-party root plugins (potentially dangerous)
 
@@ -1594,12 +1805,12 @@ PWM value of this port (0..1)
 Laser PWM of the next commanded move (0..1) or null if not applicable
 
 #### state.logFile
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is maintained by DSF in SBC mode*
 
 Log file being written to or null if logging is disabled
 
 #### state.logLevel
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is maintained by DSF in SBC mode*
 
 Current log level
 
@@ -1646,6 +1857,9 @@ This property may be one of the following:
 - CNC: Computer Numerical Control
 - Laser: Laser operation mode (e.g. laser cutters)
 
+#### state.macroRestarted
+Indicates if the current macro file was restarted after a pause
+
 #### state.msUpTime
 Millisecond fraction of
 
@@ -1653,6 +1867,8 @@ Millisecond fraction of
 Number of the next tool to be selected
 
 #### state.pluginsStarted
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
 Indicates if at least one plugin has been started
 
 #### state.powerFailScript
@@ -1700,11 +1916,18 @@ This property may be one of the following:
 - pausing: The machine is about to pause a file job
 - paused: The machine has paused a file job
 - resuming: The machine is about to resume a paused file job
+- cancelling: Job file is being cancelled
 - processing: The machine is processing a file job
 - simulating: The machine is simulating a file job to determine its processing time
 - busy: The machine is busy doing something (e.g. moving)
 - changingTool: The machine is changing the current tool
 - idle: The machine is on but has nothing to do
+
+#### state.thisInput
+Index of the current G-code input channel (see )
+
+*Note:* This is primarily intended for macro files to determine on which G-code channel it is running.
+The value of this property is always null in object model queries
 
 #### state.time
 Internal date and time in RepRapFirmware or null if unknown
@@ -1734,11 +1957,17 @@ Extruder drives of this tool
 #### tools[].fans[]
 List of associated fans (indices)
 
+#### tools[].feedForward[]
+Feedforward coefficients to apply to the mapped heaters during extrusions
+
 #### tools[].filamentExtruder
 Extruder drive index for resolving the tool filament (index or -1)
 
 #### tools[].heaters[]
 List of associated heaters (indices)
+
+#### tools[].isRetracted
+True if the filament has been firmware-retracted
 
 #### tools[].mix[]
 Mix ratios of the associated extruder drives
@@ -1792,12 +2021,9 @@ This property may be one of the following:
 - standby: Tool is in standby
 
 ## userSessions[]
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 List of user sessions
-
-#### userSessions[].id
-Identifier of this session
 
 #### userSessions[].accessLevel
 Access level of this session
@@ -1806,13 +2032,8 @@ This property may be one of the following:
 - readOnly: Changes to the system and/or operation are not permitted
 - readWrite: Changes to the system and/or operation are permitted
 
-#### userSessions[].sessionType
-Type of this sessionSessionAccessLevel
-
-This property may be one of the following:
-- local: Local client
-- http: Remote client via HTTP
-- telnet: Remote client via Telnet
+#### userSessions[].id
+Identifier of this session
 
 #### userSessions[].origin
 Origin of this session. For remote sessions, this equals the remote IP address
@@ -1821,8 +2042,16 @@ Origin of this session. For remote sessions, this equals the remote IP address
 Corresponding identifier of the origin.
 If it is a remote session, it is the remote port, else it defaults to the PID of the current process
 
+#### userSessions[].sessionType
+Type of this session
+
+This property may be one of the following:
+- local: Local client
+- http: Remote client via HTTP
+- telnet: Remote client via Telnet
+
 ## volumes[]
-*This field is maintained by DSF in SBC mode and might not be available in standalone mode*
+*This field is maintained by DSF in SBC mode*
 
 List of available mass storages
 
@@ -1841,6 +2070,9 @@ Name of this volume
 #### volumes[].openFiles
 Number of currently open files or null if unknown
 
+#### volumes[].partitionSize
+Total size of this volume (in bytes or null)
+
 #### volumes[].path
 Logical path of the storage device
 
@@ -1849,4 +2081,4 @@ Speed of the storage device (in bytes/s or null if unknown)
 
 # About
 
-This documentation file was generated by [DocGen](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.3-dev/src/DocGen).
+This documentation file was generated by [DocGen](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.4-dev/src/DocGen).
