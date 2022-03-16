@@ -70,7 +70,7 @@ New features and changed behaviour:
 - M569.2 is now implemented on CAN-connected expansion boards
 - All main board firmware files now include a version string which can be found via the vector table. Previously this was implemented in expansion board and bootloader firmware only.
 - When switching out of laser mode using M451 or M453 the port assigned to control the laser is released automatically
-- M290 (babystepping) using relative mode is no longer permitted on an axis that has not been homed. Use of M290 t set absolute babystepping (e.g. to zero) is still permitted when the axis hasn't been homed.
+- M290 (babystepping) using relative mode is no longer permitted on an axis that has not been homed. Use of M290 to set absolute babystepping (e.g. to zero) is still permitted when the axis hasn't been homed.
 - M122 B# and M115 B# where # is the CAN address of a tool board now include the tool board hardware version to the extent that it is known
 - The ACT LED on the Duet3 Mini is supported
 - The option to append a read-only file system to the firmware binary an the end of the build process has been added
