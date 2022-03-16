@@ -31,7 +31,7 @@ Upgrade notes:
 New features and changed behaviour:
 - Input shaping types ZVD, ZVDD, ZVDDD, EI2, EI3 and MZV are supported. See the M593 command in the Duet3D GCodes wiki page. DAA is no longer supported.
 - Thumbnail images encoded in GCode job files in QOI or PNG formats can now be provided to Duet Web Control and PanelDue (note: PanelDue can only use QOI format). This has been done by extending the response of the M36 command and the rr_fileinfo HTTP command, and adding new commands M36.1 and rr_thumbnail.
-- Heater feedforward is now supported and configured the M309 command, to increase heater power automatically in line with extrusion rate
+- Heater feedforward is now supported and configured using the M309 command, to increase heater power automatically in line with extrusion rate
 - Hobby servos can now be used with user-settable refresh frequencies (previously, only 50Hz was supported)
 - M291 commands are now executed as soon as they are processed. Previously, non-blocking M291 messages were delayed until previous movement commands had been completed.
 - M906, M913 and M917 commands with no parameters no longer wait for movement lock
@@ -39,7 +39,6 @@ New features and changed behaviour:
 - The tolerance for the actual vs. expected heating rate of bed and chamber heaters has been widened, to avoid spurious heater faults on bed heaters with poor coupling between the thermistor and the thermal mass of the bed
 - The heater model now includes non-Newtonian cooling to better predict the variation of cooling rate with temperature and the maximum temperature that would be reached at continuous full power
 - The algorithm used to detect a heater fault while heating up now averages the heating rate over a longer period of time, so that noise in the reading is less likely to trigger a spurious heater fault
-- Increased maximum extruders to 8 on Duet 3 Mini
 - The generated resurrect.g file no longer includes a T-1 P0 command. This is to aid print recovery on tool changers.
 - Collecting more than 65535 accelerometer samples in a single run is now supported
 - When an accelerometer run is started, a check is made that the interrupt signal from the accelerometer is not stuck high
@@ -104,6 +103,7 @@ New features and changed behaviour:
 - When homing fails, the axes that have not been homed are listed in the error message
 - Empty responses to GCode commands are no longer sent to PanelDue, as was the case before RRF 3.3
 - Maximum GCode command length when running in standalone mode or for input from USB or serial is increased from 200 to 255 characters
+- [Duet 3 Mini] Increased maximum extruders to 8
 - [Duet + SBC] Added automatic defragmentation of the SBC code ring buffer to improve support for concurrent G-code streams
 - [Duet + 12864 display] The rotary encoder driver now has improved immunity to noise
 - [Hangprinter Kinematics] Hangprinter support has been improved, in particular Hangprinter 4 is supported by the Duet 3 MB6HC board + EXP1XD boards, using the secondary CAN bus to configure the ODrives (thanks Torbjørn Ludvigsen)
