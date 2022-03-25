@@ -22,11 +22,15 @@ RepRapFirmware 3.5.0 beta1 (in preparation)
 Upgrade notes:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
 
-New features and changed behaviour: TBC
+New features and changed behaviour:
+- Multiple motion systems are supported on Duet 3 main boards. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
+- The G69 command now waits for all motion to stop.
+- The M17 command now waits for all motion to stop.
 
 Internal changes: TBC
 
-Bug fixes: TBC
+Bug fixes:
+- In the M957 command it was necessary to use the underscore character '_' in event names in place of the dash character '-'. Both are now accepted.
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
