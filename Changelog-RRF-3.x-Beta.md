@@ -24,9 +24,13 @@ Upgrade notes:
 
 New features and changed behaviour:
 - Multiple motion systems are supported on Duet 3 main boards. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
-- The M597 command can now set triggers pending using the new T parameter.
+- The M582 command can now set triggers pending unconditionally using the new S parameter.
 - The G69 command now waits for all motion to stop.
 - The M17 command now waits for all motion to stop.
+
+Object model changes:
+- Added integer field inputs[].motionSystem (only on builds that support multiple motion systems)
+- Added integer field inputs.selectedPlane
 
 Internal changes: TBC
 
