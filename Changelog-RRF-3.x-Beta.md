@@ -48,6 +48,7 @@ Upgrade notes: none
 New features:
 - RRF no longer emits a "Possible virus attack" message when the HTTP server receives a request for a very long filename
 - [Duet 3 MB6XD] The driver error inputs now have pin names so that they can be read directly
+- [Duet 3 Mini WiFi] If the RTOS-based WiFi module firmware is detected then the SPI speed is increased to 40MHz
 
 Bug fixes:
 - When a heater fault event was generated on the main board, the heater number and CAN address parameters were swapped. This resulted in the heater number always being reported as 0.
