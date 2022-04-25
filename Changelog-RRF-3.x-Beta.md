@@ -54,6 +54,7 @@ Bug fixes:
 - When a filament error event was generated on the main board, the extruder number and CAN address parameters were swapped. This resulted in the extruder number always being reported as 0.
 - In the M957 command it was necessary to use the underscore character '_' in event names in place of the dash character '-'. Both are now accepted.
 - When the M309 command was used without a tool number and there was no current tool, the error message was "Invalid tool number" instead if the more descriptive one intended
+- When an object model expression that is represented in RRF as a bitmap was indexed in a context other than from the key parameter of M409 or rr_model, the indexing operator did not always yield the correct result. For example, "echo tools[1].fans[0]" typically yielded the wrong value.
 - [Duet 3 MB6HC] [EXP3HC] The stepper driver open load status bits were supposed to be ignored until they were set in two consecutive readings, however this was not always the case
 
 RepRapFirmware 3.4.0 post beta7
