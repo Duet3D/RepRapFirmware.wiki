@@ -23,19 +23,38 @@ Upgrade notes:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
 
 New features and changed behaviour:
-- Multiple motion systems are supported on Duet 3 main boards. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
-- The M582 command can now set triggers pending unconditionally using the new S parameter.
-- The G69 command now waits for all motion to stop.
-- The M17 command now waits for all motion to stop.
+- The G69 command now waits for all motion to stop
+- The M17 command now waits for all motion to stop
+- The M582 command can now set triggers pending unconditionally using the new S parameter
+- M667 is no longer supported
+- [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
+- [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
+- See also new features in RRF 3.4.1beta1
 
 Object model changes:
 - Added integer field inputs[].motionSystem (only on builds that support multiple motion systems)
-- Added integer field inputs.selectedPlane
+- Added integer field inputs[].selectedPlane
 
 Internal changes: TBC
 
 Bug fixes:
+- See also bug fixes in RRF 3.4.1beta1
+
+RepRapFirmware 3.4.1 beta1 (in preparation)
+===========================================
+
+Upgrade notes: none
+
+New features:
+- RRF no longer emits a "Possible virus attack" message when the HTTP server receives a request for a very long filename
+- [Duet 3 MB6XD] The driver error inputs now have pin names so that they can be read directly
+
+Bug fixes:
+- When a heater fault event was generated on the main board, the heater number and CAN address parameters were swapped. This resulted in the heater number always being reported as 0.
+- When a filament error event was generated on the main board, the extruder number and CAN address parameters were swapped. This resulted in the extruder number always being reported as 0.
 - In the M957 command it was necessary to use the underscore character '_' in event names in place of the dash character '-'. Both are now accepted.
+- When the M309 command was used without a tool number and there was no current tool, the error message was "Invalid tool number" instead if the more descriptive one intended
+- [Duet 3 MB6HC] [EXP3HC] The stepper driver open load status bits were supposed to be ignored until they were set in two consecutive readings, however this was not always the case
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
