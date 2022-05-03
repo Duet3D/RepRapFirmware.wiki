@@ -41,32 +41,6 @@ Internal changes: TBC
 Bug fixes:
 - See also bug fixes in RRF 3.4.1RC1
 
-RepRapFirmware 3.4.1RC1
-=======================
-
-Upgrade notes: none
-
-New features and behaviour changes:
-- RRF no longer emits a "Possible virus attack" message when the HTTP server receives a request for a very long filename
-- [Duet 3 MB6XD] The driver error inputs now have pin names so that they can be read directly
-- [Duet 3 Mini WiFi] If the RTOS-based WiFi module firmware is detected then the SPI speed is increased to 40MHz
-
-Object model changes:
-- Fields state.previousTool and state.nextTool are no longer flagged 'live', however seqs.state is incremented when they change
-
-Bug fixes:
-- When a heater fault event was generated on the main board, the heater number and CAN address parameters were swapped. This resulted in the heater number always being reported as 0.
-- When a filament error event was generated on the main board, the extruder number and CAN address parameters were swapped. This resulted in the extruder number always being reported as 0.
-- In the M957 command it was necessary to use the underscore character '_' in event names in place of the dash character '-'. Both are now accepted.
-- When the M309 command was used without a tool number and there was no current tool, the error message was "Invalid tool number" instead if the more descriptive one intended
-- When an object model expression that is represented in RRF as a bitmap was indexed in a context other than from the key parameter of M409 or rr_model, the indexing operator did not always yield the correct result. For example, "echo tools[1].fans[0]" typically yielded the wrong value.
-- When M20 S2 or M20 S3 was run from an input channel in Marlin emulation mode, the response was surrounded by "Begin file list ... End file list" even though it was in JSON format
-- M952 nonlinear extrusion didn't work because the A and B coefficients were interpreted in the wrong units
-- G60 did not increment seqs.state to signal that restore points had changed
-- When the print was paused it did not increment seqs.state to signal that the pause restore point changed
-- [Duet 3 MB6HC] [EXP3HC] The stepper driver open load status bits were supposed to be ignored until they were set in two consecutive readings, however this was not always the case
-- [Duet 3 with CAN-connected expansion boards] If all the tower motors of a delta printer were driven from CAN-connected expansion boards, then when the Z probe was triggered the tower motors failed to stop. Note, driving the tower motors of a delta via CAN is not supported in RRF 3.4.x and earlier, but might work if segmentation is used.
-
 RepRapFirmware 3.4.0 post beta7
 ===============================
 **These are the changes between 3.4.0beta7 and 3.4.0rc1**
