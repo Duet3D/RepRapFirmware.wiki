@@ -29,6 +29,7 @@ New features and behaviour changes:
 - [Duet 2] [Duet Maestro] The number of output buffers has been increased from 24 to 26. This may address issues with the network connection being lost when the machine configuration is complex.
 - [Duet 3 MB6XD] The driver error inputs now have pin names so that they can be read directly
 - [Duet 3 Mini WiFi] If the RTOS-based WiFi module firmware is detected then the SPI speed is increased to 40MHz
+- [Duet + SBC] Improved SPI error handling and error recovery
 
 Object model changes:
 - Fields state.previousTool and state.nextTool are no longer flagged 'live', however seqs.state is incremented when they change
