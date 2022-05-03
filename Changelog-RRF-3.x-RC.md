@@ -22,7 +22,7 @@
 RepRapFirmware 3.4.1RC1
 =======================
 
-Upgrade notes: none
+Upgrade notes: none since 3.4.0
 
 New features and behaviour changes:
 - RRF no longer emits a "Possible virus attack" message when the HTTP server receives a request for a very long filename
