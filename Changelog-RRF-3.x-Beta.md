@@ -27,6 +27,7 @@ New features and changed behaviour:
 - The M17 command now waits for all motion to stop
 - The M582 command can now set triggers pending unconditionally using the new S parameter
 - M667 is no longer supported
+- When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - See also new features in RRF 3.4.1RC1
