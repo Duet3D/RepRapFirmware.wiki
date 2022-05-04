@@ -21,6 +21,7 @@ RepRapFirmware 3.5.0 beta1 (in preparation)
 
 Upgrade notes:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
+- The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 
 New features and changed behaviour:
 - The G69 command now waits for all motion to stop
