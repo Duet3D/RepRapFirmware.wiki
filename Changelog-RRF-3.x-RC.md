@@ -41,7 +41,7 @@ Bug fixes:
 - When the M309 command was used without a tool number and there was no current tool, the error message was "Invalid tool number" instead of the more descriptive one intended
 - When an object model expression that is represented in RRF as a bitmap was indexed in a context other than from the key parameter of M409 or rr_model, the indexing operator did not always yield the correct result. For example, "echo tools[1].fans[0]" typically yielded the wrong value.
 - When M20 S2 or M20 S3 was run from an input channel in Marlin emulation mode, the response was surrounded by "Begin file list ... End file list" even though it was in JSON format
-- M952 nonlinear extrusion didn't work because the A and B coefficients were interpreted in the wrong units
+- M592 nonlinear extrusion didn't work because the A and B coefficients were interpreted in the wrong units
 - G60 did not increment seqs.state to signal that restore points had changed
 - When the print was paused it did not increment seqs.state to signal that the pause restore point changed
 - [Duet 3 MB6HC] [EXP3HC] The stepper driver open load status bits were supposed to be ignored until they were set in two consecutive readings, however this was not always the case
