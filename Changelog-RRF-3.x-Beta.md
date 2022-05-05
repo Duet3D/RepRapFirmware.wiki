@@ -26,6 +26,7 @@ Upgrade notes:
 New features and changed behaviour:
 - M2 (end job) is now supported. It behaves the same as M0.
 - When a print file completes normally then file stop.g is run automatically even if the file does not end with a M0 command
+- When M0 is executed the drivers are no longer reduced to idle current immediately
 - The G69 command now waits for all motion to stop
 - The M17 command now waits for all motion to stop
 - The M582 command can now set triggers pending unconditionally using the new S parameter
