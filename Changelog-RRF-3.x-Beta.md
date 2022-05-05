@@ -24,6 +24,8 @@ Upgrade notes:
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 
 New features and changed behaviour:
+- M2 (end job) is now supported. It behaves the same as M0.
+- When a print file completes normally then file stop.g is run automatically even if the file does not end with a M0 command
 - The G69 command now waits for all motion to stop
 - The M17 command now waits for all motion to stop
 - The M582 command can now set triggers pending unconditionally using the new S parameter
