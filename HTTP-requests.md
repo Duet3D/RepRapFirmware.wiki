@@ -58,7 +58,11 @@ Officially supported board types are:
 | duetethernet10 | Duet Ethernet v1.0 ||
 | duetethernet102 | Duet Ethernet v1.02 ||
 | duetmaestro100 | Duet Maestro v1.0 ||
-| duet3mb6hc | Duet 3 v0.6, v1.0, v1.01 ||
+| duet3mb6hc100| Duet 3 MB6HC v0.6 and v1.0 ||
+| duet3mb6hc101 | Duet 3 MB6HC v1.01 ||
+| duet3mb6xd | Duet 3 MB6XD v1.0 ||
+| duet5lcwifi | Duet 3 Mini 5+ WiFi ||
+| duet5lcethernet | Duet 3 Mini 5+ Ethernet ||
 
 ## GET /rr_disconnect
 
