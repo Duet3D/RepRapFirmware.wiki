@@ -363,7 +363,6 @@ Other fields are:
 | size | bytes | Size of the file in bytes | not applicable | yes |
 | lastModified | datetime | Datetime of the last file modification | omitted | maybe |
 | height | mm | Final print height of the object | 0.00 | yes |
-| firstLayerHeight | mm | Height of the first layer | 0.00 | yes |
 | layerHeight | mm | Layer height | 0.00 | yes |
 | printTime | seconds | Estimated print time | omitted | maybe |
 | simulatedTime | seconds | Estimated print time according to the last simulation | omitted | maybe |
@@ -371,3 +370,26 @@ Other fields are:
 | printDuration | seconds | Total print time so far | not applicable | no |
 | fileName | file path | Absolute path to the file being printed | not applicable | no |
 | generatedBy | text | Slicer or toolchain which generated this file | empty string | yes |
+| thumbnails | array | Info about embedded thumbnails | empty array | yes |
+
+## GET /rr_thumbnail
+
+Query a thumbnail from a G-code file.
+
+Supported parameters:
+- `name`: Path to the file to query
+- `offset`: Start offset of the thumbnail to query
+
+Returns:
+
+```
+{
+  "fileName": name,
+  "offset": offset,
+  "data": "base64-encoded thumbnail data",
+  "next": 0,
+  "err": 0
+}
+```
+
+where `next` is the offset of the following data or `0` if the thumbnail is complete and `err` indicates an error if present (non-zero on error).
