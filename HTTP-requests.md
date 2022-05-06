@@ -78,9 +78,9 @@ Returns
 
 where `code` may be `0` if the session could be removed, else it is `1`.
 
-## GET /rr_status
+## GET /rr_status (deprecated)
 
-Retrieve a status response from RepRapFirmware in JSON format. Deprecated in RRF 3.0 and later, use rr_model instead.
+Retrieve a status response from RepRapFirmware in JSON format. Deprecated in RRF 3.0 and later, use `rr_model` instead.
 
 Supported parameters:
 
@@ -94,7 +94,7 @@ The value of `type` can be one of:
 
 See [JSON responses](https://github.com/Duet3D/RepRapFirmware/blob/v3-dev/JSON%20responses.md) for further information.
 
-## Get /rr_config
+## Get /rr_config (deprecated)
 
 Retrieve the configuration response. This request provides a JSON object with values that are expected to change rarely. Deprecated in RRF 3.0 and later, use rr_model instead.
 
@@ -343,14 +343,14 @@ Returns
     "size": size,
     "lastModified": lastModified,
     "height": height,
-    "firstLayerHeight": firstLayerHeight,
     "layerHeight": layerHeight,
     "printTime": printTime,
     "simulatedTime": simulatedTime,
     "filament": filament,
     "printDuration": printDuration,
     "fileName": fileName,
-    "generatedBy": generatedBy
+    "generatedBy": generatedBy,
+    "thumbnails": [{width: 0, height: 0, format: "png", offset: 0, size: 0}, ...]
 }
 ```
 
