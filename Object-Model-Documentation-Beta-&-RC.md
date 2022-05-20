@@ -762,6 +762,8 @@ Letter of this axis
 ##### move.axes[].machinePosition
 Current machine position (in mm) or null if unknown/unset
 
+*Note:* This value reflects the machine position of the move being performed or of the last one if the machine is not moving
+
 ##### move.axes[].max
 Maximum travel of this axis (in mm)
 
@@ -797,6 +799,8 @@ Number of microsteps per mm
 
 ##### move.axes[].userPosition
 Current user position (in mm) or null if unknown
+
+*Note:* This value reflects the target position of the last move fed into the look-ahead buffer
 
 ##### move.axes[].visible
 Whether or not the axis is visible
@@ -1112,7 +1116,7 @@ Anchor configurations for A, B, C, Dz
 Print radius (in mm)
 
 ##### move.kinematics.name (Kinematics)
-Currently configured geometry type
+Name of the configured kinematics
 
 This property may be one of the following:
 - cartesian: Cartesian
@@ -1224,6 +1228,7 @@ This property may be one of the following:
 - zvddd: ZVDDD
 - ei2: EI2 (2-hump)
 - ei3: EI3 (3-hump)
+- custom: Custom
 
 #### move.speedFactor
 Speed factor applied to every regular move (0.01..1 or greater)
@@ -1296,6 +1301,20 @@ Signal of the WiFi adapter (only WiFi, in dBm, or null if unknown)
 
 ##### network.interfaces[].speed
 Speed of the network interface (in MBit, null if unknown, 0 if not connected)
+
+##### network.interfaces[].state
+Network state
+
+This property may be one of the following:
+- disabled: Network disabled
+- enabled: Network enabled but not started yet
+- starting1: Starting up (used by WiFi networking in standalone mode)
+- starting2: Starting up (used by WiFi networking in standalone mode)
+- changingMode: Running and in the process of switching between modes (used by WiFi networking in standalone mode)
+- establishingLink: Starting up, waiting for link
+- obtainingIP: Link established, waiting for DHCP
+- connected: Just established a connection
+- active: Network running
 
 ##### network.interfaces[].subnet
 Subnet of the network adapter
