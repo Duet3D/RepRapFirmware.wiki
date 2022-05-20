@@ -10,6 +10,8 @@ Besides, RepRapFirmware may run short on memory and may not be able to respond p
 In the following requests datetime strings may be used. These datetime strings are very similar to ISO8601-encoded strings but they do not contain timezone details.
 An example for such a string is `2019-12-13T21:27:00`. Make sure to follow this format where applicable.
 
+*Note: Starting from v3.4.1 there are OpenAPI definition files for [SBC](https://github.com/Duet3D/DuetSoftwareFramework/blob/v3.4-dev/OpenAPI.yaml) and [standalone](https://github.com/Duet3D/RepRapFirmware/blob/v3-chrishamm/Developer-documentation/OpenAPI.yaml) mode. If you are using .NET, check out the [DuetHttpClient](https://www.nuget.org/packages/DuetHttpClient/) package.*
+
 ## GET /rr_connect
 
 Attempt to create a new connection and log in using the (optional) password.
