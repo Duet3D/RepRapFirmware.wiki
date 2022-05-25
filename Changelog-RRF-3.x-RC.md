@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.4.1RC2](#reprapfirmware-341rc2)
 - [RepRapFirmware 3.4.1RC1](#reprapfirmware-341rc1)
 - [RepRapFirmware 3.4.0 (changes since RC2)](#reprapfirmware-340-stable-changes-since-rc2)
 - [RepRapFirmware 3.4.0RC2](#reprapfirmware-340rc2)
@@ -18,6 +19,19 @@
 - [RepRapFirmware 3.01-RC1](#reprapfirmware-301-rc1)
 - [RepRapFirmware 3.0RC2](#reprapfirmware-30rc2)
 - [RepRapFirmware 3.0RC1](#reprapfirmware-30rc1)
+
+RepRapFirmware 3.4.1RC2
+=======================
+
+Upgrade notes: none since 3.4.0
+
+New features and behaviour changes:
+- [Duet 2 Ethernet] [Duet Maestro] File upload speeds are slightly lower than in previous versions
+
+Object model changes: none since 3.4.1RC1
+
+Bug fixes:
+- [Duet 2 Ethernet] [Duet Maestro] Uploads of large files sometimes failed with CRC errors, especially if a print or simualtion was in progress
 
 RepRapFirmware 3.4.1RC1
 =======================
