@@ -26,12 +26,13 @@ RepRapFirmware 3.4.1RC2
 Upgrade notes: none since 3.4.0
 
 New features and behaviour changes:
+- [Duet 3 MB6XD] Both the version 1.0 production boards and the version 0.1 pre-production boards are now supported
 - [Duet 2 Ethernet] [Duet Maestro] File upload speeds are slightly lower than in previous versions
 
 Object model changes: none since 3.4.1RC1
 
 Bug fixes:
-- [Duet 2 Ethernet] [Duet Maestro] Uploads of large files sometimes failed with CRC errors, especially if a print or simualtion was in progress
+- [Duet 2 Ethernet] [Duet Maestro] Uploads of large files sometimes failed with CRC errors, especially if a print or simulation was in progress
 
 RepRapFirmware 3.4.1RC1
 =======================
