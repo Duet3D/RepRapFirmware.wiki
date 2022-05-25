@@ -26,7 +26,8 @@ RepRapFirmware 3.4.1RC2
 Upgrade notes: none since 3.4.0
 
 New features and behaviour changes:
-- [Duet 3 MB6XD] Both the version 1.0 production boards and the version 0.1 pre-production boards are now supported
+- [Duet 3 MB6XD] The version 1.0 production boards are supported as well as the version 0.1 pre-production boards 
+- [Duet 3 EXP3HC] The forthcoming version 1.02 board is supported (older versions will report the VIN voltage incorrectly on the new boards)
 - [Duet 2 Ethernet] [Duet Maestro] File upload speeds are slightly lower than in previous versions
 
 Object model changes: none since 3.4.1RC1
