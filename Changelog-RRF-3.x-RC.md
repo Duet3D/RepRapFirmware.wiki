@@ -27,7 +27,7 @@ RepRapFirmware 3.4.1 stable (changes since RC2)
 Upgrade notes: none since 3.4.0
 
 Bug fixes:
-- M581 did not allow multiple comma-separate values enclosed in { } for the P parameter
+- M581 P parameter did not allow multiple comma-separate values enclosed in { }
 
 RepRapFirmware 3.4.1RC2
 =======================
