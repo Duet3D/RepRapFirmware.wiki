@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.4.1 (changes since RC2)](#reprapfirmware-341-stable-changes-since-rc2)
 - [RepRapFirmware 3.4.1RC2](#reprapfirmware-341rc2)
 - [RepRapFirmware 3.4.1RC1](#reprapfirmware-341rc1)
 - [RepRapFirmware 3.4.0 (changes since RC2)](#reprapfirmware-340-stable-changes-since-rc2)
@@ -19,6 +20,14 @@
 - [RepRapFirmware 3.01-RC1](#reprapfirmware-301-rc1)
 - [RepRapFirmware 3.0RC2](#reprapfirmware-30rc2)
 - [RepRapFirmware 3.0RC1](#reprapfirmware-30rc1)
+
+RepRapFirmware 3.4.1 stable (changes since RC2)
+=============================
+
+Upgrade notes: none since 3.4.0
+
+Bug fixes:
+- M581 did not allow multiple comma-separate values enclosed in { } for the P parameter
 
 RepRapFirmware 3.4.1RC2
 =======================
