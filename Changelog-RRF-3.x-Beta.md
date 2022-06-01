@@ -22,6 +22,7 @@ RepRapFirmware 3.5.0 beta1 (in preparation)
 Upgrade notes:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
+- It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
 
 New features and changed behaviour:
 - M2 (end job) is now supported. It behaves the same as M0.
@@ -45,6 +46,7 @@ Internal changes: TBC
 
 Bug fixes:
 - See also bug fixes in RRF 3.4.1RC1
+- If only one of the X any Y axes had been homed and a normal move along that axis was commanded when nonzero G68 coordinate rotation was in effect, the move should have been rejected because it involved moving the un-homed axes
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
