@@ -1,3 +1,4 @@
+- [RepRapFirmware 3.4.1](#reprapfirmware-341)
 - [RepRapFirmware 3.4.0](#reprapfirmware-340)
 - [RepRapFirmware 3.3](#reprapfirmware-33)
 - [RepRapFirmware 3.2.2](#reprapfirmware-322)
@@ -7,6 +8,47 @@
 - [RepRapFirmware 3.0](#reprapfirmware-30)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+RepRapFirmware 3.4.1
+====================
+
+Upgrade notes: none since 3.4.0
+
+Bug fixes:
+
+RepRapFirmware 3.4.1RC2
+=======================
+
+Upgrade notes:
+- [EXP1HCL] Duet 3 1HCL version 0.3 boards are no longer supported.
+
+New features and behaviour changes:
+- RRF no longer emits a "Possible virus attack" message when the HTTP server receives a request for a very long filename
+- [Duet 3 MB6XD] The version 1.0 production boards are supported as well as the version 0.1 pre-production boards 
+- [Duet 3 EXP3HC] The forthcoming version 1.02 board is supported (older firmware versions will report the VIN voltage incorrectly on the new boards)
+- [Duet 2 Ethernet] [Duet Maestro] File upload speeds are slightly lower than in previous versions
+- [Duet 2] [Duet Maestro] The number of output buffers has been increased from 24 to 26. This may address issues with the network connection being lost when the machine configuration is complex.
+- [Duet 3 MB6XD] The driver error inputs now have pin names so that they can be read directly
+- [Duet 3 Mini WiFi] If the RTOS-based WiFi module firmware is detected then the SPI speed is increased to 40MHz
+- [Duet + SBC] Improved SPI error handling and error recovery
+
+Object model changes:
+- Fields state.previousTool and state.nextTool are no longer flagged 'live', however seqs.state is incremented when they change
+
+Bug fixes:
+- M581 P parameter did not allow multiple comma-separate values enclosed in { }
+- When a heater fault event was generated on the main board, the heater number and CAN address parameters were swapped. This resulted in the heater number always being reported as 0.
+- When a filament error event was generated on the main board, the extruder number and CAN address parameters were swapped. This resulted in the extruder number always being reported as 0.
+- In the M957 command it was necessary to use the underscore character '_' in event names in place of the dash character '-'. Both are now accepted.
+- When the M309 command was used without a tool number and there was no current tool, the error message was "Invalid tool number" instead of the more descriptive one intended
+- When an object model expression that is represented in RRF as a bitmap was indexed in a context other than from the key parameter of M409 or rr_model, the indexing operator did not always yield the correct result. For example, "echo tools[1].fans[0]" typically yielded the wrong value.
+- When M20 S2 or M20 S3 was run from an input channel in Marlin emulation mode, the response was surrounded by "Begin file list ... End file list" even though it was in JSON format
+- M592 nonlinear extrusion didn't work because the A and B coefficients were interpreted in the wrong units
+- G60 did not increment seqs.state to signal that restore points had changed
+- When the print was paused it did not increment seqs.state to signal that the pause restore point changed
+- [Duet 2 Ethernet] [Duet Maestro] Uploads of large files sometimes failed with CRC errors, especially if a print or simulation was in progress
+- [Duet 3 MB6HC] [EXP3HC] The stepper driver open load status bits were supposed to be ignored until they were set in two consecutive readings, however this was not always the case
+- [Duet 3 with CAN-connected expansion boards] If all the tower motors of a delta printer were driven from CAN-connected expansion boards, then when the Z probe was triggered the tower motors failed to stop. Note, driving the tower motors of a delta via CAN is not supported in RRF 3.4.x and earlier, but might work if segmentation is used.
 
 RepRapFirmware 3.4.0
 ====================
