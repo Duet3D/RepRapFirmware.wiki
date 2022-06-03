@@ -12,13 +12,6 @@
 RepRapFirmware 3.4.1
 ====================
 
-Upgrade notes: none since 3.4.0
-
-Bug fixes:
-
-RepRapFirmware 3.4.1RC2
-=======================
-
 Upgrade notes:
 - [EXP1HCL] Duet 3 1HCL version 0.3 boards are no longer supported.
 
