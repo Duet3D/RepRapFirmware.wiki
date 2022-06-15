@@ -19,12 +19,12 @@
 RepRapFirmware 3.5.0 beta1 (in preparation)
 ===========================================
 
-Upgrade notes:
+Upgrade notes from 3.4.1:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 - It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
 
-New features and changed behaviour:
+New features and changed behaviour since 3.4.1:
 - M2 (end job) is now supported. It behaves the same as M0.
 - When a print file completes normally then file stop.g is run automatically even if the file does not end with a M0 command
 - When M0 is executed the drivers are no longer reduced to idle current immediately
@@ -33,14 +33,14 @@ New features and changed behaviour:
 - The M582 command can now set triggers pending unconditionally using the new S parameter
 - M667 is no longer supported
 - When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
+- If an array-valued item was used as an argument to the echo command, the array elements are now displayed instead of just [array].
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - See also new features in RRF 3.4.1RC1
 
-Object model changes:
-- Added integer field inputs[].motionSystem (only on builds that support multiple motion systems)
-- Added integer field inputs[].selectedPlane
-- See also object model changes in RRF 3.4.1RC1
+Object model changes since 3.4.1:
+- Added integer field: inputs[].motionSystem (only on builds that support multiple motion systems)
+- Added integer field: inputs[].selectedPlane
 
 Internal changes: TBC
 
