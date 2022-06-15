@@ -49,6 +49,7 @@ Bug fixes since 3.4.1:
 - If "global.mystring" has type string then #global.mystring yielded the string itself instead of the length of the string, where #(global.mystring) worked correctly
 - A rr_model or M409 object model query with a key of the form "global.myvar" reported on all global variables, not just the requested one
 - A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
+- It was already prohibited to assign an object value to a variable using the set command, however the check for creating a variable with an initial object value was missing. If you did create such a global variable (e.g. "global a1=move.axes[1]") then DWC looped trying to connect because RRF returned bas JSON.
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
