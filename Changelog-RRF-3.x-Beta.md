@@ -47,6 +47,9 @@ Internal changes: TBC
 Bug fixes:
 - See also bug fixes in RRF 3.4.1RC1
 - If only one of the X any Y axes had been homed and a normal move along that axis was commanded when nonzero G68 coordinate rotation was in effect, the move should have been rejected because it involved moving the un-homed axes
+- If "global.mystring" has type string then #global.mystring yielded the string itself instead of the length of the string, where #(global.mystring) worked correctly
+- A rr_model or M409 object model query with a key of the form "global.myvar" reported on all global variables, not just the requested one
+- A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
