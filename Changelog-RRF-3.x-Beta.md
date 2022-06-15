@@ -44,8 +44,7 @@ Object model changes:
 
 Internal changes: TBC
 
-Bug fixes:
-- See also bug fixes in RRF 3.4.1RC1
+Bug fixes since 3.4.1:
 - If only one of the X any Y axes had been homed and a normal move along that axis was commanded when nonzero G68 coordinate rotation was in effect, the move should have been rejected because it involved moving the un-homed axes
 - If "global.mystring" has type string then #global.mystring yielded the string itself instead of the length of the string, where #(global.mystring) worked correctly
 - A rr_model or M409 object model query with a key of the form "global.myvar" reported on all global variables, not just the requested one
