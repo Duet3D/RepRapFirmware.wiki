@@ -51,6 +51,17 @@ Bug fixes since 3.4.1:
 - A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
 - It was already prohibited to assign an object value to a variable using the set command, however the check for creating a variable with an initial object value was missing. If you did create such a global variable (e.g. "global a1=move.axes[1]") then DWC looped trying to connect because RRF returned bas JSON.
 
+RepRapFirmware 3.4.2 beta1 (in preparation)
+===========================================
+
+Upgrade notes: none since 3.4.1
+
+New features:
+- When configuring a PT100 sensor using M308, the optional R parameter (reference resistor) can now include fractional parts.
+
+Bug fixes:
+- File uploads over the network using FTP sometimes failed without warning. This bug may also be responsible for the occasional reported disappearance of the config.g file after it is edited in DWC.
+
 RepRapFirmware 3.4.0 post beta7
 ===============================
 **These are the changes between 3.4.0beta7 and 3.4.0rc1**
