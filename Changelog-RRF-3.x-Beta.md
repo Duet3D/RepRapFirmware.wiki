@@ -19,12 +19,12 @@
 RepRapFirmware 3.5.0 beta1 (in preparation)
 ===========================================
 
-Upgrade notes from 3.4.1:
+Upgrade notes from 3.4.2:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 - It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
 
-New features and changed behaviour since 3.4.1:
+New features and changed behaviour since 3.4.2:
 - M2 (end job) is now supported. It behaves the same as M0.
 - When a print file completes normally then file stop.g is run automatically even if the file does not end with a M0 command
 - When M0 is executed the drivers are no longer reduced to idle current immediately
@@ -36,15 +36,14 @@ New features and changed behaviour since 3.4.1:
 - If an array-valued item was used as an argument to the echo command, the array elements are now displayed instead of just [array].
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
-- See also new features in RRF 3.4.1RC1
 
-Object model changes since 3.4.1:
+Object model changes since 3.4.2:
 - Added integer field: inputs[].motionSystem (only on builds that support multiple motion systems)
 - Added integer field: inputs[].selectedPlane
 
 Internal changes: TBC
 
-Bug fixes since 3.4.1:
+Bug fixes since 3.4.2:
 - If only one of the X any Y axes had been homed and a normal move along that axis was commanded when nonzero G68 coordinate rotation was in effect, the move should have been rejected because it involved moving the un-homed axes
 - If "global.mystring" has type string then #global.mystring yielded the string itself instead of the length of the string, whereas #(global.mystring) worked correctly
 - A rr_model or M409 object model query with a key of the form "global.myvar" reported on all global variables, not just the requested one
@@ -56,10 +55,10 @@ RepRapFirmware 3.4.2 beta1 (in preparation)
 
 Upgrade notes: none since 3.4.1
 
-New features:
+New features since 3.4.1:
 - When configuring a PT100 sensor using M308, the optional R parameter (reference resistor) can now include fractional parts.
 
-Bug fixes:
+Bug fixes since 3.4.1:
 - File uploads over the network using FTP sometimes failed without warning. This bug may also be responsible for the occasional reported disappearance of the config.g file after it is edited in DWC.
 
 RepRapFirmware 3.4.0 post beta7
