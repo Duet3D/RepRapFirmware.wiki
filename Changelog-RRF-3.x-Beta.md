@@ -33,6 +33,7 @@ New features and changed behaviour since 3.4.2:
 - The M582 command can now set triggers pending unconditionally using the new S parameter
 - M667 is no longer supported
 - When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
+- Array-valued user variable are now supported
 - If an array-valued item was used as an argument to the echo command, the array elements are now displayed instead of just [array].
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
@@ -50,16 +51,20 @@ Bug fixes since 3.4.2:
 - A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
 - It was already prohibited to assign an object value to a variable using the set command, however the check for creating a variable with an initial object value was missing. If you did create such a global variable (e.g. "global a1=move.axes[1]") then DWC looped trying to connect because RRF returned bas JSON.
 
-RepRapFirmware 3.4.2 beta1 (in preparation)
-===========================================
+RepRapFirmware 3.4.2 rc1 (in preparation)
+=========================================
 
 Upgrade notes: none since 3.4.1
 
 New features since 3.4.1:
 - When configuring a PT100 sensor using M308, the optional R parameter (reference resistor) can now include fractional parts.
+- [Duet 3 MB6XD] Maximum step pulse width is increased from 3495 to 13980 microseconds to facilitate testing in the ATE
+- [Duet 3 MB6XD] Driver error events are no longer created when the board is in ATE testing mode
 
 Bug fixes since 3.4.1:
 - File uploads over the network using FTP sometimes failed without warning. This bug may also be responsible for the occasional reported disappearance of the config.g file after it is edited in DWC.
+- When evaluating expressions in conditional GCode, some string comparison operations resulted in a memory leak. This could result in an out-of-memory reset if a string comparison was performed in a loop.
+- [Duet 3 MB6XD] If a step pulse width greater than 3495 microseconds was requested then the step pulse interval and direction hold time was processed incorrectly, as evidenced by the reported actual times
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
@@ -67,7 +72,7 @@ RepRapFirmware 3.4.0 post beta7
 
 Upgrade notes:
 - If you are upgrading from 3.4.0beta7 and you are using event handler macro files, note the name changes to the macro files (see below)
-- [Duet 3 Mini with BLTouch or servo] **Known issue**: port io1.out does not work properly as a servo port. This will be fixed in the next RC. Ports io2.out and io3.out do work correctly (but note that io3.out is shared with the 12864 display backlight control).
+- [Duet 3 Mini with BLTouch or servo] **Known issue**: port io1.out does not work properly as a servo port. This will be fixed in the 3.4.0tc2. Ports io2.out and io3.out do work correctly (but note that io3.out is shared with the 12864 display backlight control).
 - [Duet 3 Mini, Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
 - [Duet 3 MB6XD in standalone mode] If you are upgrading a prototype MB6XD board running in standalone mode then you will need to upload file Duet3_SDiap32_MB6XD.bin as well as Duet3Firmware_MB6XD.bin
 
