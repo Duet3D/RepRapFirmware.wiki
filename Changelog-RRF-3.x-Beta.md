@@ -35,6 +35,7 @@ New features and changed behaviour since 3.4.2:
 - When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
 - Array-valued user variable are now supported
 - If an array-valued item was used as an argument to the echo command, the array elements are now displayed instead of just [array].
+- [Hangprinter kinematics] Various improvemets have been made
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 
@@ -50,6 +51,9 @@ Bug fixes since 3.4.2:
 - A rr_model or M409 object model query with a key of the form "global.myvar" reported on all global variables, not just the requested one
 - A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
 - It was already prohibited to assign an object value to a variable using the set command, however the check for creating a variable with an initial object value was missing. If you did create such a global variable (e.g. "global a1=move.axes[1]") then DWC looped trying to connect because RRF returned bas JSON.
+- When evaluating expressions, #global.xxx where the value of xxx is a string returned the string instead of the length. #(global.xxx) worked correctly.
+- M409 and rr_model reported on all globals if the filter string was e.g. K"global.myvar" instead of just reporting the value of global.myvar.
+- M409 and rr_model ignored attempts to index or select a field from a primitive type, instead of reporting an error
 
 RepRapFirmware 3.4.2 rc1 (in preparation)
 =========================================
