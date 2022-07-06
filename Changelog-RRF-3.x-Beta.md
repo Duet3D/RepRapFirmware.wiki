@@ -1,20 +1,4 @@
-- [RepRapFirmware 3.4.0 post beta7](#reprapfirmware-340-post-beta7)
-- [RepRapFirmware 3.4.0beta7](#reprapfirmware-340beta7)
-- [RepRapFirmware 3.4.0beta6](#reprapfirmware-340beta6)
-- [RepRapFirmware 3.4.0beta5](#reprapfirmware-340beta5)
-- [RepRapFirmware 3.4.0beta4](#reprapfirmware-340beta4)
-- [RepRapFirmware 3.4.0beta3](#reprapfirmware-340beta3)
-- [RepRapFirmware 3.4.0beta2](#reprapfirmware-340beta2)
-- [RepRapFirmware 3.4.0beta1](#reprapfirmware-340beta1)
-- [RepRapFirmware 3.3beta3](#reprapfirmware-33beta3)
-- [RepRapFirmware 3.3beta2](#reprapfirmware-33beta2)
-- [RepRapFirmware 3.3beta1](#reprapfirmware-33beta1)
-- [RepRapFirmware 3.01-beta3](#reprapfirmware-301-beta3)
-- [RepRapFirmware 3.01beta2](#reprapfirmware-301beta2)
-- [RepRapFirmware 3.01beta1](#reprapfirmware-301beta1)
-- [RepRapFirmware 3.0beta12](#reprapfirmware-30beta12)
-
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+# Change log RRF 3.x Beta
 
 RepRapFirmware 3.5.0 beta1 (in preparation)
 ===========================================
