@@ -1,5 +1,3 @@
-# Change log RRF 3.x Beta
-
 RepRapFirmware 3.5.0 beta1 (in preparation)
 ===========================================
 
