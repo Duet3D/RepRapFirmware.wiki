@@ -1,4 +1,4 @@
-RepRapFirmware 3.4.2 rc1
+RepRapFirmware 3.4.2RC1
 ========================
 
 Upgrade notes: none since 3.4.1
