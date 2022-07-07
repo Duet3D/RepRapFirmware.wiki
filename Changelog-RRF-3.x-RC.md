@@ -1,25 +1,17 @@
-- [RepRapFirmware 3.4.1 (changes since RC2)](#reprapfirmware-341-stable-changes-since-rc2)
-- [RepRapFirmware 3.4.1RC2](#reprapfirmware-341rc2)
-- [RepRapFirmware 3.4.1RC1](#reprapfirmware-341rc1)
-- [RepRapFirmware 3.4.0 (changes since RC2)](#reprapfirmware-340-stable-changes-since-rc2)
-- [RepRapFirmware 3.4.0RC2](#reprapfirmware-340rc2)
-- [RepRapFirmware 3.4.0RC1](#reprapfirmware-340rc1)
-- [RepRapFirmware 3.3 post RC3](#reprapfirmware-33-post-rc3)
-- [RepRapFirmware 3.3RC3](#reprapfirmware-33rc3)
-- [RepRapFirmware 3.3RC2](#reprapfirmware-33rc2)
-- [RepRapFirmware 3.3RC1](#reprapfirmware-33rc1)
-- [RepRapFirmware 3.01-RC11](#reprapfirmware-301-rc11)
-- [RepRapFirmware 3.01-RC10](#reprapfirmware-301-rc10)
-- [RepRapFirmware 3.01-RC9](#reprapfirmware-301-rc9)
-- [RepRapFirmware 3.01-RC7](#reprapfirmware-301-rc7)
-- [RepRapFirmware 3.01-RC6](#reprapfirmware-301-rc6)
-- [RepRapFirmware 3.01-RC5](#reprapfirmware-301-rc5)
-- [RepRapFirmware 3.01-RC4](#reprapfirmware-301-rc4)
-- [RepRapFirmware 3.01-RC3](#reprapfirmware-301-rc3)
-- [RepRapFirmware 3.01-RC2](#reprapfirmware-301-rc2)
-- [RepRapFirmware 3.01-RC1](#reprapfirmware-301-rc1)
-- [RepRapFirmware 3.0RC2](#reprapfirmware-30rc2)
-- [RepRapFirmware 3.0RC1](#reprapfirmware-30rc1)
+RepRapFirmware 3.4.2 rc1
+========================
+
+Upgrade notes: none since 3.4.1
+
+New features since 3.4.1:
+- When configuring a PT100 sensor using M308, the optional R parameter (reference resistor) can now include fractional parts.
+- [Duet 3 MB6XD] Maximum step pulse width is increased from 3495 to 13980 microseconds to facilitate testing in the ATE
+- [Duet 3 MB6XD] Driver error events are no longer created when the board is in ATE testing mode
+
+Bug fixes since 3.4.1:
+- File uploads over the network using FTP sometimes failed without warning. This bug may also be responsible for the occasional reported disappearance of the config.g file after it is edited in DWC.
+- When evaluating expressions in conditional GCode, some string comparison operations resulted in a memory leak. This could result in an out-of-memory reset if a string comparison was performed in a loop.
+- [Duet 3 MB6XD] If a step pulse width greater than 3495 microseconds was requested then the step pulse interval and direction hold time was processed incorrectly, as evidenced by the reported actual times
 
 RepRapFirmware 3.4.1 stable (changes since RC2)
 =============================
