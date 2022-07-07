@@ -37,21 +37,6 @@ Bug fixes since 3.4.2:
 - M409 and rr_model reported on all globals if the filter string was e.g. K"global.myvar" instead of just reporting the value of global.myvar.
 - M409 and rr_model ignored attempts to index or select a field from a primitive type, instead of reporting an error
 
-RepRapFirmware 3.4.2 rc1 (in preparation)
-=========================================
-
-Upgrade notes: none since 3.4.1
-
-New features since 3.4.1:
-- When configuring a PT100 sensor using M308, the optional R parameter (reference resistor) can now include fractional parts.
-- [Duet 3 MB6XD] Maximum step pulse width is increased from 3495 to 13980 microseconds to facilitate testing in the ATE
-- [Duet 3 MB6XD] Driver error events are no longer created when the board is in ATE testing mode
-
-Bug fixes since 3.4.1:
-- File uploads over the network using FTP sometimes failed without warning. This bug may also be responsible for the occasional reported disappearance of the config.g file after it is edited in DWC.
-- When evaluating expressions in conditional GCode, some string comparison operations resulted in a memory leak. This could result in an out-of-memory reset if a string comparison was performed in a loop.
-- [Duet 3 MB6XD] If a step pulse width greater than 3495 microseconds was requested then the step pulse interval and direction hold time was processed incorrectly, as evidenced by the reported actual times
-
 RepRapFirmware 3.4.0 post beta7
 ===============================
 **These are the changes between 3.4.0beta7 and 3.4.0rc1**
