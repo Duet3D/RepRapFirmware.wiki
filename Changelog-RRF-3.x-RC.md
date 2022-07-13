@@ -1,3 +1,11 @@
+RepRapFirmware post 3.4.2RC1
+============================
+
+Bug fixes since 3.4.2RC1:
+- When a main board was used as an expansion board the CAN clock task wasn't stopped, leading to issues with CAN messages
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When the main loop time was high the STATUS LED on the main board did not flash at the correct rate
+- [Duet 3 MB6XD] The ACT LED was not driven
+
 RepRapFirmware 3.4.2RC1
 ========================
 
