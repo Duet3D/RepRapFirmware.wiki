@@ -369,8 +369,8 @@ Other fields are:
 | printTime | seconds | Estimated print time | omitted | maybe |
 | simulatedTime | seconds | Estimated print time according to the last simulation | omitted | maybe |
 | filament | array of mm | Total filament consumption per extruder | empty array | yes |
-| printDuration | seconds | Total print time so far | not applicable | no |
-| fileName | file path | Absolute path to the file being printed | not applicable | no |
+| printDuration | seconds | Total print time so far | not applicable | yes |
+| fileName | file path | Absolute path to the file being printed | not applicable | yes |
 | generatedBy | text | Slicer or toolchain which generated this file | empty string | yes |
 | thumbnails | array | Info about embedded thumbnails | empty array | yes |
 
