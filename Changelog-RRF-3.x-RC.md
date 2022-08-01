@@ -1,10 +1,17 @@
 RepRapFirmware post 3.4.2RC1
 ============================
 
+New features:
+- Multicast discovery protocol is now supported by the Duet 3 MB6HC and MB6XD. This is an OEM-defined protocol; we recommend that most users use mDNS instead to discover Duets on a network.
+- Increased the number of decimal places provided for temperature readings in the object model from 1 to 2
+- Added a workaround to avoid undefined symbols in the link phase when building RRF under Eclipse 2022-06
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card)
+
 Bug fixes since 3.4.2RC1:
-- When a main board was used as an expansion board the CAN clock task wasn't stopped, leading to issues with CAN messages
-- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When the main loop time was high the STATUS LED on the main board did not flash at the correct rate
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When a main board was used as an expansion board there were a number of issues affecting clock synchronisation and movement of attached stepper motors
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When the main loop time was high (e.g. during startup) the STATUS LED on the main board did not flash at the correct rate
 - [Duet 3 MB6XD] The ACT LED was not driven
+- [Duet 3 MB6XD] If M122 was run while a move using very high step rates was in progress, the step rate might slow down drastically for the remainder of the current move. If the move was long then the CPU might be starved of cycles, leading to a software reset. Duet 3 MB6HC and Duet 2 boards might exhibit this behaviour too.
 
 RepRapFirmware 3.4.2RC1
 ========================
