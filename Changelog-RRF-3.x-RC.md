@@ -1,5 +1,5 @@
-RepRapFirmware post 3.4.2RC1
-============================
+RepRapFirmware 3.4.2RC2 (in preparation)
+=======================
 
 New features:
 - Multicast discovery protocol is now supported by the Duet 3 MB6HC and MB6XD. This is an OEM-defined protocol; we recommend that most users use mDNS instead to discover Duets on a network.
@@ -8,6 +8,7 @@ New features:
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card)
 
 Bug fixes since 3.4.2RC1:
+- In CNC mode G0 moves were limited to 300mm/sec. This has been increase to 1000mm/sec.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When a main board was used as an expansion board there were a number of issues affecting clock synchronisation and movement of attached stepper motors
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When the main loop time was high (e.g. during startup) the STATUS LED on the main board did not flash at the correct rate
 - [Duet 3 MB6XD] The ACT LED was not driven
