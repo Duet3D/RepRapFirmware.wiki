@@ -1,16 +1,18 @@
-RepRapFirmware 3.4.2RC2 (in preparation)
+RepRapFirmware 3.4.2RC2
 =======================
 
 New features and other improvements:
 - Multicast discovery protocol is now supported by the Duet 3 MB6HC and MB6XD. This is an OEM-defined protocol; we recommend that most users use mDNS instead to discover Duets on a network.
 - Increased the number of decimal places provided for temperature readings in the object model from 1 to 2
 - Added a workaround to avoid undefined symbols in the link phase when building RRF under Eclipse 2022-06
-- [Duet 3 Mini WiFi] File upload speed over WiFi has been improved a little
+- [Duet 3 Mini WiFi] File upload speed over WiFi has been improved a little. Part of the improvement is in a new build of DuetWiFiServer, version 1.27beta1.
 - [Duet 3 Mini + SBC] SPI transfers between the Duet and the SBC are now more efficient. This may give some improvement in maximum throughput.
-- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card)
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card). Limitation: when updating a Duet 3 Mini used as an expansion board, the firmware file needed is Duet3Firmware_Mini5plus.bin instead of the .uf2 file.
 
 Bug fixes since 3.4.2RC1:
 - In CNC mode G0 moves were limited to 300mm/sec. This has been increase to 1000mm/sec.
+- If a thermostatic fan was configured to trigger on the temperature of a heater that did not exist, the fan was left off. It is now turned on.
+- [Duet 3 with CAN-connected expansion boards] configuring a thermostatic fan on an expansion board that uses a sensor on a different board did not work properly.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When a main board was used as an expansion board there were a number of issues affecting clock synchronisation and movement of attached stepper motors
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When the main loop time was high (e.g. during startup) the STATUS LED on the main board did not flash at the correct rate
 - [Duet 3 MB6XD] The ACT LED was not driven
