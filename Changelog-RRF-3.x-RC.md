@@ -1,10 +1,12 @@
 RepRapFirmware 3.4.2RC2 (in preparation)
 =======================
 
-New features:
+New features and other improvements:
 - Multicast discovery protocol is now supported by the Duet 3 MB6HC and MB6XD. This is an OEM-defined protocol; we recommend that most users use mDNS instead to discover Duets on a network.
 - Increased the number of decimal places provided for temperature readings in the object model from 1 to 2
 - Added a workaround to avoid undefined symbols in the link phase when building RRF under Eclipse 2022-06
+- [Duet 3 Mini WiFi] File upload speed over WiFi has been improved a little
+- [Duet 3 Mini + SBC] SPI transfers between the Duet and the SBC are now more efficient. This may give some improvement in maximum throughput.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card)
 
 Bug fixes since 3.4.2RC1:
