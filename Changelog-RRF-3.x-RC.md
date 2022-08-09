@@ -7,7 +7,7 @@ New features and other improvements:
 - Added a workaround to avoid undefined symbols in the link phase when building RRF under Eclipse 2022-06
 - [Duet 3 Mini WiFi] File upload speed over WiFi has been improved a little. Part of the improvement is in a new build of DuetWiFiServer, version 1.27beta1.
 - [Duet 3 Mini + SBC] SPI transfers between the Duet and the SBC are now more efficient. This may give some improvement in maximum throughput.
-- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card). Limitation: when updating a Duet 3 Mini used as an expansion board, the firmware file needed is Duet3Firmware_Mini5plus.bin instead of the .uf2 file.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card)
 
 Bug fixes since 3.4.2RC1:
 - In CNC mode G0 moves were limited to 300mm/sec. This has been increase to 1000mm/sec.
