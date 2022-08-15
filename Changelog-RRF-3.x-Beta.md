@@ -13,6 +13,7 @@ New features and changed behaviour since 3.4.2:
 - The G69 command now waits for all motion to stop
 - G73 (inverse time mode) and G74 (normal feed rate mode) are now supported experimentally
 - The M17 command now waits for all motion to stop
+- The M200 command now supports the S parameter so that volumetric extrusion can ow be enabled/disabled without changing the filament diameter, and vice versa
 - The M582 command can now set triggers pending unconditionally using the new S parameter
 - M667 is no longer supported
 - When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
@@ -27,6 +28,7 @@ Object model changes since 3.4.2:
 - Added integer field: inputs[].motionSystem (only on builds that support multiple motion systems)
 - Added integer field: inputs[].selectedPlane
 - Added Boolean field: inputs[].inverseTimeMode
+- Added floating point field: move.extruders[].filamentDiameter
 
 Internal changes: TBC
 
