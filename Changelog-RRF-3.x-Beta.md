@@ -5,7 +5,7 @@ Upgrade notes from 3.4.2:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 - It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
-- [Duet 2] Scanner support has been removed from the Duet 3 build. As far as we know, this was only used by one OEM.
+- [Duet 2] Scanner support has been removed. As far as we know, this was only used by one OEM.
 
 New features and changed behaviour since 3.4.2:
 - M2 (end job) is now supported. It behaves the same as M0.
