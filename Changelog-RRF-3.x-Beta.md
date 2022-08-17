@@ -23,7 +23,7 @@ New features and changed behaviour since 3.4.2:
 - [Hangprinter kinematics] Various improvements have been made
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
-- [Duet 3 MB6HC] [Duet 3 MB6XD] New subfunction S2 of G29 allows selective probing for a height map
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
 
 Object model changes since 3.4.2:
 - Added integer field: inputs[].motionSystem (only on builds that support multiple motion systems)
