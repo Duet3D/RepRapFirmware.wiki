@@ -1,4 +1,4 @@
-RepRapFirmware 3.4.2RC3 (in preparation)
+RepRapFirmware 3.4.2RC3
 =======================
 
 Bug fixes:
