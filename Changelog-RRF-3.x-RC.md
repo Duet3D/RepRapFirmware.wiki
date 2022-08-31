@@ -1,5 +1,4 @@
-RepRapFirmware 3.4.2RC3+
-========================
+# <a id='reprapfirmware-342rc3plus'/>RepRapFirmware 3.4.2RC3+
 
 Internal changes:
 - Changed linker command lines to work with Eclipse 2022-06
