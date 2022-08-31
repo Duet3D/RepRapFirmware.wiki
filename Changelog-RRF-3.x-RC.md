@@ -1,7 +1,5 @@
 # RepRapFirmware 3.4.2RC3+
 
-<a href='#reprapfirmware-342rc3+'>qq</a>
-
 Internal changes:
 - Changed linker command lines to work with Eclipse 2022-06
 - Input conversion functions no longer use 'pow', to save flash space
