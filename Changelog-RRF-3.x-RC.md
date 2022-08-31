@@ -4,6 +4,7 @@ RepRapFirmware 3.4.2RC3
 Bug fixes:
 - The firmware build times reported by M115, M122 and M122 in expansion board mode differed by a few seconds
 - The ACT LED on Duet 3 main boards flashed continuously if a fan was configured on any expansion board
+- Under certain conditions an extrusion-only move was executed at maximum speed instead of the requested speed
 - [Duet 3 MB6XD] M917 was not supported, so the standstill current percentage on expansion board drivers could not be set
 - [Duet 3 expansion boards] Thermostatic fans controlled by a sensor on a different board did not work
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] When WiFi firmware 2.0beta was installed, SPI timeout errors would be reported when starting the WiFi module
