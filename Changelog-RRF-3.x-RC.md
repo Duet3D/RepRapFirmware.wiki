@@ -1,6 +1,6 @@
 # RepRapFirmware 3.4.2RC3+
 
-<a id='reprapfirmware-342rc3%2B'>qq</a>
+<a href='reprapfirmware-342rc3%2B'>qq</a>
 
 Internal changes:
 - Changed linker command lines to work with Eclipse 2022-06
