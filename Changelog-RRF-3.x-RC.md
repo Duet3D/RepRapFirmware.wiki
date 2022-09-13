@@ -1,3 +1,8 @@
+RepRapFirmware 3.4.2 post RC3+
+==============================
+Bug fixes:
+- M915 was not supported on the MB6XD so the stall parameters of drivers on CAN-connected expansion boards could not be set
+
 RepRapFirmware 3.4.2RC3+
 =======================
 Internal changes:
