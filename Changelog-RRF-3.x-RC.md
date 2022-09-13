@@ -1,5 +1,8 @@
 RepRapFirmware 3.4.2 post RC3+
 ==============================
+New features:
+- [Duet 3] When M915 is used to query the stall configuration of a driver on a CAN-connected expansion board, the response now includes whether or not an event is generated when the drive stalls
+
 Bug fixes:
 - M915 was not supported on the MB6XD so the stall parameters of drivers on CAN-connected expansion boards could not be set
 - Duet 3 main boards used as CAN-connected expansion boards generated events when a driver stalled even if they were not configured to do so
