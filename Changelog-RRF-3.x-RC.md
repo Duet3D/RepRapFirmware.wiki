@@ -1,4 +1,4 @@
-RepRapFirmware 3.4.2
+RepRapFirmware 3.4.2 post RC3+
 ==============================
 New features:
 - [Duet 3] When M915 is used to query the stall configuration of a driver on a CAN-connected expansion board, the response now includes whether or not an event is generated when the drive stalls
