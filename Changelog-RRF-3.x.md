@@ -20,7 +20,6 @@ Internal changes:
 - Input conversion functions no longer use 'pow', to save flash space
 
 Bug fixes:
-- M915 was not supported on the MB6XD so the stall parameters of drivers on CAN-connected expansion boards could not be set
 - Duet 3 main boards used as CAN-connected expansion boards generated events when a driver stalled even if they were not configured to do so
 - The firmware build times reported by M115, M122 and M122 in expansion board mode differed by a few seconds
 - The ACT LED on Duet 3 main boards flashed continuously if a fan was configured on any expansion board
@@ -32,6 +31,7 @@ Bug fixes:
 - File uploads over the network using FTP sometimes failed without warning. This bug may also be responsible for the occasional reported disappearance of the config.g file after it is edited in DWC.
 - When evaluating expressions in conditional GCode, some string comparison operations resulted in a memory leak. This could result in an out-of-memory reset if a string comparison was performed in a loop.
 - When the last line of a macro file belonged to an inner block, and that macro file was called from another one, unexpected behaviour could occur because the inner blocks were not exited cleanly
+- [Duet 3 MB6XD] M915 was not supported, so the stall parameters of drivers on CAN-connected expansion boards could not be set
 - [Duet 3 MB6XD] M917 was not supported, so the standstill current percentage on expansion board drivers could not be set
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] When WiFi firmware 2.0beta was installed, SPI timeout errors would be reported when starting the WiFi module
 - [Duet 3 with CAN-connected expansion boards] configuring a thermostatic fan on an expansion board that uses a sensor on a different board did not work properly.
