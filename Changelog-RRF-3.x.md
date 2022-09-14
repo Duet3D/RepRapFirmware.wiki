@@ -1,13 +1,45 @@
-- [RepRapFirmware 3.4.1](#reprapfirmware-341)
-- [RepRapFirmware 3.4.0](#reprapfirmware-340)
-- [RepRapFirmware 3.3](#reprapfirmware-33)
-- [RepRapFirmware 3.2.2](#reprapfirmware-322)
-- [RepRapFirmware 3.2](#reprapfirmware-32)
-- [RepRapFirmware 3.1.1](#reprapfirmware-311)
-- [RepRapFirmware 3.1.0](#reprapfirmware-310)
-- [RepRapFirmware 3.0](#reprapfirmware-30)
+RepRapFirmware 3.4.2
+====================
 
-<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+Upgrade notes: none since 3.4.1
+
+New features:
+- Increased the number of decimal places provided for temperature readings in the object model from 1 to 2
+- [Duet 3 + expansion boards] When M915 is used to query the stall configuration of a driver on a CAN-connected expansion board, the response now includes whether or not an event is generated when the drive stalls
+- [Duet 3 Mini WiFi] File upload speed over WiFi has been improved a little. Part of the improvement is in a new build of DuetWiFiServer, version 1.27beta1.
+- [Duet 3 Mini + SBC] SPI transfers between the Duet and the SBC are now more efficient. This may give some improvement in maximum throughput.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card)
+- When configuring a PT100 sensor using M308, the optional R parameter (reference resistor) can now include fractional parts.
+- [Duet 3 MB6XD] Maximum step pulse width is increased from 3495 to 13980 microseconds to facilitate testing in the ATE
+- [Duet 3 MB6XD] Driver error events are no longer created when the board is in ATE testing mode
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Multicast discovery protocol is now supported. This is an OEM-defined protocol; we recommend that most users use mDNS instead to discover Duets on a network.
+- [Duet 3 EXP1HCL] When a magnetic encoder is used, M122 reports additional diagnostic information
+
+Internal changes:
+- Updated the linker command lines so that RRF and Duet3Expansion projects can be build in Eclipse 2022-06 (as well as in earlier versions)
+- Input conversion functions no longer use 'pow', to save flash space
+
+Bug fixes:
+- M915 was not supported on the MB6XD so the stall parameters of drivers on CAN-connected expansion boards could not be set
+- Duet 3 main boards used as CAN-connected expansion boards generated events when a driver stalled even if they were not configured to do so
+- The firmware build times reported by M115, M122 and M122 in expansion board mode differed by a few seconds
+- The ACT LED on Duet 3 main boards flashed continuously if a fan was configured on any expansion board
+- Under certain conditions an extrusion-only move was executed at maximum speed instead of the requested speed
+- When both spaces and tabs were used to indent GCode commands, the warning message generated did not end in newline
+- Some messages did not use the correct case in units, for example Gb was used for Gigabytes
+- In CNC mode G0 moves were limited to 300mm/sec. This has been increase to 1000mm/sec.
+- If a thermostatic fan was configured to trigger on the temperature of a heater that did not exist, the fan was left off. It is now turned on.
+- File uploads over the network using FTP sometimes failed without warning. This bug may also be responsible for the occasional reported disappearance of the config.g file after it is edited in DWC.
+- When evaluating expressions in conditional GCode, some string comparison operations resulted in a memory leak. This could result in an out-of-memory reset if a string comparison was performed in a loop.
+- When the last line of a macro file belonged to an inner block, and that macro file was called from another one, unexpected behaviour could occur because the inner blocks were not exited cleanly
+- [Duet 3 MB6XD] M917 was not supported, so the standstill current percentage on expansion board drivers could not be set
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] When WiFi firmware 2.0beta was installed, SPI timeout errors would be reported when starting the WiFi module
+- [Duet 3 with CAN-connected expansion boards] configuring a thermostatic fan on an expansion board that uses a sensor on a different board did not work properly.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When a main board was used as an expansion board there were a number of issues affecting clock synchronisation and movement of attached stepper motors
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When the main loop time was high (e.g. during startup) the STATUS LED on the main board did not flash at the correct rate
+- [Duet 3 MB6XD] The ACT LED was not driven
+- [Duet 3 MB6XD] If M122 was run while a move using very high step rates was in progress, the step rate might slow down drastically for the remainder of the current move. If the move was long then the CPU might be starved of cycles, leading to a software reset. Duet 3 MB6HC and Duet 2 boards might exhibit this behaviour too.
+- [Duet 3 MB6XD] If a step pulse width greater than 3495 microseconds was requested then the step pulse interval and direction hold time was processed incorrectly, as evidenced by the reported actual times
 
 RepRapFirmware 3.4.1
 ====================
