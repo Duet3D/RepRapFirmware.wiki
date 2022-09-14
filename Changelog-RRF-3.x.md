@@ -8,7 +8,7 @@ New features:
 - Increased the number of decimal places provided for temperature readings in the object model from 1 to 2
 - [Duet 3 + expansion boards] When M915 is used to query the stall configuration of a driver on a CAN-connected expansion board, the response now includes whether or not an event is generated when the drive stalls
 - [Duet 3 Mini WiFi] File upload speed over WiFi has been improved a little. Part of the improvement is in a new build of DuetWiFiServer, version 1.27.
-- [Duet 3 Mini + SBC] SPI transfers between the Duet and the SBC are now more efficient. This may give some improvement in maximum throughput.
+- [Duet 3 Mini with SBC] SPI transfers between the Duet and the SBC are now more efficient. This may give some improvement in maximum throughput.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Implemented firmware update via CAN when a main board is used as an expansion board (needs the appropriate Duet3_CANiap32_*.bin file in the /firmware folder of the SD card in the expansion board)
 - [Duet 3 MB6XD] Maximum step pulse width is increased from 3495 to 13980 microseconds to facilitate testing in the ATE
 - [Duet 3 MB6XD] Driver error events are no longer created when the board is in ATE testing mode
