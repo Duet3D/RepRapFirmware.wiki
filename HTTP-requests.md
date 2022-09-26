@@ -228,7 +228,7 @@ where `dir` and `first` equal the query parameters. `err` can be one of:
 - `1`: Drive is not mounted
 - `2`: Directory does not exist
 
-The `next` field may be omitted if the query was not successful and it is `0` if the query has finished. If there are more items to query, this value can be used for the `first` parameter of the next `rr_filelist` request.
+The `next` field may be missing if the query was not successful. It is `0` if there are no further items. If there are more items than could be returned, this value should be used for the `first` parameter of a following `rr_filelist` request to retrieve the next block of items.
 
 Retrieved files are returned as part of the `files` array. Every item has the following properties, except that `date` may not be present if it is invalid:
 
