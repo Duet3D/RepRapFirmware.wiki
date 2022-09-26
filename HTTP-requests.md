@@ -228,14 +228,14 @@ where `dir` and `first` equal the query parameters. `err` can be one of:
 - `1`: Drive is not mounted
 - `2`: Directory does not exist
 
-The `next` field may be omitted if the query was not successful and it is `0` if the query has finished. If there are more items to query, this value can be used for the `first` parameter of a successive `rr_filelist` request.
+The `next` field may be omitted if the query was not successful and it is `0` if the query has finished. If there are more items to query, this value can be used for the `first` parameter of the next `rr_filelist` request.
 
-Retrieved files are returned as part of the `files` array. Note that `date` may not be present if it is invalid. Every item has the following properties:
+Retrieved files are returned as part of the `files` array. Every item has the following properties, except that `date` may not be present if it is invalid:
 
-- `itemType`: Type of the file item. This is `d` for directories and `f` for files
-- `itemName`: Name of the file or directory
-- `itemSize`: Size of the file. This is always `0` for directories
-- `itemDate`: Datetime of the last file modification
+- `type`: Type of the file item. This is `d` for directories and `f` for files
+- `name`: Name of the file or directory
+- `size`: Size of the file. This is always `0` for directories
+- `date`: Datetime of the last file modification
 
 ## GET /rr_files
 
