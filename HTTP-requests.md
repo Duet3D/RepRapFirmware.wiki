@@ -80,7 +80,7 @@ Returns
 
 where `code` may be `0` if the session could be removed, else it is `1`.
 
-## GET /rr_status (deprecated)
+## GET /rr_status (deprecated, scheduled for removal in RRF 3.5)
 
 Retrieve a status response from RepRapFirmware in JSON format. Deprecated in RRF 3.0 and later, use `rr_model` instead.
 
@@ -96,7 +96,7 @@ The value of `type` can be one of:
 
 See [JSON responses](https://github.com/Duet3D/RepRapFirmware/blob/v3-dev/JSON%20responses.md) for further information.
 
-## Get /rr_config (deprecated)
+## Get /rr_config (deprecated, scheduled for removal in RRF 3.5)
 
 Retrieve the configuration response. This request provides a JSON object with values that are expected to change rarely. Deprecated in RRF 3.0 and later, use rr_model instead.
 
