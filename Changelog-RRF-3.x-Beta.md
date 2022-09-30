@@ -37,6 +37,7 @@ Object model changes since 3.4.2:
 - Added integer array field: fans[].sensors[]
 - Added floating point fields: spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm
 - Field fans[].heaters[] is now flagged as obsolete. Use fans[].sensors[] instead.
+- Removed obsolete fields: job.firstLayerDuration and job.timesLeft.layer
 
 Internal changes: TBC
 
