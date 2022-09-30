@@ -15,6 +15,7 @@ New features and changed behaviour since 3.4.2:
 - G73 (inverse time mode) and G74 (normal feed rate mode) are now supported experimentally
 - The M17 command now waits for all motion to stop
 - The M200 command now supports the S parameter so that volumetric extrusion can ow be enabled/disabled without changing the filament diameter, and vice versa
+- The M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
 - The M582 command can now set triggers pending unconditionally using the new S parameter
 - M667 is no longer supported (see the Upgrade Notes section)
 - When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
@@ -31,6 +32,11 @@ Object model changes since 3.4.2:
 - Added integer field: inputs[].selectedPlane
 - Added Boolean field: inputs[].inverseTimeMode
 - Added floating point field: move.extruders[].filamentDiameter
+- Added floating point fields: heat.heaters[].maxHeatingFaultTime and heat.heaters[].maxTempExcursion
+- Added integer field: heat.heaters[].maxBadReadings
+- Added integer array field: fans[].sensors[]
+- Added floating point fields: spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm
+- Field fans[].heaters[] is now flagged as obsolete. Use fans[].sensors[] instead.
 
 Internal changes: TBC
 
