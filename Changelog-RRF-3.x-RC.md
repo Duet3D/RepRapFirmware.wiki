@@ -1,13 +1,3 @@
-RepRapFirmware post 3.4.2 stable (changes in 3.4-dev branch)
-================================
-New features:
-- Support for experimental prototype WiFi module
-- [Duet 3 MB6HC] Improved error message when M950 D parameter is used while in SBC mode
-- [Duet 3 MB6HC] Changes for compatibility with latest ATE firmware
-
-Bug fixes:
-- [Duet 3 MB6XD] When an axis move using only CAN-connected drivers was terminated by a Z probe or endstop triggering, RRF attempted to revert the axis position to the position at the start of the move
-
 RepRapFirmware 3.4.2 stable (changes since 3.4.2RC3+)
 ===========================
 New features:
