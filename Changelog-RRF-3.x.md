@@ -1,7 +1,7 @@
 RepRapFirmware 3.4.3
 ====================
 New features:
-- When a motor brake is configured there is now a 50ms delay after it is disengaged (e.g. by M17) and a 100ms delay after it is engaged (e.g. by M18)
+- [Duet 3 expansion boards] When a motor brake is configured for a mnotor connected to an expansion board there is now a 50ms delay after it is disengaged (e.g. by M17) and a 100ms delay after it is engaged (e.g. by M18)
 - [Duet 3 MB6HC] Improved error message when M950 D parameter is used while in SBC mode
 - [Duet 3 MB6HC] Changes for compatibility with latest ATE firmware
 - [Duet 3 MB6HC] Support forthcoming version 1.02 hardware revision
