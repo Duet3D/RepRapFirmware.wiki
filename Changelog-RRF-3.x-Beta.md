@@ -1,13 +1,13 @@
 RepRapFirmware 3.5.0 beta1 (in preparation)
 ===========================================
 
-Upgrade notes from 3.4.2:
+Upgrade notes from 3.4.3:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 - It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
 - [Duet 2] Scanner support has been removed. As far as we know, this was only used by one OEM.
 
-New features and changed behaviour since 3.4.2:
+New features and changed behaviour since 3.4.3:
 - M2 (end job) is now supported. It behaves the same as M0.
 - When a print file completes normally then file stop.g is run automatically even if the file does not end with a M0 command
 - When M0 is executed the drivers are no longer reduced to idle current immediately
@@ -15,6 +15,7 @@ New features and changed behaviour since 3.4.2:
 - G73 (inverse time mode) and G74 (normal feed rate mode) are now supported experimentally
 - The M17 command now waits for all motion to stop
 - The M200 command now supports the S parameter so that volumetric extrusion can ow be enabled/disabled without changing the filament diameter, and vice versa
+- The M303 command now as an optional Q (Quiet) parameter
 - The M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
 - The M582 command can now set triggers pending unconditionally using the new S parameter
 - M667 is no longer supported (see the Upgrade Notes section)
@@ -23,11 +24,11 @@ New features and changed behaviour since 3.4.2:
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
 - BME280 temperature/pressure/humidity sensors are now supported on Duet 3 main boards and EXP3HC and SAMMYC21 expansion boards
 - [Hangprinter kinematics] Various improvements have been made
-- [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is not fully implemented in this release.**
+- [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and not fully implemented in this release.**
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
 
-Object model changes since 3.4.2:
+Object model changes since 3.4.3:
 - Added integer field: inputs[].motionSystem (only on builds that support multiple motion systems)
 - Added integer field: inputs[].selectedPlane
 - Added Boolean field: inputs[].inverseTimeMode
@@ -36,12 +37,14 @@ Object model changes since 3.4.2:
 - Added integer field: heat.heaters[].maxBadReadings
 - Added integer array field: fans[].sensors[]
 - Added floating point fields: spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm
+- Added floating point field move.currentMove.extrusionRate
 - Field fans[].heaters[] is now flagged as obsolete. Use fans[].sensors[] instead.
 - Removed obsolete fields: job.firstLayerDuration and job.timesLeft.layer
 
-Internal changes: TBC
+Internal changes:
+- Auto detection of WiFi module type in WiFiFirmwareUploader
 
-Bug fixes since 3.4.2:
+Bug fixes since 3.4.3:
 - If only one of the X any Y axes had been homed and a normal move along that axis was commanded when nonzero G68 coordinate rotation was in effect, the move should have been rejected because it involved moving the un-homed axes
 - A rr_model or M409 object model query with a key of the form "global.myvar" reported on all global variables, not just the requested one
 - A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
@@ -56,7 +59,7 @@ RepRapFirmware 3.4.0 post beta7
 
 Upgrade notes:
 - If you are upgrading from 3.4.0beta7 and you are using event handler macro files, note the name changes to the macro files (see below)
-- [Duet 3 Mini with BLTouch or servo] **Known issue**: port io1.out does not work properly as a servo port. This will be fixed in the 3.4.0tc2. Ports io2.out and io3.out do work correctly (but note that io3.out is shared with the 12864 display backlight control).
+- [Duet 3 Mini with BLTouch or servo] **Known issue**: port io1.out does not work properly as a servo port. This will be fixed in the 3.4.0rc2. Ports io2.out and io3.out do work correctly (but note that io3.out is shared with the 12864 display backlight control).
 - [Duet 3 Mini, Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
 - [Duet 3 MB6XD in standalone mode] If you are upgrading a prototype MB6XD board running in standalone mode then you will need to upload file Duet3_SDiap32_MB6XD.bin as well as Duet3Firmware_MB6XD.bin
 
