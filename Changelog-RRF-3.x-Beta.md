@@ -15,17 +15,17 @@ New features and changed behaviour since 3.4.3:
 - G73 (inverse time mode) and G74 (normal feed rate mode) are now supported experimentally
 - The M17 command now waits for all motion to stop
 - The M200 command now supports the S parameter so that volumetric extrusion can ow be enabled/disabled without changing the filament diameter, and vice versa
-- The M303 command now as an optional Q (Quiet) parameter
+- The M303 command now has an optional Q (Quiet) parameter
 - The M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
 - The M582 command can now set triggers pending unconditionally using the new S parameter
 - M667 is no longer supported (see the Upgrade Notes section)
 - When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
 - Array-valued user variables are now supported
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
-- BME280 temperature/pressure/humidity sensors connected via SPI are now supported on Duet 3 main boards and on EXP3HC and SAMMYC21 expansion boards
 - New function fileexists(filename) is now available in conditional GCode
+- BME280 temperature/pressure/humidity sensors connected via SPI are now supported on Duet 3 main boards and on EXP3HC and SAMMYC21 expansion boards
 - [Hangprinter kinematics] Various improvements have been made
-- [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and not fully implemented in this release.**
+- [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and mat not be fully working in this release.**
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
 
