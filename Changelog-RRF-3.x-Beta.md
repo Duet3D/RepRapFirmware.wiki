@@ -22,7 +22,8 @@ New features and changed behaviour since 3.4.3:
 - When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
 - Array-valued user variables are now supported
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
-- BME280 temperature/pressure/humidity sensors are now supported on Duet 3 main boards and EXP3HC and SAMMYC21 expansion boards
+- BME280 temperature/pressure/humidity sensors connected via SPI are now supported on Duet 3 main boards and on EXP3HC and SAMMYC21 expansion boards
+- New function fileexists(filename) is now available in conditional GCode
 - [Hangprinter kinematics] Various improvements have been made
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and not fully implemented in this release.**
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
