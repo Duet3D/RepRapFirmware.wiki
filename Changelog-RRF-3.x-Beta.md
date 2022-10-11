@@ -6,6 +6,7 @@ Upgrade notes from 3.4.3:
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 - It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
 - [Duet 2] Scanner support has been removed. As far as we know, this was only used by one OEM.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Lowercase letters ghijkl may no longer be used as axis letters. The complete set of available axis letters is XYZUVWABCDabcdef.
 
 New features and changed behaviour since 3.4.3:
 - M2 (end job) is now supported. It behaves the same as M0.
