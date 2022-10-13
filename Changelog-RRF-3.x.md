@@ -1,5 +1,16 @@
+RepRapFirmware 3.4.4 (in preparation)
+====================
+Upgrade notes: none since 3.4.1
+
+Bug fixes:
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] If HTTP, FTP and Telnet protocols were all enabled then the network became unresponsive. This has only been observed on the Duet 2 WiFi but might also affect the Duet 3 Mini WiFi under some conditions.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] If multicast discovery protocol was enabled and multiple discovery requests were performed, after a number of requests were processed the network became unresponsive
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When a main board was used as an expansion board the M122 drivers report included a partial report for non-existent driver 6
+
 RepRapFirmware 3.4.3
 ====================
+Upgrade notes: none since 3.4.1
+
 New features:
 - [Duet 3 expansion boards] When a motor brake is configured for a motor connected to an expansion board there is now a 50ms delay after it is disengaged (e.g. by M17) and a 100ms delay after it is engaged (e.g. by M18)
 - [Duet 3 MB6HC] Improved error message when M950 D parameter is used while in SBC mode
