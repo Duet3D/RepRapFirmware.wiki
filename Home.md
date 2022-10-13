@@ -1,4 +1,4 @@
-This is firmware for controlling 3D printers and related devices using electronics based on ATSAM main processors. The current processors supported are the ATSAM4E, ATSAM4S and SAME70. The legacy SAM3X processor is also supported. There is a fork of this firmware that supports LPC1768/1769 processors. The SAME5x processor is supported in the related project Duet3Expansion.
+This is firmware for controlling 3D printers and related devices using electronics based on ATSAM main processors. The current processors supported are the ATSAM4E, ATSAM4S, SAMD5x/SAME5x and SAME70/SAMV71. There is a fork of this firmware that supports STM32 processors. The related project Duet3Expansion also supports SAMC21 processors and has experimental support for the Rp2040.
 
 # Documentation
 For documentation on supported gcodes and configuration, see https://docs.duet3d.com/. There is a tool for generating the config.g file and homing files at https://configtool.reprapfirmware.org/.
