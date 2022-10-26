@@ -6,7 +6,8 @@ Upgrade notes from 3.4.3:
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 - It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
 - [Duet 2] Scanner support has been removed. As far as we know, this was only used by one OEM.
-- [Duet 3 MB6HC] [Duet 3 MB6XD] Lowercase letters ghijkl may no longer be used as axis letters. The complete set of available axis letters is XYZUVWABCDabcdef.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Lowercase letters ghijkl may no longer be used as axis letters. The complete set of available axis letters is now XYZUVWABCDabcdef.
+- [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
 
 New features and changed behaviour since 3.4.3:
 - M2 (end job) is now supported. It behaves the same as M0.
@@ -29,6 +30,7 @@ New features and changed behaviour since 3.4.3:
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and mat not be fully working in this release.**
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
+- [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
 
 Object model changes since 3.4.3:
 - Added integer field: inputs[].motionSystem (only on builds that support multiple motion systems)
