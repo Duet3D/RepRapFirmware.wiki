@@ -26,6 +26,7 @@ New features and changed behaviour since 3.4.3:
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
 - New function fileexists(filename) is now available in conditional GCode
 - BME280 temperature/pressure/humidity sensors connected via SPI are now supported on Duet 3 main boards and on EXP3HC and SAMMYC21 expansion boards
+- The machine coordinates returned in the object model are now updated during moves. The maximum update rate is once every 200ms.
 - [Hangprinter kinematics] Various improvements have been made
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and mat not be fully working in this release.**
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
@@ -56,6 +57,7 @@ Bug fixes since 3.4.3:
 - When evaluating expressions, #global.xxx where the value of xxx is a string returned the string instead of the length. #(global.xxx) worked correctly.
 - M409 and rr_model reported on all globals if the filter string was e.g. K"global.myvar" instead of just reporting the value of global.myvar.
 - M409 and rr_model ignored attempts to index or select a field from a primitive type, instead of reporting an error
+- [Duet 2 SBC build] Accelerometers were not supported
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
