@@ -42,7 +42,7 @@ Object model changes since 3.4.3:
 - Added integer field: heat.heaters[].maxBadReadings
 - Added integer array field: fans[].sensors[]
 - Added floating point fields: spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm
-- Added floating point field move.currentMove.extrusionRate
+- Added floating point field move.currentMove.extrusionRate which returns the current extrusion rate in mm/sec
 - Field fans[].heaters[] is now flagged as obsolete. Use fans[].sensors[] instead.
 - Removed obsolete fields: job.firstLayerDuration and job.timesLeft.layer
 
@@ -55,8 +55,7 @@ Bug fixes since 3.4.3:
 - A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
 - It was already prohibited to assign an object value to a variable using the set command, however the check for creating a variable with an initial object value was missing. If you did create such a global variable (e.g. "global a1=move.axes[1]") then DWC looped trying to connect because RRF returned bad JSON.
 - When evaluating expressions, #global.xxx where the value of xxx is a string returned the string instead of the length. #(global.xxx) worked correctly.
-- M409 and rr_model reported on all globals if the filter string was e.g. K"global.myvar" instead of just reporting the value of global.myvar.
-- M409 and rr_model ignored attempts to index or select a field from a primitive type, instead of reporting an error
+- When a job was paused or power was lost and a tool spindle was turning, the resurrect.g file did not include the commands needed to restore the spindle speed and direction
 - [Duet 2 SBC build] Accelerometers were not supported
 
 RepRapFirmware 3.4.0 post beta7
