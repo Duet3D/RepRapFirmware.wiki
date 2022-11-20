@@ -27,11 +27,14 @@ New features and changed behaviour since 3.4.3:
 - New function fileexists(filename) is now available in conditional GCode
 - BME280 temperature/pressure/humidity sensors connected via SPI are now supported on Duet 3 main boards and on EXP3HC and SAMMYC21 expansion boards
 - The machine coordinates returned in the object model are now updated during moves. The maximum update rate is once every 200ms.
+- The Duet3Expansion, CoreN2G and FreeRTOS projects now support experimental builds using the RP2040 processor
 - [Hangprinter kinematics] Various improvements have been made
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and mat not be fully working in this release.**
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
 - [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
+- [Duet 3 EXP1HCL] Duet 3 prototype magnetic shaft encoders are now supported
+- [Duet 3 EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
 
 Object model changes since 3.4.3:
 - Added integer field: inputs[].motionSystem (only on builds that support multiple motion systems)
@@ -42,7 +45,7 @@ Object model changes since 3.4.3:
 - Added integer field: heat.heaters[].maxBadReadings
 - Added integer array field: fans[].sensors[]
 - Added floating point fields: spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm
-- Added floating point field move.currentMove.extrusionRate which returns the current extrusion rate in mm/sec
+- Added floating point field move.currentMove.extrusionRate (returns the current extrusion rate in mm/sec)
 - Field fans[].heaters[] is now flagged as obsolete. Use fans[].sensors[] instead.
 - Removed obsolete fields: job.firstLayerDuration and job.timesLeft.layer
 
