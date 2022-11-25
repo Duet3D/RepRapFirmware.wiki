@@ -1,3 +1,11 @@
+RepRapFirmware 3.4.5 (in preparation)
+====================
+Upgrade notes: none since 3.4.1
+
+Bug fixes:
+- If an event was generated when there was already another unprocessed or in-process event with the same type, CAN source address and parameter, then the new event was usually added to the pending event queue even though it should have been discarded. If an event source generated repeated events at a high rate, this could lead to an Out Of Memory reset.
+- [Duet 3 MB6HC] Some revision 1.02 boards would not connect to SBC
+
 RepRapFirmware 3.4.4
 ====================
 Upgrade notes: none since 3.4.1
