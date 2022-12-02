@@ -7,6 +7,7 @@ Bug fixes:
 - If a rr_gcode command string received from DWC or another HTTP client was too long to fit in the HTTP input buffer, the command string was discarded without any error message. Under these conditions, {err:1} is now returned.
 - [Duet 3 MB6HC] Some revision 1.02 boards would not connect to SBC
 - [Duet 3 MB6HC] [Duet 3 MB6XD] When updating firmware using M997 (e.g. from DuetWebControl) the IAP program would occasionally fail leaving the firmware erased and needing to be reinstalled using Bossa. The fix for this is in the Duet3Firmware_SDiap32_xxx, Duet3Firmware_SBCiap32_xxx and Duet3Firmware_CANiap32_xxx files, where xxx = MB6HC or MB6XD.
+- [Duet 2 SBC build] Accelerometers were not supported
 
 RepRapFirmware 3.4.4
 ====================
