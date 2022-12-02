@@ -1,27 +1,29 @@
 RepRapFirmware 3.5.0 beta1 (in preparation)
 ===========================================
 
-Upgrade notes from 3.4.3:
+Breaking changes since 3.4.5:
 - M667 is no longer supported. To select CoreXY mode use M669 K1 instead.
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 - It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
+- When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
+- The error descriptions in heater fault event messages and in the response when M308 is used to query a sensor have been replaced by shorter error codes, e.g. "short-circuit in sensor" has been replaced by "shortCircuit" and "success" has been replaced by "ok". These error descriptions are now the same as in new object model value sensors.analog[].state.
 - [Duet 2] Scanner support has been removed. As far as we know, this was only used by one OEM.
+- [Duet 2] Rotary delta kinematics is no longer supported. This change has been made to free up flash memory space for new features.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] Lowercase letters ghijkl may no longer be used as axis letters. The complete set of available axis letters is now XYZUVWABCDabcdef.
 - [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
+- [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
 
-New features and changed behaviour since 3.4.3:
+New features and other changed behaviour since 3.4.5:
 - M2 (end job) is now supported. It behaves the same as M0.
 - When a print file completes normally then file stop.g is run automatically even if the file does not end with a M0 command
 - When M0 is executed the drivers are no longer reduced to idle current immediately
-- The G69 command now waits for all motion to stop
+- The G69 command now waits for all motion to stop before being executed
 - G73 (inverse time mode) and G74 (normal feed rate mode) are now supported experimentally
-- The M17 command now waits for all motion to stop
-- The M200 command now supports the S parameter so that volumetric extrusion can ow be enabled/disabled without changing the filament diameter, and vice versa
-- The M303 command now has an optional Q (Quiet) parameter
+- The M17 command now waits for all motion to stop before being executed
+- The M200 command now supports the S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
+- The M303 command now has an optional Q (Quiet) parameter to suppress the suggestions to edit config.g or run M500 when it finishes. Use this if you run M303 inside a macro that saves the new parameters automatically.
 - The M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
 - The M582 command can now set triggers pending unconditionally using the new S parameter
-- M667 is no longer supported (see the Upgrade Notes section)
-- When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
 - Array-valued user variables are now supported
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
 - New function fileexists(filename) is now available in conditional GCode
@@ -32,7 +34,6 @@ New features and changed behaviour since 3.4.3:
 - [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and mat not be fully working in this release.**
 - [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
-- [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
 - [Duet 3 EXP1HCL] Duet 3 prototype magnetic shaft encoders are now supported
 - [Duet 3 EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
 
@@ -46,6 +47,7 @@ Object model changes since 3.4.3:
 - Added integer array field: fans[].sensors[]
 - Added floating point fields: spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm
 - Added floating point field move.currentMove.extrusionRate (returns the current extrusion rate in mm/sec)
+- Added text field sensors.analog[].state (returns "ok" if the sensor is working, otherwise a short description e.g. "openCircuit"
 - Field fans[].heaters[] is now flagged as obsolete. Use fans[].sensors[] instead.
 - Removed obsolete fields: job.firstLayerDuration and job.timesLeft.layer
 
@@ -59,7 +61,6 @@ Bug fixes since 3.4.3:
 - It was already prohibited to assign an object value to a variable using the set command, however the check for creating a variable with an initial object value was missing. If you did create such a global variable (e.g. "global a1=move.axes[1]") then DWC looped trying to connect because RRF returned bad JSON.
 - When evaluating expressions, #global.xxx where the value of xxx is a string returned the string instead of the length. #(global.xxx) worked correctly.
 - When a job was paused or power was lost and a tool spindle was turning, the resurrect.g file did not include the commands needed to restore the spindle speed and direction
-- [Duet 2 SBC build] Accelerometers were not supported
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
