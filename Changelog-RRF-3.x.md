@@ -1,6 +1,7 @@
 RepRapFirmware 3.4.5
 ====================
-Upgrade notes: none since 3.4.1
+Upgrade notes:
+- The firmware files for Duet 3 expansion and tool boards have not changed, therefore they remain at version 3.4.4.
 
 Bug fixes:
 - If an event was generated when there was already another unprocessed or in-process event with the same type, CAN source address and parameter, then the new event was usually added to the pending event queue even though it should have been discarded. If an event source generated repeated events at a high rate, this could lead to an Out Of Memory reset.
