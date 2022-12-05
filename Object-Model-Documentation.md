@@ -394,7 +394,7 @@ Whether inches are being used instead of mm
 
 This property may be one of the following:
 - mm: Millimeters
-- inch: Inches
+- in: Inches
 
 #### inputs[].drivesRelative
 Whether relative extrusion is being used
@@ -1356,6 +1356,9 @@ License of the plugin. Should follow the SPDX format (see https://spdx.org/licen
 
 #### plugins\{\}.homepage (PluginManifest)
 Link to the plugin homepage or source code repository
+
+#### plugins\{\}.tags[] (PluginManifest)
+List of general tags for search
 
 #### plugins\{\}.dwcVersion (PluginManifest)
 Major/minor compatible DWC version
