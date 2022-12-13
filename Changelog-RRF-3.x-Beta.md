@@ -1,5 +1,5 @@
-RepRapFirmware 3.5.0 beta1 (in preparation)
-===========================================
+RepRapFirmware 3.5.0 beta1
+==========================
 
 Breaking changes since 3.4.5:
 - **M667 is no longer supported**. To select CoreXY mode use M669 K1 instead.
