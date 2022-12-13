@@ -11,30 +11,31 @@ Breaking changes since 3.4.5:
 - [Duet 2] Rotary delta kinematics is no longer supported. This change has been made to free up flash memory space for new features.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] Lowercase letters ghijkl may no longer be used as axis letters. The complete set of available axis letters is now XYZUVWABCDabcdef.
 - [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
-- [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
 
 New features and other changed behaviour since 3.4.5:
-- M2 (end job) is now supported. It behaves the same as M0.
-- When a print file completes normally then file stop.g is run automatically even if the file does not end with a M0 command
+- G69 command now waits for all motion to stop before being executed
+- G73 (inverse time mode) and G74 (normal feed rate mode) commands are now supported experimentally
 - When M0 is executed the drivers are no longer reduced to idle current immediately
-- The G69 command now waits for all motion to stop before being executed
-- G73 (inverse time mode) and G74 (normal feed rate mode) are now supported experimentally
-- The M17 command now waits for all motion to stop before being executed
-- The M200 command now supports the S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
-- The M303 command now has an optional Q (Quiet) parameter to suppress the suggestions to edit config.g or run M500 when it finishes. Use this if you run M303 inside a macro that saves the new parameters automatically.
-- The M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
-- The M582 command can now set triggers pending unconditionally using the new S parameter
+- M2 (end job) command is now supported. It behaves the same as M0.
+- When a print file completes normally then file stop.g is run automatically even if the print file did not end with a M0 command
+- M17 command now waits for all motion to stop before being executed
+- M81 command now supports the D (delay) parameter
+- M200 command now supports the S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
+- M303 command now has an optional Q (Quiet) parameter to suppress the suggestions to edit config.g or run M500 when it finishes. Use this if you run M303 inside a macro that saves the new parameters automatically.
+- M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
+- M582 command can now set triggers pending unconditionally using the new S parameter
 - Array-valued user variables are now supported
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
 - New function fileexists(filename) is now available in conditional GCode
-- BME280 temperature/pressure/humidity sensors connected via SPI are now supported on Duet 3 main boards and on EXP3HC and SAMMYC21 expansion boards
 - The machine coordinates returned in the object model are now updated during moves. The maximum update rate is once every 200ms.
-- The Duet3Expansion, CoreN2G and FreeRTOS projects now support experimental builds using the RP2040 processor
+- The Duet3Expansion project supports an experimental build for the RPi Pico. This backed up by builds of the CoreN2G, RRFLibraries, CANlib and FreeRTOS projects for the RP2040 processor.
+- In menu files for 12864 displays the V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - [Hangprinter kinematics] Various improvements have been made
-- [Duet 3 main boards] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and mat not be fully working in this release.**
-- [Duet with 12864 display] The V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and mat not be fully working in this release.**
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] [EXP3HC] [SAMMYC21] BME280 temperature/pressure/humidity sensors connected via SPI are now supported
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
-- [Duet 3 EXP1HCL] Duet 3 prototype magnetic shaft encoders are now supported
+- [Duet 3 MB6HC version 1.02] Experimental support for add-on WiFi module has been added
+- [Duet 3 EXP1HCL] Duet3D prototype magnetic shaft encoders are now supported
 - [Duet 3 EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
 
 Object model changes since 3.4.3:
@@ -62,6 +63,7 @@ Bug fixes since 3.4.3:
 - It was already prohibited to assign an object value to a variable using the set command, however the check for creating a variable with an initial object value was missing. If you did create such a global variable (e.g. "global a1=move.axes[1]") then DWC looped trying to connect because RRF returned bad JSON.
 - When evaluating expressions, #global.xxx where the value of xxx is a string returned the string instead of the length. #(global.xxx) worked correctly.
 - When a job was paused or power was lost and a tool spindle was turning, the resurrect.g file did not include the commands needed to restore the spindle speed and direction
+- [Duet 3 Mini] Under certain conditions the USB port could become unresponsive, for example if M575 P0 S0 was used to reinitialise it
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
