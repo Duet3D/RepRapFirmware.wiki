@@ -31,6 +31,7 @@ New features and other changed behaviour since 3.4.5:
 - New function fileexists(filename) is now available in conditional GCode
 - The machine coordinates returned in the object model are now updated during moves. The maximum update rate is once every 200ms.
 - The Duet3Expansion project supports an experimental build for the RPi Pico. This backed up by builds of the CoreN2G, RRFLibraries, CANlib and FreeRTOS projects for the RP2040 processor.
+- The Duet3Expansion project supports a build for the prototype Duet3D closed loop motors (M23CL)
 - In menu files for 12864 displays the V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
 - [Hangprinter kinematics] Various improvements have been made
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and may not be fully working in this release.**
