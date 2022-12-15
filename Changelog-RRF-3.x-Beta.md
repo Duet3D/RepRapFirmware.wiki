@@ -23,13 +23,13 @@ New features and other changed behaviour since 3.4.5:
 - M17 command now waits for all motion to stop before being executed
 - M81 command now supports the D (delay) parameter
 - M200 command now supports the S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
+- M291 command now supports new message box modes 4, 5, 6 and 7. These are supported by DWC but not yet by PanelDue.
 - M303 command now has an optional Q (Quiet) parameter to suppress the suggestions to edit config.g or run M500 when it finishes. Use this if you run M303 inside a macro that saves the new parameters automatically.
 - M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
 - M582 command can now set triggers pending unconditionally using the new S parameter
 - Array-valued user variables are now supported
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
 - New function fileexists(filename) is now available in conditional GCode
-- The machine coordinates returned in the object model are now updated during moves. The maximum update rate is once every 200ms.
 - The Duet3Expansion project supports an experimental build for the RPi Pico. This backed up by builds of the CoreN2G, RRFLibraries, CANlib and FreeRTOS projects for the RP2040 processor.
 - The Duet3Expansion project supports a build for the prototype Duet3D closed loop motors (M23CL)
 - In menu files for 12864 displays the V (visibility) parameter may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
@@ -42,6 +42,7 @@ New features and other changed behaviour since 3.4.5:
 - [Duet 3 EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
 
 Object model changes since 3.4.3:
+- The machine coordinates returned in the object model are now updated during moves. The maximum update rate is once every 200ms.
 - Added integer field: inputs[].motionSystem (only on builds that support multiple motion systems)
 - Added integer field: inputs[].selectedPlane
 - Added Boolean field: inputs[].inverseTimeMode
@@ -52,7 +53,7 @@ Object model changes since 3.4.3:
 - Added floating point fields: spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm
 - Added floating point field move.currentMove.extrusionRate (returns the current total extrusion rate in mm/sec)
 - Added text field sensors.analog[].state (returns "ok" if the sensor is working, otherwise a short description e.g. "openCircuit"
-- Added field move.currentZHop. This is temporary until we support each movement system separately.
+- Added integer field state.lastWarmUpDuration
 - Field fans[].heaters[] is now flagged as obsolete. Use fans[].sensors[] instead.
 - Removed obsolete fields: job.firstLayerDuration and job.timesLeft.layer
 
