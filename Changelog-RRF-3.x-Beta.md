@@ -17,9 +17,8 @@ Breaking changes since 3.4.5:
 New features and other changed behaviour since 3.4.5:
 - G69 command now waits for all motion to stop before being executed
 - G73 (inverse time mode) and G74 (normal feed rate mode) commands are now supported experimentally
-- When M0 is executed the drivers are no longer reduced to idle current immediately
+- M0 no longer sets drivers to idle current immediately
 - M2 (end job) command is now supported. It behaves the same as M0.
-- When a print file completes normally then file stop.g is run automatically even if the print file did not end with a M0 command
 - M17 command now waits for all motion to stop before being executed
 - M81 command now supports the D (delay) parameter
 - M200 command now supports the S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
@@ -27,6 +26,7 @@ New features and other changed behaviour since 3.4.5:
 - M303 command now has an optional Q (Quiet) parameter to suppress the suggestions to edit config.g or run M500 when it finishes. Use this if you run M303 inside a macro that saves the new parameters automatically.
 - M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
 - M582 command can now set triggers pending unconditionally using the new S parameter
+- When a print file completes normally then file stop.g is run automatically even if the print file did not end with a M0 command
 - Array-valued user variables are now supported
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
 - New function fileexists(filename) is now available in conditional GCode
