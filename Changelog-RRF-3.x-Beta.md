@@ -58,7 +58,7 @@ Object model changes since 3.4.3:
 - Removed obsolete fields: job.firstLayerDuration and job.timesLeft.layer
 
 Internal changes:
-- Auto detection of WiFi module type in WiFiFirmwareUploader
+- Auto detection of WiFi module type in WiFiFirmwareUploader. This does not include selecting the correct WiFi firmware binary automatically.
 
 Bug fixes since 3.4.3:
 - If only one of the X any Y axes had been homed and a normal move along that axis was commanded when nonzero G68 coordinate rotation was in effect, the move should have been rejected because it involved moving the un-homed axes
