@@ -53,7 +53,7 @@ Object model changes since 3.4.3:
 - Added floating point fields: spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm
 - Added floating point field move.currentMove.extrusionRate (returns the current total extrusion rate in mm/sec)
 - Added text field sensors.analog[].state (returns "ok" if the sensor is working, otherwise a short description e.g. "openCircuit"
-- Added integer field state.lastWarmUpDuration
+- Added integer field job.lastWarmUpDuration
 - Field fans[].heaters[] is now flagged as obsolete. Use fans[].sensors[] instead.
 - Removed obsolete fields: job.firstLayerDuration and job.timesLeft.layer
 
