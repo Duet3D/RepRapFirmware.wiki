@@ -40,6 +40,7 @@ New features and other changed behaviour since 3.4.5:
 - [Duet 3 MB6HC version 1.02] Experimental support for add-on WiFi module has been added
 - [Duet 3 EXP1HCL] Duet3D prototype magnetic shaft encoders are now supported
 - [Duet 3 EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
+- [Duet 2 WiFi] [Duet 3 MB6HC version 1.02] Added functions M587.1 and M587.2 to scan for and list available WiFi networks (needs WiFi firmware version 2.x)
 
 Object model changes since 3.4.3:
 - The machine coordinates returned in the object model are now updated during moves. The maximum update rate is once every 200ms.
