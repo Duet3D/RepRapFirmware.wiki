@@ -23,9 +23,10 @@ New features and other changed behaviour since 3.4.5:
 - G73 (inverse time mode) and G74 (normal feed rate mode) commands are now supported experimentally
 - M0 no longer sets drivers to idle current immediately
 - M2 (end job) command is now supported. It behaves the same as M0.
-- M17 command now waits for all motion to stop before being executed
-- M81 command now supports the D (delay) parameter
-- M200 command now supports the S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
+- M17 (enable drivers) command now waits for all motion to stop before being executed
+- M18 (disable drivers) command now activates (i.e. removes power to) any associated motor brake(s) by 200ms before turning the motor(s) off. We intend to make this time configurable in future.
+- M81 command now supports the new D (delay) parameter
+- M200 command now supports the new S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
 - M291 command now supports new message box modes 4, 5, 6 and 7. These are supported by DWC but not yet by PanelDue.
 - M303 command now has an optional Q (Quiet) parameter to suppress the suggestions to edit config.g or run M500 when it finishes. Use this if you run M303 inside a macro that saves the new parameters automatically.
 - M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
