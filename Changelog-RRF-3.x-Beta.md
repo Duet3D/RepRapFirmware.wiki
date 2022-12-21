@@ -5,10 +5,9 @@ Breaking changes since 3.4.5:
 - **M667 is no longer supported**. To select CoreXY mode use M669 K1 instead.
 - The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
 - **It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move**. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
-- When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed
+- When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed. You may need to modify your cancel.g file to check whether axes have been homed before trying to move them.
 - The error descriptions in heater fault event messages and in the response when M308 is used to query a sensor have been replaced by shorter error codes, e.g. "short-circuit in sensor" has been replaced by "shortCircuit" and "success" has been replaced by "ok". These error descriptions are now the same as in new object model value sensors.analog[].state.
-- Scanner support is generally deprecated and will be removed in v3.5
-- [Duet 2] Scanner support has been removed. As far as we know, this was no longer used.
+- [Duet 2] Scanner support has been removed. It was only enabled in the Duet 2 build and as far as we know, it was no longer used.
 - [Duet 2] Rotary delta kinematics is no longer supported. This change has been made to free up flash memory space for new features.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] Lowercase letters ghijkl may no longer be used as axis letters. The complete set of available axis letters is now XYZUVWABCDabcdef.
 - [Duet 3 EXP1HCL] **The M569.1 configuration parameters have changed**. For quadrature encoders, the C parameter is now the number of quadrature pulses per revolution. The new S parameter is the number of full steps per revolution, default 200.
