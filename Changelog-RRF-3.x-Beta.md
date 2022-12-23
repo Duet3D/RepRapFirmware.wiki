@@ -26,6 +26,7 @@ New features and other changed behaviour since 3.4.5:
 - M2 (end job) command is now supported. It behaves the same as M0.
 - M17 (enable drivers) command now waits for all motion to stop before being executed
 - M18 (disable drivers) command now activates (i.e. removes power to) any associated motor brake(s) by 200ms before turning the motor(s) off. We intend to make this time configurable in future.
+- M22 now checks whether there are any open files on the SD card and doesn't unmount it if there are
 - M81 command now supports the new D (delay) parameter
 - M200 command now supports the new S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
 - M291 command now supports new message box modes 4, 5, 6 and 7. These are supported by DWC but not yet by PanelDue.
