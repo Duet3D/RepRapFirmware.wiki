@@ -78,7 +78,8 @@ Bug fixes since 3.4.3:
 - When a job was paused or power was lost and a tool spindle was turning, the resurrect.g file did not include the commands needed to restore the spindle speed and direction
 - [Duet 3 Mini] Under certain conditions the USB port could become unresponsive, for example if M575 P0 S0 was used to reinitialise it
 - [Duet 3] If several M569.5 closed loop tuning commands were issued in rapid succession, the Duet might reset
-- [Duet in SBC mode] If the SBC connection was reset while the Duet was attempting to send data to it for writing to a file (e.g. closed loop tuning or accelerometer data) then the Duet might reset due to a Hard Fault
+- [Duet 3 in SBC mode] If the SBC connection was reset while the Duet was attempting to send data to it for writing to a file (e.g. closed loop tuning or accelerometer data) then the Duet might reset due to a Hard Fault
+- [Duet 3 EXP1HCL] The M569.2 command to read stepper driver registers was not supported
 
 RepRapFirmware 3.4.0 post beta7
 ===============================
