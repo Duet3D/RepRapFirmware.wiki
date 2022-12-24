@@ -48,7 +48,7 @@ New features and other changed behaviour since 3.4.5:
 - [Duet 3 MB6HC version 1.02] Experimental support for add-on WiFi module has been added
 - [Duet 3 EXP1HCL] Duet3D prototype magnetic shaft encoders are now supported
 - [Duet 3 EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
-- [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC version 1.02] Added functions M587.1 and M587.2 to scan for and list available WiFi networks (needs WiFi firmware version 2.x)
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] Added functions M587.1 and M587.2 to scan for and list available WiFi networks (needs WiFi firmware version 2.x).
 
 Object model changes since 3.4.3:
 - The machine coordinates returned in the object model are now updated during moves. The maximum update rate is once every 200ms.
@@ -78,7 +78,7 @@ Bug fixes since 3.4.3:
 - When a job was paused or power was lost and a tool spindle was turning, the resurrect.g file did not include the commands needed to restore the spindle speed and direction
 - [Duet 3 Mini] Under certain conditions the USB port could become unresponsive, for example if M575 P0 S0 was used to reinitialise it
 - [Duet 3] If several M569.5 closed loop tuning commands were issued in rapid succession, the Duet might reset
-- [Duet 3 in SBC mode] If the SBC connection was reset while the Duet was attempting to send data to it for writing to a file (e.g. closed loop tuning or accelerometer data) then the Duet might reset due to a Hard Fault
+- [Duet 3 + SBC] If the SBC connection was reset while the Duet was attempting to send data to it for writing to a file (e.g. closed loop tuning or accelerometer data) then the Duet might reset due to a Hard Fault
 - [Duet 3 EXP1HCL] The M569.2 command to read stepper driver registers was not supported
 
 RepRapFirmware 3.4.0 post beta7
