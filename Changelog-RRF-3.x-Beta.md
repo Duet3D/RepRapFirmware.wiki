@@ -13,7 +13,7 @@ New features and other changed behaviour since 3.5beta1:
 
 Internal changes:
 - Upgraded FatFs from version 0.14b to 0.15 patch 2
-- [Duet 2] [Duet 3 MB6HC] [Duet 3 MV6XD] Freed up 216 bytes of RAM
+- [Duet 2] [Duet 3 MB6HC] [Duet 3 MB6XD] Freed up 216 bytes of RAM
 
 Bug fixes:
 - Fixed crash or strange behaviour after using G32 for true bed levelling
