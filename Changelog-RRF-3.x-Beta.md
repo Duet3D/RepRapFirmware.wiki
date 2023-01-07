@@ -12,6 +12,7 @@ New features and other changed behaviour since 3.5beta1:
 - SPI-connected LIS3DH/LIS3DSH accelerometers are now supported on RPi Pico and other RP2040-based boards
 - SPI-connected temperature sensors are now supported on RPi Pico and other RP2040-based boards
 - TMC2209 drivers are now supported on RPi Pico and other RP2040-based boards
+- M291 messages are now queued. When a M291 command is executed the new message is added to the end of the queue, and any non-blocking messages already in the queue have their timeouts reduced to 1 second. If the queue is already full then the oldest non-blocking message is cancelled, or if there are no non-blocking messages in the queue, the oldest message is cancelled. The queue length is currently 8 messages.
 
 Internal changes:
 - Upgraded FatFs from version 0.14b to 0.15 patch 2
@@ -23,11 +24,12 @@ Fixes for bugs new in RRF 3.5beta1:
 - "echo move[N].drivers" reported incorrect values
 - When a macro completed the system waited for motion to stop. This was a particular problem if daemon.g regularly called a macro.
 - The extruder position reported by DWC and in the object model was always zero
+- New M291 messages did not overwrite older ones (see changes to M291 listed earlier)
 - [Duet 3] Updating a Duet 3 main board used as an expansion board over CAN didn't work
 - [Duet 3] When the main board in a CAN-connected system was reset, any other main board used as an expansion board lost its CAN connection
 - [Duet 3] The reported machine coordinates were always taken from motion system 0 even when motion system 1 was active
 
-Other bug fixes:
+Fixes to bugs also present in RRF 3.4.5:
 - When starting a print, DWC and PanelDue did not always update the displayed information for that file, depending on the file contents
 - The reduced accelerations set by M201.1 or their default values were used when executing special moves even if they were higher than the normal M201 values
 - [Duet 3] When a Duet 3 main board was used as an expansion board, with some print files a memory leak would occur, which eventually caused the board to reset
