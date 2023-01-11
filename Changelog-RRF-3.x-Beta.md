@@ -19,6 +19,10 @@ Internal changes:
 - Upgraded FatFs from version 0.14b to 0.15 patch 2
 - [Duet 2] [Duet 3 MB6HC] [Duet 3 MB6XD] Freed up 216 bytes of RAM
 
+Object model changes:
+- Added Boolean field inputs[].active which is true if the input is is in active mode i.e. executing commands, false if it is assigned to a motion system other than the current one. This will always be true except for the File and File2 inputs.
+- Added Boolean field state.thisActive which is shorthand for inputs[state.thisInput].active
+
 Fixes for bugs new in RRF 3.5beta1:
 - Fixed crash or strange behaviour after using G32 for true bed levelling
 - "echo move[N].drivers[M]" used to give an array out of bound error when M was nonzero but less than the number of drivers for axis N
