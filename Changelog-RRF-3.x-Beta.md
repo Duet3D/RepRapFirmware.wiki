@@ -38,6 +38,7 @@ Fixes for bugs new in RRF 3.5beta1:
 Fixes to bugs also present in RRF 3.4.5:
 - When starting a print, DWC and PanelDue did not always update the displayed information for that file, depending on the file contents
 - The reduced accelerations set by M201.1 or their default values were used when executing special moves even if they were higher than the normal M201 values
+- When running a job or macro file that used CRLF as the line ending, the line number was incremented twice per line
 - [Duet 3] When a Duet 3 main board was used as an expansion board, with some print files a memory leak would occur, which eventually caused the board to reset
 - [Duet 3 MB6HC - version 1.02] If M552 was used to put the WiFi module into idle or disabled mode, any existing Ethernet HTTP sessions were disconnected temporarily
 - [Duet 3 MB6HC - version 1.02] If the WiFi module had never been enabled then M112 displayed uninitialised values for the WiFi error counts
