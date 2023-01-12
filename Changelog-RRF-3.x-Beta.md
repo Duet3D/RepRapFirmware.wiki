@@ -22,6 +22,7 @@ Internal changes:
 Object model changes:
 - Added Boolean field inputs[].active which is true if the input is is in active mode i.e. executing commands, false if it is assigned to a motion system other than the current one. This will always be true except for the File and File2 inputs.
 - Added Boolean field state.thisActive which is shorthand for inputs[state.thisInput].active
+- Added float field move.axes[].backlash which is the configured backlash compensation for the corresponding motor in mm
 
 Fixes for bugs new in RRF 3.5beta1:
 - Fixed crash or strange behaviour after using G32 for true bed levelling
