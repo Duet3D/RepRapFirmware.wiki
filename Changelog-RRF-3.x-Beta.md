@@ -26,7 +26,7 @@ Object model changes:
 
 Fixes for bugs new in RRF 3.5beta1:
 - Fixed crash or strange behaviour after using G32 for true bed levelling
-- "echo move[N].drivers[M]" used to give an array out of bound error when M was nonzero but less than the number of drivers for axis N
+- "echo move[N].drivers[M]" gave an array out of bound error when M was nonzero but less than the number of drivers for axis N
 - "echo move[N].drivers" reported incorrect values
 - When a macro completed the system waited for motion to stop. This was a particular problem if daemon.g regularly called a macro.
 - The extruder position reported by DWC and in the object model was always zero
