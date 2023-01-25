@@ -41,13 +41,14 @@ Fixes for bugs new in RRF 3.5beta1:
 - [Duet 3] Updating a Duet 3 main board used as an expansion board over CAN didn't work
 - [Duet 3] When the main board in a CAN-connected system was reset, any other main board used as an expansion board lost its CAN connection
 - [Duet 3] The reported machine coordinates were always taken from motion system 0 even when motion system 1 was active
-- [Duet 3] On tool changers, if the tpre or tpost file used M208 to change an axis limit when the tool was outside that axis limit, and the next move referred to a rotational axis only, then incorrect motion could occur on the move after that.
+- [Duet 3] On tool changers, if the tpre or tpost file used M208 to change an axis limit when the tool was outside that axis limit, and the next move referred to rotational axes only but caused no motion (e.g. a tool coupler move when the coupler was already in the required position) then incorrect motion could occur on the move after that.
 
 Fixes to bugs also present in RRF 3.4.5:
 - When starting a print, DWC and PanelDue did not always update the displayed information for that file, depending on the file contents
 - The reduced accelerations set by M201.1 or their default values were used when executing special moves even if they were higher than the normal M201 values
 - When running a job or macro file that used CRLF as the line ending, the line number was incremented twice per line
 - When M500 P10 was run the G10 tool offset lines added to config-override.g has spurious 0.0 values at the end
+- When two M569.5 commands were sent in quick succession so that the first one was still in progress when the second one was sent, if the rate of data collection was high then the board would sometimes reset with a memory protection fault
 - [Duet 3] When a Duet 3 main board was used as an expansion board, with some print files a memory leak would occur, which eventually caused the board to reset
 - [Duet 3 MB6HC - version 1.02] If M552 was used to put the WiFi module into idle or disabled mode, any existing Ethernet HTTP sessions were disconnected temporarily
 - [Duet 3 MB6HC - version 1.02] If the WiFi module had never been enabled then M112 displayed uninitialised values for the WiFi error counts
