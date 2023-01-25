@@ -3,6 +3,7 @@ RepRapFirmware 3.5.0beta2 (in preparation)
 
 Breaking changes since 3.5beta1:
 - If the min or max function was called with a single operand, in previous versions that operand was always returned regardless of its type. Calling min or max with a single operand is now allowed only if the operand is a non-empty array of numeric values, and it returns the minimum or maximum element in the array.
+- Previously, unless M564 was used to ignore machine limits, all axis limits were enforced on all G0 and G1 moves. This sometimes caused a problem on the next move if an axis limit was changed when the axis coordinate was outside the new limit. Axis limits are now enforced only for those axes that were mentioned in the G0 or G1 move.
 
 New features and other changed behaviour since 3.5beta1:
 - M150 with parameter F1 no longer waits for motion to stop when using a bit-banged port
@@ -40,6 +41,7 @@ Fixes for bugs new in RRF 3.5beta1:
 - [Duet 3] Updating a Duet 3 main board used as an expansion board over CAN didn't work
 - [Duet 3] When the main board in a CAN-connected system was reset, any other main board used as an expansion board lost its CAN connection
 - [Duet 3] The reported machine coordinates were always taken from motion system 0 even when motion system 1 was active
+- [Duet 3] On tool changers, if the tpre or tpost file used M208 to change an axis limit when the tool was outside that axis limit, and the next move referred to a rotational axis only, then incorrect motion could occur on the move after that.
 
 Fixes to bugs also present in RRF 3.4.5:
 - When starting a print, DWC and PanelDue did not always update the displayed information for that file, depending on the file contents
