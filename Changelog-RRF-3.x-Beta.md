@@ -29,6 +29,7 @@ Object model changes:
 - Added Boolean field state.thisActive which is shorthand for inputs[state.thisInput].active
 - Added float field move.axes[].backlash which is the configured backlash compensation for the corresponding motor in mm
 - Added integer field move.backlashFactor which is the configured M425 S parameter
+- Added integer field state.gpOut[].freq which is the configured PWM frequency of the port
 
 Fixes for bugs new in RRF 3.5beta1:
 - Fixed crash or strange behaviour after using G32 for true bed levelling
