@@ -30,6 +30,7 @@ Object model changes:
 - Added float field move.axes[].backlash which is the configured backlash compensation for the corresponding motor in mm
 - Added integer field move.backlashFactor which is the configured M425 S parameter
 - Added integer field state.gpOut[].freq which is the configured PWM frequency of the port
+- Increased the reported precision of state.gpOut[].pwm from 2 to 3 decimal places
 
 Fixes for bugs new in RRF 3.5beta1:
 - Fixed crash or strange behaviour after using G32 for true bed levelling
@@ -39,6 +40,7 @@ Fixes for bugs new in RRF 3.5beta1:
 - The extruder position reported by DWC and in the object model was always zero
 - New M291 messages did not overwrite older ones (see changes to M291 listed earlier)
 - Fixed memory leak when nested arrays were used
+- Axes whose names were lowercase letters could not be created
 - [Duet 3] Updating a Duet 3 main board used as an expansion board over CAN didn't work
 - [Duet 3] When the main board in a CAN-connected system was reset, any other main board used as an expansion board lost its CAN connection
 - [Duet 3] The reported machine coordinates were always taken from motion system 0 even when motion system 1 was active
@@ -53,6 +55,7 @@ Fixes to bugs also present in RRF 3.4.5:
 - [Duet 3] When a Duet 3 main board was used as an expansion board, with some print files a memory leak would occur, which eventually caused the board to reset
 - [Duet 3 MB6HC - version 1.02] If M552 was used to put the WiFi module into idle or disabled mode, any existing Ethernet HTTP sessions were disconnected temporarily
 - [Duet 3 MB6HC - version 1.02] If the WiFi module had never been enabled then M112 displayed uninitialised values for the WiFi error counts
+- [Duet 3] The B parameter passed to filament-error.g when a filament event occurred was always zero
 
 RepRapFirmware 3.5.0beta1
 =========================
