@@ -21,7 +21,7 @@ New features and other changed behaviour since 3.5beta1:
 - SPI-connected temperature sensors are now supported experimentally on RPi Pico and other RP2040-based boards
 - TMC2209 drivers are now supported experimentally on RPi Pico and other RP2040-based boards
 - [Duet 3] When running a job from file, 'echo', 'global' and 'set global....' commands are only executed by the currently-selected motion system
-- [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of axes has been increased to 32 experimentally. The maximum number of axes+extruders has also been increased to 32. Axis letters XYZUVWABCD and a..z may be used when using these boards.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of axes has been increased to 30 experimentally. The maximum number of axes+extruders has been increased to 32. Axis letters XYZUVWABCD and a..z may be used when using these boards.
 
 Internal changes:
 - Upgraded FatFs from version 0.14b to 0.15 patch 2
