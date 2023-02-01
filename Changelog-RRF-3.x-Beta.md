@@ -17,11 +17,13 @@ New features and other changed behaviour since 3.5beta1:
 - Added function vector(numElements, elementValue)
 - The 'set' command can now be used to change the values of individual elements of an array variable
 - Added option for the echo command to append to a file without adding a terminating newline, echo >>>filename ...
+- If any error messages are generated during startup when processing config.g, the first such message is saved along with its line number and made available via the object model and M122
 - SPI-connected LIS3DH/LIS3DSH accelerometers are now supported experimentally on RPi Pico and other RP2040-based boards
 - SPI-connected temperature sensors are now supported experimentally on RPi Pico and other RP2040-based boards
 - TMC2209 drivers are now supported experimentally on RPi Pico and other RP2040-based boards
 - [Duet 3] When running a job from file, 'echo', 'global' and 'set global....' commands are only executed by the currently-selected motion system
 - [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of axes has been increased to 30 experimentally. The maximum number of axes+extruders has been increased to 32. Axis letters XYZUVWABCD and a..z may be used when using these boards.
+- [Duet 3 MB6XD] Added detection of the forthcoming MB6XD 1.01 board
 
 Internal changes:
 - Upgraded FatFs from version 0.14b to 0.15 patch 2
@@ -33,6 +35,7 @@ Object model changes:
 - Added float field move.axes[].backlash which is the configured backlash compensation for the corresponding motor in mm
 - Added integer field move.backlashFactor which is the configured M425 S parameter
 - Added integer field state.gpOut[].freq which is the configured PWM frequency of the port
+- Added state.startupError which is either null or contains fields message (string), file (string) and line (integer) corresponding to the first error message that was generated during startup.
 - Increased the reported precision of state.gpOut[].pwm from 2 to 3 decimal places
 
 Fixes for bugs new in RRF 3.5beta1:
