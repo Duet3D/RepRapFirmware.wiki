@@ -58,6 +58,8 @@ Fixes to bugs also present in RRF 3.4.5:
 - When running a job or macro file that used CRLF as the line ending, the line number was incremented twice per line
 - When M500 P10 was run the G10 tool offset lines added to config-override.g has spurious 0.0 values at the end
 - When two M569.5 commands were sent in quick succession so that the first one was still in progress when the second one was sent, if the rate of data collection was high then the board would sometimes reset with a memory protection fault
+- If temperature sensors were added or removed while an extruding move was being started, a reset might occur
+- If temperature sensors were added or removed while Z probing and a trigger height temperature coefficient was in use, a reset might occur
 - [Duet 3] When a Duet 3 main board was used as an expansion board, with some print files a memory leak would occur, which eventually caused the board to reset
 - [Duet 3 MB6HC - version 1.02] If M552 was used to put the WiFi module into idle or disabled mode, any existing Ethernet HTTP sessions were disconnected temporarily
 - [Duet 3 MB6HC - version 1.02] If the WiFi module had never been enabled then M112 displayed uninitialised values for the WiFi error counts
