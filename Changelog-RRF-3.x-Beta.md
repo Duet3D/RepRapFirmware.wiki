@@ -68,6 +68,7 @@ Fixes to bugs also present in RRF 3.4.5:
 - [Duet 3 MB6HC - version 1.02] If M552 was used to put the WiFi module into idle or disabled mode, any existing Ethernet HTTP sessions were disconnected temporarily
 - [Duet 3 MB6HC - version 1.02] If the WiFi module had never been enabled then M112 displayed uninitialised values for the WiFi error counts
 - [Duet 3] The B parameter passed to filament-error.g when a filament event occurred was always zero
+- [Duet 3] M952 didn't accept parameter B0
 
 RepRapFirmware 3.5.0beta1
 =========================
