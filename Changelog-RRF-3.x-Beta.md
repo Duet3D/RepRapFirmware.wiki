@@ -27,7 +27,7 @@ New features and other changed behaviour since 3.5beta1:
 - [Duet 3] When running a job from file, 'echo', 'global' and 'set global....' commands are only executed by the currently-selected motion system
 - [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of axes has been increased to 30 experimentally. The maximum number of axes+extruders has been increased to 32. Axis letters XYZUVWABCD and a..z may be used when using these boards.
 - [Duet 3 MB6XD] Added detection of the forthcoming MB6XD 1.01 board
-- [Duet 3] Added MQTT publisher support. This is still work in progress and is unlikely to be fully working in this release.
+- [Duet 3] Added MQTT publisher support. This is still work in progress. It is currently tested on the Duet 3 Mini WiFi interfaces only and the WiFi module must be running version 2.1beta3 or later of DuetWiFiServer. It may also work on the Duet 3 MB6HC 1.02 board with optional WiFi module. It is not yet implemented on Ethernet interfaces.
 
 Internal changes:
 - Upgraded FatFs from version 0.14b to 0.15 patch 2
