@@ -4,6 +4,8 @@ RepRapFirmware 3.5.0beta2 (in preparation)
 Breaking changes since 3.5beta1:
 - If the min or max function was called with a single operand, in previous versions that operand was always returned regardless of its type. Calling min or max with a single operand is now allowed only if the operand is a non-empty array of numeric values, and it returns the minimum or maximum element in the array.
 - Previously, unless M564 was used to ignore machine limits, all axis limits were enforced on all G0 and G1 moves. This sometimes caused a problem on the next move if an axis limit was changed when the axis coordinate was outside the new limit. Axis limits are now enforced only for those axes that were mentioned in the G0 or G1 move.
+- The default maximum accelerations were very conservative by modern standards so they have been increased. Likewise the default maximum Z speed has been increased and the default Z steps/mm has been reduced. These changes will only affect you if you do not define the maximum speeds, accelerations and steps/mm for all axes using M201, M203 and M92.
+- Default M201.1 values (accelerations for stall homing and Z probing moves) are now set. If you do not use the M201.1 command to change these values then acceleration during bed probing and stall homing moves may be lower than before.
 
 New features and other changed behaviour since 3.5beta1:
 - M150 with parameter F1 no longer waits for motion to stop when using a bit-banged port
@@ -25,6 +27,7 @@ New features and other changed behaviour since 3.5beta1:
 - [Duet 3] When running a job from file, 'echo', 'global' and 'set global....' commands are only executed by the currently-selected motion system
 - [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of axes has been increased to 30 experimentally. The maximum number of axes+extruders has been increased to 32. Axis letters XYZUVWABCD and a..z may be used when using these boards.
 - [Duet 3 MB6XD] Added detection of the forthcoming MB6XD 1.01 board
+- [Duet 3] Added MQTT publisher support. This is still work in progress and is unlikely to be fully working in this release.
 
 Internal changes:
 - Upgraded FatFs from version 0.14b to 0.15 patch 2
