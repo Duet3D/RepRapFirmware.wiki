@@ -1,3 +1,10 @@
+RepRapFirmware 3.4.6 (in preparation)
+====================
+Upgrade notes: none since version 3.4.0.
+
+Bug fixes:
+- When a FTP CDUP command reached the root directory a subsequent PWD request returned an empty path instead of "/"
+
 RepRapFirmware 3.4.5
 ====================
 Upgrade notes:
