@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.0beta2 (in preparation)
+RepRapFirmware 3.5.0beta2
 =========================
 
 Breaking changes since 3.5beta1:
