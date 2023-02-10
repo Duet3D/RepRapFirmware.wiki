@@ -1,3 +1,14 @@
+RepRapFirmware 3.5.0beta3 (in preparation)
+=========================
+
+Breaking changes since 3.5beta1: none yet
+
+Object model changes:
+- Added move.keepout which is the list of keepout zones
+
+Bug fixes:
+- while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
+
 RepRapFirmware 3.5.0beta2
 =========================
 
