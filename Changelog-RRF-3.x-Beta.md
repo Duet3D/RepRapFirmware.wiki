@@ -1,10 +1,12 @@
 RepRapFirmware 3.5.0beta3 (in preparation)
 =========================
 
-Breaking changes since 3.5beta1: none yet
+Breaking changes since 3.5beta1:
+- Object model field move.workspaceNumber has been removed (this field has been flagged obsolete since RRF 3.3)
 
 Object model changes:
 - Added move.keepout which is the list of keepout zones
+- Removed move.workspaceNumber
 
 Bug fixes:
 - while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
