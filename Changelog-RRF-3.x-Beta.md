@@ -12,6 +12,7 @@ Bug fixes:
 - while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
 - M3 and M4 commands to change the speed of a spindle that is not used by the active tool were sometimes ignored
 - If a M669 command included a S or T parameter that was not followed by a digit then the firmware reset
+- M302 P1 did not allow cold extrusion/retraction
 
 RepRapFirmware 3.5.0beta2
 =========================
