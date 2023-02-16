@@ -4,6 +4,9 @@ RepRapFirmware 3.5.0beta3 (in preparation)
 Breaking changes since 3.5beta1:
 - Object model field move.workspaceNumber has been removed (this field has been flagged obsolete since RRF 3.3)
 
+New features and behaviour changes:
+- The FTP server now supports the optional directory parameter in the LIST command
+
 Object model changes:
 - Added move.keepout which is the list of keepout zones
 - Removed move.workspaceNumber
