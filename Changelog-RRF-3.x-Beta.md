@@ -6,6 +6,7 @@ Breaking changes since 3.5beta1:
 
 New features and behaviour changes:
 - The FTP server now supports the optional directory parameter in the LIST command
+- M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
 
 Object model changes:
 - Added move.keepout which is the list of keepout zones
