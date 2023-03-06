@@ -7,6 +7,7 @@ Breaking changes since 3.5beta1:
 New features and behaviour changes:
 - The FTP server now supports the optional directory parameter in the LIST command
 - M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
 
 Object model changes:
 - Added move.keepout which is the list of keepout zones
