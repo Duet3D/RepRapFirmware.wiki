@@ -7,6 +7,8 @@ Breaking changes since 3.5beta1:
 New features and behaviour changes:
 - The FTP server now supports the optional directory parameter in the LIST command
 - M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
+- M472 (delete file or folder, optionally recursively) has been added
+- HTTP API call rr_delete now takes an optional recursive=yes parameter
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
 
 Object model changes:
@@ -15,6 +17,7 @@ Object model changes:
 
 Bug fixes:
 - while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
+- G31 with no parameters didn't report a nonzero second temperature coefficient if the first one was nonzero
 - M3 and M4 commands to change the speed of a spindle that is not used by the active tool were sometimes ignored
 - If a M669 command included a S or T parameter that was not followed by a digit then the firmware reset
 - M302 P1 did not allow cold extrusion/retraction
