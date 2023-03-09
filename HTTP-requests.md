@@ -127,7 +127,9 @@ If a file is supposed to be streamed over the HTTP interface, call this repeated
 Retrieve the last G-code reply. The G-code reply is buffered per connected HTTP client and it is discarded when every HTTP client has fetched it or
 when the firmware is short on memory and the client has not requested it within reasonable time (1 second).
 
-The G-code reply is returned as `text/plain`.
+Client should keep querying `rr_model?key=seqs` and monitor `seqs.reply`. When its value is incremented, that means there is new reply data available to fetch.
+
+The G-code reply is always returned as `text/plain`.
 
 ## GET /rr_upload
 
