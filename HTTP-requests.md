@@ -66,6 +66,12 @@ Officially supported board types are:
 | duet5lcwifi | Duet 3 Mini 5+ WiFi ||
 | duet5lcethernet | Duet 3 Mini 5+ Ethernet ||
 
+### HTTP Client:
+A HTTP Client is defined as a source IP address connecting to the HTTP Interface. If you have multiple applications that need to connect to the HTTP interface then they should be bound to a different IP address or use some other mechanism to manage replies.
+
+### HTTP Sessions:
+Only one session per IP / HTTP Client is supported, further calls to rr_connect when an active session exists will be result in a "err" code of "0" returned but no additional session will be created.
+
 ## GET /rr_disconnect
 
 Disconnect again from the RepRapFirmware controller.
