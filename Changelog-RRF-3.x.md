@@ -4,6 +4,7 @@ Upgrade notes: none since version 3.4.0.
 
 Bug fixes:
 - When a FTP CDUP command reached the root directory a subsequent PWD request returned an empty path instead of "/"
+- If M574 commands were executed frequency then the Duet would occasionally reset with a "stuck in spin loop" software reset code
 
 RepRapFirmware 3.4.5
 ====================
