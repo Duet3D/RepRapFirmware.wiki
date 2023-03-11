@@ -90,6 +90,7 @@ Fixes to bugs also present in RRF 3.4.5:
 - If temperature sensors were added or removed while an extruding move was being started, a reset might occur
 - If temperature sensors were added or removed while Z probing and a trigger height temperature coefficient was in use, a reset might occur
 - If a FTP client executed a CHUP command that moved to the root directory, a subsequent PWD command returned path "" instead of "/"
+- If M574 commands were executed frequency then the Duet would occasionally reset with a "stuck in spin loop" software reset code
 - [Duet 3] When a Duet 3 main board was used as an expansion board, with some print files a memory leak would occur which could eventually cause the board to reset with an Out Of Memory error recorded in the M122 software reset data
 - [Duet 3 MB6HC - version 1.02 with WiFi module] If M552 was used to put the WiFi module into idle or disabled mode, any existing Ethernet HTTP sessions were disconnected temporarily
 - [Duet 3 MB6HC - version 1.02 with WiFi module] If the WiFi module had never been enabled then M112 displayed uninitialised values for the WiFi error counts
