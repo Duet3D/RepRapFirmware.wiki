@@ -5,10 +5,14 @@ Breaking changes since 3.5beta1:
 - Object model field move.workspaceNumber has been removed (this field has been flagged obsolete since RRF 3.3)
 
 New features and behaviour changes:
-- The FTP server now supports the optional directory parameter in the LIST command
 - M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
 - M472 (delete file or folder, optionally recursively) has been added
+- M574 with no parameters waited for movement to stop (which was not necessary) before reporting on the endstops
+- M599 with any axis parameters now removes all unmentioned axes from the keepout zone definition
 - HTTP API call rr_delete now takes an optional recursive=yes parameter
+- The FTP server now supports the optional directory parameter in the LIST command
+- When an unexpected software reset occurs the floating point registers are omitted form the stack trace, which makes it more useful
+- When a "stuck in spin loop" or "heat task stuck" software reset occurs the stack of thew stuck task is recorded instead of the stack of the currently-executing task
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
 
 Object model changes:
@@ -21,6 +25,9 @@ Bug fixes:
 - M3 and M4 commands to change the speed of a spindle that is not used by the active tool were sometimes ignored
 - If a M669 command included a S or T parameter that was not followed by a digit then the firmware reset
 - M302 P1 did not allow cold extrusion/retraction
+
+Fixes for bugs also in RRF 3.4.5:
+- If a G31 command has two T (temperature coefficient) parameters but the first one was zero, then G31 with no parameters or with just a K parameter did not report either of them
 
 RepRapFirmware 3.5.0beta2
 =========================
