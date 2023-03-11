@@ -2,9 +2,18 @@ RepRapFirmware 3.4.6 (in preparation)
 ====================
 Upgrade notes: none since version 3.4.0.
 
+New features and behaviour changes:
+- When an unexpected software reset occurs the floating point registers are omitted form the stack trace, which makes it more useful
+- When a "stuck in spin loop" or "heat task stuck" software reset occurs the stack of thew stuck task is recorded instead of the stack of the currently-executing task
+- [Duet 3 MB6XD] Version 1.01 boards are supported
+
 Bug fixes:
 - When a FTP CDUP command reached the root directory a subsequent PWD request returned an empty path instead of "/"
+- Line numbers in error messages were incorrect when executing a file that used CRLF as the line ending
+- If two closed loop data collection commands were sent in quick succession then the board would sometimes reset
+- The CAN board address was incorrect in a filament-error event
 - If M574 commands were executed frequency then the Duet would occasionally reset with a "stuck in spin loop" software reset code
+- The M952 command did not accept parameter B0
 
 RepRapFirmware 3.4.5
 ====================
