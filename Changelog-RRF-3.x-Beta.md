@@ -9,22 +9,27 @@ New features and behaviour changes:
 - M472 (delete file or folder, optionally recursively) has been added
 - M574 with no parameters waited for movement to stop (which was not necessary) before reporting on the endstops
 - M599 with any axis parameters now removes all unmentioned axes from the keepout zone definition
+- Input shaping is now supported on axes driven by CAN-connected expansion boards
+- When input shaping is used, extruder motion is now synchronised to the shaped axis motion
 - HTTP API call rr_delete now takes an optional recursive=yes parameter
 - The FTP server now supports the optional directory parameter in the LIST command
-- When an unexpected software reset occurs the floating point registers are omitted form the stack trace, which makes it more useful
-- When a "stuck in spin loop" or "heat task stuck" software reset occurs the stack of thew stuck task is recorded instead of the stack of the currently-executing task
+- When an unexpected software reset occurs the floating point registers are now omitted from the stack trace, which makes it more useful
+- When a "stuck in spin loop" or "heat task stuck" software reset occurs the stack of the stuck task is recorded instead of the stack of the currently-executing task
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
 
 Object model changes:
 - Added move.keepout which is the list of keepout zones
 - Removed move.workspaceNumber
+- Removed directories.scans
 
 Bug fixes:
 - while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
-- G31 with no parameters didn't report a nonzero second temperature coefficient if the first one was nonzero
 - M3 and M4 commands to change the speed of a spindle that is not used by the active tool were sometimes ignored
 - If a M669 command included a S or T parameter that was not followed by a digit then the firmware reset
 - M302 P1 did not allow cold extrusion/retraction
+- M587.2 did not return the correct authentication values
+- M587.2 returned truncated SSIDs
+- M587.2 did not always return the complete list of access points found
 
 Fixes for bugs also in RRF 3.4.5:
 - If a G31 command has two T (temperature coefficient) parameters but the first one was zero, then G31 with no parameters or with just a K parameter did not report either of them
