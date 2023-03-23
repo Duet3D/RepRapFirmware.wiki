@@ -191,6 +191,7 @@ Delete a file or directory.
 Supported parameters:
 
 - `name`: Filename to delete
+- `recursive` (optional): Set this to `yes` to delete the directory recursively if applicable. Defaults to `no` (requires 3.5b3 and newer)
 
 Returns
 
