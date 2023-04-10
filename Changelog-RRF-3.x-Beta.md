@@ -32,6 +32,7 @@ Bug fixes:
 - M587.2 did not return the correct authentication values
 - M587.2 returned truncated SSIDs
 - M587.2 did not always return the complete list of access points found
+- If a GCode command had a bad parameter then movement might be locked (e.g. after sending M593 P"mzv" F"40") until another command was sent from the same channel
 
 Fixes for bugs also in RRF 3.4.5:
 - If a G31 command had two T (temperature coefficient) parameters but the first one was zero, then G31 with no parameters or with just a K parameter did not report either of them
