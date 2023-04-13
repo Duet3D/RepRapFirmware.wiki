@@ -27,15 +27,16 @@ Object model changes:
 Bug fixes:
 - while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
 - M3 and M4 commands to change the speed of a spindle that is not used by the active tool were sometimes ignored
-- If a M669 command included a S or T parameter that was not followed by a digit then the firmware reset
 - M302 P1 did not allow cold extrusion/retraction
 - M587.2 did not return the correct authentication values
 - M587.2 returned truncated SSIDs
 - M587.2 did not always return the complete list of access points found
-- If a GCode command had a bad parameter then movement might be locked (e.g. after sending M593 P"mzv" F"40") until another command was sent from the same channel
 
 Fixes for bugs also in RRF 3.4.5:
+- M28 removed leading spaces and tabs
+- M669 with a S or T parameter that was not followed by a digit caused the firmware to reset
 - If a G31 command had two T (temperature coefficient) parameters but the first one was zero, then G31 with no parameters or with just a K parameter did not report either of them
+- If a GCode command had a bad parameter then movement might be locked (e.g. after sending M593 P"mzv" F"40") until another command was sent from the same channel
 
 RepRapFirmware 3.5.0beta2
 =========================
