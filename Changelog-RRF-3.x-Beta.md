@@ -21,7 +21,7 @@ New features and behaviour changes:
 - The FTP server now supports the optional directory parameter in the LIST command
 - When an unexpected software reset occurs the floating point registers are now omitted from the stack trace, which makes it more useful
 - When a "stuck in spin loop" or "heat task stuck" software reset occurs the stack of the stuck task is recorded instead of the stack of the currently-executing task
-- In laser mode a G1 command may now have up to eight S parameters to specify the laser power at uniform intervals along the move (raster clustering)
+- In laser mode a G1 command may now have up to eight S parameters to specify the laser power at uniform intervals along the move (raster clustering) ** NOTE: this has not been tested yet **
 - The maximum length of a string expression is increased from 100 to 256 characters. Filenames are still limited to 120 characters.
 - Firmware version numbers now conform to Semver 2.0.0
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
