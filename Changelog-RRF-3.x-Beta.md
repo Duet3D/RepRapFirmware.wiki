@@ -12,6 +12,8 @@ New features and behaviour changes:
 - M472 (delete file or folder, optionally recursively) has been added
 - M558 supports new Z probe type 11 (scanning analog probe), however implementation is incomplete and dummy data is recorded
 - M574 with no parameters no longer waits for movement to stop before reporting on the endstops
+- M587.2 report now includes the channel number and MAC address of each access point found
+- M587.2 report in JSON format: the rssi value is now reported as an integer instead of a string
 - M599 with any axis parameters now removes all unmentioned axes from the keepout zone definition
 - Input shaping is now supported on axes driven by CAN-connected expansion boards
 - When input shaping is used, extruder motion is now synchronised to the shaped axis motion
