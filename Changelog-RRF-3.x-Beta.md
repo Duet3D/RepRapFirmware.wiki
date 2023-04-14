@@ -46,6 +46,7 @@ Fixes for bugs also in RRF 3.4.5:
 - M669 with a S or T parameter that was not followed by a digit caused the firmware to reset
 - If a G31 command had two T (temperature coefficient) parameters but the first one was zero, then G31 with no parameters or with just a K parameter did not report either of them
 - If a GCode command had a bad parameter then movement might be locked (e.g. after sending M593 P"mzv" F"40") until another command was sent from the same channel
+- When estimating the print time remaining based on a previous simulation, RRF did not allow for heating up time while executing M109
 
 RepRapFirmware 3.5.0beta2
 =========================
