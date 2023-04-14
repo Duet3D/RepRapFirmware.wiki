@@ -1,14 +1,15 @@
 RepRapFirmware 3.5.0beta3
 =========================
 
-Breaking changes since 3.5beta1:
+Breaking changes since 3.5beta2:
 - Object model field move.workspaceNumber has been removed (this field has been flagged obsolete since RRF 3.3)
 
 New features and behaviour changes:
 - M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
 - M122 now includes the connected channel number in the WiFi section when running version 2.x WiFi firmware
 - M472 (delete file or folder, optionally recursively) has been added
-- M574 with no parameters waited for movement to stop (which was not necessary) before reporting on the endstops
+- M558 supports new Z probe type 11 (scanning analog probe), however implementation is incomplete and dummy data is recorded
+- M574 with no parameters no longer waits for movement to stop before reporting on the endstops
 - M599 with any axis parameters now removes all unmentioned axes from the keepout zone definition
 - Input shaping is now supported on axes driven by CAN-connected expansion boards
 - When input shaping is used, extruder motion is now synchronised to the shaped axis motion
@@ -17,7 +18,6 @@ New features and behaviour changes:
 - When an unexpected software reset occurs the floating point registers are now omitted from the stack trace, which makes it more useful
 - When a "stuck in spin loop" or "heat task stuck" software reset occurs the stack of the stuck task is recorded instead of the stack of the currently-executing task
 - In laser mode a G1 command may now have up to eight S parameters to specify the laser power at uniform intervals along the move (raster clustering)
-- New Z probe type 11 added to support scanning analog Z probes
 - The maximum length of a string expression is increased from 100 to 256 characters. Filenames are still limited to 120 characters.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
 
