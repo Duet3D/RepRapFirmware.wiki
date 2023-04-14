@@ -3,6 +3,8 @@ RepRapFirmware 3.5.0beta3
 
 Breaking changes since 3.5beta2:
 - Object model field move.workspaceNumber has been removed (this field has been flagged obsolete since RRF 3.3)
+- Expansion board firmware must also be updated to 3.5.0beta3 otherwise motors connected to expansion boards will not work
+- If you are running version 2.x WiFi module firmware then you must update it to version 2.1beta4
 
 New features and behaviour changes:
 - M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
