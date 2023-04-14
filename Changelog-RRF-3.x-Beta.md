@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.0beta3 (in preparation)
+RepRapFirmware 3.5.0beta3
 =========================
 
 Breaking changes since 3.5beta1:
@@ -6,6 +6,7 @@ Breaking changes since 3.5beta1:
 
 New features and behaviour changes:
 - M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
+- M122 now includes the connected channel number in the WiFi section when running version 2.x WiFi firmware
 - M472 (delete file or folder, optionally recursively) has been added
 - M574 with no parameters waited for movement to stop (which was not necessary) before reporting on the endstops
 - M599 with any axis parameters now removes all unmentioned axes from the keepout zone definition
@@ -32,6 +33,7 @@ Bug fixes:
 - M587.2 did not return the correct authentication values
 - M587.2 returned truncated SSIDs
 - M587.2 did not always return the complete list of access points found
+- M598 did not sync motion systems and only released axes owned by the currently-active motion system
 
 Fixes for bugs also in RRF 3.4.5:
 - M28 removed leading spaces and tabs
