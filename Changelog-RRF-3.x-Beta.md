@@ -31,13 +31,14 @@ Object model changes:
 - Removed directories.scans
 
 Bug fixes:
-- while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
 - M3 and M4 commands to change the speed of a spindle that is not used by the active tool were sometimes ignored
 - M302 P1 did not allow cold extrusion/retraction
 - M587.2 did not return the correct authentication values
 - M587.2 returned truncated SSIDs
 - M587.2 did not always return the complete list of access points found
 - M598 did not sync motion systems and only released axes owned by the currently-active motion system
+- while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
+- Spurious filament monitor events from expansion boards were sometimes generated when RRF started
 
 Fixes for bugs also in RRF 3.4.5:
 - M28 removed leading spaces and tabs
