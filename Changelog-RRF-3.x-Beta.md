@@ -1,5 +1,5 @@
-RepRapFirmware 3.5.0beta3
-=========================
+RepRapFirmware 3.5.0-beta.3
+===========================
 
 Breaking changes since 3.5beta2:
 - Object model field move.workspaceNumber has been removed (this field has been flagged obsolete since RRF 3.3)
