@@ -2,10 +2,13 @@ RepRapFirmware 3.5.0-beta.4 (in preparation)
 ===========================
 
 New features and behaviour changes:
+- [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
+- [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
+- [Duet 3] Increased maximum number of fans from 20 to 32
 - [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
 
 Bug fixes:
-- [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands reported by M122 was incorrectly reported
+- [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122
 
 RepRapFirmware 3.5.0-beta.3
 ===========================
