@@ -7,6 +7,9 @@ New features and behaviour changes:
 - [Duet 3] Increased maximum number of fans from 20 to 32
 - [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
 
+Object model changes:
+- Added limits.portsPerHeater
+
 Bug fixes:
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122
 
