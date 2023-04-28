@@ -1,3 +1,12 @@
+RepRapFirmware 3.5.0-beta.4 (in preparation)
+===========================
+
+New features and behaviour changes:
+- [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
+
+Bug fixes:
+- [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands reported by M122 was incorrectly reported
+
 RepRapFirmware 3.5.0-beta.3
 ===========================
 
