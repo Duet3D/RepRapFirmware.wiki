@@ -8,7 +8,12 @@ New features and behaviour changes:
 - [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
 
 Object model changes:
+- The following fields have been removed (they have been flagged 'obsolete' since version 3.3):
+  - sensors[].probes[].speed (use sensors[].probes[].speeds[1] instead)
+  - sensors[].probes[].temperatureCoefficient (use sensors[].probes[].temperatureCoefficients[0] instead)
 - Added limits.portsPerHeater
+- Added limits.ledStrips
+- Added sensors[].probes[].calibA, sensors[].probes[].calibB and sensors[].probes[].isCalibrated, for scanning Z probes only
 
 Bug fixes:
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122
