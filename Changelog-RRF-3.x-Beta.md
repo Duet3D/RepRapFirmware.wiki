@@ -11,6 +11,7 @@ Object model changes:
 - The following fields have been removed (they have been flagged 'obsolete' since version 3.3):
   - sensors[].probes[].speed (use sensors[].probes[].speeds[1] instead)
   - sensors[].probes[].temperatureCoefficient (use sensors[].probes[].temperatureCoefficients[0] instead)
+  - move.compensation.probeGrid.{axis0, axis1, xMin, yMin, xMax, yMax, xSpacing, ySpacing} (use axes[], mins[], maxs[], spacings[] instead)
 - Added limits.portsPerHeater
 - Added limits.ledStrips
 - Added sensors[].probes[].calibA, sensors[].probes[].calibB and sensors[].probes[].isCalibrated, for scanning Z probes only
