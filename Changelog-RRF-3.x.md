@@ -285,6 +285,8 @@ Object model changes:
 - Field volumes[].partitionSize has been added
 - Field boards[].name is populated for expansion boards (previously it was populated for the main board only)
 - The type of object model field state.deferredPowerDown is now Boolean (was previously integer)
+- Field fans[].sensors has been added
+- Field fans[].heaters has been flagged obsolete and will be removed in a future firmware version (use fans[].sensors instead)
 - [EXP1HCL] Field boards[].closedLoop with members 'runs' and 'points' is added for those boards that support closed loop control. It reports the number of data collection runs done and the number of point in the most recent run.
 
 Internal changes:
