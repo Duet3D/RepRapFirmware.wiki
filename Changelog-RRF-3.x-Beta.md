@@ -12,6 +12,7 @@ New features and behaviour changes:
 - [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
 - [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
 - [Duet 3] Increased maximum number of fans from 20 to 32
+- [Duet Maestro] LED strips are now supported
 - [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
 
 Object model changes:
