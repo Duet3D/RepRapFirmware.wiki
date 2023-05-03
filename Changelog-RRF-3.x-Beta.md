@@ -1,7 +1,13 @@
 RepRapFirmware 3.5.0-beta.4 (in preparation)
 ===========================
 
+Upgrade notes:
+- LED strips must not be created using M950 with E parameter. M150 commands can specify the strip number using the new E parameter. M150 X and Q parameters are no longer supported.
+
 New features and behaviour changes:
+- Up to 5 LED strips can now be configured on most boards (see Upgrade Notes)
+- Expression parser now supports ceil(x) function
+- pow(x, x) now returns an integer if a is an integer, b is a non-negative integer, and the result fits in an integer
 - [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
 - [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
 - [Duet 3] Increased maximum number of fans from 20 to 32
@@ -14,9 +20,10 @@ Object model changes:
   - move.compensation.probeGrid.{axis0, axis1, xMin, yMin, xMax, yMax, xSpacing, ySpacing} (use axes[], mins[], maxs[], spacings[] instead)
 - Added limits.portsPerHeater
 - Added limits.ledStrips
-- Added sensors[].probes[].calibA, sensors[].probes[].calibB and sensors[].probes[].isCalibrated, for scanning Z probes only
+- Added sensors[].probes[].{calibA, calibB, isCalibrated} for scanning Z probes only
 
 Bug fixes:
+- If a print was paused when the speed factor was not 100% then when the print was resumed, the speed factor was applied again until a G0/1/2/3 command with F parameter was executed
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122
 
 RepRapFirmware 3.5.0-beta.3
