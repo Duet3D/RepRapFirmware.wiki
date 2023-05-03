@@ -2,12 +2,13 @@ RepRapFirmware 3.5.0-beta.4 (in preparation)
 ===========================
 
 Upgrade notes:
-- LED strips must not be created using M950 with E parameter. M150 commands can specify the strip number using the new E parameter. M150 X and Q parameters are no longer supported.
+- LED strips must now be created using M950 with E parameter. M150 commands can specify the strip number using the new E parameter. M150 X and Q parameters are no longer supported.
+- [Duet 2] Hangprinter kinematics are no longer supported in the standard build of Duet2CombinedFirmware because of lack of flash memory space
 
 New features and behaviour changes:
-- Up to 5 LED strips can now be configured on most boards (see Upgrade Notes)
+- Up to 5 LED strips can now be configured on most main boards (see Upgrade Notes)
 - Expression parser now supports ceil(x) function
-- pow(x, x) now returns an integer if a is an integer, b is a non-negative integer, and the result fits in an integer
+- pow(x, x) now returns an integer if a is an integer, b is a non-negative integer and the result fits in an integer
 - [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
 - [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
 - [Duet 3] Increased maximum number of fans from 20 to 32
