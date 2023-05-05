@@ -20,6 +20,7 @@ Supported parameters:
 
 - `password` (optional): Machine password to log in with. If omitted, this defaults to `reprap`
 - `time` (optional): Current datetime that will be used to update RepRapFirmware's internal clock
+- `sessionKey` (optional): Either `yes` or `no`, if set to `yes`, RRF will generate a unique HTTP session (supported in RRF 3.5-b4 and later)
 
 Returns
 
@@ -41,7 +42,8 @@ If the password is valid, extra fields are returned:
 {
     "err": 0,
     "sessionTimeout": 8000,
-    "boardType": "duetwifi102"
+    "boardType": "duetwifi102",
+    "sessionKey": 123456
 }
 ```
 
@@ -70,7 +72,9 @@ Officially supported board types are:
 A HTTP Client is defined as a source IP address connecting to the HTTP Interface. If you have multiple applications that need to connect to the HTTP interface then they should be bound to a different IP address or use some other mechanism to manage replies.
 
 ### HTTP Sessions:
-Only one session per IP / HTTP Client is supported, further calls to rr_connect when an active session exists will be result in a "err" code of "0" returned but no additional session will be created.
+Up to v3.5-b3 only one session per IP / HTTP Client is supported, further calls to rr_connect when an active session exists will be result in a "err" code of "0" returned but no additional session will be created. The same limitation applies if a client connects in 3.5-b4 and later if no `sessionKey` parameter with value `yes` is present. If a session key is used, the client must set the `X-Session-Key` header to the returned `sessionKey` value in all following HTTP requests in order to authenticate itself.
+
+Since IP-based sessions cannot keep the G-code reply for more than a single session per IP address, the usage of session keys is encouraged in v3.5-b4 and later.
 
 ## GET /rr_disconnect
 
