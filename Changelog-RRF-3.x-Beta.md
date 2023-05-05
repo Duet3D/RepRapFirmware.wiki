@@ -9,6 +9,7 @@ New features and behaviour changes:
 - Up to 5 LED strips can now be configured on most main boards (see Upgrade Notes)
 - Expression parser now supports ceil(x) function
 - pow(x, x) now returns an integer if a is an integer, b is a non-negative integer and the result fits in an integer
+- The timeout before resetting the processor if the heater control task fails to run has been reduced from 20 to 4 seconds
 - [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
 - [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
 - [Duet 3] Increased maximum number of fans from 20 to 32
