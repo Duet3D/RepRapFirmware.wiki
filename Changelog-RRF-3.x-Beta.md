@@ -13,6 +13,7 @@ New features and behaviour changes:
 - The timeout before resetting the processor if the heater control task fails to run has been reduced from 20 to 4 seconds
 - HTTP session keys are now supported in standalone mode to support multiple sessions from a single IP address. See the amended [rr_connect](https://github.com/Duet3D/RepRapFirmware/wiki/HTTP-requests#get-rr_connect) docs for further information
 - Reinstated implicit repetition of a previous G2/G3 command in CNC and laser mode when the line doesn't start with G, M or T and the first letter is instead an axis name
+- Driver stall events on main boards are no longer disabled when not printing from SD card
 - [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
 - [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
 - [Duet 3] Increased maximum number of fans from 20 to 32
