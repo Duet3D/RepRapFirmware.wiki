@@ -25,6 +25,7 @@ Object model changes:
 - Added limits.portsPerHeater
 - Added limits.ledStrips
 - Added sensors[].probes[].{calibA, calibB, isCalibrated} for scanning Z probes only
+- Added heat.heaters[].monitors[].sensor
 
 Bug fixes:
 - If a print was paused when the speed factor was not 100% then when the print was resumed, the speed factor was applied again until a G0/1/2/3 command with F parameter was executed
