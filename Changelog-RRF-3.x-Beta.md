@@ -30,6 +30,9 @@ Object model changes:
 - Added sensors[].probes[].{calibA, calibB, isCalibrated} for scanning Z probes only
 - Added heat.heaters[].monitors[].sensor
 - Added ledStrips[] and seqs.ledStrips
+- Removed boards[0].directDisplay.{pulsesPerClick, spiFreq, typeName}
+- Added boards[0].directDisplay.encoder with field pulsesPerClick
+- Added boards[0].directDisplay.screen with fields {contrast, controller, height, spiFreq, width}. For ST7267 displays there are additional fields {resistorRatio, colourBits}.
 
 Bug fixes:
 - If a print was paused when the speed factor was not 100% then when the print was resumed, the speed factor was applied again until a G0/1/2/3 command with F parameter was executed
