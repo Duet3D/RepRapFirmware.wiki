@@ -33,6 +33,7 @@ Object model changes:
 - Removed boards[0].directDisplay.{pulsesPerClick, spiFreq, typeName}
 - Added boards[0].directDisplay.encoder with field pulsesPerClick
 - Added boards[0].directDisplay.screen with fields {contrast, controller, height, spiFreq, width}. For ST7267 displays there are additional fields {resistorRatio, colourBits}.
+- Added network.interfaces[].ssid which is the name of the access point that the wifi module is connected to. On;y present when the interface is a WiFi interface and it is connected.
 
 Bug fixes:
 - If a print was paused when the speed factor was not 100% then when the print was resumed, the speed factor was applied again until a G0/1/2/3 command with F parameter was executed
