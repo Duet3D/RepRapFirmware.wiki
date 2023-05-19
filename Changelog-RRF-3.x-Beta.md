@@ -14,6 +14,7 @@ New features and behaviour changes:
 - HTTP session keys are now supported in standalone mode to support multiple sessions from a single IP address. See the amended [rr_connect](https://github.com/Duet3D/RepRapFirmware/wiki/HTTP-requests#get-rr_connect) docs for further information
 - Reinstated implicit repetition of a previous G2/G3 command in CNC and laser mode when the line doesn't start with G, M or T and the first letter is instead an axis name
 - Driver stall events on main boards are no longer disabled when not printing from SD card
+- [Duet 3] Expansion and tool boards can now generate debug output, which is relayed to the DWC console
 - [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
 - [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
 - [Duet 3] Increased maximum number of fans from 20 to 32
@@ -39,6 +40,8 @@ Object model changes:
 Bug fixes:
 - If a print was paused when the speed factor was not 100% then when the print was resumed, the speed factor was applied again until a G0/1/2/3 command with F parameter was executed
 - Extruders sometimes extruded when they should retract and vice versa (new bug in 3.5.0-beta.3)
+- Some prints exhibited sections of missing extrusion, especially when the extruder was driven from a tool board
+- [Duet 3 MB6HC] When the optional WiFi module was installed, command M552 I1 S1 in config.g often failed to enable it, even though it worked when sent manually
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122 (new bug in 3.5.0-beta.3)
 
 RepRapFirmware 3.5.0-beta.3
