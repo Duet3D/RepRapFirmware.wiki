@@ -40,7 +40,7 @@ Object model changes:
 Bug fixes:
 - If a print was paused when the speed factor was not 100% then when the print was resumed, the speed factor was applied again until a G0/1/2/3 command with F parameter was executed
 - Extruders sometimes extruded when they should retract and vice versa (new bug in 3.5.0-beta.3)
-- Some prints exhibited sections of missing extrusion, especially when the extruder was driven from a tool board
+- Some prints exhibited sections of missing extrusion, especially when the extruder was driven from a tool board (new bug in 3.5.0-beta.3)
 - [Duet 3 MB6HC] When the optional WiFi module was installed, command M552 I1 S1 in config.g often failed to enable it, even though it worked when sent manually
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122 (new bug in 3.5.0-beta.3)
 
