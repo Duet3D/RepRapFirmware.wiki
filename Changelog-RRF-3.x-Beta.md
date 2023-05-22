@@ -43,6 +43,7 @@ Bug fixes:
 - Some prints exhibited sections of missing extrusion, especially when the extruder was driven from a tool board (new bug in 3.5.0-beta.3)
 - [Duet 3 MB6HC] When the optional WiFi module was installed, command M552 I1 S1 in config.g often failed to enable it, even though it worked when sent manually
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122 (new bug in 3.5.0-beta.3)
+- Error handling for array indices in `set` command was missing in SBC mode leading to potential unexpected resets
 
 RepRapFirmware 3.5.0-beta.3
 ===========================
