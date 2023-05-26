@@ -7,6 +7,7 @@ Upgrade notes:
 - [Duet 2] Hangprinter kinematics are no longer supported in the standard build of Duet2CombinedFirmware because of lack of flash memory space
 
 New features and behaviour changes:
+- M190/M191 are now handled by all file readers
 - Up to 5 LED strips can now be configured on most main boards (see Upgrade Notes)
 - Main boards used as expansion boards can support LED strips
 - Expression parser now supports ceil(x) function
