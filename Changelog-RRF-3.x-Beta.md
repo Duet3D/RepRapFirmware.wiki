@@ -3,6 +3,7 @@ RepRapFirmware 3.5.0-beta.4 (in preparation)
 
 Upgrade notes:
 - LED strips must now be created using M950 with E parameter. M150 commands can specify the strip number using the new E parameter. M150 X and Q parameters are no longer supported.
+- M116 without parameters only waits for slow heaters (beds, chambers) and for the selected tool heaters of the current motion system. In previous versions, M116 waited for all heaters to reach their target temperatures
 - [Duet 2] Hangprinter kinematics are no longer supported in the standard build of Duet2CombinedFirmware because of lack of flash memory space
 
 New features and behaviour changes:
