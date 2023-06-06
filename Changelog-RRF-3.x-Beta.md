@@ -37,7 +37,7 @@ Object model changes:
 - Removed boards[0].directDisplay.{pulsesPerClick, spiFreq, typeName}
 - Added boards[0].directDisplay.encoder with field pulsesPerClick
 - Added boards[0].directDisplay.screen with fields {contrast, controller, height, spiFreq, width}. For ST7267 displays there are additional fields {resistorRatio, colourBits}.
-- Added network.interfaces[].ssid which is the name of the access point that the wifi module is connected to. On;y present when the interface is a WiFi interface and it is connected.
+- Added network.interfaces[].ssid which is the name of the access point that the wifi module is connected to. Only present when the interface is a WiFi interface and it is connected.
 - Field network.interfaces[].mac is no longer populated if the interface is a WiFi interface and it is not disabled. In previous firmware versions, incorrect data was returned when the WiFi module had not been enabled.
 
 Bug fixes:
