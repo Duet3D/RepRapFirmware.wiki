@@ -19,6 +19,7 @@ New features and behaviour changes:
 - The minimum arc segment length has been reduced from 0.1mm to 0.02mm
 - Fans can now be un-configured by using M950 F# C"nil" where # is the fan number
 - In CNC and laser modes a line containing just coordinates that follows a G2 or G3 command will be treated as another G2 or G3 command. This support was present in RRF 3.3 but removed from 3.4.x because it was thought that no GCode generators used this facility; however that turned out not to be the case.
+- [Duet 2] Pins "connlcd.5", "connlcd.6", "connlcd.7", and "connlcd.8", "connlcd.9" and "connlcd.10" are now available for GPIO if no display is connected to connlcd and they are not being used to support additional stepper drivers
 - [Duet 3] When a CAN-connected expansion board has registered its presence with the main board, if the main board stops receiving status messages from the expansion board then an event of type expansion-timeout is raised; or if the expansion board sends a new announce message (indicating that it has reset) an event of type expansion-reconnect is raised.
 - [Duet 3] Expansion and tool boards can now generate debug output, which is relayed to the DWC console
 - [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
@@ -56,6 +57,7 @@ Bug fixes:
 - M669 behaved unexpectedly when more matrix columns than configured axes were supplied
 - Using N{expression} in a 12865=4 display menu file didn't work
 - Error handling for array indices in `set` command was missing in SBC mode leading to potential unexpected resets
+- It was not possible to use extruder stall detection for filament loading
 - [Duet 3 6HC] [Duet 3 Mini] MDNS name lookup didn't work from some Mac and Linux PCs
 - [Duet 3 MB6HC] When the optional WiFi module was installed, command M552 I1 S1 in config.g often failed to enable it, even though it worked when sent manually
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122 (new bug in 3.5.0-beta.3)
