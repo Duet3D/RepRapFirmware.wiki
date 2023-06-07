@@ -9,18 +9,22 @@ Upgrade notes:
 New features and behaviour changes:
 - M116/M190/M191 are now handled by all file readers
 - Up to 5 LED strips can now be configured on most main boards (see Upgrade Notes)
-- Main boards used as expansion boards can support LED strips
+- Expansion boards and main boards used as expansion boards can support LED strips
 - Expression parser now supports ceil(x) function
 - pow(x, x) now returns an integer if a is an integer, b is a non-negative integer and the result fits in an integer
 - The timeout before resetting the processor if the heater control task fails to run has been reduced from 20 to 4 seconds
 - HTTP session keys are now supported in standalone mode to support multiple sessions from a single IP address. See the amended [rr_connect](https://github.com/Duet3D/RepRapFirmware/wiki/HTTP-requests#get-rr_connect) docs for further information
 - Reinstated implicit repetition of a previous G2/G3 command in CNC and laser mode when the line doesn't start with G, M or T and the first letter is instead an axis name
 - Driver stall events on main boards are no longer disabled when not printing from SD card
+- The minimum arc segment length has been reduced from 0.1mm to 0.02mm
+- Fans can now be un-configured by using M950 F# C"nil" where # is the fan number
+- In CNC and laser modes a line containing just coordinates that follows a G2 or G3 command will be treated as another G2 or G3 command. This support was present in RRF 3.3 but removed from 3.4.x because it was thought that no GCode generators used this facility; however that turned out not to be the case.
 - [Duet 3] When a CAN-connected expansion board has registered its presence with the main board, if the main board stops receiving status messages from the expansion board then an event of type expansion-timeout is raised; or if the expansion board sends a new announce message (indicating that it has reset) an event of type expansion-reconnect is raised.
 - [Duet 3] Expansion and tool boards can now generate debug output, which is relayed to the DWC console
 - [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
 - [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
 - [Duet 3] Increased maximum number of fans from 20 to 32
+- [Duet 3 Mini] Pins spi.cs1 and spi.cs2 now support interrupts and can be used as inputs. In particular, this allows ac accelerometer INT output to be connected to one of these pins.
 - [Duet Maestro] Neopixel LED strips are now supported in principle, however this has not been tested. Note, most Neopixel strips require a 5V control signal, whereas the Maestro only provides 3.3V.
 - [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
 
@@ -38,16 +42,23 @@ Object model changes:
 - Added boards[0].directDisplay.encoder with field pulsesPerClick
 - Added boards[0].directDisplay.screen with fields {contrast, controller, height, spiFreq, width}. For ST7267 displays there are additional fields {resistorRatio, colourBits}.
 - Added network.interfaces[].ssid which is the name of the access point that the wifi module is connected to. Only present when the interface is a WiFi interface and it is connected.
-- Field network.interfaces[].mac is no longer populated if the interface is a WiFi interface and it is not disabled. In previous firmware versions, incorrect data was returned when the WiFi module had not been enabled.
+- Field network.interfaces[].mac is no longer populated if the interface is a WiFi interface and it is disabled. In previous firmware versions, incorrect data was returned when the WiFi module had not been enabled.
+- Fields boards[0].directDisplay.{pulsesPerClick, spiFreq, typeName} are removed. They are replaced by boards[0].directDisplay.encoder.pulsesPerClick and boards[0].directDisplay.screen.{colourBits, controller, height, spiFreq, width}.
+- Added network.interfaces[].ssid when the interface is WiFi
 
 Bug fixes:
 - If a print was paused when the speed factor was not 100% then when the print was resumed, the speed factor was applied again until a G0/1/2/3 command with F parameter was executed
 - Extruders sometimes extruded when they should retract and vice versa (new bug in 3.5.0-beta.3)
 - Some prints exhibited sections of missing extrusion, especially when the extruder was driven from a tool board (new bug in 3.5.0-beta.3)
+- DHT sensor support didn't work
+- G2/G3 moves for which the complete circle would infringe and keepout zone sometimes caused an assertion failure leading to a reset
+- "echo tools" return an incorrect string
+- M669 behaved unexpectedly when more matrix columns than configured axes were supplied
+- Using N{expression} in a 12865=4 display menu file didn't work
+- Error handling for array indices in `set` command was missing in SBC mode leading to potential unexpected resets
 - [Duet 3 6HC] [Duet 3 Mini] MDNS name lookup didn't work from some Mac and Linux PCs
 - [Duet 3 MB6HC] When the optional WiFi module was installed, command M552 I1 S1 in config.g often failed to enable it, even though it worked when sent manually
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122 (new bug in 3.5.0-beta.3)
-- Error handling for array indices in `set` command was missing in SBC mode leading to potential unexpected resets
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini Ethernet] Fixed mDNS support
 
 RepRapFirmware 3.5.0-beta.3
