@@ -153,7 +153,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
 Using Homebrew-Cask makes it very easy to install new software on macOS:
 https://caskroom.github.io/
 
-1. Download and install the gcc-arm-embedded: `brew install --cask gcc-arm-embedded
+1. Download and install the gcc-arm-embedded: `brew install --cask gcc-arm-embedded`
 2. Download and install Eclipse for C++ : `brew install --cask eclipse-cpp`
 3. Download or clone the RepRapFirmware, CoreNG or CoreN2G (as appropriate), FreeRTOS, RRFLibraries and
    DuetWiFiSocketServer projects into your workspace. Keep the folder names as
