@@ -55,7 +55,7 @@ Bug fixes:
 - G2/G3 moves for which the complete circle would infringe and keepout zone sometimes caused an assertion failure leading to a reset
 - "echo tools" return an incorrect string
 - M669 behaved unexpectedly when more matrix columns than configured axes were supplied
-- Using N{expression} in a 12865=4 display menu file didn't work
+- Using N{expression} in a 12864 display menu file didn't work
 - Error handling for array indices in `set` command was missing in SBC mode leading to potential unexpected resets
 - It was not possible to use extruder stall detection for filament loading
 - [Duet 3 6HC] [Duet 3 Mini] MDNS name lookup didn't work from some Mac and Linux PCs
