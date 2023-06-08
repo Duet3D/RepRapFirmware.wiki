@@ -150,22 +150,30 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
 
 ## Instructions for building under macOS
 
-Using Homebrew-Cask makes it very easy to install new software on macOS:
-https://caskroom.github.io/
-
-1. Download and install the gcc-arm-embedded: `brew install --cask gcc-arm-embedded`
-2. Download and install Eclipse for C++ : `brew install --cask eclipse-cpp`
-3. Download or clone the RepRapFirmware, CoreNG or CoreN2G (as appropriate), FreeRTOS, RRFLibraries and
-   DuetWiFiSocketServer projects into your workspace. Keep the folder names as
-   is.
-4. Open Eclipse and import RepRapFirmware, FreeRTOS, RRFLibraries and CoreNG or CoreN2G
-   projects using File -> Open Projects from File System.
-5. The build depends on the Eclipse workspace variable **ArmGccPath** being set
-   to the directory where your `arm-none-eabi-g++` compiler resides. To set it,
-   go to Windows -> Preferences -> C/C++ -> Build -> Build Variables and
-   click "Add..."
-6. Build CoreNG or CoreN2G, FreeRTOS and RRFLibraries first, then RepRapFirmware. See the
-   instructions for Windows (above), step 14ff, for the dependencies and configurations needed.
+1. Using Homebrew makes it very easy to install new software on macOS.
+   - Install Homebrew: see https://brew.sh/ for instructions
+   - Download and install the gcc-arm-embedded: brew install --cask gcc-arm-embedded
+   - Download and install Eclipse for C++: brew install --cask eclipse-cpp
+2. Git clone the required repositories. For example:
+   - git clone https://github.com/Duet3D/RepRapFirmware.git --branch 3.5-dev
+   - git clone https://github.com/Duet3D/CANlib.git --branch 3.5-dev
+   - git clone https://github.com/Duet3D/CoreN2G.git --branch 3.5-dev
+   - git clone https://github.com/Duet3D/FreeRTOS.git --branch 3.4-dev
+   - git clone https://github.com/Duet3D/RRFLibraries.git --branch 3.5-dev
+   - git clone https://github.com/Duet3D/DuetWiFiSocketServer.git --branch dev
+3. Make CrcAppender available to Eclipse. The easiest way to do this is to:
+   - Make CrcAppender an executable. Find it in RRF git folder RepRapFirmware/Tools/CrcAppender/macos-x86_64/CrcAppender. In a terminal window, cd to this folder, then send chmod 755 CrcAppender to make it an executable.
+   - Copy CrcAppender to somewhere your system PATH can find it, usually /usr/local/bin/
+4. Open Eclipse via the terminal. You need to do this, because otherwise it won't find CrcAppender, which is required for building the firmware. 
+   - Find Eclipse in your Application folder, then right-click on it and 'Show Package Contents'. Open Contents/MacOS/ to find the 'eclipse' executable. 
+   - Drag this to a terminal window, then press return in the terminal to run Eclipse.
+   - Leave the terminal window open while Eclipse is running. You'll need to run Eclipse this way each time you open it.
+5. Set up Eclipse
+   - The build depends on the Eclipse workspace variable ArmGccPath being set to the directory where your arm-none-eabi-g++ compiler resides. To set it, go to Eclipse -> Settings -> C/C++ -> Build -> Build Variables and click "Add...". Create variable name 'ArmGccPath', Type 'Directory', then browse to the folder containing  eg /Applications/ArmGNUToolchain/12.2.mpacbti-rel1/arm-none-eabi/bin
+   - import RepRapFirmware, FreeRTOS, RRFLibraries and CoreNG or CoreN2G projects using File -> Open Projects from File System.
+6. Build RepRapFirmware
+   - Build CoreNG or CoreN2G, FreeRTOS and RRFLibraries first, then RepRapFirmware. See the instructions for Windows (above), step 12, for the dependencies and configurations needed.
+   - Build RRF for your board by selecting the Build configuration from the hammer icon drop-down in the menu bar at the top of the screen.
 
 ## Building under Debian Linux
 
