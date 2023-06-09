@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.0-beta.4 (in preparation)
+RepRapFirmware 3.5.0-beta.4
 ===========================
 
 Upgrade notes:
