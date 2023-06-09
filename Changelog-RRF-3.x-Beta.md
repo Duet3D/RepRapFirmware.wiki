@@ -27,7 +27,9 @@ New features and behaviour changes:
 - [Duet 3] Increased maximum number of fans from 20 to 32
 - [Duet 3 Mini] Pins spi.cs1 and spi.cs2 now support interrupts and can be used as inputs. In particular, this allows ac accelerometer INT output to be connected to one of these pins.
 - [Duet Maestro] Neopixel LED strips are now supported in principle, however this has not been tested. Note, most Neopixel strips require a 5V control signal, whereas the Maestro only provides 3.3V.
+- [EXP1HCL] [M23CL] Changes to the closed loop algorithm reduce motor noise in closed loop mode
 - [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
+- [EXP1HCL] [M23CL] Added an experimental Assisted Open Loop mode
 
 Object model changes:
 - The following fields have been removed (they have been flagged 'obsolete' since version 3.3):
