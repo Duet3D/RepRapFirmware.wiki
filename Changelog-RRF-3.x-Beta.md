@@ -18,7 +18,7 @@ New features and behaviour changes:
 - Driver stall events on main boards are no longer disabled when not printing from SD card
 - The minimum arc segment length has been reduced from 0.1mm to 0.02mm
 - Fans can now be un-configured by using M950 F# C"nil" where # is the fan number
-- WiFi-enabled boards now support some WPA2-Enterprise experimentally. Duet 2 and Duet 3 Mini boards support modes EAP_PEAP_MSCHAPV2 and EAP_TTLS_MSCHAPV2. Duet 3 MB6HC with the optional WiFi module supports those modes and also EAP_TLS. DuetWiFiServer 2.1beta3 must be installed on the WiFi module to enable this support.
+- WiFi-enabled boards now support some WPA2-Enterprise experimentally. Duet 2 and Duet 3 Mini boards support modes EAP_PEAP_MSCHAPV2 and EAP_TTLS_MSCHAPV2. Duet 3 MB6HC with the optional WiFi module supports those modes and also EAP_TLS. DuetWiFiServer 2.1beta4 must be installed on the WiFi module to enable this support.
 - [Duet 2] Pins "connlcd.5", "connlcd.6", "connlcd.7", and "connlcd.8", "connlcd.9" and "connlcd.10" are now available for GPIO if no display is connected to connlcd and they are not being used to support additional stepper drivers
 - [Duet 3] When a CAN-connected expansion board has registered its presence with the main board, if the main board stops receiving status messages from the expansion board then an event of type expansion-timeout is raised; or if the expansion board sends a new announce message (indicating that it has reset) an event of type expansion-reconnect is raised.
 - [Duet 3] Expansion and tool boards can now generate debug output, which is relayed to the DWC console
