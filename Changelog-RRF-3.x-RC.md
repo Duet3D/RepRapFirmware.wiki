@@ -1,11 +1,39 @@
+RepRapFirmware 3.4.6-rc.1 (changes since 3.4.5 stable)
+=========================
+
+New features:
+- Increased pressure advance reporting to 3 decimal places in object model queries
+- Increased tool offset precision to 3 decimal places when writing G10 commands to config-override.g
+- When assembling data to bit-bang to Neopixel LEDs, don't wait for motion to stop until data for all the LEDs has been assembled
+- Added support for version 1.01 of MB6XD main board
+- When the main board executes a stuck-in-spin-loop reset it now saves the relevant stack entries in the software reset data
+- On processor with hardware floating point support, the stack trace after a reset no longer includes the floating point registers, leaving room to report more useful stack entries
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Increased the maximum number of TCP sessions supported from 8 to 10
+
+Bug fixes:
+- Fixed a memory leak when a main board was used as an expansion board
+- When starting a new print, DWC would occasionally be given incomplete information for the new print file, which caused it to report incorrect data and print progress for the new print file
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] Before the WiFi module had been enabled, M122 reported random large numbers of WiFi errors
+- When performing probing or stall homing moves, don't use the M201.1 acceleration parameters if they are higher than the M201 parameters
+- Fixed incorrect GCode file and macro file line numbers in error messages (double counting) when the line ending was CRLF
+- Don't write additional 0.00 fields (that corresponded to non-existent axes) when writing G10 commands to config-override.g
+- Fixed main board reset when two closed loop data collection commands were sent quickly in succession
+- Fixed incorrect board CAN address reported in filament-error events
+- M952 command didn't accept zero as the B (board address) parameter
+- Fixed FTP failures with some FTP clients after the client uses the PWD command to select the root folder of the SD card
+- Allow the speed of an inactive spindle to be changed
+- Fixed unexpected reset when the M669 S parameter was not followed by a number
+- Fixed nested lock on endstops when fetching object model, which could cause an unexpected reset if endstops were reconfigured while the object model was being fetched
+- Increased the amount of the GCode job file that we scan at the start, to allow for larger thumbnail images
+
 RepRapFirmware 3.4.2 stable (changes since 3.4.2RC3+)
 ===========================
 New features:
 - [Duet 3] When M915 is used to query the stall configuration of a driver on a CAN-connected expansion board, the response now includes whether or not an event is generated when the drive stalls
 
 Bug fixes:
-- M915 was not supported on the MB6XD so the stall parameters of drivers on CAN-connected expansion boards could not be set
-- Duet 3 main boards used as CAN-connected expansion boards generated events when a driver stalled even if they were not configured to do so
+- [Duet 3 MB6XD] M915 was not supported so the stall parameters of drivers on CAN-connected expansion boards could not be set
+- [Duet 3] Main boards used as CAN-connected expansion boards generated events when a driver stalled even if they were not configured to do so
 
 RepRapFirmware 3.4.2RC3+
 =======================
