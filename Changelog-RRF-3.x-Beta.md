@@ -26,6 +26,7 @@ New features and behaviour changes:
 - [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
 - [Duet 3] Increased maximum number of fans from 20 to 32
 - [Duet 3 Mini] Pins spi.cs1 and spi.cs2 now support interrupts and can be used as inputs. In particular, this allows ac accelerometer INT output to be connected to one of these pins.
+- [Duet 3 Mini] [Duet 3 EXP3HC] [Duet 3 TOOL1LC] [Duet 3 EXP1XD] [Duet 3 EXp1HCL] The generation of interrupts from input pins is now deglitched using a 1MHz clock instead of a 120MHz or 48MHz clock, to better suppress short glitches
 - [Duet Maestro] Neopixel LED strips are now supported in principle, however this has not been tested. Note, most Neopixel strips require a 5V control signal, whereas the Maestro only provides 3.3V.
 - [EXP1HCL] [M23CL] Changes to the closed loop algorithm reduce motor noise in closed loop mode
 - [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
@@ -64,6 +65,7 @@ Bug fixes:
 - [Duet 3 MB6HC] When the optional WiFi module was installed, command M552 I1 S1 in config.g often failed to enable it, even though it worked when sent manually
 - [EXP1XD] [EXP1HCL] [EXP3HC] TOOL1LC] [M23CL] The number of out-of-sequence motion commands received was reported incorrectly by M122 (new bug in 3.5.0-beta.3)
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini Ethernet] Fixed mDNS support
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] On the PWM peripheral, PWM frequencies down to 1Hz are supported again
 
 RepRapFirmware 3.5.0-beta.3
 ===========================
