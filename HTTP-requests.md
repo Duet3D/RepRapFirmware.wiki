@@ -497,7 +497,14 @@ Query a thumbnail from a G-code file.
 
 Supported parameters:
 - `name`: Path to the file to query
-- `offset`: Start offset of the thumbnail to query
+- `offset`: Start offset of the thumbnail to query (from rr_fileinfo response)
+
+the offset parameter should be retreved from the rr_fileinfo response, e.g.
+
+```
+"thumbnails":[{"width":30,"height":30,"format":"qoi","offset":106,"size":3348},{"width":300,"height":300,"format":"qoi","offset":3644,"size":37148}]
+```
+two thumbnails are present in the above example, one starting at 106 and the other at 3644
 
 Returns:
 
@@ -517,5 +524,5 @@ where `next` is the offset of the following data or `0` if the thumbnail is comp
 
 ```
 curl http://<address>/rr_connect?password=
-curl -G http://<address>/rr_rr_thumbnail -d name=/gcodes/<print_file_name> -d offset=100
+curl -G http://<address>/rr_rr_thumbnail -d name=/gcodes/<print_file_name> -d offset=106
 ```
