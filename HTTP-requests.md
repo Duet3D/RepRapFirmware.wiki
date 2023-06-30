@@ -10,7 +10,7 @@ Besides, RepRapFirmware may run short on memory and may not be able to respond p
 In the following requests datetime strings may be used. These datetime strings are very similar to ISO8601-encoded strings but they do not contain timezone details.
 An example for such a string is `2019-12-13T21:27:00`. Make sure to follow this format where applicable.
 
-*Note: Starting from v3.4.1 there are OpenAPI definition files for [SBC](https://github.com/Duet3D/DuetSoftwareFramework/blob/v3.4-dev/OpenAPI.yaml) and [standalone](https://github.com/Duet3D/RepRapFirmware/blob/v3-chrishamm/Developer-documentation/OpenAPI.yaml) mode. If you are using .NET, check out the [DuetHttpClient](https://www.nuget.org/packages/DuetHttpClient/) package.*
+*Note: Starting from v3.4.1 there are OpenAPI definition files for [SBC](https://github.com/Duet3D/DuetSoftwareFramework/blob/v3.4-dev/OpenAPI.yaml) and [standalone](https://github.com/Duet3D/RepRapFirmware/blob/v3-chrishamm/Developer-documentation/OpenAPI.yaml) mode. If you are using .NET, check out the [DuetHttpClient](https://www.nuget.org/packages/DuetHttpClient/) package. If you want to explore the api using swagger, paste the .yaml file into : https://editor.swagger.io/*
 
 ## GET /rr_connect
 
@@ -76,6 +76,12 @@ Up to v3.5-b3 only one session per IP / HTTP Client is supported, further calls 
 
 Since IP-based sessions cannot keep the G-code reply for more than a single session per IP address, the usage of session keys is encouraged in v3.5-b4 and later.
 
+### example /rr_connect
+```
+curl http://<address>/rr_connect?password=
+```
+
+
 ## GET /rr_disconnect
 
 Disconnect again from the RepRapFirmware controller.
@@ -89,6 +95,11 @@ Returns
 ```
 
 where `code` may be `0` if the session could be removed, else it is `1`.
+
+### example /rr_disconnect
+```
+curl http://<address>/rr_disconnect
+```
 
 ## GET /rr_status (deprecated, scheduled for removal in RRF 3.5)
 
@@ -132,6 +143,12 @@ where `bufferSpace` indicates how much buffer space for new G/M/T-codes is still
 
 If a file is supposed to be streamed over the HTTP interface, call this repeatedly and transfer only as many bytes as allowed.
 
+### example /rr_gcode
+```
+curl http://<address>/rr_connect?password=
+curl http://<address>/rr_gcode?gcode=G28
+```
+
 ## GET /rr_reply
 
 Retrieve the last G-code reply. The G-code reply is buffered per connected HTTP client and it is discarded when every HTTP client has fetched it or
@@ -140,6 +157,15 @@ when the firmware is short on memory and the client has not requested it within 
 Client should keep querying `rr_model?key=seqs` and monitor `seqs.reply`. When its value is incremented, that means there is new reply data available to fetch.
 
 The G-code reply is always returned as `text/plain`.
+
+### example /rr_reply
+
+in this example we send the M115 gcode in order to generate a reply to fetch
+```
+curl http://<address>/rr_connect?password=
+curl http://<address>/rr_gcode?gcode=M115
+curl http://<address>/rr_reply
+```
 
 ## GET /rr_upload
 
@@ -155,6 +181,13 @@ Returns
 
 where `code` can be either `0` if the last upload successfully finished or `1` if an error occurred.
 
+### example GET /rr_upload
+assuming sent immediately after a file upload
+```
+curl http://<address>/rr_upload
+```
+
+
 ## POST /rr_upload
 
 Upload a file.
@@ -162,7 +195,7 @@ Upload a file.
 Supported URL parameters:
 
 - `name`: Path to the file to upload
-- `time` (optional): ISO8601-like represenation of the time the file was last modified
+- `time` (optional): ISO8601-like representation of the time the file was last modified
 - `crc32` (optional): CRC32 checksum of the file content as hex string *without* leading `0x`. Usage of this parameter is encouraged
 
 The raw HTTP body contains the file content. Binary file uploads are supported as well.
@@ -178,6 +211,13 @@ Returns
 
 where `code` can be either `0` if the last upload successfully finished or `1` if an error occurred (e.g. CRC mismatch).
 
+### example POST /rr_upload
+
+```
+curl http://<address>/rr_connect?password=
+curl --data-binary @"<path_and_filename.gcode>" "http://<address>/rr_upload?name=/gcodes/<filename.gcode>"
+```
+
 ## GET /rr_download
 
 Download a file.
@@ -187,6 +227,13 @@ Supported parameters:
 - `name`: Filename to download
 
 If the file could not be found, HTTP status code 404 is returned, else the file content is sent to the client.
+
+### example /rr_download
+
+```
+curl http://<address>/rr_connect?password=
+curl "http://<address>/rr_download?name=/sys/config.g" > <path_to_config_backup>/config.g
+```
 
 ## GET /rr_delete
 
@@ -206,6 +253,13 @@ Returns
 ```
 
 where code is either `0` on success or `1` on error.
+
+### example /rr_delete
+
+```
+curl http://<address>/rr_connect?password=
+curl "http://<address>/rr_delete?name=/macros/<file to delete>"
+```
 
 ## GET /rr_filelist
 
@@ -250,6 +304,13 @@ Retrieved files are returned as part of the `files` array. Every item has the fo
 - `size`: Size of the file. This is always `0` for directories
 - `date`: Datetime of the last file modification
 
+### example /rr_filelist
+
+```
+curl http://<address>/rr_connect?password=
+curl http://<address>/rr_filelist?dir=/macros/
+```
+
 ## GET /rr_files
 
 Retrieve a list of files without any attributes.
@@ -284,9 +345,16 @@ where `dir` and `first` equal the query parameters. `err` can be one of:
 
 The `next` field may be omitted if the query was not successful and it is `0` if the query has finished. If there are more items to query, this value can be used for the `first` parameter of a successive `rr_files` request.
 
+### example /rr_files
+
+```
+curl http://<address>/rr_connect?password=
+curl http://<address>/rr_files?dir=/macros/
+```
+
 ## GET /rr_model
 
-Retrieve object model information like [M409](https://duet3d.dozuki.com/Wiki/Gcode#Section_M409_Query_object_model). Supported in RRF 3. and later.
+Retrieve [object model](https://github.com/Duet3D/RepRapFirmware/wiki/Object-Model-Documentation) information like [M409](https://duet3d.dozuki.com/Wiki/Gcode#Section_M409_Query_object_model). Supported in RRF 3. and later.
 
 Supported parameters:
 - `key`: Key to query
@@ -303,6 +371,21 @@ Returns
 ```
 
 or HTTP code 503 if the response could not be written due to a lack of memory.
+
+The flags string may include one or more of the following letters (see the M409 documentation linked above for more information):
+
+f: return only those values in the object model that typically change frequently during a job
+v: Verbose: include values that are rarely needed and not normally returned
+n: include fields with null values
+o: include obsolete fields (v3.3 and newer)
+d: limit the depth of the reported tree to the specified number following the letter d. Objects at the maximum depth will be returned as {}.
+
+### example /rr_model
+
+```
+curl http://<address>/rr_connect?password=
+curl http://<address>/rr_model?key=boards[0]
+```
 
 ## GET /rr_move
 
@@ -324,6 +407,13 @@ Returns
 
 where code is either `0` on success or `1` on error.
 
+### example /rr_move
+
+```
+curl http://<address>/rr_connect?password=
+curl -G http://<address>/rr_move -d old="/macros/<file name>" -d new="/sys/<file name>"
+```
+
 ## GET /rr_mkdir
 
 Create a new directory.
@@ -341,6 +431,13 @@ Returns
 ```
 
 where code is either `0` on success or `1` on error.
+
+### example /rr_mkdir
+
+```
+curl http://<address>/rr_connect?password=
+curl http://<address>/rr_mkdir?dir=/macros/sub_directory
+```
 
 ## GET /rr_fileinfo
 
@@ -387,6 +484,13 @@ Other fields are:
 | generatedBy | text | Slicer or toolchain which generated this file | empty string | yes |
 | thumbnails | array | Info about embedded thumbnails | empty array | yes |
 
+### example /rr_fileinfo
+
+```
+curl http://<address>/rr_connect?password=
+curl http://<address>/rr_fileinfo?name=/gcodes/<print_file_name>
+```
+
 ## GET /rr_thumbnail
 
 Query a thumbnail from a G-code file.
@@ -408,3 +512,10 @@ Returns:
 ```
 
 where `next` is the offset of the following data or `0` if the thumbnail is complete and `err` indicates an error if present (non-zero on error).
+
+### example /rr_thumbnail
+
+```
+curl http://<address>/rr_connect?password=
+curl -G http://<address>/rr_rr_thumbnail -d name=/gcodes/<print_file_name> -d offset=100
+```
