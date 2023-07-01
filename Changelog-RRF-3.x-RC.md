@@ -1,3 +1,21 @@
+RepRapFirmware 3.5.0-rc.1 (changes since 3.5.0-beta.4)
+=========================
+
+New features:
+- [Duet 3 Mini] Pins on the 12864 LCD connector are now available to use as general purpose output when no LCD is connected
+- [Duet 3 TOOL1LC] [SAMMYC21] LDC1612 scanning inductive sensors are supported (Z probe type 11)
+- [Duet 3 EXP1HCL] Torque mode is supported experimentally
+- [Duet 3 EXP1HCL] Version 2.0 prototype boards are supported
+
+Bug fixes:
+- After switching to laser mode using M452 the firmware would sometimes reset when executing the next movement command
+- If M574 was used to configure a Z probe to be used as an endstop, homing moves using that endstop caused the firmware to reset
+- Using extruder stall detection for filament loading (G1 H1 E moves) still didn't work
+- [Duet 3] A spurious "Invalid handle" error was reported when creation of a Z probe on an expansion board failed
+- [Duet 3 EXP1HCL] PWM brake voltage control didn't work
+- [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
+- [RPi Pico used as a CAN-connected expansion board] It was not possible to change the CAN address from the default
+
 RepRapFirmware 3.4.6-rc.1 (changes since 3.4.5 stable)
 =========================
 
