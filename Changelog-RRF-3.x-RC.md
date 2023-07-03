@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.0-rc.1 (changes since 3.5.0-beta.4)
+RepRapFirmware 3.5.0-rc.1 (in preparation) (changes since 3.5.0-beta.4)
 =========================
 
 New features:
