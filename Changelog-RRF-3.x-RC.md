@@ -1,16 +1,28 @@
 RepRapFirmware 3.5.0-rc.1 (in preparation) (changes since 3.5.0-beta.4)
 =========================
 
-New features:
+Upgrade notes:
+- M98 now requires the P parameter to be a quoted string. Previously, in standalone mode an unquoted string was permitted.
+- Previously in an M98 or G29 or G32 command it was possible to pass parameters whose values were expressions that normally need to be enclosed in { } for example `M98 P"myMacro.g" Strue` and to create null parameters using `M98 P"myMacro.g" S`. This is no longer permitted and will give rise to an error message. Use e.g. `M98 P"myMacro.g" S{true}` and `M98 P"myMacro.g" S{null}`.
+
+New features and behaviour changes:
+- M98 now always requires the P parameter to be a quoted string. Previously, in standalone mode an unquoted string was permitted, but using an unquoted string resulted in spurious null parameters being passed to the macro.
+- M558 now supports two dive heights. When probing multiple times at the same point, the second and subsequent probes use the second dive height and it is calculated relative to the height at which the probe last triggered. The idea is to speed up probing if you make the second dive height smaller than the first.
 - [Duet 3 Mini] Pins on the 12864 LCD connector are now available to use as general purpose output when no LCD is connected
 - [Duet 3 TOOL1LC] [SAMMYC21] LDC1612 scanning inductive sensors are supported (Z probe type 11)
 - [Duet 3 EXP1HCL] Torque mode is supported experimentally
 - [Duet 3 EXP1HCL] Version 2.0 prototype boards are supported
 
+Object model changes:
+- sensors.probes[].diveHeights[] is added, an array of two elements
+- sensors.probes[].diveHeight is flagged obsolete. It returns the same value as sensors.probes[].diveHeights[0].
+- For locally configured sensors only, the following fields are added: sensors[].port, sensors[].rRef(for thermistors, PT100 and PT1000 only), { sensors[].r25, sensors.beta, sensors.c } (for thermistors only)
+
 Bug fixes:
 - After switching to laser mode using M452 the firmware would sometimes reset when executing the next movement command
 - If M574 was used to configure a Z probe to be used as an endstop, homing moves using that endstop caused the firmware to reset
 - Using extruder stall detection for filament loading (G1 H1 E moves) still didn't work
+- When passing parameters to a M98 or G29 or G31 command, if an error occurred while parsing a parameter value then the error was ignored and the parameter was given a null value.
 - [Duet 3] A spurious "Invalid handle" error was reported when creation of a Z probe on an expansion board failed
 - [Duet 3 EXP1HCL] PWM brake voltage control didn't work
 - [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
