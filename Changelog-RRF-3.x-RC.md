@@ -1,3 +1,9 @@
+RepRapFirmware 3.4.5-rc.1 (in preparation)
+=========================
+
+Bug fixes:
+- Increased the maximum length of the pin names string in the M574 command from 50 to 61 characters (issue 881)
+
 RepRapFirmware 3.5.0-rc.1 (in preparation) (changes since 3.5.0-beta.4)
 =========================
 
@@ -23,6 +29,7 @@ Bug fixes:
 - If M574 was used to configure a Z probe to be used as an endstop, homing moves using that endstop caused the firmware to reset
 - Using extruder stall detection for filament loading (G1 H1 E moves) still didn't work
 - When passing parameters to a M98 or G29 or G31 command, if an error occurred while parsing a parameter value then the error was ignored and the parameter was given a null value.
+- Increased the maximum length of the pin names string in the M574 command from 50 to 61 characters (issue 881)
 - [Duet 3] A spurious "Invalid handle" error was reported when creation of a Z probe on an expansion board failed
 - [Duet 3 EXP1HCL] PWM brake voltage control didn't work
 - [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
