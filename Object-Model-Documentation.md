@@ -1716,7 +1716,7 @@ Configured trigger threshold (0..1023)
 Allowed tolerance deviation between two measures (in mm)
 
 ##### sensors.probes[].travelSpeed
-Travel speed when probing multiple points (in mm/s)
+Travel speed when probing multiple points (in mm/min)
 
 ##### sensors.probes[].triggerHeight
 Z height at which the probe is triggered (in mm)
@@ -1919,9 +1919,6 @@ The output port bits setting for this move or null if not applicable
 
 ##### state.restorePoints[].laserPwm
 Laser PWM value (0..1) or null if not applicable
-
-##### state.restorePoints[].spindleSpeeds[]
-The spindle RPMs that were set, negative if anticlockwise direction
 
 ##### state.restorePoints[].toolNumber
 The tool number that was active
