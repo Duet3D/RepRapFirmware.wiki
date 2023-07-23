@@ -21,10 +21,6 @@ New features:
 - [Duet 3 Mini] Most of the pins on the LCD connectors can now be used as general purpose output when they are not used to connect a 12864 LCD
 - [Duet 3 Mini] [Duet 3 EXP3HC] [Duet 3 TOOL1LC] [Duet 3 EXP1XD] [Duet 3 EXP1HCL] The generation of interrupts from input pins is now deglitched using a 1MHz clock instead of a 120MHz or 48MHz clock, to better suppress short glitches
 
-Object model changes:
-- Field sensors.filamentMonitors[].enableMode is added, with value 0, 1 and 2 to match the S parameter of the most recent M591 command for that extruder
-- Field sensors.filamentMonitors[].enabled is flagged 'obsolete'
-
 Bug fixes:
 - When a FTP CDUP command reached the root directory a subsequent PWD request returned an empty path instead of "/"
 - The CAN board address was incorrect in a filament-error event
