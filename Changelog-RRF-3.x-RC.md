@@ -1,8 +1,10 @@
-RepRapFirmware 3.4.5-rc.1 (in preparation)
-=========================
+RepRapFirmware 3.4.6 (in preparation - changes since 3.4.6-rc.1)
+====================
 
 Bug fixes:
 - Increased the maximum length of the pin names string in the M574 command from 50 to 61 characters (issue 881)
+- The minimum accepted value of the S parameter in the M556 command is reduced to 1.0 (was 10.0)
+- Fixed issue with G53 not exactly removing the tool offset if axis scale factors were used (issue 883)
 
 RepRapFirmware 3.5.0-rc.1 (in preparation) (changes since 3.5.0-beta.4)
 =========================
