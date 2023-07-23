@@ -14,6 +14,10 @@ Bug fixes:
 - The CAN board address was incorrect in a filament-error event
 - If M574 commands were executed frequency then the Duet would occasionally reset with a "stuck in spin loop" software reset code
 - The M952 command did not accept parameter B0
+- Increased the maximum length of the pin names string in the M574 command from 50 to 61 characters (issue 881)
+- The minimum accepted value of the S parameter in the M556 command is reduced to 1.0 (was 10.0)
+- Fixed issue with G53 not exactly removing the tool offset if axis scale factors were used (issue 883)
+
 
 RepRapFirmware 3.4.5
 ====================
