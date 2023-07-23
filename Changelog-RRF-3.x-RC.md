@@ -32,6 +32,7 @@ Bug fixes:
 - Using extruder stall detection for filament loading (G1 H1 E moves) still didn't work
 - When passing parameters to a M98 or G29 or G31 command, if an error occurred while parsing a parameter value then the error was ignored and the parameter was given a null value.
 - Increased the maximum length of the pin names string in the M574 command from 50 to 61 characters (issue 881)
+- TO BE_CONFIRMED: If the FTP server received a LIST command with an argument but there was no directory matching the argument (e.g. "LIST -a") then no error was returned
 - [Duet 3] A spurious "Invalid handle" error was reported when creation of a Z probe on an expansion board failed
 - [Duet 3 EXP1HCL] PWM brake voltage control didn't work
 - [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
@@ -81,8 +82,7 @@ Bug fixes:
 - When M28 was used to upload a file, leading spaces were removed, which was a problem if the file included if- or while-commands
 - Warm-up time was not counted when a M109 command was used to wait for extruder temperature to be reached
 - If a nonzero speed factor was applied, after pausing and resuming the job the speed factor got applied again
-- TO BE_CONFIRMED: If the FTP server received a LIST command with an argument but there was no directory matching the argument (e.g. "LIST -a") then no error was returned
-- TO BE_CONFIRMED: When non-unity axis scale factors were used, using G53 didn't entirely eliminate the effect of tool offset from the following G0/1/2/3 command(s)
+- When non-unity axis scale factors were used, using G53 didn't entirely eliminate the effect of tool offset from the following G0/1/2/3 command(s)
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini Ethernet] mDNS support did not always work
 - [Duet 3 MB6HC - with optional WiFi module] M552 I1 S1 in config.g did not enable the WiFi module
 - [Duet 3 MB6HC - with optional WiFi module] When using WiFi firmware 2.1beta4 incorrect reporting of the wifi version caused DWC to connect and disconnect repeatedly
