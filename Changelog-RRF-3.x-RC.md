@@ -20,6 +20,7 @@ Object model changes:
 - For locally configured sensors only, the following fields are added: sensors[].port, sensors[].rRef(for thermistors, PT100 and PT1000 only), { sensors[].r25, sensors.beta, sensors.c } (for thermistors only)
 - Field sensors.filamentMonitors[].enableMode is added, with value 0, 1 and 2 to match the S parameter of the most recent M591 command for that extruder
 - Field sensors.filamentMonitors[].enabled is flagged 'obsolete'
+- Field network.interfaces[].state now takes new value "idle" if the interface is WiFi and the module is idle (e.g. after M552 S0). Previously it reported "active" for this state.
 
 Bug fixes:
 - After switching to laser mode using M452 the firmware would sometimes reset when executing the next movement command
