@@ -8,9 +8,12 @@ Upgrade notes:
 New features and behaviour changes:
 - M98 now always requires the P parameter to be a quoted string. Previously, in standalone mode an unquoted string was permitted, but using an unquoted string resulted in spurious null parameters being passed to the macro.
 - M558 now supports two dive heights. When probing multiple times at the same point, the second and subsequent probes use the second dive height and it is calculated relative to the height at which the probe last triggered. The idea is to speed up probing if you make the second dive height smaller than the first.
-- TO BE_CONFIRMED: a simple filament presence detector (i.e. type 1 or 2 in the M591 command) no longer needs to be connected to the same board as the extruder drive
+- The limit on block nesting is increased to 65535 (was previously 10)
+- Main board firmware RAM usage has been reduced by about 1.5kbytes
+- A simple filament presence detector (i.e. type 1 or 2 in the M591 command) no longer needs to be connected to the same board as the extruder drive
+- Filament monitors can now be activated even when not printing from SD card, by using S2 in the M591 command instead of S1
 - [Duet 3 Mini] Pins on the 12864 LCD connector are now available to use as general purpose output when no LCD is connected
-- [Duet 3 TOOL1LC] [SAMMYC21] LDC1612 scanning inductive sensors are supported (Z probe type 11)
+- [Duet 3 TOOL1LC] [SAMMYC21] LDC1612-based scanning inductive sensors are supported experimentally (Z probe type 11)
 - [Duet 3 EXP1HCL] Torque mode is supported experimentally
 - [Duet 3 EXP1HCL] Version 2.0 prototype boards are supported
 
