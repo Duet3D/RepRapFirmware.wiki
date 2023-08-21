@@ -58,20 +58,49 @@ Number of completed sampling runs
 #### boards[].directDisplay
 Details about a connected display or null if none is connected
 
-##### boards[].directDisplay.pulsesPerClick
+##### boards[].directDisplay.encoder
+Encoder of this screen or null if none
+
+##### boards[].directDisplay.encoder.pulsesPerClick
 Number of pulses per click of the rotary encoder
 
-##### boards[].directDisplay.spiFreq
+##### boards[].directDisplay.screen
+Screen information
+
+##### boards[].directDisplay.screen.colourBits (DirectDisplayScreen)
+Number of colour bits
+
+##### boards[].directDisplay.screen.controller (DirectDisplayScreen)
+Display type
+
+This property may be one of the following:
+- ST7920: ST7920 controller
+- ST7567: ST7567 controller
+- ILI9488: ILI9488 controller
+
+##### boards[].directDisplay.screen.height (DirectDisplayScreen)
+Height of the display screen in pixels
+
+##### boards[].directDisplay.screen.spiFreq (DirectDisplayScreen)
 SPI frequency of the display (in Hz)
 
-##### boards[].directDisplay.typeName
-Name of the attached display type
+##### boards[].directDisplay.screen.width (DirectDisplayScreen)
+Width of the display screen in pixels
+
+##### boards[].directDisplay.screen (DirectDisplayScreenST7567 : DirectDisplayScreen)
+Direct-connected display screen with a ST7567 controller
+
+##### boards[].directDisplay.screen.contrast (DirectDisplayScreenST7567 : DirectDisplayScreen)
+Configured contrast
+
+##### boards[].directDisplay.screen.resistorRatio (DirectDisplayScreenST7567 : DirectDisplayScreen)
+Configured resistor ratio
 
 #### boards[].firmwareDate
 Date of the firmware build
 
 #### boards[].firmwareFileName
-Filename of the firmware binary
+Filename of the firmware binary or null if unknown
 
 #### boards[].firmwareName
 Name of the firmware build
@@ -131,6 +160,9 @@ Minimum, maximum, and current voltages on the 12V rail or null if unknown
 #### boards[].vIn
 Minimum, maximum, and current voltages on the input rail or null if unknown
 
+#### boards[].wifiFirmwareFileName
+Filename of the on-board WiFi chip or null if not present
+
 ## directories
 Information about the individual directories
 
@@ -152,9 +184,6 @@ Path to the macros directory
 Path to the menu directory
 
 *Note:* Intended for 12864 displays but currently unused in DSF. It is only needed for the Duet Maestro + DWC
-
-#### directories.scans
-Path to the scans directory
 
 #### directories.system
 *This field is maintained by DSF in SBC mode*
@@ -195,13 +224,18 @@ Current RPM of this fan or -1 if unknown/unset
 Thermostatic control parameters
 
 ##### fans[].thermostatic.heaters[]
-List of the heaters to monitor (indices)
+*This field is obsolete and will be removed in the future: Use Sensors instead*
+
+List of heaters to monitor (indices)
 
 ##### fans[].thermostatic.highTemperature
 Upper temperature range required to turn on the fan (in C)
 
 ##### fans[].thermostatic.lowTemperature
 Lower temperature range required to turn on the fan (in C)
+
+##### fans[].thermostatic.sensors[]
+List of sensors to monitor (indices)
 
 ## global
 Dictionary of global variables vs JSON values
@@ -248,6 +282,15 @@ Maximum temperature allowed for this heater (in C)
 Minimum temperature allowed for this heater (in C)
 
 *Note:* This is only temporary and should be replaced by a representation of the heater protection as in RRF
+
+##### heat.heaters[].maxBadReadings
+Maximum number of consecutive temperature reading failures before a heater fault is raised
+
+##### heat.heaters[].maxHeatingFaultTime
+Time for which a temperature anomaly must persist on this heater before raising a heater fault (in s)
+
+##### heat.heaters[].maxTempExcursion
+Permitted temperature excursion from the setpoint for this heater (in K)
 
 ##### heat.heaters[].model
 Information about the heater model
@@ -320,6 +363,9 @@ This property may be one of the following:
 ##### heat.heaters[].monitors[].limit
 Limit threshold for this heater monitor
 
+##### heat.heaters[].monitors[].sensor
+Sensor number to monitor
+
 ##### heat.heaters[].sensor
 Sensor number of this heater or -1 if not configured
 
@@ -337,42 +383,14 @@ This property may be one of the following:
 - tuning: Heater is being tuned
 - offline: Heater is offline
 
-## httpEndpoints[]
-*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
-
-List of registered third-party HTTP endpoints
-
-#### httpEndpoints[].endpointType
-HTTP type of this endpoint
-
-This property may be one of the following:
-- GET: HTTP GET request
-- POST: HTTP POST request
-- PUT: HTTP PUT request
-- PATCH: HTTP PATCH request
-- TRACE: HTTP TRACE request
-- DELETE: HTTP DELETE request
-- OPTIONS: HTTP OPTIONS request
-- WebSocket: WebSocket request. This has not been implemented yet but it is reserved for future usage
-
-#### httpEndpoints[].namespace
-Namespace of the endpoint
-
-*Note:* May be  to register root-level rr_ requests (to emulate RRF poll requests)
-
-#### httpEndpoints[].path
-Path to the endpoint
-
-#### httpEndpoints[].isUploadRequest
-Whether this is a upload request
-
-*Note:* If set to true, the whole body payload is written to a temporary file and the file path is passed via the  property
-
-#### httpEndpoints[].unixSocket
-Path to the UNIX socket
-
 ## inputs[]
 Information about every available G/M/T-code channel
+
+#### inputs[].active
+True if the input is is in active mode i.e. executing commands for its assigned motion system,
+false if it is assigned to a motion system other than the current one
+
+*Note:* This will always be true except for the File and File2 inputs
 
 #### inputs[].axesRelative
 Whether relative positioning is being used
@@ -394,7 +412,7 @@ Whether inches are being used instead of mm
 
 This property may be one of the following:
 - mm: Millimeters
-- inch: Inches
+- in: Inches
 
 #### inputs[].drivesRelative
 Whether relative extrusion is being used
@@ -405,8 +423,17 @@ Current feedrate in mm/s
 #### inputs[].inMacro
 Whether a macro file is being processed
 
+#### inputs[].inverseTimeMode
+Indicates if inverse time mode (G73) is active
+
+#### inputs[].lineNumber
+Number of the current line
+
 #### inputs[].macroRestartable
 Indicates if the current macro file can be restarted after a pause
+
+#### inputs[].motionSystem
+Active motion system index
 
 #### inputs[].name
 Name of this channel
@@ -414,17 +441,22 @@ Name of this channel
 This property may be one of the following:
 - HTTP: Code channel for HTTP requests
 - Telnet: Code channel for Telnet requests
-- File: Code channel for file prints
+- File: Code channel for primary file prints
 - USB: Code channel for USB requests
 - Aux: Code channel for serial devices (e.g. PanelDue)
 - Trigger: Code channel for running triggers or config.g
-- Queue: Code channel for the code queue that executes a couple of codes in-sync with moves
+- Queue: Code channel for the code queue that executes a couple of codes in-sync with moves of the primary print file
 - LCD: Code channel for auxiliary LCD devices (e.g. PanelOne)
 - SBC: Default code channel for requests over SPI
 - Daemon: Code channel that executes the daemon process
 - Aux2: Code channel for the second UART port
 - Autopause: Code channel that executes macros on power fail, heater faults and filament out
+- File2: Code channel for secondary file prints
+- Queue2: Code channel for the code queue that executes a couple of codes in-sync with moves of the primary print file
 - Unknown: Unknown code channel
+
+#### inputs[].selectedPlane
+Index of the selected plane
 
 #### inputs[].stackDepth
 Depth of the stack
@@ -438,9 +470,6 @@ This property may be one of the following:
 - executing: Channel is executing a G/M/T-code
 - waiting: Channel is waiting for more data
 - reading: Channel is reading a G/M/T-code
-
-#### inputs[].lineNumber
-Number of the current line
 
 #### inputs[].volumetric
 Whether volumetric extrusion is being used
@@ -548,11 +577,6 @@ Width of this thumbnail
 #### job.filePosition
 Current position in the file being processed (in bytes or null)
 
-#### job.firstLayerDuration
-*This field is obsolete and will be removed in the future: No longer used, will always return null*
-
-Duration of the first layer (in s or null)
-
 #### job.lastDuration
 Total duration of the last job (in s or null)
 
@@ -575,6 +599,9 @@ Indicates if the last file was cancelled (user cancelled)
 Indicates if the last file processed was simulated
 
 *Note:* This is not set if the file was aborted or cancelled
+
+#### job.lastWarmUpDuration
+Warm-up duration of the last print or null if not available (in s)
 
 #### job.layer
 Number of the current layer or null not available
@@ -632,6 +659,26 @@ Time left based on the slicer reports (see M73, in s or null)
 #### job.warmUpDuration
 Time needed to heat up the heaters (in s or null)
 
+## ledStrips[]
+List of configured LED strips
+
+#### ledStrips[].board
+Board address of the corresponding pin
+
+#### ledStrips[].pin
+Name of the pin this LED strip is connected to
+
+#### ledStrips[].stopMovement
+Indicates if this strip is bit-banged and therefore requires motion to be stopped before sending a command
+
+#### ledStrips[].type
+Type of this LED strip
+
+This property may be one of the following:
+- DotStar: DotStar LED strip
+- NeoPixel_RGB: NeoPixel LED strip with only RGB capability
+- NeoPixel_RGBW: NeoPixel RGB LED strip with additional white output
+
 ## limits
 Machine configuration limits
 
@@ -677,8 +724,14 @@ Maximum number of heaters or null if unknown
 #### limits.heatersPerTool
 Maximum number of heaters per tool or null if unknown
 
+#### limits.ledStrips
+Maximum number of configured LED strips or null if unknown
+
 #### limits.monitorsPerHeater
 Maximum number of monitors per heater or null if unknown
+
+#### limits.portsPerHeater
+Maximum number of output ports per heater or null if unknown
 
 #### limits.restorePoints
 Maximum number of restore points or null if unknown
@@ -744,6 +797,9 @@ Acceleration of this axis (in mm/s^2)
 ##### move.axes[].babystep
 Babystep amount (in mm)
 
+##### move.axes[].backlash
+Configured backlash of this axis (in mm)
+
 ##### move.axes[].current
 Motor current (in mA)
 
@@ -791,6 +847,9 @@ Percentage applied to the motor current (0..100)
 ##### move.axes[].percentStstCurrent
 Percentage applied to the motor current during standstill (0..100 or null if not supported)
 
+##### move.axes[].reducedAcceleration
+Reduced accelerations used by Z probing and stall homing moves (in mm/s^2)
+
 ##### move.axes[].speed
 Maximum speed (in mm/min)
 
@@ -807,6 +866,9 @@ Whether or not the axis is visible
 
 ##### move.axes[].workplaceOffsets[]
 Offsets of this axis for each workplace (in mm)
+
+#### move.backlashFactor
+Backlash distance multiplier
 
 #### move.calibration
 Information about the automatic calibration
@@ -859,36 +921,6 @@ Probing radius for delta kinematics
 ##### move.compensation.liveGrid.spacings[]
 Spacings between the coordinates
 
-##### move.compensation.liveGrid.xMin
-*This field is obsolete and will be removed in the future: Use Mins instead*
-
-X start coordinate of the heightmap
-
-##### move.compensation.liveGrid.xMax
-*This field is obsolete and will be removed in the future: Use Maxs instead*
-
-X end coordinate of the heightmap
-
-##### move.compensation.liveGrid.xSpacing
-*This field is obsolete and will be removed in the future: Use Spacings instead*
-
-Spacing between the probe points in X direction
-
-##### move.compensation.liveGrid.yMin
-*This field is obsolete and will be removed in the future: Use Mins instead*
-
-Y start coordinate of the heightmap
-
-##### move.compensation.liveGrid.yMax
-*This field is obsolete and will be removed in the future: Use Maxs instead*
-
-Y end coordinate of the heightmap
-
-##### move.compensation.liveGrid.ySpacing
-*This field is obsolete and will be removed in the future: Use Spacings instead*
-
-Spacing between the probe points in Y direction
-
 ##### move.compensation.meshDeviation
 Deviations of the mesh grid or null if not applicable
 
@@ -915,36 +947,6 @@ Probing radius for delta kinematics
 
 ##### move.compensation.probeGrid.spacings[]
 Spacings between the coordinates
-
-##### move.compensation.probeGrid.xMin
-*This field is obsolete and will be removed in the future: Use Mins instead*
-
-X start coordinate of the heightmap
-
-##### move.compensation.probeGrid.xMax
-*This field is obsolete and will be removed in the future: Use Maxs instead*
-
-X end coordinate of the heightmap
-
-##### move.compensation.probeGrid.xSpacing
-*This field is obsolete and will be removed in the future: Use Spacings instead*
-
-Spacing between the probe points in X direction
-
-##### move.compensation.probeGrid.yMin
-*This field is obsolete and will be removed in the future: Use Mins instead*
-
-Y start coordinate of the heightmap
-
-##### move.compensation.probeGrid.yMax
-*This field is obsolete and will be removed in the future: Use Maxs instead*
-
-Y end coordinate of the heightmap
-
-##### move.compensation.probeGrid.ySpacing
-*This field is obsolete and will be removed in the future: Use Spacings instead*
-
-Spacing between the probe points in Y direction
 
 ##### move.compensation.skew
 Information about the configured orthogonal axis parameters
@@ -977,6 +979,9 @@ Acceleration of the current move (in mm/s^2)
 ##### move.currentMove.deceleration
 Deceleration of the current move (in mm/s^2)
 
+##### move.currentMove.extrusionRate
+Current extrusion rate (in mm/s)
+
 ##### move.currentMove.laserPwm
 Laser PWM of the current move (0..1) or null if not applicable
 
@@ -1000,6 +1005,9 @@ Assigned driver
 
 ##### move.extruders[].filament
 Name of the currently loaded filament
+
+##### move.extruders[].filamentDiameter
+Diameter of the corresponding filament (in mm)
 
 ##### move.extruders[].factor
 Extrusion factor to use (0..1 or greater)
@@ -1057,6 +1065,21 @@ Motor current reduction factor (0..1)
 
 ##### move.idle.timeout
 Idle timeout after which the stepper motor currents are reduced (in s)
+
+#### move.keepout[]
+List of configured keep-out zones
+
+##### move.keepout[].active
+Indicates if this keep-out zone is enabled
+
+##### move.keepout[].coords[]
+Minimum and maximum coordinates of this zone
+
+##### move.keepout[].coords[].min
+Minimum axis coordinate
+
+##### move.keepout[].coords[].max
+Maximum axis coordinate
 
 #### move.kinematics
 Configured kinematics options
@@ -1242,11 +1265,6 @@ Virtual total extruder position
 #### move.workplaceNumber
 Index of the currently selected workplace
 
-#### move.workspaceNumber
-*This field is obsolete and will be removed in the future: Use WorkplaceNumber instead*
-
-Index of the currently selected workspace
-
 ## network
 Information about connected network adapters
 
@@ -1264,6 +1282,8 @@ Hostname of the machine
 List of available network interfaces
 
 ##### network.interfaces[].activeProtocols[]
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
 List of active protocols
 
 This property may be one of the following:
@@ -1275,35 +1295,49 @@ This property may be one of the following:
 - ssh: SSH protocol
 
 ##### network.interfaces[].actualIP
-Actual IPv4 address of the network adapter
+Actual IPv4 address of the network adapter or null if unknown
 
 ##### network.interfaces[].configuredIP
-Configured IPv4 address of the network adapter
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
+Configured IPv4 address of the network adapter or null if unknown
 
 ##### network.interfaces[].dnsServer
-Configured IPv4 DNS server fo the network adapter
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
+Configured IPv4 DNS server of the network adapter or null if unknown
 
 ##### network.interfaces[].firmwareVersion
 Version of the network interface or null if unknown.
-This is primarily intended for the ESP8266-based network interfaces as used on the Duet WiFi
+This is only reported by ESP-based boards in standalone mode
 
 ##### network.interfaces[].gateway
-IPv4 gateway of the network adapter
+IPv4 gateway of the network adapter or null if unknown
 
 ##### network.interfaces[].mac
-Physical address of the network adapter
+Physical address of the network adapter or null if unknown
 
 ##### network.interfaces[].numReconnects
-Number of reconnect attempts or null if unknown
+Number of reconnect attempts or null if unknown.
+This is only reported by ESP-based boards in standalone mode
 
 ##### network.interfaces[].signal
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
 Signal of the WiFi adapter (only WiFi, in dBm, or null if unknown)
 
 ##### network.interfaces[].speed
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
 Speed of the network interface (in MBit, null if unknown, 0 if not connected)
 
+##### network.interfaces[].ssid
+*This field is maintained by DSF in SBC mode*
+
+SSID of the WiFi network or null if not applicable
+
 ##### network.interfaces[].state
-Network state
+State of this network interface or null if unknown
 
 This property may be one of the following:
 - disabled: Network disabled
@@ -1317,7 +1351,7 @@ This property may be one of the following:
 - active: Network running
 
 ##### network.interfaces[].subnet
-Subnet of the network adapter
+Subnet of the network adapter or null if unknown
 
 ##### network.interfaces[].type
 Type of this network interface
@@ -1332,10 +1366,10 @@ Name of the machine
 ## plugins
 *This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
-Dictionary of SBC plugins where each key is the plugin identifier
+Dictionary of loaded plugins where each key is the plugin identifier
 
-*Note:* Values in this dictionary cannot become null. If a change to null is reported, the corresponding key is deleted.
-Do not rely on the setter of this property; it will be removed from a future version.
+*Note:* This is only populated by DSF in SBC mode, however it may be populated manually as well in standalone mode.
+Values in this dictionary cannot become null. If a value is changed to null, the corresponding item is deleted
 
 #### plugins\{\}.id (PluginManifest)
 Identifier of this plugin. May consist of letters and digits only (max length 32 chars)
@@ -1356,6 +1390,9 @@ License of the plugin. Should follow the SPDX format (see https://spdx.org/licen
 
 #### plugins\{\}.homepage (PluginManifest)
 Link to the plugin homepage or source code repository
+
+#### plugins\{\}.tags[] (PluginManifest)
+List of general tags for search
 
 #### plugins\{\}.dwcVersion (PluginManifest)
 Major/minor compatible DWC version
@@ -1449,26 +1486,129 @@ List of files to be installed to the (virtual) SD excluding web files
 #### plugins\{\}.pid (Plugin : PluginManifest)
 Process ID of the plugin or -1 if not started. It is set to 0 while the plugin is being shut down
 
-## scanner
-*This field is maintained by DSF in SBC mode*
+## sbc
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
-Information about the 3D scanner subsystem
+Information about the SBC which Duet Software Framework is running on.
+This is null if the system is operating in standalone mode
 
-#### scanner.progress
-Progress of the current action (on a scale between 0 to 1)
+#### sbc.appArmor
+Indicates if AppArmor support is enabled
 
-*Note:* Previous status responses used a scale of 0..100
+*Note:* By default, AppArmor is required for plugin functionality
 
-#### scanner.status
-Status of the 3D scanner
+#### sbc.cpu
+Information about the SBC's CPU
+
+##### sbc.cpu.avgLoad
+Average CPU load (0..100%) or null if unknown
+
+##### sbc.cpu.hardware
+CPU hardware as reported by /proc/cpuinfo
+
+##### sbc.cpu.numCores
+Number of CPU cores/threads (defaults to 1)
+
+##### sbc.cpu.temperature
+Current CPU temperature (in degC) or null if unknown
+
+#### sbc.dsf
+Information about DSF running on the SBC
+
+##### sbc.dsf.httpEndpoints[]
+List of registered third-party HTTP endpoints
+
+##### sbc.dsf.httpEndpoints[].endpointType
+HTTP type of this endpoint
 
 This property may be one of the following:
-- C: Scanner is calibrating
-- D: Scanner is disconnected (none present)
-- I: Scanner is registered and idle
-- P: Scanner is post-processing a file
-- S: Scanner is scanning an object
-- U: Scanner is uploading
+- GET: HTTP GET request
+- POST: HTTP POST request
+- PUT: HTTP PUT request
+- PATCH: HTTP PATCH request
+- TRACE: HTTP TRACE request
+- DELETE: HTTP DELETE request
+- OPTIONS: HTTP OPTIONS request
+- WebSocket: WebSocket request. This has not been implemented yet but it is reserved for future usage
+
+##### sbc.dsf.httpEndpoints[].namespace
+Namespace of the endpoint
+
+*Note:* May be  to register root-level rr_ requests (to emulate RRF poll requests)
+
+##### sbc.dsf.httpEndpoints[].path
+Path to the endpoint
+
+##### sbc.dsf.httpEndpoints[].isUploadRequest
+Whether this is a upload request
+
+*Note:* If set to true, the whole body payload is written to a temporary file and the file path is passed via the  property
+
+##### sbc.dsf.httpEndpoints[].unixSocket
+Path to the UNIX socket
+
+##### sbc.dsf.pluginSupport
+Indicates if DSF allows the installation and usage of third-party plugins
+
+##### sbc.dsf.rootPluginSupport
+Indicates if DSF allows the installation and usage of third-party root plugins (potentially dangerous, disabled by default)
+
+*Note:* Requires  to be true
+
+##### sbc.dsf.userSessions[]
+List of user sessions
+
+##### sbc.dsf.userSessions[].accessLevel
+Access level of this session
+
+This property may be one of the following:
+- readOnly: Changes to the system and/or operation are not permitted
+- readWrite: Changes to the system and/or operation are permitted
+
+##### sbc.dsf.userSessions[].id
+Identifier of this session
+
+##### sbc.dsf.userSessions[].origin
+Origin of this session. For remote sessions, this equals the remote IP address
+
+##### sbc.dsf.userSessions[].originId
+Corresponding identifier of the origin.
+If it is a remote session, it is the remote port, else it defaults to the PID of the current process
+
+##### sbc.dsf.userSessions[].sessionType
+Type of this session
+
+This property may be one of the following:
+- local: Local client
+- http: Remote client via HTTP
+- telnet: Remote client via Telnet
+
+##### sbc.dsf.version
+Version of Duet Software Framework (provided by Duet Control Server)
+
+#### sbc.distribution
+Name and version of the system distribution or null if unknown
+
+#### sbc.distributionBuildTime
+Build datetime of the system distribution or null if unknown
+
+#### sbc.memory
+Information about the SBC's memory (RAM)
+
+##### sbc.memory.available
+Available memory (in bytes)
+
+##### sbc.memory.total
+Total memory (in bytes)
+
+#### sbc.model
+SBC model or null if unknown
+
+#### sbc.serial
+Serial of the SBC or null if unknown
+
+#### sbc.uptime
+Uptime of the running system (in s)
 
 ## sensors
 Information about connected sensors including Z-probes and endstops
@@ -1481,6 +1621,30 @@ Last sensor reading (in C) or null if invalid
 
 ##### sensors.analog[].name
 Name of this sensor or null if not configured
+
+##### sensors.analog[].state
+State of this sensor
+
+This property may be one of the following:
+- ok: Sensor is functional
+- shortCircuit: Short circuit detected
+- shortToVcc: Short to VCC detected
+- shortToGround: Short to GND detected
+- openCircuit: Sensor circuit is open
+- timeout: Timeout while waiting for sensor data
+- ioError: IO error
+- hardwareError: Hardware error
+- notReady: Not ready
+- invalidOutputNumber: Invalid output number
+- busBusy: Sensor bus is busy
+- badResponse: Bad sensor response
+- unknownPort: Unknown sensor port
+- notInitialised: Sensor not initialized
+- unknownSensor: Unknown sensor
+- overOrUnderVoltage: Sensor exceeded min/max voltage
+- badVref: Bad VREF detected
+- badVssa: Bad VSSA detected
+- unknownError: Unknown error
 
 ##### sensors.analog[].type
 Type of this sensor
@@ -1496,6 +1660,9 @@ This property may be one of the following:
 - dht21: DHT21 sensor
 - dht22: DHT22 sensor
 - dhthumidity: DHT humidity sensor
+- bme280: BME280 sensor
+- bme280-pressure: BME280 pressure sensor
+- bme280-humidity: BME280 humidity sensor
 - currentlooppyro: Current loop sensor
 - mcutemp: MCU temperature
 - drivers: On-board stepper driver sensors
@@ -1507,6 +1674,9 @@ List of configured endstops
 
 ##### sensors.endstops[].highEnd
 Whether this endstop is at the high end of the axis
+
+##### sensors.endstops[].probe
+Number of the referenced probe if type is ZProbeAsEndstop, else null
 
 ##### sensors.endstops[].triggered
 Whether or not the endstop is hit
@@ -1666,6 +1836,12 @@ Value of this port (0..1)
 #### sensors.probes[]
 List of configured probes
 
+##### sensors.probes[].calibA
+Linear coefficient for scanning probes
+
+##### sensors.probes[].calibB
+Quadratic coefficient for scanning probes
+
 ##### sensors.probes[].calibrationTemperature
 Calibration temperature (in C)
 
@@ -1677,6 +1853,9 @@ Whether probing disables the heater(s)
 
 ##### sensors.probes[].diveHeight
 Dive height (in mm)
+
+##### sensors.probes[].isCalibrated
+Indicates if the scanning probe is calibrated
 
 ##### sensors.probes[].lastStopHeight
 Height of the probe where it stopped last time (in mm)
@@ -1690,18 +1869,8 @@ X+Y offsets (in mm)
 ##### sensors.probes[].recoveryTime
 Recovery time (in s)
 
-##### sensors.probes[].speed
-*This field is obsolete and will be removed in the future: Use Speeds[0] instead*
-
-Probe speed (in mm/s)
-
 ##### sensors.probes[].speeds[]
 Fast and slow probing speeds (in mm/s)
-
-##### sensors.probes[].temperatureCoefficient
-*This field is obsolete and will be removed in the future: Use TemperatureCoefficients instead*
-
-First temperature coefficient
 
 ##### sensors.probes[].temperatureCoefficients[]
 List of temperature coefficients
@@ -1713,7 +1882,7 @@ Configured trigger threshold (0..1023)
 Allowed tolerance deviation between two measures (in mm)
 
 ##### sensors.probes[].travelSpeed
-Travel speed when probing multiple points (in mm/s)
+Travel speed when probing multiple points (in mm/min)
 
 ##### sensors.probes[].triggerHeight
 Z height at which the probe is triggered (in mm)
@@ -1752,11 +1921,20 @@ Current RPM, negative if anticlockwise direction
 #### spindles[].frequency
 Frequency (in Hz)
 
-#### spindles[].min
-Minimum RPM when turned on
+#### spindles[].idlePwm
+Idle PWM value (0..1)
 
 #### spindles[].max
 Maximum RPM
+
+#### spindles[].maxPwm
+Maximum PWM value when turned on (0..1)
+
+#### spindles[].min
+Minimum RPM when turned on
+
+#### spindles[].minPwm
+Minimum PWM value when turned on (0..1)
 
 #### spindles[].state
 Current state
@@ -1796,26 +1974,11 @@ When provided it normally has value 0 normally and 1 when a deferred power down 
 #### state.displayMessage
 Persistent message to display (see M117)
 
-#### state.dsfVersion
-*This field is obsolete and will be removed in the future: This field will be removed in favour of a new dsf main key in v3.5*
-*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
-
-Version of the Duet Software Framework package
-
-#### state.dsfPluginSupport
-*This field is obsolete and will be removed in the future: This field will be removed in favour of a new dsf main key in v3.5*
-*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
-
-Indicates if DSF allows the installation and usage of third-party plugins
-
-#### state.dsfRootPluginSupport
-*This field is obsolete and will be removed in the future: This field will be removed in favour of a new dsf main key in v3.5*
-*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
-
-Indicates if DSF allows the installation and usage of third-party root plugins (potentially dangerous)
-
 #### state.gpOut[]
 List of general-purpose output ports
+
+##### state.gpOut[].freq
+PWM frequency of this port (in Hz)
 
 ##### state.gpOut[].pwm
 PWM value of this port (0..1)
@@ -1845,8 +2008,23 @@ Details about a requested message box or null if none is requested
 ##### state.messageBox.axisControls
 Bitmap of the axis movement controls to show (indices)
 
+##### state.messageBox.cancelButton
+Indicates if a cancel button is supposed to be shown
+
+##### state.messageBox.choices[]
+List of possible choices (only for mode 4)
+
+##### state.messageBox.default
+Default value (only for modes >= 4)
+
+##### state.messageBox.max
+Maximum input value (only for modes >= 5)
+
 ##### state.messageBox.message
 Content of the message box
+
+##### state.messageBox.min
+Minimum input value (only for modes >= 5)
 
 ##### state.messageBox.mode
 Mode of the message box to display
@@ -1854,8 +2032,12 @@ Mode of the message box to display
 This property may be one of the following:
 - 0: Display a message box without any buttons
 - 1: Display a message box with only a Close button
-- 2: Display a message box with only an Ok button which is supposed to send M292 when pressed
-- 3: Display a message box with an Ok button that sends M292 P0 or a cancel button that sends M292 P1 when clicked
+- 2: Display a message box with only an Ok button which is supposed to send M292 when pressed, blocking
+- 3: Display a message box with an Ok button that sends M292 P0 or a cancel button that sends M292 P1 when clicked, blocking
+- 4: Multiple choices, blocking
+- 5: Integer value required, blocking
+- 6: Floating-point value required, blocking
+- 7: String value required, blocking
 
 ##### state.messageBox.seq
 Sequence number of the message box
@@ -1917,11 +2099,22 @@ The output port bits setting for this move or null if not applicable
 ##### state.restorePoints[].laserPwm
 Laser PWM value (0..1) or null if not applicable
 
-##### state.restorePoints[].spindleSpeeds[]
-The spindle RPMs that were set, negative if anticlockwise direction
-
 ##### state.restorePoints[].toolNumber
 The tool number that was active
+
+#### state.startupError
+*This field is maintained by DSF in SBC mode*
+
+First error on start-up or null if there was none
+
+##### state.startupError.file
+Filename of the macro where the error occurred
+
+##### state.startupError.line
+Line number of the error
+
+##### state.startupError.message
+Message of the error
 
 #### state.status
 Current state of the machine
@@ -1941,6 +2134,9 @@ This property may be one of the following:
 - busy: The machine is busy doing something (e.g. moving)
 - changingTool: The machine is changing the current tool
 - idle: The machine is on but has nothing to do
+
+#### state.thisActive
+Shorthand for inputs[state.thisInput].active
 
 #### state.thisInput
 Index of the current G-code input channel (see )
@@ -2038,36 +2234,6 @@ This property may be one of the following:
 - off: Tool is turned off
 - active: Tool is active
 - standby: Tool is in standby
-
-## userSessions[]
-*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
-
-List of user sessions
-
-#### userSessions[].accessLevel
-Access level of this session
-
-This property may be one of the following:
-- readOnly: Changes to the system and/or operation are not permitted
-- readWrite: Changes to the system and/or operation are permitted
-
-#### userSessions[].id
-Identifier of this session
-
-#### userSessions[].origin
-Origin of this session. For remote sessions, this equals the remote IP address
-
-#### userSessions[].originId
-Corresponding identifier of the origin.
-If it is a remote session, it is the remote port, else it defaults to the PID of the current process
-
-#### userSessions[].sessionType
-Type of this session
-
-This property may be one of the following:
-- local: Local client
-- http: Remote client via HTTP
-- telnet: Remote client via Telnet
 
 ## volumes[]
 *This field is maintained by DSF in SBC mode*
