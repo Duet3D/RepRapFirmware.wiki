@@ -1,7 +1,8 @@
-RepRapFirmware 3.5.0-rc.1 (in preparation) (changes since 3.5.0-beta.4)
+RepRapFirmware 3.5.0-rc.1 (changes since 3.5.0-beta.4)
 =========================
 
 Upgrade notes:
+- The standard Duet 2 build no longer supports 5-bar SCARA kinematics. It should still be possible to compile a binary that support this kinematics, but you will have to disable another kinematics (e.g. ordinary SCARA, or linear delta) to free up enough space in flash memory.
 - M98 now requires the P parameter to be a quoted string. Previously, in standalone mode an unquoted string was permitted.
 - Previously in an M98 or G29 or G32 command it was possible to pass parameters whose values were expressions that normally need to be enclosed in { } for example `M98 P"myMacro.g" Strue` and to create null parameters using `M98 P"myMacro.g" S`. This is no longer permitted and will give rise to an error message. Use e.g. `M98 P"myMacro.g" S{true}` and `M98 P"myMacro.g" S{null}`.
 
@@ -11,7 +12,18 @@ New features and behaviour changes:
 - The limit on block nesting is increased to 65535 (was previously 10)
 - Main board firmware RAM usage has been reduced by about 1.5kbytes
 - A simple filament presence detector (i.e. type 1 or 2 in the M591 command) no longer needs to be connected to the same board as the extruder drive
-- Filament monitors can now be activated even when not printing from SD card, by using S2 in the M591 command instead of S1
+- Filament monitors can now be activated even when not printing from SD card, by using S2 in the M591 command instead of S1; but in this case a filament-error event macro must be defined because the default action (pause the print) won't work unless printing from SD card
+- The maximum number of elements permitted in a literal array has been increased from 10 to 40
+- Character literals are now available in meta-GCode expressions
+- A new function fileread() is supported in GCode expressions
+- Input shaping is now applied to a wider range of move types, in particular to short accelerate/decelerate moves
+- The M122 diagnostic report now includes input shaping statistics
+- In SBC mode the M291 P1 command didn't work correctly
+- Scanning Z probes using the LDC1612 chip are supported experimentally, on modified tool boards and on SAMMYC21 boards
+- Use of mesh bed compensation no longer caused moves to be segmented when the Z height is above the compensation taper height
+- Error messages resulting from GCode command lines now include the column number (if available) even if the command was not read from a file
+- When setting the gateway and/or netmask for an Ethernet interface manually, the gateway and netmask values were swapped
+- [Duet 3 Mini] The maximum number of CAN-connected expansion boards and CAN-connected drivers have both been increased to 8
 - [Duet 3 Mini] Pins on the 12864 LCD connector are now available to use as general purpose output when no LCD is connected
 - [Duet 3 TOOL1LC] [SAMMYC21] LDC1612-based scanning inductive sensors are supported experimentally (Z probe type 11)
 - [Duet 3 EXP1HCL] Torque mode is supported experimentally
@@ -33,7 +45,19 @@ Bug fixes:
 - Using extruder stall detection for filament loading (G1 H1 E moves) still didn't work
 - When passing parameters to a M98 or G29 or G31 command, if an error occurred while parsing a parameter value then the error was ignored and the parameter was given a null value.
 - Increased the maximum length of the pin names string in the M574 command from 50 to 61 characters (issue 881)
-- TO BE_CONFIRMED: If the FTP server received a LIST command with an argument but there was no directory matching the argument (e.g. "LIST -a") then no error was returned
+- If the FTP server received a LIST command with an argument but there was no directory matching the argument (e.g. "LIST -a") then no error was returned
+- When running a job the file position reported in the object model was sometimes wrong (typically very large) just after a macro had completed
+- When a while-loop was executed, line numbers reported in the body of the loop were too high by one during the second and subsequent iterations
+- When a keepout zone was defined some G2 commands were not recognised as intruding into the zone
+- Extra indentation following a M291 command inside an if-block could cause a further nested if-block not to execute (https://github.com/Duet3D/RepRapFirmware/issues/897)
+- If the maximum number of elements permitted in a literal array is exceeded, a separate error message is used instead of reporting that a closing brace was expected
+- When a GCode command resulted in the job being aborted, the line number of the command concerned was not reported in the error message
+- When the value of an array was echoed there was a spurious trailing comma
+- On IDEX machines a tool change sometimes resulted in spurious movement of the old tool when the new tool was being positioned
+- If M291 was used to produce a lot of messages from more than one input channel, stack overflow messages could be generated
+- For TMC2160/5160 drivers the over-temperature pre-warning and over-temperature error indications were swapped
+- Passing parameters with negative values in M98 commands didn't work
+- If a M291 S1 message box was closed in DWC manually before it timed out, a spurious M292 error message was generated
 - [Duet 3] A spurious "Invalid handle" error was reported when creation of a Z probe on an expansion board failed
 - [Duet 3 EXP1HCL] PWM brake voltage control didn't work
 - [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
