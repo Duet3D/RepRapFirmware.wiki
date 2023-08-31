@@ -58,6 +58,7 @@ Bug fixes:
 - For TMC2160/5160 drivers the over-temperature pre-warning and over-temperature error indications were swapped
 - Passing parameters with negative values in M98 commands didn't work
 - If a M291 S1 message box was closed in DWC manually before it timed out, a spurious M292 error message was generated
+- If G53 was used to specify that tool offsets etc. should be ignored for the rest of the line, and M579 was used to scale the axes, then the tool offset wasn't properly removed
 - [Duet 3] A spurious "Invalid handle" error was reported when creation of a Z probe on an expansion board failed
 - [Duet 3 EXP1HCL] PWM brake voltage control didn't work
 - [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
