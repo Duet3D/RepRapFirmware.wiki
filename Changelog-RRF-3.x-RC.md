@@ -21,6 +21,8 @@ Object model changes:
 - sensors.probes[].diveHeights[] is added, an array of two elements
 - sensors.probes[].diveHeight is flagged obsolete. It returns the same value as sensors.probes[].diveHeights[0].
 - For locally configured sensors only, the following fields are added: sensors[].port, sensors[].rRef(for thermistors, PT100 and PT1000 only), { sensors[].r25, sensors.beta, sensors.c } (for thermistors only)
+- sensors.probes[].scanCoefficients is added, either null or an array of four elements
+- sensors.analog[].{beta,c,r25,rRef} are added
 - Field sensors.filamentMonitors[].enableMode is added, with value 0, 1 and 2 to match the S parameter of the most recent M591 command for that extruder
 - Field sensors.filamentMonitors[].enabled is flagged 'obsolete'
 - Field network.interfaces[].state now takes new value "idle" if the interface is WiFi and the module is idle (e.g. after M552 S0). Previously it reported "active" for this state.
