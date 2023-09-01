@@ -2,7 +2,7 @@ RepRapFirmware 3.5.0-rc.1 (changes since 3.5.0-beta.4)
 =========================
 
 Upgrade notes:
-- The standard Duet 2 build no longer supports 5-bar SCARA kinematics. It should still be possible to compile a binary that support this kinematics, but you will have to disable another kinematics (e.g. ordinary SCARA, or linear delta) to free up enough space in flash memory.
+- [Duet 2] The standard Duet 2 build no longer supports 5-bar SCARA kinematics. It should still be possible to compile a binary that support this kinematics, but you will have to disable another kinematics (e.g. ordinary SCARA, or linear delta) to free up enough space in flash memory.
 - M98 now requires the P parameter to be a quoted string. Previously, in standalone mode an unquoted string was permitted.
 - Previously in an M98 or G29 or G32 command it was possible to pass parameters whose values were expressions that normally need to be enclosed in { } for example `M98 P"myMacro.g" Strue` and to create null parameters using `M98 P"myMacro.g" S`. This is no longer permitted and will give rise to an error message. Use e.g. `M98 P"myMacro.g" S{true}` and `M98 P"myMacro.g" S{null}`.
 
