@@ -1349,6 +1349,7 @@ This property may be one of the following:
 - obtainingIP: Link established, waiting for DHCP
 - connected: Just established a connection
 - active: Network running
+- idle: WiFi adapter is idle
 
 ##### network.interfaces[].subnet
 Subnet of the network adapter or null if unknown
@@ -1616,11 +1617,26 @@ Information about connected sensors including Z-probes and endstops
 #### sensors.analog[]
 List of analog sensors
 
+##### sensors.analog[].beta
+Beta value of this sensor (if applicable)
+
+##### sensors.analog[].c
+C value of this sensor
+
 ##### sensors.analog[].lastReading
 Last sensor reading (in C) or null if invalid
 
 ##### sensors.analog[].name
 Name of this sensor or null if not configured
+
+##### sensors.analog[].port
+Port of this sensor or null if not applicable
+
+##### sensors.analog[].r25
+Resistance of this sensor at 25C
+
+##### sensors.analog[].rRef
+Series resistance of this sensor channel
 
 ##### sensors.analog[].state
 State of this sensor
@@ -1695,7 +1711,17 @@ This property may be one of the following:
 List of configured filament monitors
 
 ##### sensors.filamentMonitors[].enabled (FilamentMonitor)
+*This field is obsolete and will be removed in the future: Use EnableMode instead*
+
 Indicates if this filament monitor is enabled
+
+##### sensors.filamentMonitors[].enableMode (FilamentMonitor)
+Enable mode of this filament monitor
+
+This property may be one of the following:
+- 0: Filament monitor is disabled
+- 1: Filament monitor is enabled during prints from SD card
+- 2: Filament monitor is always enabled (when printing from USB)
 
 ##### sensors.filamentMonitors[].status (FilamentMonitor)
 Last reported status of this filament monitor
@@ -1852,7 +1878,13 @@ Indicates if the user has deployed the probe
 Whether probing disables the heater(s)
 
 ##### sensors.probes[].diveHeight
+*This field is obsolete and will be removed in the future: Use DiveHeights[0] instead*
+
 Dive height (in mm)
+
+##### sensors.probes[].diveHeights[]
+Dive heights of the probe.
+The first element is the regular dive height, the second element may be used by scanning Z-probes
 
 ##### sensors.probes[].isCalibrated
 Indicates if the scanning probe is calibrated
@@ -1868,6 +1900,9 @@ X+Y offsets (in mm)
 
 ##### sensors.probes[].recoveryTime
 Recovery time (in s)
+
+##### sensors.probes[].scanCoefficients[]
+Coefficients for the scanning Z-probe (4 elements, if applicable)
 
 ##### sensors.probes[].speeds[]
 Fast and slow probing speeds (in mm/s)
