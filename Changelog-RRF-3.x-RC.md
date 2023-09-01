@@ -22,7 +22,6 @@ New features and behaviour changes:
 - Scanning Z probes using the LDC1612 chip are supported experimentally, on modified tool boards and on SAMMYC21 boards
 - Use of mesh bed compensation no longer caused moves to be segmented when the Z height is above the compensation taper height
 - Error messages resulting from GCode command lines now include the column number (if available) even if the command was not read from a file
-- When setting the gateway and/or netmask for an Ethernet interface manually, the gateway and netmask values were swapped
 - [Duet 3 Mini] The maximum number of CAN-connected expansion boards and CAN-connected drivers have both been increased to 8
 - [Duet 3 Mini] Pins on the 12864 LCD connector are now available to use as general purpose output when no LCD is connected
 - [Duet 3 TOOL1LC] [SAMMYC21] LDC1612-based scanning inductive sensors are supported experimentally (Z probe type 11)
@@ -59,6 +58,7 @@ Bug fixes:
 - Passing parameters with negative values in M98 commands didn't work
 - If a M291 S1 message box was closed in DWC manually before it timed out, a spurious M292 error message was generated
 - If G53 was used to specify that tool offsets etc. should be ignored for the rest of the line, and M579 was used to scale the axes, then the tool offset wasn't properly removed
+- When setting the gateway and/or netmask for an Ethernet interface manually, the gateway and netmask values were swapped
 - [Duet 3] A spurious "Invalid handle" error was reported when creation of a Z probe on an expansion board failed
 - [Duet 3 EXP1HCL] PWM brake voltage control didn't work
 - [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
