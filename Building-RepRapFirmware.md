@@ -87,25 +87,23 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
 
 3. Download and install [MSYS2](https://www.msys2.org/). This provides versions of make.exe, rm.exe and other tools without the 8192-character command line limitation of some other versions.
 
-4. In the MSYS2 console run this command to install the make utility: **pacman -S make**
+4. Modify your PATH environment variable to include the `usr/bin` folder of the MSYS2 installation (e.g. C:\msys64\usr\bin), and to include the path to crc32appender.exe (see earlier note).
 
-5. Modify your PATH environment variable to include the `usr/bin` folder of the MSYS2 installation (e.g. C:\msys64\usr\bin), and to include the path to crc32appender.exe (see earlier note).
+5. Open a command prompt and run `where rm` and `where make` to make sure that rm and make will be fetched from that folder.
 
-6. Open a command prompt and run `where rm` and `where make` to make sure that rm and make will be fetched from that folder.
+6. In Eclipse create new workspace `C:/Eclipse/Firmware`. Then exit Eclipse.
 
-7. In Eclipse create new workspace `C:/Eclipse/Firmware`. Then exit Eclipse.
-
-8. Download this github project as a zip file and unzip it into
+7. Download this github project as a zip file and unzip it into
    `C:/Eclipse/Firmware`. Then rename folder `ReprapFirmware-dev` in that folder
    to `RepRapFirmware`. Alternately, change into the directory
    `C:/Eclipse/Firmware` in a Terminal and run `git clone
    https://github.com/Duet3D/ReprapFirmware.git -branch dev`
 
-9. Repeat the previous step for all the other github projects needed as listed in the tables above.
+8. Repeat the previous step for all the other github projects needed as listed in the tables above.
 
-10. The build depends on the Eclipse workspace variable **ArmGccPath** being set to the directory where your arm-none-eabi-g++ compiler resides. For example `C:\Program Files (x86)\GNU Tools ARM Embedded\7 2018-q2-update\bin` on Windows (see step #1 for which compiler to use). To set it, go to **Windows -> Preferences -> C/C++ -> Build -> Build Variables** and click "Add..."
+9. The build depends on the Eclipse workspace variable **ArmGccPath** being set to the directory where your arm-none-eabi-g++ compiler resides. For example `C:\Program Files (x86)\GNU Tools ARM Embedded\7 2018-q2-update\bin` on Windows (see step #1 for which compiler to use). To set it, go to **Windows -> Preferences -> C/C++ -> Build -> Build Variables** and click "Add..."
 
-11. The build dependencies are already set up in the project files, so the following is for information only. The build dependencies are:
+10. The build dependencies are already set up in the project files, so the following is for information only. The build dependencies are:
     - Duet 3 Mini builds depend on:
       [CoreN2G](https://github.com/Duet3D/CoreN2G),
       [FreeRTOS](https://github.com/Duet3D/FreeRTOS),
@@ -117,7 +115,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
     - Duet Maestro builds have the same dependencies as Duet 3 Mini but do not need DuetWiFiSocketServer. Older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G.
     - Duet085 builds (also running on Duet06) depend on [CoreNG](https://github.com/Duet3D/CoreNG) and [RRFLibraries](https://github.com/Duet3D/RRFLibraries). **Note:** Duet085 does not run RepRapFirmware 2 or later, the last official build is v1.26.
 
-12. The required build configurations  are already set up in the project file so the following is for information only. The build configurations used by each target are:
+11. The required build configurations  are already set up in the project file so the following is for information only. The build configurations used by each target are:
     | Board | Project | Build Configuation|  
     | :-- | :-- | :-- |
     |**Duet3 Mini** (Wifi and Ethernet)||
@@ -146,7 +144,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
     ||RRFLibraries|SAM3X|
     ||RepRapFirmware|Duet085| 
 
-13. When you build RepRapFirmware, Eclipse will build the other projects that it depends on automatically; so the following is for information only. If you build manually then the only constraint is that you build all the other projects (except DuetWiFiSocketServer, which you do not need to build) before you build RepRapFirmware.
+12. When you build RepRapFirmware, Eclipse will build the other projects that it depends on automatically; so the following is for information only. If you build manually then the only constraint is that you build all the other projects (except DuetWiFiSocketServer, which you do not need to build) before you build RepRapFirmware.
 
 ## Instructions for building under macOS
 
