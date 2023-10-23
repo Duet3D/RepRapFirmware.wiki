@@ -15,7 +15,7 @@ Object model changes:
 - New key boards[].drivers[] is added for any expansion boards that have a nonzero number of drivers. This key always has field 'status' which is the status of the driver encoded as a 16-bit integer. If the driver is a Duet3D closed loop driver then boards[].drivers[] also contains subkey 'closedLoop' which in turn has subkey 'currentFraction' with fields 'avg' and 'max', and subkey 'positionError' with fields 'max' and 'rms'. All four of these values relate to the values seen by the closed loop driver over the previous 250ms interval. These fields are experimental and subject to change.
 
 Bug fixes:
-- DHT sensors might sometimes become unresponsive after some time (issue 919)
+- DHT temperature/humidity sensors might sometimes become unresponsive after some time (issue 919)
 - The output from M591 when just the D parameter was specified was truncated for some types of filament monitor under some conditions (issue 908)
 - If the machine position was read from the object model immediately after executing a M400 command then it often reported the position slightly before motion stopped (issue 921)
 - The file position of an executing job reported in the object model was sometimes incorrect immediately after a macro invoked by the job completed (issue 901)
