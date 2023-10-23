@@ -1,3 +1,19 @@
+RepRapFirmware 3.5.0-rc.2 (changes since 3.5.0-rc.1)
+=========================
+
+Upgrade notes:
+- The meaning of the M593 L parameter has changed. Previously it was the minimum value to which acceleration might be reduced in order to apply input shaping. How is id the minimum fraction of the original acceleration or feed rate to which the acceleration or feed rate may be reduced in order to apply input shaping. The default is 0.25.
+
+New features and behaviour changes:
+
+Object model changes:
+- The following fields are added to sensors.filamentMonitors[] for magnetic and laser filament monitors only: avgPercentage, lastPercentage, maxPercentage, minPercentage, totalExtrusion. They will only be present if the filament monitor is enabled and calibration has completed.
+- New key boards[].drivers[] is added for any expansion boards that have a nonzero number of drivers. This key always has field 'status' which is the status of the driver encoded as a 16-bit integer. If the driver is a Duet3D closed loop driver then boards[].drivers[] also contains subkey 'closedLoop' which in turn has subkey 'currentFraction' with fields 'avg' and 'max', and subkey 'positionError' with fields 'max' and 'rms'. All four of these values relate to the values seen by the closed loop driver over the previous 250ms interval. These fields are experimental and subject to change.
+
+Bug fixes:
+- DHT sensors might sometimes become unresponsive after some time
+
+
 RepRapFirmware 3.5.0-rc.1 (changes since 3.5.0-beta.4)
 =========================
 
