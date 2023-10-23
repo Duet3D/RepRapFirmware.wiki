@@ -5,9 +5,12 @@ Upgrade notes:
 - The meaning of the M593 L parameter has changed. Previously it was the minimum value to which acceleration might be reduced in order to apply input shaping. Now it is the minimum fraction of the original acceleration or feed rate to which the acceleration or feed rate may be reduced in order to apply input shaping. The default is 0.25.
 
 New features and behaviour changes:
+- M593 L parameter has a new meaning, see the Upgrade Notes
+- Live filament monitor data is now available in the object model
+- Live statistics from Duet3D closed loop drivers are now available in the object model
 
 Object model changes:
-- Field move.shaping.minAccelertion is replaced by move.shaping.reductionLimit
+- Field move.shaping.minAcceleration is replaced by move.shaping.reductionLimit
 - The following fields are added to sensors.filamentMonitors[] for magnetic and laser filament monitors only: avgPercentage, lastPercentage, maxPercentage, minPercentage, totalExtrusion. They will only be present if the filament monitor is enabled and calibration has completed.
 - New key boards[].drivers[] is added for any expansion boards that have a nonzero number of drivers. This key always has field 'status' which is the status of the driver encoded as a 16-bit integer. If the driver is a Duet3D closed loop driver then boards[].drivers[] also contains subkey 'closedLoop' which in turn has subkey 'currentFraction' with fields 'avg' and 'max', and subkey 'positionError' with fields 'max' and 'rms'. All four of these values relate to the values seen by the closed loop driver over the previous 250ms interval. These fields are experimental and subject to change.
 
