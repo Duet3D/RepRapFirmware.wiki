@@ -2,7 +2,7 @@ RepRapFirmware 3.5.0-rc.2 (changes since 3.5.0-rc.1)
 =========================
 
 Upgrade notes:
-- The meaning of the M593 L parameter has changed. Previously it was the minimum value to which acceleration might be reduced in order to apply input shaping. How is id the minimum fraction of the original acceleration or feed rate to which the acceleration or feed rate may be reduced in order to apply input shaping. The default is 0.25.
+- The meaning of the M593 L parameter has changed. Previously it was the minimum value to which acceleration might be reduced in order to apply input shaping. Now it is the minimum fraction of the original acceleration or feed rate to which the acceleration or feed rate may be reduced in order to apply input shaping. The default is 0.25.
 
 New features and behaviour changes:
 
