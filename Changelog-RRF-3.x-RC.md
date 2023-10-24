@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.0-rc.2 (changes since 3.5.0-rc.1)
+RepRapFirmware 3.5.0-rc.2 (changes since 3.5.0-rc.1) - in preparation
 =========================
 
 Upgrade notes:
