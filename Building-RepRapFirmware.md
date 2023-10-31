@@ -171,7 +171,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
    - For current versions of RRF, import RepRapFirmware, CANlib, CoreN2G, FreeRTOS, RRFLibraries and DuetWiFiSocketServer projects using File -> Open Projects from File System.
    - Older versions of RRF may not require CANlib, and use CoreNG rather than CoreN2G. See the instructions above for the dependencies and configurations needed.
 6. Build RepRapFirmware
-   - Build CANlib, CoreN2G (or CoreNG), FreeRTOS and RRFLibraries first, then RepRapFirmware. DuetWiFiSocketServer must be present but you don't need to build it.
+   - Build CANlib, CoreN2G, FreeRTOS and RRFLibraries first, then RepRapFirmware. DuetWiFiSocketServer must be present but you don't need to build it.
    - Build RRF for your board by selecting the Build configuration from the hammer icon drop-down in the menu bar at the top of the screen.
 
 ## Building under Debian Linux
