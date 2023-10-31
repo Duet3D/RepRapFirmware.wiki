@@ -168,9 +168,10 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
    - Leave the terminal window open while Eclipse is running. You'll need to run Eclipse this way each time you open it.
 5. Set up Eclipse
    - The build depends on the Eclipse workspace variable ArmGccPath being set to the directory where your arm-none-eabi-g++ compiler resides. To set it, go to Eclipse -> Settings -> C/C++ -> Build -> Build Variables and click "Add...". Create variable name 'ArmGccPath', Type 'Directory', then browse to the folder containing  eg /Applications/ArmGNUToolchain/12.2.mpacbti-rel1/arm-none-eabi/bin
-   - import RepRapFirmware, FreeRTOS, RRFLibraries and CoreNG or CoreN2G projects using File -> Open Projects from File System.
+   - For current versions of RRF, import RepRapFirmware, CANlib, CoreN2G, FreeRTOS, RRFLibraries and DuetWiFiSocketServer projects using File -> Open Projects from File System.
+   - Older versions of RRF may not require CANlib, and use CoreNG rather than CoreN2G. See the instructions above for the dependencies and configurations needed.
 6. Build RepRapFirmware
-   - Build CoreNG or CoreN2G, FreeRTOS and RRFLibraries first, then RepRapFirmware. See the instructions for Windows (above), step 12, for the dependencies and configurations needed.
+   - Build CANlib, CoreN2G (or CoreNG), FreeRTOS and RRFLibraries first, then RepRapFirmware. DuetWiFiSocketServer must be present but you don't need to build it.
    - Build RRF for your board by selecting the Build configuration from the hammer icon drop-down in the menu bar at the top of the screen.
 
 ## Building under Debian Linux
