@@ -1,3 +1,12 @@
+RepRapFirmware 3.4.7 (in preparation)
+====================
+
+Bug fixes:
+- Fixed incorrect setting of gateway IP address and netmask on Ethernet interfaces
+- Fixed issue with aborting/terminating print files in SBC mode (@christian more details please)
+- Fixed incorrect file position just after a macro file terminates
+- Fixed incorrect line number (off by 1) within a while-loop in conditional GCode
+
 RepRapFirmware 3.4.6
 ====================
 
