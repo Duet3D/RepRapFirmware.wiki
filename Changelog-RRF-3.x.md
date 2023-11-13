@@ -5,11 +5,11 @@ Upgrade notes: none since 3.4.6
 
 Bug fixes:
 - Fixed incorrect setting of gateway IP address and netmask on Ethernet interfaces
-- Fixed issue with aborting/terminating print files in SBC mode (@christian more details please)
+- Under certain circumstances DSF could miss a notification from RRF when a print completes
 - Fixed incorrect file position just after a macro file terminates
 - Fixed incorrect line number (off by 1) within a while-loop in conditional GCode
 - Fixed truncation if M591 response with magnetic and laser filament monitors
-- Fixed spurious index-out-of-bounds error when indexing into arrays within arrays, e.g. move.axes[n].drivers[m]
+- Fixed spurious index-out-of-bounds error when indexing into arrays within arrays, e.g. move.axes[2].drivers[3]
 - Fixed motor movement after M112 Emergency Stop in some configurations
 
 Internal changes:
