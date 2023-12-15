@@ -1,33 +1,45 @@
-RepRapFirmware 3.5.0-rc.2 (changes since 3.5.0-rc.1) - in preparation
+RepRapFirmware 3.5.0-rc.2 (changes since rc.1)
 =========================
 
 Upgrade notes:
-- The meaning of the M593 L parameter has changed. Previously it was the minimum value to which acceleration might be reduced in order to apply input shaping. Now it is the minimum fraction of the original acceleration or feed rate to which the acceleration or feed rate may be reduced in order to apply input shaping. The default is 0.25.
+- The meaning of the M593 L parameter has changed. Previously it was the minimum value to which acceleration might be reduced in order to apply input shaping. Now it is the minimum fraction of the original acceleration or feed rate to which the acceleration or feed rate may be reduced in order to apply input shaping. The default is 0.25 and the acceptable range is 0.01 to 1.0.
+- For WiFi-equipped main boards, the recommended WiFi module firmware version is 2.1beta6
 
 New features and behaviour changes:
 - M593 L parameter has a new meaning, see the Upgrade Notes
 - Live filament monitor data is now available in the object model
 - Live statistics from Duet3D closed loop drivers are now available in the object model
 - Improved diagnostics for filament monitors
+- Improved CAN diagnostics in the M122 report
 
 Object model changes:
 - Field move.shaping.minAcceleration is replaced by move.shaping.reductionLimit
 - The following fields are added to sensors.filamentMonitors[] for magnetic and laser filament monitors only: avgPercentage, lastPercentage, maxPercentage, minPercentage, totalExtrusion. They will only be present if the filament monitor is enabled and calibration has completed.
 - New key boards[].drivers[] is added for any expansion boards that have a nonzero number of drivers. This key always has field 'status' which is the status of the driver encoded as a 16-bit integer. If the driver is a Duet3D closed loop driver then boards[].drivers[] also contains subkey 'closedLoop' which in turn has subkey 'currentFraction' with fields 'avg' and 'max', and subkey 'positionError' with fields 'max' and 'rms'. All four of these values relate to the values seen by the closed loop driver over the previous 250ms interval. These fields are experimental and subject to change.
 
+Object model changes:
+- Field move.shaping.minAcceleration is replaced by move.shaping.reductionLimit
+- Magnetic and laser filament monitors now have new fields avgPercentage, lastPercentage, minPercentage, maxPercentage and totalExtrusion
+- For each stepper motor driver in the system, field boards[].drivers[].status is added
+- For each closed loop driver (expansion EXP1HCL and motor M23CL) in the system an object boards[].drivers[].closedLoop is added with members currentFraction,avg, currentFraction.max, positionError.max and positionError.rms.
+
 Bug fixes:
-- DHT temperature/humidity sensors might sometimes become unresponsive after some time (issue 919) - although we've corrected a timing issue, this may not be completely fixed
-- The output from M591 when just the D parameter was specified was truncated for some types of filament monitor under some conditions (issue 908)
 - Filament monitors connected to main boards used as expansion boards didn't work
-- Fixed a possible race condition when filament monitors are used and an extruder is released e.g. because of a tool change
+- Under some conditions a magnetic, laser or pulsed filament monitor would stop comparing measured vs commanded extrusion, as a result no errors were generated when these did not match
+- The output from M591 when just the D parameter was specified was truncated for some types of filament monitor under some conditions (issue 908)
+- If a magnetic or laser filament monitor was disabled and re-enabled while a job was executing, on re-enabling the filament monitor it reported a filament error immediately (issue 918 - new bug in 3.5.0-rc.1)
+- DHT temperature/humidity sensors might sometimes become unresponsive after some time (issue 919). We've made improvements to reduce the occurrence of this, but the underlying issue is that some types of DHT22 or compatible sensors are prone to locking up of they receive unexpected data, for example if the cabling to the sensor picks up noise from an adjacent stepper motor cable.
 - If the machine position was read from the object model immediately after executing a M400 command then it often reported the position slightly before motion stopped (issue 921)
 - The file position of an executing job reported in the object model was sometimes incorrect immediately after a macro invoked by the job completed (issue 901)
 - The file position of an executing job reported in the object model was incorrect when the job was waiting for a response to a M291 dialog (issue 902)
-- If a magnetic or laser filament monitor was disabled and re-enabled while a job was executing, on re-enabling the filament monitor it reported a filament error immediately (issue 918 - new bug in 3.5.0-rc.1)
 - In menu files for a 12864 display it was not possible to include a double-quote character in the command string for an A parameter (issue 909). This made it impossible to use the M98 command in such a parameter because the P argument of the M98 command must now be enclosed in double quotes.
 - It was not possible to update the bootloader on a TOOL1LC board (issue 903 - new bug in 3.5.0-rc.1)
 - SD card jobs sometimes didn't quite complete (issue 899)
 - When the firmware on a CAN-connected expansion board was updated, object model data for other expansion boards was lost. This could result in other boards having incorrect configuration settings if config.g was re-run.
+- After Emergency Stop was activated, under some conditions some movement would occur after a short pause
+- Commands M3 and M5 no longer worked properly when the machine was in laser mode
+- In the object model the type name for a simple switch-type filament monitor had unintentionally be changed from "simple" to "switch". This has been reverted.
+- On all boards except the Duet 3 Mini, if a large amount of data was received through the USB port than some data could occasionally be lost
 
 RepRapFirmware 3.5.0-rc.1 (changes since 3.5.0-beta.4)
 =========================
