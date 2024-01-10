@@ -1,3 +1,22 @@
+Changes to RepRapFirmware and Duet3Expansion after 3.5.0-rc.2
+=============================================================
+
+Feature improvements and internal changes:
+- In Duet 3 products with Ethernet interface, TCP sockets now support backlogs
+- Upgraded to FreeRTOS 11.0.1. Task wait/notify functions now use indexed notification.
+
+Object model changes:
+- Added sensors.probes[].measuredHeight which is reported for scanning Z probes only
+- sensors.probes[].scanCoefficients[] values are now reported to 7 decimal places
+
+Bug fixes:
+- Scanning Z probes sometimes reported many I2C errors and didn't update the sensor reading as often as they should have
+- Object model variable seqs.sensors was not updated after M558.1 was run, therefore some sensors.probes[] values in the DWC and DSF copies of the object model became stale
+- M595 with some stupidly large parameter values caused an Out-of-Memory reset instead of reporting insufficient memory (issue 939)
+- M204 accepted very small or negative parameter values
+- Under some conditions, when multiple motion systems were used then sync between them could fail
+- When using multiple motion systems with mesh bed compensation, the motion system that owns the axes that are compensated needs to own the Z axis too
+
 RepRapFirmware 3.5.0-rc.2 (changes since rc.1)
 =========================
 
@@ -39,7 +58,7 @@ Bug fixes:
 - After Emergency Stop was activated, under some conditions some movement would occur after a short pause
 - Commands M3 and M5 no longer worked properly when the machine was in laser mode
 - In the object model the type name for a simple switch-type filament monitor had unintentionally be changed from "simple" to "switch". This has been reverted.
-- On all boards except the Duet 3 Mini, if a large amount of data was received through the USB port than some data could occasionally be lost
+- [Duet 2] [Duet Maestro] [Duet 3 MB6HC] [Duet 3 MB6XD] If a large amount of data was received through the USB port than some data could occasionally be lost
 
 RepRapFirmware 3.5.0-rc.1 (changes since 3.5.0-beta.4)
 =========================
