@@ -3,6 +3,7 @@ Changes to RepRapFirmware and Duet3Expansion after 3.5.0-rc.2
 
 Upgrade notes:
 - If you have more than one probe configured using M558, and you rely on files deployprobe.g and retractprobe.g being called only for probe 0, then you must rename them to deployprobe0.g and retractprobe0.g. See below.
+- [Duet 2] [Duet Maestro] The number of HTTP responders has been reduced from 4 to 3. This should not matter unless you have HTTP connections to the Duet open on several PCs or in several browser tabs, or you upload files from two or more PCs or browser tabs concurrently.
 
 Feature improvements and internal changes:
 - When RRF needs to deploy a Z probe, it first tries to run deployprobe#.g where # is the probe number. If that file is not found then it used to be the case the for probe only it tries to run deployprobe.g. Now, if deployprobe#.g is not found it tries to run deployprobe.g regardless of the probe number and it passes the probe number as the K parameter. This makes it possible to use a single deployprobe.g file to handle all probes. Similarly for retractprobe.g.
@@ -20,6 +21,7 @@ Bug fixes:
 - M204 accepted very small or negative parameter values
 - Under some conditions, when multiple motion systems were used then sync between them could fail
 - When using multiple motion systems with mesh bed compensation, the motion system that owns the axes that are compensated needs to own the Z axis too
+- [Duet 2 Ethernet] [Duet Maestro] When M586 was used to enable to disable any network protocol, or to change the port number used by an enabled protocol, all TCP/IP connections were terminated and had to be re-established (issue 944)
 
 RepRapFirmware 3.5.0-rc.2 (changes since rc.1)
 =========================
