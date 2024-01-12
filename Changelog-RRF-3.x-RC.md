@@ -1,7 +1,11 @@
 Changes to RepRapFirmware and Duet3Expansion after 3.5.0-rc.2
 =============================================================
 
+Upgrade notes:
+- If you have more than one probe configured using M558, and you rely on files deployprobe.g and retractprobe.g being called only for probe 0, then you must rename them to deployprobe0.g and retractprobe0.g. See below.
+
 Feature improvements and internal changes:
+- When RRF needs to deploy a Z probe, it first tries to run deployprobe#.g where # is the probe number. If that file is not found then it used to be the case the for probe only it tries to run deployprobe.g. Now, if deployprobe#.g is not found it tries to run deployprobe.g regardless of the probe number and it passes the probe number as the K parameter. This makes it possible to use a single deployprobe.g file to handle all probes. Similarly for retractprobe.g.
 - In Duet 3 products with Ethernet interface, TCP sockets now support backlogs
 - Upgraded to FreeRTOS 11.0.1. Task wait/notify functions now use indexed notification.
 
