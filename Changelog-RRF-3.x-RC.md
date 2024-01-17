@@ -13,7 +13,6 @@ Feature improvements and internal changes:
 Object model changes:
 - Added sensors.probes[].measuredHeight which is reported for scanning Z probes only
 - Added boards[].freeRam
-- Added boards[].uf2Binary
 - sensors.probes[].scanCoefficients[] values are now reported to 7 decimal places
 
 Bug fixes:
