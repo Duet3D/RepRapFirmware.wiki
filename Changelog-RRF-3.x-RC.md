@@ -1,13 +1,16 @@
-Changes to RepRapFirmware and Duet3Expansion after 3.5.0-rc.2
-=============================================================
+RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
+=========================
 
 Upgrade notes:
 - If you have more than one probe configured using M558, and you rely on files deployprobe.g and retractprobe.g being called only for probe 0, then you must rename them to deployprobe0.g and retractprobe0.g. See below.
+- [Duet 3 MB6HC] [Duet 3 EXP3HC] [Duet 3 EXP1HCL] If you were using the T parameter of the M915 command, this value was incorrectly being written to the stall sensitivity register in previous releases. It is now written to the correct register (COOLCONF).
 - [Duet 2] [Duet Maestro] The number of HTTP responders has been reduced from 4 to 3. This should not matter unless you have HTTP connections to the Duet open on several PCs or in several browser tabs, or you upload files from two or more PCs or browser tabs concurrently.
 
 Feature improvements and internal changes:
 - When RRF needs to deploy a Z probe, it first tries to run deployprobe#.g where # is the probe number. If that file is not found then it used to be the case the for probe only it tries to run deployprobe.g. Now, if deployprobe#.g is not found it tries to run deployprobe.g regardless of the probe number and it passes the probe number as the K parameter. This makes it possible to use a single deployprobe.g file to handle all probes. Similarly for retractprobe.g.
-- In Duet 3 products with Ethernet interface, TCP sockets now support backlogs
+- [Duet 2] The amount of free RAM has been increased b about 1.5kbytes
+- [SZP] [TOOL1RR] Scanning Z probes can now be used as regular Z probes, but note that the trigger height is likely to vary with temperature; so you will need to calibrate and configure temperature compensation.
+- [Duet 3] In Duet 3 main boards with Ethernet interface, TCP sockets now support backlogs
 - Upgraded to FreeRTOS 11.0.1. Task wait/notify functions now use indexed notification.
 
 Object model changes:
@@ -23,6 +26,7 @@ Bug fixes:
 - Under some conditions, when multiple motion systems were used then sync between them could fail
 - When using multiple motion systems with mesh bed compensation, the motion system that owns the axes that are compensated needs to own the Z axis too
 - [Duet 2 Ethernet] [Duet Maestro] When M586 was used to enable to disable any network protocol, or to change the port number used by an enabled protocol, all TCP/IP connections were terminated and had to be re-established (issue 944)
+- [Duet 2 Ethernet] [Duet Maestro] Under conditions of high load, TCP connections could become stuck. This eventually resulted in loss of communication until either the board was restarted or one of the network protocols was stopped ands restarted using M586.
 
 RepRapFirmware 3.5.0-rc.2 (changes since rc.1)
 =========================
