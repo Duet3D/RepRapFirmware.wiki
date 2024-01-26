@@ -6,6 +6,10 @@ Upgrade notes:
 - [Duet 3 MB6HC] [Duet 3 EXP3HC] [Duet 3 EXP1HCL] If you were using the T parameter of the M915 command, this value was incorrectly being written to the stall sensitivity register in previous releases. It is now written to the correct register (COOLCONF).
 - [Duet 2] [Duet Maestro] The number of HTTP responders has been reduced from 4 to 3. This should not matter unless you have HTTP connections to the Duet open on several PCs or in several browser tabs, or you upload files from two or more PCs or browser tabs concurrently.
 
+Reported/suspected issues:
+- A small number of users have reported unusual noises and/or layer shifts on some prints when input shaping is enabled.
+- One user has reported a tool board ceasing to extrude correctly part way through a print
+
 Feature improvements and internal changes:
 - When RRF needs to deploy a Z probe, it first tries to run deployprobe#.g where # is the probe number. If that file is not found then it used to be the case the for probe only it tries to run deployprobe.g. Now, if deployprobe#.g is not found it tries to run deployprobe.g regardless of the probe number and it passes the probe number as the K parameter. This makes it possible to use a single deployprobe.g file to handle all probes. Similarly for retractprobe.g.
 - [Duet 2] The amount of free RAM has been increased b about 1.5kbytes
