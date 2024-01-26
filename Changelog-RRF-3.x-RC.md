@@ -12,7 +12,7 @@ Reported/suspected issues:
 
 Feature improvements and internal changes:
 - When RRF needs to deploy a Z probe, it first tries to run deployprobe#.g where # is the probe number. If that file is not found then it used to be the case the for probe only it tries to run deployprobe.g. Now, if deployprobe#.g is not found it tries to run deployprobe.g regardless of the probe number and it passes the probe number as the K parameter. This makes it possible to use a single deployprobe.g file to handle all probes. Similarly for retractprobe.g.
-- [Duet 2] The amount of free RAM has been increased b about 1.5kbytes
+- [Duet 2] The amount of free RAM has been increased by about 1.5kbytes
 - [SZP] [TOOL1RR] Scanning Z probes can now be used as regular Z probes, but note that the trigger height is likely to vary with temperature; so you will need to calibrate and configure temperature compensation.
 - [Duet 3] In Duet 3 main boards with Ethernet interface, TCP sockets now support backlogs
 - Upgraded to FreeRTOS 11.0.1. Task wait/notify functions now use indexed notification.
