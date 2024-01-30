@@ -1,3 +1,14 @@
+Changes since rc.3
+==================
+
+Feature improvements and changed behaviour:
+- Filament monitor calibration data is reset when a magnetic or laser filament monitor is disabled and then enabled
+
+Bug fixes:
+- param.K was not passed to retractprobe.g
+- Scanning Z probes used as regular probes did not work for G30 commands with a P parameter
+- Reading the coolStep register from a TMC2209/TMC2240/TMC2160/TMC5160 driver returned data from the wrong register
+
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
 =========================
 
