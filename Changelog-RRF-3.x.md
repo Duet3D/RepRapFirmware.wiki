@@ -11,6 +11,7 @@ Bug fixes:
 - Fixed truncation of M591 response with magnetic and laser filament monitors
 - Fixed spurious index-out-of-bounds error when indexing into arrays within arrays, e.g. move.axes[2].drivers[3]
 - Fixed motor movement after M112 Emergency Stop in some configurations
+- Fixed possible hang when M122 is run on an expansion board
 
 Internal changes:
 - Added missing #include directive needed when compiling with later versions of gcc
