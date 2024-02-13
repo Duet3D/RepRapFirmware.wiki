@@ -3,13 +3,18 @@ Changes since rc.3
 
 Feature improvements and changed behaviour:
 - Filament monitor calibration data is reset when a magnetic or laser filament monitor is disabled and then enabled.
-- Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
+- M111 B parameter has been added
+- Maximum stored length of a build object name had been increased from 50 to 100 characters
+- In rare situations running M122 could cause a "Stuck in spin loop" board reset
+- [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
 
 Bug fixes:
 - param.K was not passed to retractprobe.g
 - Scanning Z probes used as regular probes did not work for G30 commands with a P parameter
 - Reading the coolStep register from TMC2209/TMC2240/TMC2160/TMC5160 drivers returned data from the wrong register
 - On Duet Ethernet and Duet Maestro the reduction in the number of TCP connections available for HTTP protocol in rc3 when FTP and/or Telnet protocols were disabled caused network connectivity issues on some systems, mainly with browsers running under Linux or MacOS. The functionality to make additional HTTP sockets available when FTP and/or Telnet protocols are disabled has been restored.
+- On the 12864 display a button menu item with an action of the form [A"M98 P#0" L"filename"] no longer worked because the filename substituted for #0 was not enclosed in double quotes; also any text in the A parameter after #0 was ignored.
+- When both input shaping and pressure advance were used, the timing of steps towards the end of a decelerating move was sometimes incorrect
 
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
 =========================
