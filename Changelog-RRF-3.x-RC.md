@@ -15,6 +15,7 @@ Bug fixes:
 - On Duet Ethernet and Duet Maestro the reduction in the number of TCP connections available for HTTP protocol in rc3 when FTP and/or Telnet protocols were disabled caused network connectivity issues on some systems, mainly with browsers running under Linux or MacOS. The functionality to make additional HTTP sockets available when FTP and/or Telnet protocols are disabled has been restored.
 - On the 12864 display a button menu item with an action of the form [A"M98 P#0" L"filename"] no longer worked because the filename substituted for #0 was not enclosed in double quotes; also any text in the A parameter after #0 was ignored.
 - When both input shaping and pressure advance were used, the timing of steps towards the end of a decelerating move was sometimes incorrect
+- Evaluation of exists(global.varname[index]) and exists(var.varname[index]) returned the element value instead of 'true' if the index was in range, and threw an error if the index was out of range.
 
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
 =========================
