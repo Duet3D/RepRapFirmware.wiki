@@ -96,6 +96,36 @@ Configured contrast
 ##### boards[].directDisplay.screen.resistorRatio (DirectDisplayScreenST7567 : DirectDisplayScreen)
 Configured resistor ratio
 
+#### boards[].drivers[]
+Drivers of this board
+
+##### boards[].drivers[].closedLoop
+Closed-loop settings (if applicable)
+
+##### boards[].drivers[].closedLoop.currentFraction
+Current fraction
+
+##### boards[].drivers[].closedLoop.currentFraction.avg
+Average fraction
+
+##### boards[].drivers[].closedLoop.currentFraction.max
+Maximum fraction
+
+##### boards[].drivers[].closedLoop.positionError
+Position error
+
+##### boards[].drivers[].closedLoop.positionError.max
+Maximum position error
+
+##### boards[].drivers[].closedLoop.positionError.rms
+RMS of the position error
+
+##### boards[].drivers[].status
+Driver status register value
+The lowest 8 bits of these have the same bit positions as in the TMC2209 DRV_STATUS register.
+The TMC5160 DRV_STATUS is different so the bits are translated to this. Similarly for TMC2660.
+Only the lowest 16 bits are passed in driver event messages
+
 #### boards[].firmwareDate
 Date of the firmware build
 
@@ -112,6 +142,9 @@ Version of the firmware build
 Filename of the IAP binary that is used for updates from the SBC or null if unsupported
 
 *Note:* This is only available for the mainboard (first board item)
+
+#### boards[].freeRam
+Amount of free RAM on this board (in bytes or null if unknown)
 
 #### boards[].iapFileNameSD
 Filename of the IAP binary that is used for updates from the SD card or null if unsupported
@@ -1237,8 +1270,9 @@ Input shaper durations (in s)
 ##### move.shaping.frequency
 Frequency (in Hz)
 
-##### move.shaping.minAcceleration
-Minimum acceleration (in mm/s)
+##### move.shaping.reductionLimit
+Minimum fraction of the original acceleration or feed rate to which the acceleration or
+feed rate may be reduced in order to apply input shaping
 
 ##### move.shaping.type
 Configured input shaping type
@@ -1361,6 +1395,14 @@ This property may be one of the following:
 - lan: Wired network interface
 - wifi: Wireless network interface
 
+##### network.interfaces[].wifiCountry
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
+WiFi country code if this is a WiFi adapter and if the country code can be determined
+
+*Note:* For this setting to be populated in SBC mode it is required to have the DuetPiManagementPlugin running.
+This is required due to missing Linux permissions of the control server.
+
 #### network.name
 Name of the machine
 
@@ -1419,6 +1461,9 @@ Command-line arguments for the executable
 #### plugins\{\}.sbcExtraExecutables[] (PluginManifest)
 List of other filenames in the dsf directory that should be executable
 
+#### plugins\{\}.sbcAutoRestart (PluginManifest)
+Automatically restart the SBC process when terminated
+
 #### plugins\{\}.sbcOutputRedirected (PluginManifest)
 Defines if messages from stdout/stderr are output as generic messages
 
@@ -1455,6 +1500,12 @@ This property may be one of the following:
 - superUser: Launch process as root user (for full device control - potentially dangerous)
 - webcamAccess: Access /dev/video* devices
 - gpioAccess: Access /dev/gpio*, /dev/i2c*, and /dev/spidev* devices
+
+#### plugins\{\}.sbcConfigFiles[] (PluginManifest)
+List of files in the sys or virtual SD directory that should not be overwritten on upgrade
+
+*Note:* The file may be specified either relative to 0:/sys directory (e.g. motion.conf) or relative to the
+virtual SD directory (e.g. sys/motion.conf). Drive indices as in 0:/sys/motion.conf are not allowed!
 
 #### plugins\{\}.sbcPackageDependencies[] (PluginManifest)
 List of packages this plugin depends on (apt packages in the case of DuetPi)
@@ -1516,6 +1567,9 @@ Current CPU temperature (in degC) or null if unknown
 #### sbc.dsf
 Information about DSF running on the SBC
 
+##### sbc.dsf.buildDateTime
+Datetime when DSF was built
+
 ##### sbc.dsf.httpEndpoints[]
 List of registered third-party HTTP endpoints
 
@@ -1547,6 +1601,9 @@ Whether this is a upload request
 
 ##### sbc.dsf.httpEndpoints[].unixSocket
 Path to the UNIX socket
+
+##### sbc.dsf.is64Bit
+Indicates if the process is 64-bit
 
 ##### sbc.dsf.pluginSupport
 Indicates if DSF allows the installation and usage of third-party plugins
@@ -1636,7 +1693,7 @@ Port of this sensor or null if not applicable
 Resistance of this sensor at 25C
 
 ##### sensors.analog[].rRef
-Series resistance of this sensor channel
+Series resistance of this sensor channel (only applicable for thermistors)
 
 ##### sensors.analog[].state
 State of this sensor
@@ -1710,6 +1767,24 @@ This property may be one of the following:
 #### sensors.filamentMonitors[]
 List of configured filament monitors
 
+##### sensors.filamentMonitors[] (Duet3DFilamentMonitor : FilamentMonitor)
+Base class for Duet3D filament monitors
+
+##### sensors.filamentMonitors[].avgPercentage (Duet3DFilamentMonitor : FilamentMonitor)
+Average ratio of measured vs. commanded movement
+
+##### sensors.filamentMonitors[].lastPercentage (Duet3DFilamentMonitor : FilamentMonitor)
+Last ratio of measured vs. commanded movement
+
+##### sensors.filamentMonitors[].maxPercentage (Duet3DFilamentMonitor : FilamentMonitor)
+Maximum ratio of measured vs. commanded movement
+
+##### sensors.filamentMonitors[].minPercentage (Duet3DFilamentMonitor : FilamentMonitor)
+Minimum ratio of measured vs. commanded movement
+
+##### sensors.filamentMonitors[].totalExtrusion (Duet3DFilamentMonitor : FilamentMonitor)
+Total extrusion commanded (in mm)
+
 ##### sensors.filamentMonitors[].enabled (FilamentMonitor)
 *This field is obsolete and will be removed in the future: Use EnableMode instead*
 
@@ -1745,43 +1820,43 @@ This property may be one of the following:
 - rotatingMagnet: Rotating magnet filament sensor
 - unknown: Unknown sensor type
 
-##### sensors.filamentMonitors[] (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[] (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Information about a laser filament monitor
 
-##### sensors.filamentMonitors[].calibrated (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Calibrated properties of this filament monitor
 
-##### sensors.filamentMonitors[].calibrated.calibrationFactor (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.calibrationFactor (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Calibration factor of this sensor
 
-##### sensors.filamentMonitors[].calibrated.percentMax (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMax (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].calibrated.percentMin (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMin (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].calibrated.sensivity (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.sensivity (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Calibrated sensivity
 
-##### sensors.filamentMonitors[].calibrated.totalDistance (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.totalDistance (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Total extruded distance (in mm)
 
-##### sensors.filamentMonitors[].configured (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Configured properties of this filament monitor
 
-##### sensors.filamentMonitors[].configured.allMoves (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.allMoves (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Whether all moves and not only printing moves are supposed to be checked
 
-##### sensors.filamentMonitors[].configured.percentMax (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMax (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].configured.percentMin (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMin (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].configured.sampleDistance (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.sampleDistance (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Sample distance (in mm)
 
-##### sensors.filamentMonitors[].filamentPresent (LaserFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].filamentPresent (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Indicates if a filament is present
 
 ##### sensors.filamentMonitors[] (PulsedFilamentMonitor : FilamentMonitor)
@@ -1817,40 +1892,40 @@ Minimum percentage (0..1)
 ##### sensors.filamentMonitors[].configured.sampleDistance (PulsedFilamentMonitor : FilamentMonitor)
 Sample distance (in mm)
 
-##### sensors.filamentMonitors[] (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[] (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Information about a rotating magnet filament monitor
 
-##### sensors.filamentMonitors[].calibrated (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Calibrated properties of this filament monitor
 
-##### sensors.filamentMonitors[].calibrated.mmPerRev (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.mmPerRev (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Extruded distance per revolution (in mm)
 
-##### sensors.filamentMonitors[].calibrated.percentMax (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMax (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].calibrated.percentMin (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.percentMin (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].calibrated.totalDistance (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].calibrated.totalDistance (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Total extruded distance (in mm)
 
-##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Configured properties of this filament monitor
 
-##### sensors.filamentMonitors[].configured.allMoves (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.allMoves (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Whether all moves and not only printing moves are supposed to be checked
 
-##### sensors.filamentMonitors[].configured.mmPerRev (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.mmPerRev (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Extruded distance per revolution (in mm)
 
-##### sensors.filamentMonitors[].configured.percentMax (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMax (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Maximum percentage (0..1 or greater)
 
-##### sensors.filamentMonitors[].configured.percentMin (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.percentMin (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].configured.sampleDistance (RotatingMagnetFilamentMonitor : FilamentMonitor)
+##### sensors.filamentMonitors[].configured.sampleDistance (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Sample distance (in mm)
 
 #### sensors.gpIn[]
@@ -1894,6 +1969,9 @@ Height of the probe where it stopped last time (in mm)
 
 ##### sensors.probes[].maxProbeCount
 Maximum number of times to probe after a bad reading was determined
+
+##### sensors.probes[].measuredHeight
+Measured height (only applicable for scanning probes, in mm or null)
 
 ##### sensors.probes[].offsets[]
 X+Y offsets (in mm)
