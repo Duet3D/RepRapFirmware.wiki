@@ -6,6 +6,7 @@ Feature improvements and changed behaviour:
 - M111 B parameter has been added
 - Maximum stored length of a build object name had been increased from 50 to 100 characters
 - In rare situations running M122 could cause a "Stuck in spin loop" board reset
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
 - [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
 
 Bug fixes:
@@ -15,7 +16,9 @@ Bug fixes:
 - On Duet Ethernet and Duet Maestro the reduction in the number of TCP connections available for HTTP protocol in rc3 when FTP and/or Telnet protocols were disabled caused network connectivity issues on some systems, mainly with browsers running under Linux or MacOS. The functionality to make additional HTTP sockets available when FTP and/or Telnet protocols are disabled has been restored.
 - On the 12864 display a button menu item with an action of the form `A"M98 P#0" L"filename"` no longer worked because the filename substituted for #0 was not enclosed in double quotes; also any text in the A parameter after #0 was ignored.
 - When both input shaping and pressure advance were used, the timing of extruder motor steps towards the end of a decelerating move was sometimes incorrect
+- Input shaping was sometimes applied incorrectly, which could result in layer shifts
 - Evaluation of `exists(global.varname[index])` and `exists(var.varname[index])` returned the element value instead of 'true' if the index was in range, and threw an error if the index was out of range (issue 958).
+- In the M36 JSON response the height and width values of thumbnail data were swapped
 
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
 =========================
