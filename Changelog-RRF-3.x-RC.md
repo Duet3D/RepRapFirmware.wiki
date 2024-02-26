@@ -5,9 +5,14 @@ Feature improvements and changed behaviour:
 - Filament monitor calibration data is reset when a magnetic or laser filament monitor is disabled and then enabled.
 - M111 B parameter has been added
 - Maximum stored length of a build object name had been increased from 50 to 100 characters
-- In rare situations running M122 could cause a "Stuck in spin loop" board reset
+- M308 command now has optional additional U and V parameters to facilitate temperature correction
+- M950 F command now has optional additional K parameter to set the tacho pulses per revolution
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
 - [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
+
+Object model changes:
+- Added fields offsetAdj and slopeAdj to sensors.analog[]
+- Added field tachoPpr to fans[]
 
 Bug fixes:
 - param.K was not passed to retractprobe.g
@@ -19,6 +24,7 @@ Bug fixes:
 - Input shaping was sometimes applied incorrectly, which could result in layer shifts
 - Evaluation of `exists(global.varname[index])` and `exists(var.varname[index])` returned the element value instead of 'true' if the index was in range, and threw an error if the index was out of range (issue 958).
 - In the M36 JSON response the height and width values of thumbnail data were swapped
+- In rare situations running M122 could cause a "Stuck in spin loop" board reset
 
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
 =========================
