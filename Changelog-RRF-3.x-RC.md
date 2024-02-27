@@ -26,6 +26,7 @@ Bug fixes:
 - Evaluation of `exists(global.varname[index])` and `exists(var.varname[index])` returned the element value instead of 'true' if the index was in range, and threw an error if the index was out of range (issue 958).
 - In the M36 JSON response the height and width values of thumbnail data were swapped
 - In rare situations running M122 could cause a "Stuck in spin loop" board reset
+- M220 and M221 speed adjustments were not applied to feed rates in movement commands in user macros
 - [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
 
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
