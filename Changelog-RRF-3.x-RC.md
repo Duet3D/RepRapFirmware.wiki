@@ -1,15 +1,21 @@
 Changes since rc.3
 ==================
 
+Upgrade notes/breaking changes:
+- Previously, when resuming after a power failure, prior to invoking resurrect-prologue.g the resurrect.g file used a G92 command to set all axis positions to the machine positions that the axes had when the power failure occurred. This didn't work when using multiple motion systems, and if a tool was selected at the time then the tool offsets were not taken into account. RRF no longer writes the G92 command to resurrect.g, instead it passes the machine coordinates of the axis positions as parameters X, Y, Z... to resurrect-prologue.g. Therefore, if you were previously relying on the G92 command to set axis positions you must execute a suitable G92 command in resurrect-prologue.g. For example, if you can't home Z when there is a print on the bed then you can use command `G92 Z{param.Z}` in resurrect-prologue.g (note, if you have a tool selected at this time then you will need to subtract the tool Z offset).
+
 Feature improvements and changed behaviour:
 - Filament monitor calibration data is reset when a magnetic or laser filament monitor is disabled and then enabled.
 - M111 B parameter has been added
 - Maximum stored length of a build object name had been increased from 50 to 100 characters
 - M308 command now has optional additional U and V parameters to facilitate temperature correction
 - M950 F command now has optional additional K parameter to set the tacho pulses per revolution
+- The contents of the resurrect.g file have been extended to handle multiple motion systems at least partially
+- The contents of resurrect.g now restore the mix ratio if a mixing extruder is in use
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
 - [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
 - [Duet 3] 'abort' commands are no longer executed by the inactive file channel
+- [Duet 3] New M606 command supported to fork the input stream when running a job from SD card. This command must be used in the job file if you want the second input stream to execute commands for the second movement system; otherwise commands for both movement system are executed by the primary file stream.
 
 Object model changes:
 - Added fields offsetAdj and slopeAdj to sensors.analog[]
@@ -27,6 +33,7 @@ Bug fixes:
 - In the M36 JSON response the height and width values of thumbnail data were swapped
 - In rare situations running M122 could cause a "Stuck in spin loop" board reset
 - M220 and M221 speed adjustments were not applied to feed rates in movement commands in user macros
+- The values of the fields of move.rotation in the object model were incorrect, typically zero even if G68 had been used
 - [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
 
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
