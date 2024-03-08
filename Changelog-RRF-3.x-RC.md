@@ -12,6 +12,7 @@ Feature improvements and changed behaviour:
 - M950 F command now has optional additional K parameter to set the tacho pulses per revolution
 - The contents of the resurrect.g file have been extended to handle multiple motion systems at least partially
 - The contents of resurrect.g now restore the mix ratio if a mixing extruder is in use
+- When M36 returns an error response it now includes the filename concerned in that response
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
 - [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
 - [Duet 3] 'abort' commands are no longer executed by the inactive file channel
