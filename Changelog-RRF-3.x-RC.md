@@ -35,6 +35,7 @@ Bug fixes:
 - In rare situations running M122 could cause a "Stuck in spin loop" board reset
 - M220 and M221 speed adjustments were not applied to feed rates in movement commands in user macros
 - The values of the fields of move.rotation in the object model were incorrect, typically zero even if G68 had been used
+- Linear analog sensors were not supported on main boards used as expansion boards
 - [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
 
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
