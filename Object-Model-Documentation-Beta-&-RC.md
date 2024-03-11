@@ -151,6 +151,9 @@ Filename of the IAP binary that is used for updates from the SD card or null if 
 
 *Note:* This is only available for the mainboard (first board item)
 
+#### boards[].inductiveSensor
+Information about an inductive sensor or null if not present
+
 #### boards[].maxHeaters
 Maximum number of heaters this board can control
 
@@ -252,6 +255,9 @@ Requested value for this fan on a scale between 0 to 1
 
 #### fans[].rpm
 Current RPM of this fan or -1 if unknown/unset
+
+#### fans[].tachoPpr
+Pulses per tacho revolution
 
 #### fans[].thermostatic
 Thermostatic control parameters
@@ -644,7 +650,7 @@ Number of the current layer or null not available
 
 Information about the past layers
 
-*Note:* In previous API versions this was a  but it has been changed to  to
+*Note:* In previous API versions this was a <see cref="T:DuetAPI.ObjectModel.ModelGrowingCollection`1" /> but it has been changed to <see cref="T:DuetAPI.ObjectModel.ModelCollection`1" /> to
 allow past layers to be modified again when needed. Note that previous plugins subscribing to this property will not receive any more
 updates about this property to avoid memory leaks
 
@@ -1521,7 +1527,7 @@ Major/minor supported RRF version (optional)
 
 #### plugins\{\}.data (PluginManifest)
 Custom plugin data to be populated in the object model (DSF/DWC in SBC mode - or - DWC in standalone mode).
-Before  can be used, corresponding properties must be registered via this property first!
+Before SetPluginData can be used, corresponding properties must be registered via this property first!
 
 ### plugins\{\} (Plugin : PluginManifest)
 Class representing a loaded plugin
@@ -1589,7 +1595,7 @@ This property may be one of the following:
 ##### sbc.dsf.httpEndpoints[].namespace
 Namespace of the endpoint
 
-*Note:* May be  to register root-level rr_ requests (to emulate RRF poll requests)
+*Note:* May be <see cref="F:DuetAPI.ObjectModel.HttpEndpoint.RepRapFirmwareNamespace" /> to register root-level rr_ requests (to emulate RRF poll requests)
 
 ##### sbc.dsf.httpEndpoints[].path
 Path to the endpoint
@@ -1597,7 +1603,7 @@ Path to the endpoint
 ##### sbc.dsf.httpEndpoints[].isUploadRequest
 Whether this is a upload request
 
-*Note:* If set to true, the whole body payload is written to a temporary file and the file path is passed via the  property
+*Note:* If set to true, the whole body payload is written to a temporary file and the file path is passed via the <see cref="P:DuetAPI.Commands.ReceivedHttpRequest.Body" /> property
 
 ##### sbc.dsf.httpEndpoints[].unixSocket
 Path to the UNIX socket
@@ -1611,7 +1617,7 @@ Indicates if DSF allows the installation and usage of third-party plugins
 ##### sbc.dsf.rootPluginSupport
 Indicates if DSF allows the installation and usage of third-party root plugins (potentially dangerous, disabled by default)
 
-*Note:* Requires  to be true
+*Note:* Requires <see cref="P:DuetAPI.ObjectModel.DSF.PluginSupport" /> to be true
 
 ##### sbc.dsf.userSessions[]
 List of user sessions
@@ -1686,6 +1692,11 @@ Last sensor reading (in C) or null if invalid
 ##### sensors.analog[].name
 Name of this sensor or null if not configured
 
+##### sensors.analog[].offsetAdj
+Offset adjustment (in K)
+
+*Note:* See also M308 U
+
 ##### sensors.analog[].port
 Port of this sensor or null if not applicable
 
@@ -1694,6 +1705,11 @@ Resistance of this sensor at 25C
 
 ##### sensors.analog[].rRef
 Series resistance of this sensor channel (only applicable for thermistors)
+
+##### sensors.analog[].slopeAdj
+Slope adjustment factor
+
+*Note:* See also M308 V
 
 ##### sensors.analog[].state
 State of this sensor
@@ -2128,16 +2144,16 @@ Indicates if a cancel button is supposed to be shown
 List of possible choices (only for mode 4)
 
 ##### state.messageBox.default
-Default value (only for modes >= 4)
+Default value (only for modes &gt;= 4)
 
 ##### state.messageBox.max
-Maximum input value (only for modes >= 5)
+Maximum input value (only for modes &gt;= 5)
 
 ##### state.messageBox.message
 Content of the message box
 
 ##### state.messageBox.min
-Minimum input value (only for modes >= 5)
+Minimum input value (only for modes &gt;= 5)
 
 ##### state.messageBox.mode
 Mode of the message box to display
@@ -2175,7 +2191,7 @@ This property may be one of the following:
 Indicates if the current macro file was restarted after a pause
 
 #### state.msUpTime
-Millisecond fraction of
+Millisecond fraction of UpTime
 
 #### state.nextTool
 Number of the next tool to be selected
@@ -2252,7 +2268,7 @@ This property may be one of the following:
 Shorthand for inputs[state.thisInput].active
 
 #### state.thisInput
-Index of the current G-code input channel (see )
+Index of the current G-code input channel (see Inputs)
 
 *Note:* This is primarily intended for macro files to determine on which G-code channel it is running.
 The value of this property is always null in object model queries
@@ -2308,7 +2324,7 @@ Number of this tool
 
 #### tools[].offsets[]
 Axis offsets (in mm)
-This list is in the same order as
+This list is in the same order as Axes
 
 #### tools[].offsetsProbed
 Bitmap of the probed axis offsets
