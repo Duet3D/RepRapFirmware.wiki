@@ -91,6 +91,8 @@ Using a more recent version of gcc than the ones listed may work in some cases.
 
 4. Modify your PATH environment variable to include the `usr/bin` folder of the MSYS2 installation (e.g. C:\msys64\usr\bin), and to include the path to crc32appender.exe (see earlier note).
 
+4a. From a command line run this command to install the make utility: `pacman -S make`
+
 5. Open a command prompt and run `where rm` and `where make` to make sure that rm and make will be fetched from that folder.
 
 6. In Eclipse create new workspace `C:/Eclipse/Firmware`. Then exit Eclipse.
