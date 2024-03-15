@@ -828,6 +828,8 @@ This property may be one of the following:
 Information about the move subsystem
 
 #### move.axes[]
+*Standard model responses return up to 9 elements of this field. It may be necessary to request more of this field using the 'a' flag.*
+
 List of the configured axes
 
 ##### move.axes[].acceleration
