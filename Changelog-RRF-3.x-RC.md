@@ -13,6 +13,10 @@ Feature improvements and changed behaviour:
 - The contents of the resurrect.g file have been extended to handle multiple motion systems at least partially
 - The contents of resurrect.g now restore the mix ratio if a mixing extruder is in use
 - When M36 returns an error response it now includes the filename concerned in that response
+- When heater model parameters are validated, parameters are no longer rejected just because the estimated maximum temperature rise is too high
+- When heater model parameter validation fails the "bad model parameters" message now includes the reason
+- The generated resurrect.g file now restores the cold extrusion allowed/not-allowed state
+- [Duet 3] When processing job files, commands for both motion systems are now processed by the primary file stream by default. The secondary file stream is only activated if the M606 command is used, which can be done in the job file or in the start.g.file. When the job completes the secondary file stream is closed and commands in the stop.g file for both motion systems are executed by the primary stream.
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
 - [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
 - [Duet 3] 'abort' commands are no longer executed by the inactive file channel
@@ -37,6 +41,8 @@ Bug fixes:
 - The values of the fields of move.rotation in the object model were incorrect, typically zero even if G68 had been used
 - Linear analog sensors were not supported on main boards used as expansion boards
 - [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
+- [Duet 3 MB6HC] [Duet 3 MB6XD] If many axes were configured then the 'move' part of the object model might be too large to send, causing DWC or PanelDue to disconnect and not be able to reconnec6
+- [Duet 3 TOOL1LC] Very short moves could cause extrusion to stop during printing moves although extruder-only movement still worked
 
 RepRapFirmware 3.5.0-rc.3 (changes since rc.2)
 =========================
