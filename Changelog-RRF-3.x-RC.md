@@ -25,6 +25,7 @@ Feature improvements and changed behaviour:
 Object model changes:
 - Added fields offsetAdj and slopeAdj to sensors.analog[]
 - Added field tachoPpr to fans[]
+- Added field boards[].accelerometer.orientation
 
 Bug fixes:
 - param.K was not passed to retractprobe.g
