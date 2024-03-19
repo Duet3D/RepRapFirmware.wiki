@@ -10,12 +10,12 @@ Feature improvements and changed behaviour:
 - Maximum stored length of a build object name had been increased from 50 to 100 characters
 - M308 command now has optional additional U and V parameters to facilitate temperature correction
 - M950 F command now has optional additional K parameter to set the tacho pulses per revolution
-- The contents of the resurrect.g file have been extended to handle multiple motion systems at least partially
-- The contents of resurrect.g now restore the mix ratio if a mixing extruder is in use
+- The resurrect.g file now handles multiple motion systems at least partially
+- The resurrect.g file now restores the mix ratio if a mixing extruder is in use
+- The resurrect.g file now restores the cold extrusion allowed/not-allowed state
 - When M36 returns an error response it now includes the filename concerned in that response
 - When heater model parameters are validated, parameters are no longer rejected just because the estimated maximum temperature rise is too high
 - When heater model parameter validation fails the "bad model parameters" message now includes the reason
-- The generated resurrect.g file now restores the cold extrusion allowed/not-allowed state
 - [Duet 3] When processing job files, commands for both motion systems are now processed by the primary file stream by default. The secondary file stream is only activated if the M606 command is used, which can be done in the job file or in the start.g.file. When the job completes the secondary file stream is closed and commands in the stop.g file for both motion systems are executed by the primary stream.
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
 - [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
