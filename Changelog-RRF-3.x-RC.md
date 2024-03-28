@@ -47,6 +47,7 @@ Bug fixes:
 - Linear analog sensors were not supported on main boards used as expansion boards
 - Fixed pause/resume when multiple motion systems are used in a job
 - When Neopixel strings were used with Duet 2 the colour of the first LED in the strip was often incorrect
+- [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] [Duet 3 EXP3HC] When a M591 command was used to report on a magnetic or pulsed filament monitor connected to an expansion board, an extra newline character was appended to the response
 - [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
 - [Duet 3 MB6HC] [Duet 3 MB6XD] If many axes were configured then the 'move' part of the object model might be too large to send, causing DWC or PanelDue to disconnect and not be able to reconnec6
 - [Duet 3 TOOL1LC] Very short moves could cause extrusion to stop during printing moves although extruder-only movement still worked
