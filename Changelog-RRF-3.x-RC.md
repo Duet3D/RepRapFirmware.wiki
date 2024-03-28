@@ -16,6 +16,10 @@ Feature improvements and changed behaviour:
 - When M36 returns an error response it now includes the filename concerned in that response
 - When heater model parameters are validated, parameters are no longer rejected just because the estimated maximum temperature rise is too high
 - When heater model parameter validation fails the "bad model parameters" message now includes the reason
+- When using multiple motion systems, M400 now releases all axes and extruders that are not used by the current tool unless the S1 parameter is used
+- M950 with E parameter no longer reports frequency if the specified frequency is ignored (i.e. not using DMA)
+- M591 when used with magnetic filament monitors now reports "firmware version #" instead of "v#"
+- G17/18/19 no longer wait for motion to stop if the plane being selected is the same as the current one
 - [Duet 3] When processing job files, commands for both motion systems are now processed by the primary file stream by default. The secondary file stream is only activated if the M606 command is used, which can be done in the job file or in the start.g.file. When the job completes the secondary file stream is closed and commands in the stop.g file for both motion systems are executed by the primary stream.
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
 - [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
@@ -41,6 +45,8 @@ Bug fixes:
 - M220 and M221 speed adjustments were not applied to feed rates in movement commands in user macros
 - The values of the fields of move.rotation in the object model were incorrect, typically zero even if G68 had been used
 - Linear analog sensors were not supported on main boards used as expansion boards
+- Fixed pause/resume when multiple motion systems are used in a job
+- When Neopixel strings were used with Duet 2 the colour of the first LED in the strip was often incorrect
 - [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
 - [Duet 3 MB6HC] [Duet 3 MB6XD] If many axes were configured then the 'move' part of the object model might be too large to send, causing DWC or PanelDue to disconnect and not be able to reconnec6
 - [Duet 3 TOOL1LC] Very short moves could cause extrusion to stop during printing moves although extruder-only movement still worked
