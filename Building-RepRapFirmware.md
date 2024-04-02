@@ -160,7 +160,7 @@ Using a more recent version of gcc than the ones listed may work in some cases.
    - git clone https://github.com/Duet3D/RepRapFirmware.git --branch 3.5-dev
    - git clone https://github.com/Duet3D/CANlib.git --branch 3.5-dev
    - git clone https://github.com/Duet3D/CoreN2G.git --branch 3.5-dev
-   - git clone https://github.com/Duet3D/FreeRTOS.git --branch 3.4-dev
+   - git clone https://github.com/Duet3D/FreeRTOS.git --branch 3.5-dev
    - git clone https://github.com/Duet3D/RRFLibraries.git --branch 3.5-dev
    - git clone https://github.com/Duet3D/DuetWiFiSocketServer.git --branch dev
 3. Make CrcAppender available to Eclipse. The easiest way to do this is to:
