@@ -20,6 +20,8 @@ Feature improvements and changed behaviour:
 - M950 with E parameter no longer reports frequency if the specified frequency is ignored (i.e. not using DMA)
 - M591 when used with magnetic filament monitors now reports "firmware version #" instead of "v#"
 - G17/18/19 no longer wait for motion to stop if the plane being selected is the same as the current one
+- The Z axis can now be mapped on a per-tool basis (previously only X and Y could be mapped)
+- [TOOL1LC] [EXP1XD] Speeded up motion calculations a little by using a faster floating point square root function
 - [Duet 3] When processing job files, commands for both motion systems are now processed by the primary file stream by default. The secondary file stream is only activated if the M606 command is used, which can be done in the job file or in the start.g.file. When the job completes the secondary file stream is closed and commands in the stop.g file for both motion systems are executed by the primary stream.
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
 - [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
