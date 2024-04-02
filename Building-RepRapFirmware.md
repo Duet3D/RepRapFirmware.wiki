@@ -73,7 +73,7 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64.
 
 ## Instructions for building under Windows
 
-1. Download and install the appropriate version of the gcc arm-one-eabi cross-compiler as follows:
+1. Download and install the appropriate version of the gcc arm-none-eabi cross-compiler as follows:
    - To build firmware version 3.5beta3 or later use version 12.2 from https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
    - To build firmware version 3.4.0 to 3.4.6 use version 10.3-2021.10 from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads
    - To build firmware version 3.3 use version 2020-q4-major from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads
