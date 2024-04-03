@@ -108,12 +108,6 @@ Object model changes:
 - The following fields are added to sensors.filamentMonitors[] for magnetic and laser filament monitors only: avgPercentage, lastPercentage, maxPercentage, minPercentage, totalExtrusion. They will only be present if the filament monitor is enabled and calibration has completed.
 - New key boards[].drivers[] is added for any expansion boards that have a nonzero number of drivers. This key always has field 'status' which is the status of the driver encoded as a 16-bit integer. If the driver is a Duet3D closed loop driver then boards[].drivers[] also contains subkey 'closedLoop' which in turn has subkey 'currentFraction' with fields 'avg' and 'max', and subkey 'positionError' with fields 'max' and 'rms'. All four of these values relate to the values seen by the closed loop driver over the previous 250ms interval. These fields are experimental and subject to change.
 
-Object model changes:
-- Field move.shaping.minAcceleration is replaced by move.shaping.reductionLimit
-- Magnetic and laser filament monitors now have new fields avgPercentage, lastPercentage, minPercentage, maxPercentage and totalExtrusion
-- For each stepper motor driver in the system, field boards[].drivers[].status is added
-- For each closed loop driver (expansion EXP1HCL and motor M23CL) in the system an object boards[].drivers[].closedLoop is added with members currentFraction,avg, currentFraction.max, positionError.max and positionError.rms.
-
 Bug fixes:
 - Filament monitors connected to main boards used as expansion boards didn't work
 - Under some conditions a magnetic, laser or pulsed filament monitor would stop comparing measured vs commanded extrusion, as a result no errors were generated when these did not match
