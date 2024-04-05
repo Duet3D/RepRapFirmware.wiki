@@ -34,6 +34,7 @@ Object model changes:
 - Added field boards[].accelerometer.orientation
 
 Bug fixes:
+- Incorrect motor steps were sometimes generated on delta printers, typically resulting in leaning prints
 - param.K was not passed to retractprobe.g
 - Scanning Z probes used as regular probes did not work for G30 commands with a P parameter
 - Reading the coolStep register from TMC2209/TMC2240/TMC2160/TMC5160 drivers returned data from the wrong register
