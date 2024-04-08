@@ -13,6 +13,7 @@ Feature improvements and changed behaviour:
 - The resurrect.g file now handles multiple motion systems at least partially
 - The resurrect.g file now restores the mix ratio if a mixing extruder is in use
 - The resurrect.g file now restores the cold extrusion allowed/not-allowed state
+- The resurrect.g file now restored the M204 acceleration settings
 - When M36 returns an error response it now includes the filename concerned in that response
 - When heater model parameters are validated, parameters are no longer rejected just because the estimated maximum temperature rise is too high
 - When heater model parameter validation fails the "bad model parameters" message now includes the reason
