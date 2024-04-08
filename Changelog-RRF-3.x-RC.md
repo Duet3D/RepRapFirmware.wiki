@@ -22,12 +22,13 @@ Feature improvements and changed behaviour:
 - M591 when used with magnetic filament monitors now reports "firmware version #" instead of "v#"
 - G17/18/19 no longer wait for motion to stop if the plane being selected is the same as the current one
 - The Z axis can now be mapped on a per-tool basis (previously only X and Y could be mapped)
-- [TOOL1LC] [EXP1XD] Speeded up motion calculations a little by using a faster floating point square root function
 - [Duet 3] When processing job files, commands for both motion systems are now processed by the primary file stream by default. The secondary file stream is only activated if the M606 command is used, which can be done in the job file or in the start.g.file. When the job completes the secondary file stream is closed and commands in the stop.g file for both motion systems are executed by the primary stream.
-- [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
-- [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
 - [Duet 3] 'abort' commands are no longer executed by the inactive file channel
-- [Duet 3] New M606 command supported to fork the input stream when running a job from SD card. This command must be used in the job file if you want the second input stream to execute commands for the second movement system; otherwise commands for both movement system are executed by the primary file stream.
+- [Duet 3] New M606 command supported to fork the input stream when running a job from SD card. This command must be used in the job file if you want the - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
+- [EXP1HCL] [M23CL] Failed-to-maintain-position warnings did not generate events; they now generate driver-warning events
+- [TOOL1LC] [EXP1XD] Speeded up motion calculations a little by using a faster floating point square root function
+- [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
+second input stream to execute commands for the second movement system; otherwise commands for both movement system are executed by the primary file stream.
 
 Object model changes:
 - Added fields offsetAdj and slopeAdj to sensors.analog[]
@@ -52,6 +53,7 @@ Bug fixes:
 - Fixed pause/resume when multiple motion systems are used in a job
 - When Neopixel strings were used with Duet 2 the colour of the first LED in the strip was often incorrect
 - In standalone mode the fileRead function could not be used with a delimiter of '.' because a '.' after a digit string was treated as a decimal point instead of as a delimiter
+- Rarely, running M122 would hang the main board or expansion board it was run on, causing the board t reset
 - [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] [Duet 3 EXP3HC] When a M591 command was used to report on a magnetic or pulsed filament monitor connected to an expansion board, an extra newline character was appended to the response
 - [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
 - [Duet 3 MB6HC] [Duet 3 MB6XD] If many axes were configured then the 'move' part of the object model might be too large to send, causing DWC or PanelDue to disconnect and not be able to reconnect
