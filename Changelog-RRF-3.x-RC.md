@@ -53,7 +53,8 @@ Bug fixes:
 - Fixed pause/resume when multiple motion systems are used in a job
 - When Neopixel strings were used with Duet 2 the colour of the first LED in the strip was often incorrect
 - In standalone mode the fileRead function could not be used with a delimiter of '.' because a '.' after a digit string was treated as a decimal point instead of as a delimiter
-- Rarely, running M122 would hang the main board or expansion board it was run on, causing the board t reset
+- Rarely, running M122 would hang the main board or expansion board it was run on, causing the board to reset
+- [Duet 3] when two or more tool or expansion boards had filament monitors attached and a print was done that used both of the associated extruders, non-movement commands sent to tool or expansion boards could return CAN timeout errors
 - [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] [Duet 3 EXP3HC] When a M591 command was used to report on a magnetic or pulsed filament monitor connected to an expansion board, an extra newline character was appended to the response
 - [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
 - [Duet 3 MB6HC] [Duet 3 MB6XD] If many axes were configured then the 'move' part of the object model might be too large to send, causing DWC or PanelDue to disconnect and not be able to reconnect
