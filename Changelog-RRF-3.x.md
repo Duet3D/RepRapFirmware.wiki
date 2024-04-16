@@ -1,3 +1,349 @@
+RepRapFirmware 3.5.0 stable (changes since 3.4.6)
+===========================
+
+Upgrade notes/breaking changes:
+- Previously, when resuming after a power failure, prior to invoking resurrect-prologue.g the resurrect.g file used a G92 command to set all axis positions to the machine positions that the axes had when the power failure occurred. This didn't work when using multiple motion systems, and if a tool was selected at the time then the tool offsets were not taken into account. RRF no longer writes the G92 command to resurrect.g, instead it passes the machine coordinates of the axis positions as parameters X, Y, Z... to resurrect-prologue.g. Therefore, if you were previously relying on the G92 command to set axis positions you must execute a suitable G92 command in resurrect-prologue.g. For example, if you can't home Z when there is a print on the bed then you can use command `G92 Z{param.Z}` in resurrect-prologue.g (note, if you have a tool selected at this time then you will need to subtract the tool Z offset).
+- If you have more than one probe configured using M558, and you rely on files deployprobe.g and retractprobe.g being called only for probe 0, then you must rename them to deployprobe0.g and retractprobe0.g. See below.
+- The meaning of the M593 L parameter has changed. Previously it was the minimum value to which acceleration might be reduced in order to apply input shaping. Now it is the minimum fraction of the original acceleration or feed rate to which the acceleration or feed rate may be reduced in order to apply input shaping. The default is 0.25 and the acceptable range is 0.01 to 1.0.
+- M98 now requires the P parameter to be a quoted string. Previously, in standalone mode an unquoted string was permitted. If M98 is used as the action in a 12864 display menu, enclose the filename after M98 P in two pairs of double quotes, because the entire action string is already enclosed in double quotes.
+- Previously in an M98 or G29 or G32 command it was possible to pass parameters whose values were expressions that normally need to be enclosed in { } for example `M98 P"myMacro.g" Strue` and to create null parameters using `M98 P"myMacro.g" S`. This is no longer permitted and will give rise to an error message. Use e.g. `M98 P"myMacro.g" S{true}` and `M98 P"myMacro.g" S{null}`.
+- LED strips must now be created using M950 with E parameter. M150 commands can specify the strip number using the new E parameter. M150 X and Q parameters are no longer supported.
+- M116 without parameters only waits for slow heaters (beds, chambers) and for the selected tool heaters of the current tool (if any) assigned to the current motion system. In previous versions, M116 waited for all heaters to reach their target temperatures
+- The following fields have been removed (they have been flagged 'obsolete' since version 3.3):
+  - sensors[].probes[].speed (use sensors[].probes[].speeds[1] instead)
+  - sensors[].probes[].temperatureCoefficient (use sensors[].probes[].temperatureCoefficients[0] instead)
+  - move.compensation.probeGrid.{axis0, axis1, xMin, yMin, xMax, yMax, xSpacing, ySpacing} (use axes[], mins[], maxs[], spacings[] instead)
+  - move.workspaceNumber (use move.workplaceNumber)
+  - directories.scans
+- If the min or max function was called with a single operand, in previous versions that operand was always returned regardless of its type. Calling min or max with a single operand is now allowed only if the operand is a non-empty array of numeric values, and it returns the minimum or maximum element in the array.
+- Previously, unless M564 was used to ignore machine limits, all axis limits were enforced on all G0 and G1 moves. This sometimes caused a problem on the next move if an axis limit was changed when the axis coordinate was outside the new limit. Axis limits are now enforced only for those axes that were mentioned in the G0 or G1 move.
+- The default maximum accelerations were very conservative by modern standards so they have been increased. Likewise the default maximum Z speed has been increased and the default Z steps/mm has been reduced. These changes will only affect you if you do not define the maximum speeds, accelerations and steps/mm for all axes using M201, M203 and M92.
+- Default M201.1 values (accelerations for stall homing and Z probing moves) are now set. If you do not use the M201.1 command to change these values then acceleration during bed probing and stall homing moves may be lower than before.
+- **M667 is no longer supported**. To select CoreXY mode use M669 K1 instead.
+- The use of M1 to end a job is deprecated. The M1 command no longer runs file sleep.g, instead it runs stop.g like M0. In future we expect to change the behaviour of M1 to be in line with the NIST standard.
+- **It is no longer acceptable to use the G1 S parameter instead of the H parameter to indicate a homing move or other special move**. In previous versions the S parameter was accepted when not in laser mode but a warning message was generated.
+- When a print is cancelled, cancel.g is run regardless of whether all axes are flagged as having been homed. You may need to modify your cancel.g file to check whether axes have been homed before trying to move them.
+- The error descriptions in heater fault event messages and in the response when M308 is used to query a sensor have been replaced by shorter error codes, e.g. "short-circuit in sensor" has been replaced by "shortCircuit" and "success" has been replaced by "ok". These error descriptions are now the same as in new object model value sensors.analog[].state.
+- For WiFi-equipped main boards, the recommended WiFi module firmware version is 2.1.0
+- [Duet 2] The standard Duet 2 build no longer supports Hangprinter, Rotary Delta or 5-bar SCARA kinematics. It should still be possible to compile a binary that support one of these kinematics, but you will have to disable another kinematics (e.g. ordinary SCARA or linear delta) to free up enough space in flash memory.
+- [Duet 2] Scanner support has been removed. It was only enabled in the Duet 2 build and as far as we know, it was no longer used.
+- [Duet 2] Rotary delta kinematics is no longer supported. This change has been made to free up flash memory space for new features.
+- [Duet 3 MB6HC] [EXP3HC] [EXP1HCL] If you were using the T parameter of the M915 command, this value was incorrectly being written to the stall sensitivity register in previous releases. It is now written to the correct register (COOLCONF).
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Lowercase letters ghijkl may no longer be used as axis letters. The complete set of available axis letters is now XYZUVWABCDabcdef.
+- [Duet 3 EXP1HCL] **The M569.1 configuration parameters have changed**. For quadrature encoders, the C parameter is now the number of quadrature pulses per revolution. The new S parameter is the number of full steps per revolution, default 200.
+- [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
+
+Feature improvements and changed behaviour:
+- G17/18/19 no longer wait for motion to stop if the plane being selected is the same as the current one
+- G69 command now waits for all motion to stop before being executed
+- G73 (inverse time mode) and G74 (normal feed rate mode) commands are now supported experimentally
+- M0 no longer sets drivers to idle current immediately
+- M2 (end job) command is now supported. It behaves the same as M0.
+- M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
+- M17 (enable drivers) command now waits for all motion to stop before being executed
+- M18 (disable drivers) command now activates (i.e. removes power to) any associated motor brake(s) by 200ms before turning the motor(s) off. We intend to make this time configurable in future.
+- M22 now checks whether there are any open files on the SD card and doesn't unmount it if there are
+- M36 when it returns an error response now includes the filename concerned in that response
+- M81 command now supports the new D (delay) parameter
+- M98 now always requires the P parameter to be a quoted string. Previously, in standalone mode an unquoted string was permitted, but using an unquoted string resulted in spurious null parameters being passed to the macro.
+- M111 B parameter has been added
+- M122 now includes the connected channel number in the WiFi section when running version 2.x WiFi firmware
+- M122 report now includes input shaping statistics
+- M122 reports improved CAN diagnostics
+- M150 with parameter F1 no longer waits for motion to stop when using a bit-banged port
+- M200 command now supports the new S parameter so that volumetric extrusion can now be enabled/disabled without changing the filament diameter, and vice versa
+- M291 command now supports new message box modes 4, 5, 6 and 7. These are supported by DWC but not yet by PanelDue.
+- M291 messages are now queued. When a M291 command is executed the new message is added to the end of the queue, and any non-blocking messages already in the queue have their timeouts reduced to 1 second. If the queue is already full then the oldest non-blocking message is cancelled, or if there are no non-blocking messages in the queue, the oldest message is cancelled. The queue length is currently 8 messages.
+- M303 command now has an optional Q (Quiet) parameter to suppress the suggestions to edit config.g or run M500 when it finishes. Use this if you run M303 inside a macro that saves the new parameters automatically.
+- M308 command now has optional additional U and V parameters to facilitate temperature correction
+- M425 backlash compensation is supported experimentally
+- M472 (delete file or folder, optionally recursively) has been added
+- M500 P10 now saves the tool offsets to 3 decimal places instead of 2
+- M558 now supports two dive heights. When probing multiple times at the same point, the second and subsequent probes use the second dive height and it is calculated relative to the height at which the probe last triggered. The idea is to speed up probing if you make the second dive height smaller than the first.
+- M558 supports new Z probe type 11 (scanning analog probe), however implementation is incomplete and dummy data is recorded
+- M569.7 now supports S parameter to specify the delay between engaging the brake and disabling the driver
+- M570 command supports a new R parameter, which is the maximum number of consecutive bad temperature readings allowed before a heater fault is triggered
+- M574 with no parameters no longer waits for movement to stop before reporting on the endstops
+- M582 command can now set triggers pending unconditionally using the new S parameter
+- M587.2 report in JSON format: the rssi value is now reported as an integer instead of a string
+- M587.2 report now includes the channel number and MAC address of each access point found
+- M591 when used with magnetic filament monitors now reports "firmware version #" instead of "v#"
+- M593 L parameter has a new meaning, see the Upgrade Notes
+- M599 with any axis parameters now removes all unmentioned axes from the keepout zone definition
+- M950 F command now has optional additional K parameter to set the tacho pulses per revolution
+- Filament monitor calibration data is reset when a magnetic or laser filament monitor is disabled and then enabled.
+- Maximum stored length of a build object name had been increased from 50 to 100 characters
+- The resurrect.g file now handles multiple motion systems at least partially
+- The resurrect.g file now restores the mix ratio if a mixing extruder is in use
+- The resurrect.g file now restores the cold extrusion allowed/not-allowed state
+- The resurrect.g file now restored the M204 acceleration settings
+- When heater model parameters are validated, parameters are no longer rejected just because the estimated maximum temperature rise is too high
+- When heater model parameter validation fails the "bad model parameters" message now includes the reason
+- The Z axis can now be mapped on a per-tool basis (previously only X and Y could be mapped)
+- When RRF needs to deploy a Z probe, it first tries to run deployprobe#.g where # is the probe number. If that file is not found then it used to be the case the for probe only it tries to run deployprobe.g. Now, if deployprobe#.g is not found it tries to run deployprobe.g regardless of the probe number and it passes the probe number as the K parameter. This makes it possible to use a single deployprobe.g file to handle all probes. Similarly for retractprobe.g.
+- Live filament monitor data is now available in the object model
+- Live statistics from Duet3D closed loop drivers are now available in the object model
+- Improved diagnostics for filament monitors
+- The limit on block nesting is increased to 65535 (was previously 10)
+- Main board firmware RAM usage has been reduced by about 1.5kbytes
+- A simple filament presence detector (i.e. type 1 or 2 in the M591 command) no longer needs to be connected to the same board as the extruder drive
+- Filament monitors can now be activated even when not printing from SD card, by using S2 in the M591 command instead of S1; but in this case a filament-error event macro must be defined because the default action (pause the print) won't work unless printing from SD card
+- The maximum number of elements permitted in a literal array has been increased from 10 to 40
+- Character literals are now available in meta-GCode expressions
+- A new function fileread() is supported in GCode expressions
+- Input shaping is now applied to a wider range of move types, in particular to short accelerate/decelerate moves
+- In SBC mode the M291 P1 command didn't work correctly
+- Scanning Z probes using the LDC1612 chip are supported experimentally, on modified tool boards and on SAMMYC21 boards
+- Use of mesh bed compensation no longer caused moves to be segmented when the Z height is above the compensation taper height
+- Error messages resulting from GCode command lines now include the column number (if available) even if the command was not read from a file
+- Up to 5 LED strips can now be configured on most main boards (see Upgrade Notes)
+- Expansion boards and main boards used as expansion boards can support LED strips
+- Expression parser now supports ceil(x) function
+- pow(x, x) now returns an integer if a is an integer, b is a non-negative integer and the result fits in an integer
+- The timeout before resetting the processor if the heater control task fails to run has been reduced from 20 to 4 seconds
+- HTTP session keys are now supported in standalone mode to support multiple sessions from a single IP address. See the amended [rr_connect](https://github.com/Duet3D/RepRapFirmware/wiki/HTTP-requests#get-rr_connect) docs for further information
+- Reinstated implicit repetition of a previous G2/G3 command in CNC and laser mode when the line doesn't start with G, M or T and the first letter is instead an axis name
+- Driver stall events on main boards are no longer disabled when not printing from SD card
+- The minimum arc segment length has been reduced from 0.1mm to 0.02mm
+- Fans can now be un-configured by using M950 F# C"nil" where # is the fan number
+- WiFi-enabled boards now support some WPA2-Enterprise experimentally using WiFi module firmware 2.1.0. Duet 2 and Duet 3 Mini boards support modes EAP_PEAP_MSCHAPV2 and EAP_TTLS_MSCHAPV2. Duet 3 MB6HC with the optional WiFi module supports those modes and also EAP_TLS.
+- Input shaping is now supported on axes driven by CAN-connected expansion boards
+- When input shaping is used, extruder motion is now synchronised to the shaped axis motion
+- HTTP API call rr_delete now takes an optional "recursive=yes" parameter
+- The FTP server now supports the optional directory parameter in the LIST command
+- When an unexpected software reset occurs the floating point registers are now omitted from the stack trace, which makes it more useful
+- When a "stuck in spin loop" or "heat task stuck" software reset occurs the stack of the stuck task is recorded instead of the stack of the currently-executing task
+- In laser mode a G1 command may now have up to eight S parameters to specify the laser power at uniform intervals along the move (raster clustering) ** NOTE: this has not been tested yet **
+- The maximum length of a string expression is increased from 100 to 256 characters. Filenames are still limited to 120 characters.
+- Firmware version numbers now conform to Semver 2.0.0, however we are not following the Semver standard for major version number increments on breaking changes.
+- RRF now recognises filament usage string in GCode files generated by S3D version 5
+- Functions min() and max() can now be applied to a single parameter of array type
+- Added function "vector(numElements, elementValue)"
+- Added option for the echo command to append to a file without adding a terminating newline, echo >>>filename ...
+- If any error messages are generated during startup when processing config.g, the first such message is saved along with its line number and made available via the object model and M122
+- When a print file completes normally then file stop.g is run automatically even if the print file did not end with a M0 command
+- Array-valued user variables are now supported
+- If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
+- New function fileexists(filename) is now available in conditional GCode
+- In menu files for 12864 displays the V (visibility) parameter in any menu item may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to one of the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
+- [Hangprinter kinematics] Various improvements have been made
+- [Duet 2] Pins "connlcd.5", "connlcd.6", "connlcd.7", and "connlcd.8", "connlcd.9" and "connlcd.10" are now available for GPIO if no display is connected to connlcd and they are not being used to support additional stepper drivers
+- [Duet Maestro] Neopixel LED strips are now supported in principle, however this has not been tested. Note, most Neopixel strips require a 5V control signal, whereas the Maestro only provides 3.3V.
+- [Duet 2] The amount of free RAM has been increased
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC - version 1.02 with prototype WiFi module] Added functions M587.1 and M587.2 to scan for and list available WiFi networks (needs WiFi firmware version 2.1.0).
+- [Duet 3] When processing job files, commands for both motion systems are now processed by the primary file stream by default. The secondary file stream is only activated if the M606 command is used, which can be done in the job file or in the start.g.file. When the job completes the secondary file stream is closed and commands in the stop.g file for both motion systems are executed by the primary stream.
+- [Duet 3] 'abort' commands are no longer executed by the inactive file channel
+- [Duet 3] New M606 command supported to fork the input stream when running a job from SD card. This command must be used in the job file if you want the second input stream to execute commands for the second movement system; otherwise commands for both movement system are executed by the primary file stream.
+- [Duet 3] In Duet 3 main boards with Ethernet interface, TCP sockets now support backlogs
+- [Duet 3] When a CAN-connected expansion board has registered its presence with the main board, if the main board stops receiving status messages from the expansion board then an event of type expansion-timeout is raised; or if the expansion board sends a new announce message (indicating that it has reset) an event of type expansion-reconnect is raised.
+- [Duet 3] Expansion and tool boards can now generate debug output, which is relayed to the DWC console
+- [Duet 3] Increased maximum number of general purpose outputs from 32 to 64
+- [Duet 3] Increased maximum number of general purpose inputs from 32 to 56
+- [Duet 3] Increased maximum number of fans from 20 to 32
+- [Duet 3] Increased the maximum open file count from 10 to 20
+- [Duet 3] When running a job from file, 'echo', 'global' and 'set global....' commands are only executed by the currently-selected motion system
+- [Duet 3] Added MQTT publisher support to Duet 3 boards with WiFi support
+- [Duet 3] M599 (keepout zone) is now supported
+- [Duet 3 Mini] The maximum number of CAN-connected expansion boards and CAN-connected drivers have both been increased to 8
+- [Duet 3 Mini] Pins on the 12864 LCD connector are now available to use as general purpose output when no LCD is connected
+- [Duet 3 Mini] Pins spi.cs1 and spi.cs2 now support interrupts and can be used as inputs. In particular, this allows an accelerometer INT output to be connected to one of these pins.
+- [Duet 3 Mini] [Duet 3 EXP3HC] [Duet 3 TOOL1LC] [Duet 3 EXP1XD] [Duet 3 EXP1HCL] The generation of interrupts from input pins is now deglitched using a 1MHz clock instead of a 120MHz or 48MHz clock, to better suppress short glitches
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
+- [Duet 3 MB6HC] [Duet 3 EXP3HC] [Duet 3 EXP1HCL] M569.7 now allows brake voltage to be selected
+- [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of axes has been increased to 30 experimentally. The maximum number of axes+extruders has been increased to 32. Axis letters XYZUVWABCD and a..z may be used when using these boards.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and may not be fully working in this release.**
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] [EXP3HC] [SAMMYC21] BME280 temperature/pressure/humidity sensors connected via SPI are now supported
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
+- [Duet 3 MB6HC - version 1.02] Support for add-on WiFi module has been added
+- [Duet 3 MB6XD] Added detection of the MB6XD version 1.01 board
+work on the Duet 3 MB6HC 1.02 board with the optional WiFi module but this has not been tested. It is not yet implemented on Ethernet interfaces.
+- [M23CL TOOL1RR SZP] The Duet closed loop motor M23CL, Revo Roto tool board TOL1RR and scanning Z probe SZP are now supported
+- [EXP1HCL] Duet3D prototype magnetic shaft encoders are now supported
+- [EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
+- [EXP1HCL] [M23CL] Changes to the closed loop algorithm reduce motor noise in closed loop mode
+- [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
+- [EXP1HCL] [M23CL] Added an experimental Assisted Open Loop mode
+- [EXP1HCL] [M23CL] Failed-to-maintain-position warnings did not generate events; they now generate driver-warning events
+- [EXP1HCL] [M23CL] Added experimental velocity feedforward parameter V to the existing M569.1 PID parameters. The default value is zero. Note, the standard step tuning move does not use this parameter, therefore if you use a nonzero value then you need to use a regular G1 move instead when you perform PID tuning.
+- [TOOL1LC] [SAMMYC21] LDC1612-based scanning inductive sensors are supported (Z probe type 11)
+- [EXP1HCL] Torque mode is supported
+- [EXP1HCL] Version 2.0 prototype boards are supported
+- [TOOL1LC] [EXP1XD] Speeded up motion calculations a little by using a faster floating point square root function
+- [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
+
+Internal changes:
+- Upgraded to FreeRTOS 11.0.1. Task wait/notify functions now use indexed notification.
+- Upgraded FatFs from version 0.14b to 0.15 patch 3
+- Aded auto detection of WiFi module type in WiFiFirmwareUploader. This does not include selecting the correct WiFi firmware binary automatically.
+
+New object model fields:
+- boards[].accelerometer.orientation
+- boards[].drivers[] is added for any expansion boards that have a nonzero number of drivers. This key always has field 'status' which is the status of the driver encoded as a 16-bit integer. If the driver is a Duet3D closed loop driver then boards[].drivers[] also contains subkey 'closedLoop' which in turn has subkey 'currentFraction' with fields 'avg' and 'max', and subkey 'positionError' with fields 'max' and 'rms'. All four of these values relate to the values seen by the closed loop driver over the previous 250ms interval. These fields are experimental and subject to change.
+- boards[].freeRam
+- boards[0].directDisplay.encoder.pulsesPerClick
+- boards[0].directDisplay.screen. { contrast, controller, height, spiFreq, width } and for ST7267 displays also { resistorRatio, colourBits }
+- fans[].sensors[] (integer array)
+- fans[].tachoPpr
+- heat.heaters[].monitors[].sensor
+- heat.heaters[].maxBadReadings (integer)
+- heat.heaters[].maxHeatingFaultTime and heat.heaters[].maxTempExcursion (float)
+- inputs[].active (true if the input is is in active mode i.e. executing commands, false if it is assigned to a motion system other than the current one). This will always be true except for the File and File2 inputs.
+- inputs[].inverseTimeMode (Boolean)
+- inputs[].motionSystem (integer, only on builds that support multiple motion systems)
+- inputs[].selectedPlane (integer)
+- job.lastWarmUpDuration (integer, in seconds)
+- ledStrips[] and seqs.ledStrips
+- limits.portsPerHeater
+- limits.ledStrips
+- move.axes[].backlash (float, the configured backlash compensation for the corresponding motor in mm)
+- move.backlashFactor (integer, the configured M425 S parameter)
+- move.currentMove.extrusionRate (float, returns the current total extrusion rate in mm/sec)
+- move.extruders[].filamentDiameter (float)
+- move.keepout (list of keepout zones)
+- move.shaping.reductionLimit (replaces move.shaping.minAcceleration) 
+- network.interfaces[].ssid (only when the interface is WiFi and it is connected to an access point)
+- sensors.analog[].state (string, returns "ok" if the sensor is working, otherwise a short description e.g. "openCircuit")
+- sensors.analog[].{ offsetAdj,slopeAdj } 
+- sensors.analog[].{ rRef } for locally-configured thermistors, PT100 and PT1000 sensors only
+- sensors.analog[].{ beta,c,r25,rRef } for locally-configured thermistors only
+- sensors.analog.port for locally-configured sensors only
+- sensors.filamentMonitors[].enableMode (value is 0, 1 and 2 to match the S parameter of the most recent M591 command for that extruder)
+- sensors.filamentMonitors[]. { avgPercentage, lastPercentage, maxPercentage, minPercentage, totalExtrusion } (laser and magnetic filament monitor only; only present if the filament monitor is enabled and calibration has completed)
+- sensors.probes[].diveHeights[] (array of two elements)
+- sensors.probes[].measuredHeight (reported for scanning Z probes only)
+- sensors.probes[].scanCoefficients (either null or an array of four elements)
+- sensors.probes[]. { calibA, calibB, isCalibrated } (for scanning Z probes only)
+- spindles[].idlePwm, spindles[].minPwm and spindles[].maxPwm (float)
+- state.gpOut[].freq (integer, the configured PWM frequency of the port)
+- state.startupError which is either null or contains fields message (string), file (string) and line (integer) corresponding to the first error message that was generated during startup.
+- state.thisActive (boolean, shorthand for inputs[state.thisInput].active)
+
+Changed object model fields:
+- sensors.probes[].scanCoefficients[] values are now reported to 7 decimal places
+- network.interfaces[].state now takes new value "idle" if the interface is WiFi and the module is idle (e.g. after M552 S0). Previously it reported "active" for this state.
+- state.gpOut[].pwm increased the reported precision from 2 to 3 decimal places
+- move.axes[].machinePosition is now updated during moves. The maximum update rate is once every 200ms.
+- network.interfaces[].mac is no longer populated if the interface is a WiFi interface and it is disabled. In previous firmware versions, incorrect data was returned when the WiFi module had not been enabled.
+
+Object model fields flagged 'obsolete' and scheduled for removal in a future release:
+- sensors.filamentMonitors[].enabled
+- fans[].heaters[] (use fans[].sensors[] instead)
+- sensors.probes[].diveHeight (use sensors.probes[].diveHeights[0] instead)-.
+
+Object model fields removed (were mostly flagged as obsolete since firmware 3.3):
+- boards[0].directDisplay.{ pulsesPerClick, spiFreq, typeName } (replaced by boards[0].directDisplay.encoder.pulsesPerClick and boards[0].directDisplay.screen.{ colourBits, controller, height, spiFreq, width }).
+- directories.scans
+- job.firstLayerDuration
+- job.timesLeft.layer
+- move.compensation.probeGrid.{axis0, axis1, xMin, yMin, xMax, yMax, xSpacing, ySpacing} (use axes[], mins[], maxs[], spacings[] instead)
+- move.workspaceNumber (use move.workplaceNumber)
+- move.shaping.minAcceleration
+- sensors[].probes[].speed (use sensors[].probes[].speeds[1] instead)
+- sensors[].probes[].temperatureCoefficient (use sensors[].probes[].temperatureCoefficients[0] instead)
+
+Bug fixes:
+- Removed some code that enabled the SBC interface when running in standalone mode, because it no longer works and it can cause a hard fault if there is noise on the slave select line
+- Incorrect motor steps were sometimes generated on delta printers, typically resulting in leaning prints
+- param.K was not passed to retractprobe.g
+- Scanning Z probes used as regular probes did not work for G30 commands with a P parameter
+- Reading the coolStep register from TMC2209/TMC2240/TMC2160/TMC5160 drivers returned data from the wrong register
+- On Duet Ethernet and Duet Maestro the reduction in the number of TCP connections available for HTTP protocol in rc3 when FTP and/or Telnet protocols were disabled caused network connectivity issues on some systems, mainly with browsers running under Linux or MacOS. The functionality to make additional HTTP sockets available when FTP and/or Telnet protocols are disabled has been restored.
+- On the 12864 display a button menu item with an action of the form `A"M98 P#0" L"filename"` no longer worked because the filename substituted for #0 was not enclosed in double quotes; also any text in the A parameter after #0 was ignored.
+- When both input shaping and pressure advance were used, the timing of extruder motor steps towards the end of a decelerating move was sometimes incorrect
+- Input shaping was sometimes applied incorrectly, which could result in layer shifts
+- Evaluation of `exists(global.varname[index])` and `exists(var.varname[index])` returned the element value instead of 'true' if the index was in range, and threw an error if the index was out of range (issue 958).
+- In the M36 JSON response the height and width values of thumbnail data were swapped
+- In rare situations running M122 could cause a "Stuck in spin loop" board reset
+- M220 and M221 speed adjustments were not applied to feed rates in movement commands in user macros
+- The values of the fields of move.rotation in the object model were incorrect, typically zero even if G68 had been used
+- Linear analog sensors were not supported on main boards used as expansion boards
+- Fixed pause/resume when multiple motion systems are used in a job
+- When Neopixel strings were used with Duet 2 the colour of the first LED in the strip was often incorrect
+- In standalone mode the fileRead function could not be used with a delimiter of '.' because a '.' after a digit string was treated as a decimal point instead of as a delimiter
+- Rarely, running M122 would hang the main board or expansion board it was run on, causing the board to reset
+- Object model variable seqs.sensors was not updated after M558.1 was run, therefore some sensors.probes[] values in the DWC and DSF copies of the object model became stale
+- M595 with some stupidly large parameter values caused an Out-of-Memory reset instead of reporting insufficient memory (issue 939)
+- M204 accepted very small or negative parameter values
+- After switching to laser mode using M452 the firmware would sometimes reset when executing the next movement command
+- If M574 was used to configure a Z probe to be used as an endstop, homing moves using that endstop caused the firmware to reset
+- Using extruder stall detection for filament loading (G1 H1 E moves) still didn't work
+- When passing parameters to a M98 or G29 or G31 command, if an error occurred while parsing a parameter value then the error was ignored and the parameter was given a null value.
+- Increased the maximum length of the pin names string in the M574 command from 50 to 61 characters (issue 881)
+- If the FTP server received a LIST command with an argument but there was no directory matching the argument (e.g. "LIST -a") then no error was returned
+- When running a job the file position reported in the object model was sometimes wrong (typically very large) just after a macro had completed
+- When a while-loop was executed, line numbers reported in the body of the loop were too high by one during the second and subsequent iterations
+- When a keepout zone was defined some G2 commands were not recognised as intruding into the zone
+- Extra indentation following a M291 command inside an if-block could cause a further nested if-block not to execute (https://github.com/Duet3D/RepRapFirmware/issues/897)
+- If the maximum number of elements permitted in a literal array is exceeded, a separate error message is used instead of reporting that a closing brace was expected
+- When a GCode command resulted in the job being aborted, the line number of the command concerned was not reported in the error message
+- When the value of an array was echoed there was a spurious trailing comma
+- On IDEX machines a tool change sometimes resulted in spurious movement of the old tool when the new tool was being positioned
+- If M291 was used to produce a lot of messages from more than one input channel, stack overflow messages could be generated
+- For TMC2160/5160 drivers the over-temperature pre-warning and over-temperature error indications were swapped
+- Passing parameters with negative values in M98 commands didn't work
+- If a M291 S1 message box was closed in DWC manually before it timed out, a spurious M292 error message was generated
+- If G53 was used to specify that tool offsets etc. should be ignored for the rest of the line, and M579 was used to scale the axes, then the tool offset wasn't properly removed
+- When setting the gateway and/or netmask for an Ethernet interface manually, the gateway and netmask values were swapped
+- If a print was paused when the speed factor was not 100% then when the print was resumed, the speed factor was applied again until a G0/1/2/3 command with F parameter was executed
+- G2/G3 moves for which the complete circle would infringe and keepout zone sometimes caused an assertion failure leading to a reset
+- "echo tools" return an incorrect string
+- M669 behaved unexpectedly when more matrix columns than configured axes were supplied
+- Using N{expression} in a 12864 display menu file didn't work
+- Error handling for array indices in `set` command was missing in SBC mode leading to potential unexpected resets
+- It was not possible to use extruder stall detection for filament loading
+- M28 removed leading spaces and tabs
+- M669 with a S or T parameter that was not followed by a digit caused the firmware to reset
+- If a G31 command had two T (temperature coefficient) parameters but the first one was zero, then G31 with no parameters or with just a K parameter did not report either of them
+- If a GCode command had a bad parameter then movement might be locked (e.g. after sending M593 P"mzv" F"40") until another command was sent from the same channel
+- When estimating the print time remaining based on a previous simulation, RRF did not allow for heating up time while executing M109
+- M3 and M4 commands to change the speed of a spindle that is not used by the active tool were sometimes ignored
+- M587.2 did not return the correct authentication values
+- M587.2 returned truncated SSIDs
+- M587.2 did not always return the complete list of access points found
+- while-loops did not return to the correct loop starting position if the macro file used CRLF line endings
+- Spurious filament monitor events from expansion boards were sometimes generated when RRF started
+- When starting a print, DWC and PanelDue did not always update the displayed information for that file, depending on the file contents
+- The reduced accelerations set by M201.1 or their default values were used when executing special moves even if they were higher than the normal M201 values
+- When running a job or macro file that used CRLF as the line ending, the line number was incremented twice per line
+- When M500 P10 was run the G10 tool offset lines added to config-override.g has spurious 0.0 values at the end
+- When two M569.5 commands were sent in quick succession so that the first one was still in progress when the second one was sent, if the rate of data collection was high then the board would sometimes reset with a memory protection fault
+- If temperature sensors were added or removed while an extruding move was being started, a reset might occur
+- If temperature sensors were added or removed while Z probing and a trigger height temperature coefficient was in use, a reset might occur
+- If a FTP client executed a CHUP command that moved to the root directory, a subsequent PWD command returned path "" instead of "/"
+- If M574 commands were executed frequency then the Duet would occasionally reset with a "stuck in spin loop" software reset code
+- If only one of the X any Y axes had been homed and a normal move along that axis was commanded when nonzero G68 coordinate rotation was in effect, the move should have been rejected because it involved moving the un-homed axes
+- A rr_model or M409 object model query with a key of the form "global.myvar" reported on all global variables, not just the requested one
+- A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
+- It was already prohibited to assign an object value to a variable using the set command, however the check for creating a variable with an initial object value was missing. If you did create such a global variable (e.g. "global a1=move.axes[1]") then DWC looped trying to connect because RRF returned bad JSON.
+- When evaluating expressions, #global.xxx where the value of xxx is a string returned the string instead of the length. #(global.xxx) worked correctly.
+- When a job was paused or power was lost and a tool spindle was turning, the resurrect.g file did not include the commands needed to restore the spindle speed and direction
+- [Duet 2 Ethernet] [Duet Maestro] Under conditions of high load, TCP connections could become stuck. This eventually resulted in loss of communication until either the board was restarted or one of the network protocols was stopped ands restarted using M586.
+- [Duet 2] [Duet Maestro] [Duet 3 MB6HC] [Duet 3 MB6XD] If a large amount of data was received through the USB port than some data could occasionally be lost
+- [Duet 2 Ethernet] [Duet Maestro] When M586 was used to enable to disable any network protocol, or to change the port number used by an enabled protocol, all TCP/IP connections were terminated and had to be re-established (issue 944)
+- [Duet 3] When two or more tool or expansion boards had filament monitors attached and a print was done that used both of the associated extruders, non-movement commands sent to tool or expansion boards could return CAN timeout errors
+- [Duet 3] A spurious "Invalid handle" error was reported when creation of a Z probe on an expansion board failed
+- [Duet 3] When a Duet 3 main board was used as an expansion board, with some print files a memory leak would occur which could eventually cause the board to reset with an Out Of Memory error recorded in the M122 software reset data
+- [Duet 3] The B parameter passed to filament-error.g when a filament event occurred was always zero
+- [Duet 3] M952 didn't accept parameter B0
+- [Duet 3] If several M569.5 closed loop tuning commands were issued in rapid succession, the Duet might reset
+- [Duet 3 MB6HC] [Duet 3 Mini] A PanelDue or other device using the same protocol attached to the second serial port did not work
+- [Duet 3 MB6HC] [Duet 3 MB6XD] If many axes were configured then the 'move' part of the object model might be too large to send, causing DWC or PanelDue to disconnect and not be able to reconnect
+- [Duet 3 MB6HC] [Duet 3 Mini] MDNS name lookup didn't work from some Mac and Linux PCs
+- [Duet 3 MB6HC] When the optional WiFi module was installed, command M552 I1 S1 in config.g often failed to enable it, even though it worked when sent manually
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini Ethernet] Fixed mDNS support
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] On the PWM peripheral, PWM frequencies down to 1Hz are supported again
+- [Duet 3 MB6HC - version 1.02 with WiFi module] If M552 was used to put the WiFi module into idle or disabled mode, any existing Ethernet HTTP sessions were disconnected temporarily
+- [Duet 3 MB6HC - version 1.02 with WiFi module] If the WiFi module had never been enabled then M112 displayed uninitialised values for the WiFi error counts
+- [Duet 3 MB6HC - version 1.02 with WiFi module] If the reset button was used to reset the Duet then the WiFi module was not reset
+- [Duet 3 Mini] Under certain conditions the USB port could become unresponsive, for example if M575 P0 S0 was used to reinitialise it
+- [Duet 3 + SBC] If the SBC connection was reset while the Duet was attempting to send data to it for writing to a file (e.g. closed loop tuning or accelerometer data) then the Duet might reset due to a Hard Fault
+- [Duet 3 EXP1HCL] The M569.2 command to read stepper driver registers was not supported
+- [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] [Duet 3 EXP3HC] When a M591 command was used to report on a magnetic or pulsed filament monitor connected to an expansion board, an extra newline character was appended to the response
+- [Duet 3 TOOL1LC] Very short moves could cause extrusion to stop during printing moves although extruder-only movement still worked
+- [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
+
+
 RepRapFirmware 3.4.7 (in preparation)
 ====================
 
