@@ -312,7 +312,6 @@ Bug fixes:
 - If temperature sensors were added or removed while an extruding move was being started, a reset might occur
 - If temperature sensors were added or removed while Z probing and a trigger height temperature coefficient was in use, a reset might occur
 - If a FTP client executed a CHUP command that moved to the root directory, a subsequent PWD command returned path "" instead of "/"
-- If M574 commands were executed frequency then the Duet would occasionally reset with a "stuck in spin loop" software reset code
 - If only one of the X any Y axes had been homed and a normal move along that axis was commanded when nonzero G68 coordinate rotation was in effect, the move should have been rejected because it involved moving the un-homed axes
 - A rr_model or M409 object model query with a key of the form "global.myvar" reported on all global variables, not just the requested one
 - A rr_model or M409 object model query ignored an attempt to select a member from or index into a value of a primitive type. For example, a request for "state.currentTool[0]" returned the value of state.currentTool instead of null.
@@ -389,7 +388,7 @@ New features since 3.4.5:
 Bug fixes:
 - When a FTP CDUP command reached the root directory a subsequent PWD request returned an empty path instead of "/"
 - The CAN board address was incorrect in a filament-error event
-- If M574 commands were executed frequency then the Duet would occasionally reset with a "stuck in spin loop" software reset code
+- If M574 commands were executed frequently then the Duet would occasionally reset with a "stuck in spin loop" software reset code
 - The M952 command did not accept parameter B0
 - Increased the maximum length of the pin names string in the M574 command from 50 to 61 characters (issue 881)
 - The minimum accepted value of the S parameter in the M556 command is reduced to 1.0 (was 10.0)
