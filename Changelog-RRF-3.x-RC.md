@@ -1,3 +1,9 @@
+RepRapFirmware 3.5.0 stable (changes since rc.4)
+=========================
+Bug fixes:
+- Some expressions that were evaluate correctly in 3.4.x provoked "Expression nesting too deep" errors because of increase stack usage
+- Removed some code that enabled the SBC interface when running in standalone mode, because it no longer works and it can cause a hard fault if there is noise on the slave select line
+
 RepRapFirmware 3.5.0-rc.4 (changes since rc.3)
 =========================
 
