@@ -224,6 +224,7 @@ Changed object model fields:
 - network.interfaces[].state now takes new value "idle" if the interface is WiFi and the module is idle (e.g. after M552 S0). Previously it reported "active" for this state.
 - state.gpOut[].pwm increased the reported precision from 2 to 3 decimal places
 - move.axes[].machinePosition is now updated during moves. The maximum update rate is once every 200ms.
+- move.extruders[].pressureAdvance is now reported to 3 decimal places
 - network.interfaces[].mac is no longer populated if the interface is a WiFi interface and it is disabled. In previous firmware versions, incorrect data was returned when the WiFi module had not been enabled.
 
 Object model fields flagged 'obsolete' and scheduled for removal in a future release:
