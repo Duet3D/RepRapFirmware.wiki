@@ -148,28 +148,28 @@ Feature improvements and changed behaviour:
 - [Duet 3 Mini] The maximum number of CAN-connected expansion boards and CAN-connected drivers have both been increased to 8
 - [Duet 3 Mini] Pins on the 12864 LCD connector are now available to use as general purpose output when no LCD is connected
 - [Duet 3 Mini] Pins spi.cs1 and spi.cs2 now support interrupts and can be used as inputs. In particular, this allows an accelerometer INT output to be connected to one of these pins.
-- [Duet 3 Mini] [Duet 3 EXP3HC] [Duet 3 TOOL1LC] [Duet 3 EXP1XD] [Duet 3 EXP1HCL] The generation of interrupts from input pins is now deglitched using a 1MHz clock instead of a 120MHz or 48MHz clock, to better suppress short glitches
+- [Duet 3 Mini] [EXP3HC] [TOOL1LC] [EXP1XD] [EXP1HCL] The generation of interrupts from input pins is now deglitched using a 1MHz clock instead of a 120MHz or 48MHz clock, to better suppress short glitches
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
-- [Duet 3 MB6HC] [Duet 3 EXP3HC] [Duet 3 EXP1HCL] M569.7 now allows brake voltage to be selected
+- [Duet 3 MB6HC] [EXP3HC] [EXP1HCL] M569.7 now allows brake voltage to be selected
 - [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of axes has been increased to 30 experimentally. The maximum number of axes+extruders has been increased to 32. Axis letters XYZUVWABCD and a..z may be used when using these boards.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and may not be fully working in this release.**
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] [EXP3HC] [SAMMYC21] BME280 temperature/pressure/humidity sensors connected via SPI are now supported
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
 - [Duet 3 MB6HC] Support for add-on WiFi module has been added to version 2
 - [Duet 3 MB6XD] Added detection of the MB6XD version 1.01 board
-- [Duet 3 M23CL] [Duet 3 TOOL1RR] [Duet 3 SZP] The Duet closed loop motor M23CL, Revo Roto tool board (TOOL1RR) and scanning Z probe (SZP) are now supported
-- [Duet 3 EXP1HCL] Duet3D magnetic shaft encoders are now supported
-- [Duet 3 EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
-- [Duet 3 EXP1HCL] [Duet 3 M23CL] Changes to the closed loop algorithm reduce motor noise in closed loop mode
-- [Duet 3 EXP1HCL] [Duet 3 M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
-- [Duet 3 EXP1HCL] [Duet 3 M23CL] Added an experimental Assisted Open Loop mode
-- [Duet 3 EXP1HCL] [Duet 3 M23CL] Failed-to-maintain-position warnings did not generate events; they now generate driver-warning events
-- [Duet 3 EXP1HCL] [Duet 3 M23CL] Added experimental velocity feedforward parameter V to the existing M569.1 PID parameters. The default value is zero. Note, the standard step tuning move does not use this parameter, therefore if you use a nonzero value then you need to use a regular G1 move instead when you perform PID tuning.
-- [Duet 3 TOOL1LC] [SAMMYC21] LDC1612-based scanning inductive sensors are supported (Z probe type 11)
-- [Duet 3 EXP1HCL] Torque mode is supported
-- [Duet 3 EXP1HCL] Version 2.0 prototype boards are supported
-- [Duet 3 TOOL1LC] [Duet 3 EXP1XD] Speeded up motion calculations a little by using a faster floating point square root function
-- [Duet 3 TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
+- [M23CL] [TOOL1RR] [SZP] The Duet closed loop motor M23CL, Revo Roto tool board (TOOL1RR) and scanning Z probe (SZP) are now supported
+- [EXP1HCL] Duet3D magnetic shaft encoders are now supported
+- [EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
+- [EXP1HCL] [M23CL] Changes to the closed loop algorithm reduce motor noise in closed loop mode
+- [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
+- [EXP1HCL] [M23CL] Added an experimental Assisted Open Loop mode
+- [EXP1HCL] [M23CL] Failed-to-maintain-position warnings did not generate events; they now generate driver-warning events
+- [EXP1HCL] [M23CL] Added experimental velocity feedforward parameter V to the existing M569.1 PID parameters. The default value is zero. Note, the standard step tuning move does not use this parameter, therefore if you use a nonzero value then you need to use a regular G1 move instead when you perform PID tuning.
+- [TOOL1LC] [SAMMYC21] LDC1612-based scanning inductive sensors are supported (Z probe type 11)
+- [EXP1HCL] Torque mode is supported
+- [EXP1HCL] Version 2.0 prototype boards are supported
+- [TOOL1LC] [EXP1XD] Speeded up motion calculations a little by using a faster floating point square root function
+- [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
 
 Internal changes:
 - Upgraded to FreeRTOS 11.0.1. Task wait/notify functions now use indexed notification.
@@ -336,10 +336,10 @@ Bug fixes:
 - [Duet 3 MB6HC - version 1.02 with WiFi module] If the reset button was used to reset the Duet then the WiFi module was not reset
 - [Duet 3 Mini] Under certain conditions the USB port could become unresponsive, for example if M575 P0 S0 was used to reinitialise it
 - [Duet 3 + SBC] If the SBC connection was reset while the Duet was attempting to send data to it for writing to a file (e.g. closed loop tuning or accelerometer data) then the Duet might reset due to a Hard Fault
-- [Duet 3 EXP1HCL] The M569.2 command to read stepper driver registers was not supported
-- [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] [Duet 3 EXP3HC] When a M591 command was used to report on a magnetic or pulsed filament monitor connected to an expansion board, an extra newline character was appended to the response
-- [Duet 3 TOOL1LC] Very short moves could cause extrusion to stop during printing moves although extruder-only movement still worked
-- [Duet 3 TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
+- [EXP1HCL] The M569.2 command to read stepper driver registers was not supported
+- [TOOL1LC] [TOOL1RR] [EXP3HC] When a M591 command was used to report on a magnetic or pulsed filament monitor connected to an expansion board, an extra newline character was appended to the response
+- [TOOL1LC] Very short moves could cause extrusion to stop during printing moves although extruder-only movement still worked
+- [TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
 
 
 RepRapFirmware 3.4.7 (in preparation)
