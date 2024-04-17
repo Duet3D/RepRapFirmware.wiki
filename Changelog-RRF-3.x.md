@@ -34,6 +34,10 @@ Upgrade notes/breaking changes:
 - [Duet 3 EXP1HCL] Default warning and error thresholds are now set for generating events when the driver fails to maintain position
 
 Feature improvements and changed behaviour:
+- Multiple motion systems are supported on all Duet 3 series main boards. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems.
+- Array-valued user variables are now supported
+- Input shaping is now supported on axes driven by CAN-connected expansion boards
+- WiFi-enabled boards now support some WPA2-Enterprise experimentally using WiFi module firmware 2.1.0. Duet 2 and Duet 3 Mini boards support modes EAP_PEAP_MSCHAPV2 and EAP_TTLS_MSCHAPV2. Duet 3 MB6HC with the optional WiFi module supports those modes and also EAP_TLS.
 - G17/18/19 no longer wait for motion to stop if the plane being selected is the same as the current one
 - G69 command now waits for all motion to stop before being executed
 - G73 (inverse time mode) and G74 (normal feed rate mode) commands are now supported experimentally
@@ -106,8 +110,6 @@ Feature improvements and changed behaviour:
 - Driver stall events on main boards are no longer disabled when not printing from SD card
 - The minimum arc segment length has been reduced from 0.1mm to 0.02mm
 - Fans can now be un-configured by using M950 F# C"nil" where # is the fan number
-- WiFi-enabled boards now support some WPA2-Enterprise experimentally using WiFi module firmware 2.1.0. Duet 2 and Duet 3 Mini boards support modes EAP_PEAP_MSCHAPV2 and EAP_TTLS_MSCHAPV2. Duet 3 MB6HC with the optional WiFi module supports those modes and also EAP_TLS.
-- Input shaping is now supported on axes driven by CAN-connected expansion boards
 - When input shaping is used, extruder motion is now synchronised to the shaped axis motion
 - HTTP API call rr_delete now takes an optional "recursive=yes" parameter
 - The FTP server now supports the optional directory parameter in the LIST command
@@ -122,7 +124,6 @@ Feature improvements and changed behaviour:
 - Added option for the echo command to append to a file without adding a terminating newline, echo >>>filename ...
 - If any error messages are generated during startup when processing config.g, the first such message is saved along with its line number and made available via the object model and M122
 - When a print file completes normally then file stop.g is run automatically even if the print file did not end with a M0 command
-- Array-valued user variables are now supported
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
 - New function fileexists(filename) is now available in conditional GCode
 - In menu files for 12864 displays the V (visibility) parameter in any menu item may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to one of the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
@@ -152,7 +153,6 @@ Feature improvements and changed behaviour:
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 2] [Duet Maestro] PWM resolution when using outputs connected to the PWM peripheral is increased
 - [Duet 3 MB6HC] [EXP3HC] [EXP1HCL] M569.7 now allows brake voltage to be selected
 - [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of axes has been increased to 30 experimentally. The maximum number of axes+extruders has been increased to 32. Axis letters XYZUVWABCD and a..z may be used when using these boards.
-- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and may not be fully working in this release.**
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] [EXP3HC] [SAMMYC21] BME280 temperature/pressure/humidity sensors connected via SPI are now supported
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
 - [Duet 3 MB6HC] Support for add-on WiFi module has been added to version 2
