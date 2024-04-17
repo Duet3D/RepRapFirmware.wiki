@@ -34,6 +34,11 @@ List of connected boards
 #### boards[].accelerometer
 Accelerometer of this board or null if unknown
 
+##### boards[].accelerometer.orientation
+Orientation of the accelerometer
+
+*Note:* See https://docs.duet3d.com/en/Duet3D_hardware/Accessories/Duet3D_Accelerometer#orientation for a list of orientations
+
 ##### boards[].accelerometer.points
 Number of collected data points in the last run or 0 if it failed
 
@@ -2001,7 +2006,8 @@ Recovery time (in s)
 Coefficients for the scanning Z-probe (4 elements, if applicable)
 
 ##### sensors.probes[].speeds[]
-Fast and slow probing speeds (in mm/s)
+Fast and slow probing speeds (in mm/s).
+Scanning probes may have three speeds where the last one is the movement speed while probing heightmaps
 
 ##### sensors.probes[].temperatureCoefficients[]
 List of temperature coefficients
