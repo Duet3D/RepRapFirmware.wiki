@@ -131,7 +131,7 @@ Feature improvements and changed behaviour:
 - [Duet Maestro] Neopixel LED strips are now supported in principle, however this has not been tested. Note, most Neopixel strips require a 5V control signal, whereas the Maestro only provides 3.3V.
 - [Duet 2] The amount of free RAM has been increased
 - [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC with WiFi module] If M587/M588/M589 is commanded while the WiFi module is trying to connect, RRF now rejects the command with an error message, to avoid getting SPI timeout messages
-- [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC - version 1.02 with prototype WiFi module] Added functions M587.1 and M587.2 to scan for and list available WiFi networks (needs WiFi firmware version 2.1.0).
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] [Duet 3 MB6HC - version 1.02 with WiFi module] Added functions M587.1 and M587.2 to scan for and list available WiFi networks (needs WiFi firmware version 2.1.0).
 - [Duet 3] When processing job files, commands for both motion systems are now processed by the primary file stream by default. The secondary file stream is only activated if the M606 command is used, which can be done in the job file or in the start.g.file. When the job completes the secondary file stream is closed and commands in the stop.g file for both motion systems are executed by the primary stream.
 - [Duet 3] 'abort' commands are no longer executed by the inactive file channel
 - [Duet 3] New M606 command supported to fork the input stream when running a job from SD card. This command must be used in the job file if you want the second input stream to execute commands for the second movement system; otherwise commands for both movement system are executed by the primary file stream.
@@ -155,27 +155,26 @@ Feature improvements and changed behaviour:
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] Multiple motion systems are supported. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Multiple_motion_systems. **Caution: this feature is experimental and may not be fully working in this release.**
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] [EXP3HC] [SAMMYC21] BME280 temperature/pressure/humidity sensors connected via SPI are now supported
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] New subfunction S4 of G29 allows selective probing for a height map
-- [Duet 3 MB6HC - version 1.02] Support for add-on WiFi module has been added
+- [Duet 3 MB6HC] Support for add-on WiFi module has been added to version 2
 - [Duet 3 MB6XD] Added detection of the MB6XD version 1.01 board
-work on the Duet 3 MB6HC 1.02 board with the optional WiFi module but this has not been tested. It is not yet implemented on Ethernet interfaces.
-- [M23CL TOOL1RR SZP] The Duet closed loop motor M23CL, Revo Roto tool board TOL1RR and scanning Z probe SZP are now supported
-- [EXP1HCL] Duet3D prototype magnetic shaft encoders are now supported
-- [EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
-- [EXP1HCL] [M23CL] Changes to the closed loop algorithm reduce motor noise in closed loop mode
-- [EXP1HCL] [M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
-- [EXP1HCL] [M23CL] Added an experimental Assisted Open Loop mode
-- [EXP1HCL] [M23CL] Failed-to-maintain-position warnings did not generate events; they now generate driver-warning events
-- [EXP1HCL] [M23CL] Added experimental velocity feedforward parameter V to the existing M569.1 PID parameters. The default value is zero. Note, the standard step tuning move does not use this parameter, therefore if you use a nonzero value then you need to use a regular G1 move instead when you perform PID tuning.
-- [TOOL1LC] [SAMMYC21] LDC1612-based scanning inductive sensors are supported (Z probe type 11)
-- [EXP1HCL] Torque mode is supported
-- [EXP1HCL] Version 2.0 prototype boards are supported
-- [TOOL1LC] [EXP1XD] Speeded up motion calculations a little by using a faster floating point square root function
-- [TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
+- [Duet 3 M23CL] [Duet 3 TOOL1RR] [Duet 3 SZP] The Duet closed loop motor M23CL, Revo Roto tool board (TOOL1RR) and scanning Z probe (SZP) are now supported
+- [Duet 3 EXP1HCL] Duet3D magnetic shaft encoders are now supported
+- [Duet 3 EXP1HCL] Linear quadrature encoders are now supported. The motor must also have a Duet 3 magnetic shaft encoder.
+- [Duet 3 EXP1HCL] [Duet 3 M23CL] Changes to the closed loop algorithm reduce motor noise in closed loop mode
+- [Duet 3 EXP1HCL] [Duet 3 M23CL] Added acceleration feedforward term to closed loop PID parameters and M569.1
+- [Duet 3 EXP1HCL] [Duet 3 M23CL] Added an experimental Assisted Open Loop mode
+- [Duet 3 EXP1HCL] [Duet 3 M23CL] Failed-to-maintain-position warnings did not generate events; they now generate driver-warning events
+- [Duet 3 EXP1HCL] [Duet 3 M23CL] Added experimental velocity feedforward parameter V to the existing M569.1 PID parameters. The default value is zero. Note, the standard step tuning move does not use this parameter, therefore if you use a nonzero value then you need to use a regular G1 move instead when you perform PID tuning.
+- [Duet 3 TOOL1LC] [SAMMYC21] LDC1612-based scanning inductive sensors are supported (Z probe type 11)
+- [Duet 3 EXP1HCL] Torque mode is supported
+- [Duet 3 EXP1HCL] Version 2.0 prototype boards are supported
+- [Duet 3 TOOL1LC] [Duet 3 EXP1XD] Speeded up motion calculations a little by using a faster floating point square root function
+- [Duet 3 TOOL1RR] Additional functionality has been enabled on the TOOL1RR board (to be confirmed)
 
 Internal changes:
 - Upgraded to FreeRTOS 11.0.1. Task wait/notify functions now use indexed notification.
 - Upgraded FatFs from version 0.14b to 0.15 patch 3
-- Aded auto detection of WiFi module type in WiFiFirmwareUploader. This does not include selecting the correct WiFi firmware binary automatically.
+- Added auto detection of WiFi module type in WiFiFirmwareUploader. This does not include selecting the correct WiFi firmware binary automatically.
 
 New object model fields:
 - boards[].accelerometer.orientation
