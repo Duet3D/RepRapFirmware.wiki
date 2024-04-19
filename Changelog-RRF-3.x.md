@@ -344,7 +344,9 @@ Bug fixes:
 
 RepRapFirmware 3.5.0 stable (changes since 3.4.6)
 ===========================
-This release has been withdrawn.
+
+This release had an issue that caused incorrect motion when a M400 command was used in a deployprobe.g or retractprobe.g file. Because of the potential for damage when this issue occurred, we have withdrawn the 3.5.0 release.
+
 
 RepRapFirmware 3.4.7 (in preparation)
 ====================
