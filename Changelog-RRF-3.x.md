@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.0 stable (changes since 3.4.6)
+RepRapFirmware 3.5.1 stable (changes since 3.4.6)
 ===========================
 
 Upgrade notes/breaking changes:
@@ -341,6 +341,10 @@ Bug fixes:
 - [TOOL1LC] Very short moves could cause extrusion to stop during printing moves although extruder-only movement still worked
 - [TOOL1LC] In some configurations the board would reset with an Out Of Memory error, especially when using the more advanced forms of input shaping
 
+
+RepRapFirmware 3.5.0 stable (changes since 3.4.6)
+===========================
+This release has been withdrawn.
 
 RepRapFirmware 3.4.7 (in preparation)
 ====================
