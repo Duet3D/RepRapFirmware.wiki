@@ -53,7 +53,7 @@ To build RepRapFirmware 3.4.x from the latest development sources, use the follo
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.4-dev ||
 |[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
-To build RepRapFirmware 3.5.x from the latest development sources, use the following branches:
+To build RepRapFirmware 3.5.1 from the latest development sources, use the following branches:
 
 | project | branch | notes | 
 | :-- | --: | --- |
@@ -63,6 +63,9 @@ To build RepRapFirmware 3.5.x from the latest development sources, use the follo
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.5-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.5-dev ||
 |[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
+|[WiFiSocketServerRTOS](https://github.com/Duet3D/WifiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
+
+** Note, only one of the last two projects listed above is actually needed in your workspace. From 2024-04-23 the second one is needed; prior to that the first one is needed. **
 
 ## Additional Tools
 
