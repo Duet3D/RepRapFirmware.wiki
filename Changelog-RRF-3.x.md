@@ -90,7 +90,6 @@ Feature improvements and changed behaviour:
 - Improved diagnostics for filament monitors
 - The limit on block nesting is increased to 65535 (was previously 10)
 - Main board firmware RAM usage has been reduced by about 1.5kbytes
-- A simple filament presence detector (i.e. type 1 or 2 in the M591 command) no longer needs to be connected to the same board as the extruder drive
 - Filament monitors can now be activated even when not printing from SD card, by using S2 in the M591 command instead of S1; but in this case a filament-error event macro must be defined because the default action (pause the print) won't work unless printing from SD card
 - The maximum number of elements permitted in a literal array has been increased from 10 to 40
 - Character literals are now available in meta-GCode expressions
