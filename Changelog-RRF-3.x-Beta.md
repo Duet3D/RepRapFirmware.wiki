@@ -11,10 +11,11 @@ Limitations (to be resolved in future releases):
 - If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
 - Filament monitors connected to the main board will not work. You will need to disable any such filament monitors to avoid getting spurious filament errors.
 - Each homing move or other G1 Hn or G0 Hn move where n is nonzero may be separated from other moves by a pause of up to half a second. Likewise, using M400 or other commands that wait for motion to stop may introduce a pause of up to half a second.
-- Machine position is always reported zero for every axis.
+- Machine position is always reported as zero for every axis.
 
 New features and behaviour changes:
-- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.1 it has the advantage that it can be applied to any type of move, including short segmented moves; but the disadvantage that artefacts will be introduced at direction changes (a process which the Klipper documentation calls "smoothing" somewhat optimistically).
+- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.1 it has the advantage that it can be applied to any type of move, including short segmented moves; but the disadvantage that artefacts will be introduced at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
+- When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping).
 - The M593 L parameter no longer serves any purpose so it is ignored.
 
 Bug fixes: none.
