@@ -14,7 +14,7 @@ Limitations (to be resolved in future releases):
 - Machine position is always reported as zero for every axis.
 
 New features and behaviour changes:
-- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.1 it has the advantage that it can be applied to any type of move, including short segmented moves; but the disadvantage that artefacts will be introduced at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
+- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.1 it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
 - When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping).
 - The M593 L parameter no longer serves any purpose so it is ignored.
 
