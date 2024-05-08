@@ -1,3 +1,24 @@
+RepRapFirmware 3.5.0-alpha.1 (in preparation)
+============================
+
+Upgrade notes:
+- This firmware is **experimental**, for testing the new input shaping algorithm only.
+- If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. Please report any such messages. You will need to restart the Duet to enable motion again.
+
+Limitations (to be resolved in future releases):
+- Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.1 will interoperate with this release with the following caveats.
+- Input shaping will not be applied to any motion controlled by expansion boards; therefore the motors controlling X and Y must be driven by the main board.
+- If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
+- Filament monitors connected to the main board will not work. You will need to disable any such filament monitors to avoid getting spurious filament errors.
+- Each homing move or other G1 Hn or G0 Hn move where n is nonzero may be separated from other moves by a pause of up to half a second. Likewise, using M400 or other commands that wait for motion to stop may introduce a pause of up to half a second.
+- Machine position is always reported zero for every axis.
+
+New features and behaviour changes:
+- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.1 it has the advantage that it can be applied to any type of move, including short segmented moves; but the disadvantage that artefacts will be introduced at direction changes (a process which the Klipper documentation calls "smoothing" somewhat optimistically).
+- The M593 L parameter no longer serves any purpose so it is ignored.
+
+Bug fixes: none.
+
 RepRapFirmware 3.5.0-beta.4
 ===========================
 
