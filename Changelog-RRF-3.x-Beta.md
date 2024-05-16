@@ -7,12 +7,12 @@ Upgrade notes:
 
 Limitations (these will be resolved in future releases):
 - Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.1 will interoperate with this release with the following caveats.
-- Z probing on delta printers for auto calibration does not work
+- ~~Z probing on delta printers for auto calibration does not work~~
 - Input shaping will not be applied to any motion controlled by expansion boards; therefore the motors controlling X and Y must be driven by the main board.
 - If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
 - Filament monitors connected to the main board will not work. You will need to disable any such filament monitors to avoid getting spurious filament errors.
-- Each homing move or other G1 Hn or G0 Hn move where n is nonzero may be separated from other moves by a pause of up to half a second. Likewise, using M400 or other commands that wait for motion to stop may introduce a pause of up to half a second.
-- Machine position is always reported as zero for every axis.
+- ~~Each homing move or other G1 Hn or G0 Hn move where n is nonzero may be separated from other moves by a pause of up to half a second. Likewise, using M400 or other commands that wait for motion to stop may introduce a pause of up to half a second.~~
+- ~~Machine position is always reported as zero for every axis.~~
 - Layer shifts may occur, caused by floating point rounding error. I expect these to be very small, however they may be noticeable in some prints.
 
 New features and behaviour changes:
