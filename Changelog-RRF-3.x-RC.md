@@ -7,7 +7,7 @@ Feature improvements:
 - The maximum number of extruders per tool supported on Duet 3 MB6HX and MB6XD has been increased from 10 to 12
 
 Bug fixes:
-- When G10 was the configured retract hop was executed even if the Z axis was not homed or the hop would exceed the configured Z axis limit ([issue 967](https://github.com/Duet3D/RepRapFirmware/issues/967))
+- When G10 was the configured retract hop was executed even if the Z axis was not homed or the hop would exceed the configured Z axis limit ([issue 967](https://github.com/Duet3D/RepRapFirmware/issues/967)) - FIX TO BE CONFIRMED
 - After sending M112 it was possible to reactivate a spindle. Now the only commands permitted after M112 are M105 M112 M115 M122 M408 M409 and M999. ([issue 992](https://github.com/Duet3D/RepRapFirmware/issues/992))
 - If the acceleration was set very high or the commanded speed of a move was very low, so that the acceleration or deceleration took a very short amount of time, movement would cease ([issue 994](https://github.com/Duet3D/RepRapFirmware/issues/994) and [issue 989](https://github.com/Duet3D/RepRapFirmware/issues/989)). This was a new bug in RRF 3.5.0.
 - Soft machine axis limits on Linear Delta, SCARA and other nonlinear kinematics were not respected for moves that did not specify X and Y and Z coordinates ([issue 997](https://github.com/Duet3D/RepRapFirmware/issues/997)). This was a new bug in RRF 3.5.0.
