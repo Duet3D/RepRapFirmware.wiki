@@ -1,3 +1,20 @@
+RepRapFirmware 3.5.2-rc.1 (changes since 3.5.1)
+=========================
+Upgrade notes:
+- The M38 command (compute SHA1 hash of file on SD card) is not longer supported. This has been done to make room in flash memory for bug fixes on Duet 2.
+
+Feature improvements:
+- The maximum number of extruder per tool supported on Duet 3 MB6HX and MB6XD has been increased from 10 to 12
+
+Bug fixes:
+- When G10 was the configured retract hop was executed even if the Z axis was not homed or the hop would exceed the configured Z axis limit ([issue 967](https://github.com/Duet3D/RepRapFirmware/issues/967))
+- After sending M112 it was possible to reactivate a spindle. Now the only commands permitted after M112 are M105 M112 M115 M122 M408 M409 and M999. ([issue 992](https://github.com/Duet3D/RepRapFirmware/issues/992))
+- If the acceleration was set very high or the commanded speed of a move was very low, so that the acceleration or deceleration took a very short amount of time, movement would cease ([issue 994](https://github.com/Duet3D/RepRapFirmware/issues/994) and [issue 989](https://github.com/Duet3D/RepRapFirmware/issues/989)). This was a new bug in RRF 3.5.0.
+- Soft machine axis limits on Linear Delta, SCARA and other nonlinear kinematics were not respected for moves that did not specify X and Y and Z coordinates ([issue 997](https://github.com/Duet3D/RepRapFirmware/issues/997)). This was a new bug in RRF 3.5.0.
+- It was not possible to configure MQTT support in config.g. ([issue 1001](https://github.com/Duet3D/RepRapFirmware/pull/1001))
+- The mechanism for extruder step generation to account for partial extrusion steps in a move was inaccurate. This could impact print quality, especially when using short move segments (e.g. during G1 and G2 moves) and extruders with very low steps/mm. ([issue 1006](https://github.com/Duet3D/RepRapFirmware/issues/1006))
+- The total reported CPU usage in the Tasks section of the M122 report would exceed 100% if the machine has been running for longer than about 45 minutes. ([issue 1005](https://github.com/Duet3D/RepRapFirmware/issues/1005))
+
 RepRapFirmware 3.5.0 stable (changes since rc.4)
 =========================
 Bug fixes:
