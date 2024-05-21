@@ -4,7 +4,7 @@ Upgrade notes:
 - The M38 command (compute SHA1 hash of file on SD card) is not longer supported. This has been done to make room in flash memory for bug fixes on Duet 2.
 
 Feature improvements:
-- The maximum number of extruder per tool supported on Duet 3 MB6HX and MB6XD has been increased from 10 to 12
+- The maximum number of extruders per tool supported on Duet 3 MB6HX and MB6XD has been increased from 10 to 12
 
 Bug fixes:
 - When G10 was the configured retract hop was executed even if the Z axis was not homed or the hop would exceed the configured Z axis limit ([issue 967](https://github.com/Duet3D/RepRapFirmware/issues/967))
