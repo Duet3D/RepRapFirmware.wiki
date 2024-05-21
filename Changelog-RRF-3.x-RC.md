@@ -1,7 +1,7 @@
 RepRapFirmware 3.5.2-rc.1 (changes since 3.5.1)
 =========================
 Upgrade notes:
-- The M38 command (compute SHA1 hash of file on SD card) is not longer supported. This has been done to make room in flash memory for bug fixes on Duet 2.
+- The M38 command (compute SHA1 hash of file on SD card) is no longer supported. This has been done to make room in flash memory for bug fixes on Duet 2.
 
 Feature improvements:
 - The maximum number of extruders per tool supported on Duet 3 MB6HX and MB6XD has been increased from 10 to 12
