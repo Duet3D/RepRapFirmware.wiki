@@ -14,6 +14,8 @@ Bug fixes:
 - It was not possible to configure MQTT support in config.g. ([issue 1001](https://github.com/Duet3D/RepRapFirmware/pull/1001))
 - The mechanism for extruder step generation to account for partial extrusion steps in a move was inaccurate. This could impact print quality, especially when using short move segments (e.g. during G1 and G2 moves) and extruders with very low steps/mm. ([issue 1006](https://github.com/Duet3D/RepRapFirmware/issues/1006))
 - The total reported CPU usage in the Tasks section of the M122 report would exceed 100% if the machine has been running for longer than about 45 minutes. ([issue 1005](https://github.com/Duet3D/RepRapFirmware/issues/1005))
+- Assigning values to elements of arrays with arrays using the 'set' command sometimes led to unpredictable behaviour ([issue 1008](https://github.com/Duet3D/RepRapFirmware/issues/1008))
+- The number of consecutive array indices permitted in an expression was 4 in some contexts and 5 in others. Now it is 5 consistently.
 
 RepRapFirmware 3.5.0 stable (changes since rc.4)
 =========================
