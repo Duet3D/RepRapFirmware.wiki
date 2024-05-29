@@ -5,17 +5,22 @@ Upgrade notes:
 
 Feature improvements:
 - The maximum number of extruders per tool supported on Duet 3 MB6HX and MB6XD has been increased from 10 to 12
+- When an array parameter of a GCode command has too many elements, in the "array too long" message RRF now reports the parameter letter instead of the maximum number of elements accepted ([issue 907](https://github.com/Duet3D/RepRapFirmware/issues/907))
 
 Bug fixes:
-- When G10 was the configured retract hop was executed even if the Z axis was not homed or the hop would exceed the configured Z axis limit ([issue 967](https://github.com/Duet3D/RepRapFirmware/issues/967)) - FIX TO BE CONFIRMED
+- When G10 was the configured retract hop was executed even if the Z axis was not homed or the hop would exceed the configured Z axis limit ([issue 967](https://github.com/Duet3D/RepRapFirmware/issues/967))
 - After sending M112 it was possible to reactivate a spindle. Now the only commands permitted after M112 are M105 M112 M115 M122 M408 M409 and M999. ([issue 992](https://github.com/Duet3D/RepRapFirmware/issues/992))
 - If the acceleration was set very high or the commanded speed of a move was very low, so that the acceleration or deceleration took a very short amount of time, movement would cease ([issue 994](https://github.com/Duet3D/RepRapFirmware/issues/994) and [issue 989](https://github.com/Duet3D/RepRapFirmware/issues/989)). This was a new bug in RRF 3.5.0.
 - Soft machine axis limits on Linear Delta, SCARA and other nonlinear kinematics were not respected for moves that did not specify X and Y and Z coordinates ([issue 997](https://github.com/Duet3D/RepRapFirmware/issues/997)). This was a new bug in RRF 3.5.0.
 - It was not possible to configure MQTT support in config.g. ([issue 1001](https://github.com/Duet3D/RepRapFirmware/pull/1001))
-- The mechanism for extruder step generation to account for partial extrusion steps in a move was inaccurate. This could impact print quality, especially when using short move segments (e.g. during G1 and G2 moves) and extruders with very low steps/mm. ([issue 1006](https://github.com/Duet3D/RepRapFirmware/issues/1006))
+- The mechanism for extruder step generation to account for partial extrusion steps in a move was inaccurate. This could impact print quality, especially when using short move segments (e.g. during G2 and G3 moves) and extruders with very low steps/mm. ([issue 1006](https://github.com/Duet3D/RepRapFirmware/issues/1006))
 - The total reported CPU usage in the Tasks section of the M122 report would exceed 100% if the machine has been running for longer than about 45 minutes. ([issue 1005](https://github.com/Duet3D/RepRapFirmware/issues/1005))
 - Assigning values to elements of arrays with arrays using the 'set' command sometimes led to unpredictable behaviour ([issue 1008](https://github.com/Duet3D/RepRapFirmware/issues/1008))
 - The number of consecutive array indices permitted in an expression was 4 in some contexts and 5 in others. Now it is 5 consistently.
+- When an attached Single Board Computer was used the permitted depth of expression nesting was very low ([issue 1012](https://github.com/Duet3D/RepRapFirmware/issues/1012)
+- When an extrusion-only move was followed by a Z-only move, jerk was incorrectly applied to the start of the Z move ([issue 990](https://github.com/Duet3D/RepRapFirmware/issues/990))
+- [Duet 2] When he object model became very large due to e.g. a large number of axes and/or tools being configured, and a PanelDue was part of the system, Duet Web Control would disconnect frequently ([issue 995](https://github.com/Duet3D/RepRapFirmware/issues/995))
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When a Neopixel LED strip was configured on a part other than the LED port, the first LED in the strip sometimes had the wrong colour ([issue 996](https://github.com/Duet3D/RepRapFirmware/issues/996))
 
 RepRapFirmware 3.5.0 stable (changes since rc.4)
 =========================
