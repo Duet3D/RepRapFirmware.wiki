@@ -2,7 +2,7 @@ RepRapFirmware 3.5.2-rc.1 (changes since 3.5.1)
 =========================
 Upgrade notes:
 - The M38 command (compute SHA1 hash of file on SD card) is no longer supported. This has been done to make room in flash memory for bug fixes on Duet 2.
-- The P parameter of M115 is on longer supported. In RRF3 it was only supported on Duet 2 and its use was undocumented.
+- The P parameter of M115 is no longer supported. In RRF3 it was only supported on Duet 2 and its use was undocumented.
 
 Feature improvements:
 - When an array parameter of a GCode command has too many elements, in the "array too long" message RRF now reports the parameter letter instead of the maximum number of elements accepted ([issue 907](https://github.com/Duet3D/RepRapFirmware/issues/907)).
