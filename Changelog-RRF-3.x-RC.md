@@ -1,7 +1,7 @@
 RepRapFirmware 3.5.2-rc.1 (changes since 3.5.1)
 =========================
 Upgrade notes:
-- The M38 command (compute SHA1 hash of file on SD card) is no longer supported. This has been done to make room in flash memory for bug fixes on Duet 2.
+- The M38 command (compute SHA1 hash of file on SD card) is no longer supported. This has been done to make room in flash memory for bug fixes on Duet 2. SHA1 is no longer considered secure and RRF uses a CRC32 to verify that no errors are introduced when uploading files.
 - The P parameter of M115 is no longer supported. In RRF3 it was only supported on Duet 2 and its use was undocumented.
 
 Feature improvements:
