@@ -123,7 +123,7 @@ Feature improvements and changed behaviour:
 - Added option for the echo command to append to a file without adding a terminating newline, echo >>>filename ...
 - If any error messages are generated during startup when processing config.g, the first such message is saved along with its line number and made available via the object model and M122
 - When a print file completes normally then file stop.g is run automatically even if the print file did not end with a M0 command
-- Previously, when M0 was sent from the console when there was no SD card print in progress or paused, file stop.g was run. This was never intended behaviour. File stop.g is not only run when a print completes.
+- Previously, when M0 was sent from the console when there was no SD card print in progress or paused, file stop.g was run. This was never intended behaviour. File stop.g is now only run when a print completes.
 - If an array-valued item is used as an argument to the echo command, the array elements are now displayed inside [ ] instead of displaying [array].
 - New function fileexists(filename) is now available in conditional GCode
 - In menu files for 12864 displays the V (visibility) parameter in any menu item may now be an object model expression enclosed in { } returning a Boolean value, as an alternative to one of the existing numeric codes. The N (item number) parameter in a "value" menu item may now be an object model expression enclosed in { } representing the value to be displayed, as an alternative to one of the existing item codes.
