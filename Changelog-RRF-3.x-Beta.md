@@ -6,21 +6,20 @@ Upgrade notes:
 - If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. Please report any such messages. You will need to restart the Duet to enable motion again.
 
 Limitations (these will be resolved in future releases):
-- Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.1 will interoperate with this release with the following caveats.
+- Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.2 will interoperate with this release with the following caveats.
 - Input shaping will not be applied to any motion controlled by expansion boards; therefore the motors controlling X and Y must be driven by the main board.
-- You will get CAN timeouts during initialisation relating to any boards that have drivers configured on them, because the existing expansion board firmware does not handle the new input shaping message
 - If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
 - Filament monitors connected to the main board will not work. You will need to disable any such filament monitors to avoid getting spurious filament errors.
-- Layer shifts may occur, caused by floating point rounding error. I expect these to be very small, however they may be noticeable in some prints.
+- Watch out for very small layer shifts, which may occur due to floating point rounding error. We have not seen these n our test prints, however they may be noticeable in some prints.
 
 New features and behaviour changes:
-- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.1 it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
+- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
 - When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping).
 - The M593 L parameter no longer serves any purpose so it is ignored.
 - In the M122 report the driver status report is now in the Move section instead of the Platform section
 - In the object model the machine position of axes controlled by CAN-connected drivers is now updated about every 100ms instead of only at the end of each move ([issue 922](https://github.com/Duet3D/RepRapFirmware/issues/922))
 
-Bug fixes since 3.5.2-rc.1: none.
+Bug fixes since 3.5.2: none.
 
 RepRapFirmware 3.5.0-beta.4
 ===========================
