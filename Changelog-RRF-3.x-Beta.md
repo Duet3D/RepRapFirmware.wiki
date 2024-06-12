@@ -3,14 +3,17 @@ RepRapFirmware 3.5.0-alpha.1 (in preparation)
 
 Upgrade notes:
 - This firmware is **experimental**, for testing the new input shaping algorithm only.
+- Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.2 will interoperate with this release with the limitations listed below. Duet Web Control 3.5.2 will work with this release but it will warn you of incompatible software versions. WiFi firmware 2.1 is compatible with this release.
 - If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. Please report any such messages. You will need to restart the Duet to enable motion again.
+- Debug output may be sent to the USB port under some conditions. If the USB port is connected to a PC but the PC is not running terminal emulation software to receive the output, this may result in a "Stuck in spin loop" or "Heat task stuck" reset.
+- The RAM usage of this release is higher than 3.5.2. If the system runs out of RAM during a print it will reset and a subsequent M122 report will show that the cause was an OutOfMemory error. This may be a particular problem in Duet 2 standalone configurations.
+- Delta kinematics now uses segmentation. The default segmentation parameters (max 100 segments/second, minimum segment length 0.2mm) should be suitable for most delta printers.
 
-Limitations (these will be resolved in future releases):
-- Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.2 will interoperate with this release with the following caveats.
+Limitations (to be resolved in future releases):
 - Input shaping will not be applied to any motion controlled by expansion boards; therefore the motors controlling X and Y must be driven by the main board.
 - If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
 - Filament monitors connected to the main board will not work. You will need to disable any such filament monitors to avoid getting spurious filament errors.
-- Watch out for very small layer shifts, which may occur due to floating point rounding error. We have not seen these n our test prints, however they may be noticeable in some prints.
+- Watch out for very small layer shifts, which may occur due to floating point rounding error. We have not seen these in our test prints, however they may be noticeable in some prints.
 
 New features and behaviour changes:
 - The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
