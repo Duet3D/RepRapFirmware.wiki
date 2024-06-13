@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.0-alpha.1 (in preparation)
+RepRapFirmware 3.5.0-alpha.1
 ============================
 
 Upgrade notes:
@@ -14,6 +14,7 @@ Limitations (to be resolved in future releases):
 - Input shaping will not be applied to any motion controlled by expansion boards; therefore the motors controlling X and Y must be driven by the main board.
 - If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
 - Filament monitors connected to the main board will not work. You will need to disable any such filament monitors to avoid getting spurious filament errors.
+- Delta printers: it has been observed that after homing and running auto calibration (G32) once the Z=0 position is slightly incorrect. Homing and running G32 again before printing appears to resolve the issue.
 - Watch out for very small layer shifts, which may occur due to floating point rounding error. We have not seen these in our test prints, however they may be noticeable in some prints.
 
 New features and behaviour changes:
