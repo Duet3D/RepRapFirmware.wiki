@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.0-alpha.1
+RepRapFirmware 3.6.0-alpha.1
 ============================
 
 Upgrade notes:
