@@ -28,7 +28,7 @@ Bug fixes:
 - When an extrusion-only move was followed by a Z-only move, jerk was incorrectly applied to the start of the Z move ([issue 990](https://github.com/Duet3D/RepRapFirmware/issues/990))
 - If a macro file used the M98 R1 command to indicate that it could be paused and restarted, then when the macro was executed from a job file and then paused, the job was restarted from the beginning instead of from the line that called the macro ([issue 1004](https://github.com/Duet3D/RepRapFirmware/issues/1004)). This was a new bug in RRF 3.5.0.
 - [Duet 2] When the object model became very large due to e.g. a large number of axes and/or tools being configured, and a PanelDue was part of the system, Duet Web Control would disconnect frequently ([issue 995](https://github.com/Duet3D/RepRapFirmware/issues/995))
-- [Duet 3] Simple switch type filament monitors that are connected to a main board but assigned to an extruder on a tool or expannsion board now work
+- [Duet 3] Simple switch type filament monitors that are connected to a main board but assigned to an extruder on a tool or expansion board now work
 - [Duet 3 MB6HC] [Duet 3 MB6XD] When a Neopixel LED strip was configured on a part other than the LED port, the first LED in the strip sometimes had the wrong colour ([issue 996](https://github.com/Duet3D/RepRapFirmware/issues/996)). This was a new bug in RRF 3.5.0.
 - [Duet 2 + SBC] Using M37 to simulate a job file didn't work, it ran the job instead.
 - [Duet + SBC + PanelDue] Spurious stack underflow messages were generated
