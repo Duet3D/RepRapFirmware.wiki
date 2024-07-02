@@ -53,7 +53,7 @@ To build RepRapFirmware 3.4.x from the latest development sources, use the follo
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.4-dev ||
 |[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
-To build RepRapFirmware 3.5.1 from the latest development sources, use the following branches:
+To build RepRapFirmware 3.5.2 from the latest development sources, use the following branches:
 
 | project | branch | notes | 
 | :-- | --: | --- |
@@ -77,8 +77,9 @@ pre-compiled binaries for Windows, Linux and MacOS x86-64. This tool requires th
 ## Instructions for building under Windows
 
 1. Download and install the appropriate version of the gcc arm-none-eabi cross-compiler as follows:
-   - To build firmware version 3.5beta3 or later use version 12.2 from https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
-   - To build firmware version 3.4.0 to 3.4.6 use version 10.3-2021.10 from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads
+   - To build firmware version 3.6.x use version 13.2 Rel 1 from https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
+   - To build firmware version 3.5.x use version 12.2 from https://developer.arm.com/downloads/-/arm-gnu-toolchain-downloads
+   - To build firmware version 3.4.x use version 10.3-2021.10 from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads
    - To build firmware version 3.3 use version 2020-q4-major from https://developer.arm.com/open-source/gnu-toolchain/gnu-rm/downloads
    - To build firmware version 3.2 use version 2020-q2-update
    - To build firmware version 2.03beta3 use version 2018-q4-major
