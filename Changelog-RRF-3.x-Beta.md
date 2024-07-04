@@ -1,3 +1,20 @@
+RepRapFirmware 3.6.0-alpha.2 (in preparation)
+============================
+
+Upgrade notes: as for 3.6.0-alpha.1
+
+Limitations: as for 3.6.0-alpha.1
+
+New features and behaviour changes since alpha.1:
+- Increase available RAM on Duet 3 Mini especially when in WiFi or SBC mode
+- Move segments now use less RAM, making it less likely that the machine will run out of RAM
+- When a step error occurs the step error type is reported been when debugging has not been enabled
+- On the Duet 3 Mini the M122 report has been shortened a little by removing information that is no longer useful
+
+Bug fixes since alpha.1:
+- In SBC mode, when a numeric parameter was expected but a string parameter was provided, the value defaulted to 0 instead of an error being raised (issue 1022, fix not tested yet)
+- A main board used as an expansion board didn't use the idle current percentage commanded by the main board (issue 1019, fix not tested yet)
+
 RepRapFirmware 3.6.0-alpha.1
 ============================
 
