@@ -1,3 +1,16 @@
+RepRapFirmware 3.5.3 (in preparation)
+====================
+
+Upgrade notes: none since 3.5.2
+
+Feature improvements:
+- Ram usage has been reduced slightly in some configurations
+
+Bug fixes:
+- In SBC mode, when a numeric parameter was expected but a string parameter was provided, the value defaulted to 0 instead of an error being raised (issue 1022)
+- On main boards that support motor brake PWM (e.g. 6HC, 6XD) using M17 to disable the motor didn't re-engage the brake (issue 1023)
+- A main board used as an expansion board didn't use the idle current percentage commanded by the main board (issue 1019)
+
 RepRapFirmware 3.5.2
 ====================
 
