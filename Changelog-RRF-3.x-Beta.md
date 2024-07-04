@@ -8,7 +8,7 @@ Limitations: as for 3.6.0-alpha.1
 New features and behaviour changes since alpha.1:
 - Increase available RAM on Duet 3 Mini especially when in WiFi or SBC mode
 - Move segments now use less RAM, making it less likely that the machine will run out of RAM
-- When a step error occurs the step error type is reported been when debugging has not been enabled
+- When a step error occurs the step error type is reported even if debugging has not been enabled
 - On the Duet 3 Mini the M122 report has been shortened a little by removing information that is no longer useful
 
 Bug fixes since alpha.1:
