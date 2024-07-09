@@ -14,6 +14,7 @@ New features and behaviour changes since alpha.1:
 - Move segments now use less RAM, making it less likely that the machine will run out of RAM
 - When a step error occurs the step error type is reported even if debugging has not been enabled
 - On the Duet 3 Mini the M122 report has been shortened a little by removing information that is no longer useful
+- New M300 C parameter allows any PWM-capable port to be used for the buzzer
 
 Bug fixes (bugs introduced in 3.6.0-alpha.1):
 - At least one cause of step error halts has been fixed
