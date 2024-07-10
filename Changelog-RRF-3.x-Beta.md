@@ -6,21 +6,23 @@ Upgrade notes: as for 3.6.0-alpha.1
 Limitations:
 - Input shaping will not be applied to any motion controlled by expansion boards; therefore the motors controlling X and Y must be driven by the main board.
 - If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
-- Filament monitors connected to the main board will not work. You will need to disable any such filament monitors to avoid getting spurious filament errors.
 - Watch out for very small layer shifts, which may occur due to floating point rounding error. We have not seen these in our test prints, however they may be noticeable in some prints.
+- [Duet Maestro] is no longer supported. The MCU on that board does not have floating point hardware.
 
 New features and behaviour changes since alpha.1:
-- Increased available RAM on Duet 3 Mini especially when in WiFi and SBC modes
 - Move segments now use less RAM, making it less likely that the machine will run out of RAM
 - When a step error occurs the step error type is reported even if debugging has not been enabled
-- On the Duet 3 Mini the M122 report has been shortened a little by removing information that is no longer useful
-- New M300 C parameter allows any PWM-capable port to be used for the buzzer
+- M300 now accepts a  C parameter to allow any PWM-capable port to be used for the buzzer
+- [Duet 3 Mini] The M122 report has been shortened a little by removing information that is no longer useful
+- [Duet 3 Mini] Increased available RAM especially when in WiFi and SBC modes
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Increased available RAM by about 16kb 
 
 Bug fixes (bugs introduced in 3.6.0-alpha.1):
+- Filament monitors connected to the main board didn't function (this was a documented limitation of 3.6.0-alpha.1)
 - At least one cause of step error halts has been fixed
 - After calibrating a delta printer the Z=0 position was incorrect until the machine was homed again
 - Simulating a file didn't work
-- If an axis used multiple motors each with its own endstop, after homing it motors that stopped early remained disabled
+- If an axis used multiple motors each with its own endstop, after homing it the motor(s) that stopped early remained disabled
 
 Bug fixes (bugs also in 3.5.2):
 - In SBC mode, when a numeric parameter was expected but a string parameter was provided, the value defaulted to 0 instead of an error being raised (issue 1022, fix not tested yet)
