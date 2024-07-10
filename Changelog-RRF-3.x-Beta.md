@@ -1,4 +1,4 @@
-RepRapFirmware 3.6.0-alpha.2 (in preparation)
+RepRapFirmware 3.6.0-alpha.2
 ============================
 
 Upgrade notes: as for 3.6.0-alpha.1
