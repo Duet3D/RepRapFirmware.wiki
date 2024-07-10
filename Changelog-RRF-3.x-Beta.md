@@ -4,6 +4,7 @@ RepRapFirmware 3.6.0-alpha.2 (in preparation)
 Upgrade notes: as for 3.6.0-alpha.1
 
 Limitations:
+- Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.2 will interoperate with this release. Duet Web Control 3.5.2 and Duet Software Framework will work with this release but DWC will warn you that you have incompatible software versions (you can ignore this warning). WiFi firmware 2.1.0 is compatible with this release.
 - Input shaping will not be applied to any motion controlled by expansion boards; therefore the motors controlling X and Y must be driven by the main board.
 - If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
 - Watch out for very small layer shifts, which may occur due to floating point rounding error. We have not seen these in our test prints, however they may be noticeable in some prints.
