@@ -1,14 +1,17 @@
 RepRapFirmware 3.6.0-alpha.2
 ============================
 
-Upgrade notes: as for 3.6.0-alpha.1
+Upgrade notes: 
+- Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.2 will interoperate with this release with the limitations listed below. Duet Web Control 3.5.2 will work with this release but it will warn you of incompatible software versions. WiFi firmware 2.1.0 is compatible with this release.
+- [Duet Maestro] is no longer supported. The MCU on that board does not have floating point hardware.
+- The RAM usage of this release is higher than 3.5.2 especially when the more advanced forms of input shaping are used. If the system runs out of RAM during a print it will reset and a subsequent M122 report will show that the cause was an OutOfMemory error. This is most likely to be an issue in Duet 2 and in Duet 3 Mini Ethernet standalone configurations.
+- If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. Please report any such messages. You will need to restart the Duet to enable motion again and you will lose the print.
+- Delta kinematics now uses segmentation. The default segmentation parameters (max 100 segments/second, minimum segment length 0.2mm) should be suitable for most delta printers.
 
 Limitations:
-- Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.2 will interoperate with this release. Duet Web Control 3.5.2 and Duet Software Framework will work with this release but DWC will warn you that you have incompatible software versions (you can ignore this warning). WiFi firmware 2.1.0 is compatible with this release.
 - Input shaping will not be applied to any motion controlled by expansion boards; therefore the motors controlling X and Y must be driven by the main board.
 - If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
 - Watch out for very small layer shifts, which may occur due to floating point rounding error. We have not seen these in our test prints, however they may be noticeable in some prints.
-- [Duet Maestro] is no longer supported. The MCU on that board does not have floating point hardware.
 
 New features and behaviour changes since alpha.1:
 - Move segments now use less RAM, making it less likely that the machine will run out of RAM
