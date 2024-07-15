@@ -1,7 +1,7 @@
 RepRapFirmware 3.6.0-alpha.2
 ============================
 
-Upgrade notes: 
+Upgrade notes for users coming from 3.5.2: 
 - Only main board firmware is provided. CAN-connected expansion boards running firmware 3.5.2 will interoperate with this release with the limitations listed below. Duet Web Control 3.5.2 will work with this release but it will warn you of incompatible software versions. WiFi firmware 2.1.0 is compatible with this release.
 - [Duet Maestro] is no longer supported. The MCU on that board does not have floating point hardware.
 - The RAM usage of this release is higher than 3.5.2 especially when the more advanced forms of input shaping are used. If the system runs out of RAM during a print it will reset and a subsequent M122 report will show that the cause was an OutOfMemory error. This is most likely to be an issue in Duet 2 and in Duet 3 Mini Ethernet standalone configurations.
@@ -16,7 +16,7 @@ Limitations:
 New features and behaviour changes since alpha.1:
 - Move segments now use less RAM, making it less likely that the machine will run out of RAM
 - When a step error occurs the step error type is reported even if debugging has not been enabled
-- M300 now accepts a  C parameter to allow any PWM-capable port to be used for the buzzer
+- M300 now accepts a C parameter to allow any PWM-capable port to be used for the buzzer
 - [Duet 3 Mini] The M122 report has been shortened a little by removing information that is no longer useful
 - [Duet 3 Mini] Increased available RAM especially when in WiFi and SBC modes
 - [Duet 3 MB6HC] [Duet 3 MB6XD] Increased available RAM by about 16kb 
