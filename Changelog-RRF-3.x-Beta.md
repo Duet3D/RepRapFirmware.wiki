@@ -20,6 +20,7 @@ New features since 3.5.2:
 Bug fixes (bugs in 3.6.0-alpha.2):
 - The positions of extruders driven by CAN-connected tool/expansion boards were not updated n the object model
 - The positions of axes driven by CAN-connected expansion boards were not updated smoothly in the object model. Typically the reported position jumped to the position at the end of the current move segment too early.
+- When a directly-connected filament monitor was used a spurious filament error was raised when starting a print after completing the previous print
 
 Bug fixes (bugs also in 3.5.2):
 - In SBC mode, when a numeric parameter was expected but a string parameter was provided, the value defaulted to 0 instead of an error being raised (issue 1022, fix not tested yet)
