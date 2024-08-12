@@ -1,8 +1,7 @@
-RepRapFirmware 3.6.0-beta.1 (in preparation)
-===========================
+RepRapFirmware 3.6.0-alpha.4 (in preparation)
+============================
 
 Upgrade notes for users coming from 3.5.2: 
-- **Be very careful if you have multiple independent Z motors and you use probing to adjust them individually to level the bed!** In previous 3.6.0-alpha builds there was a bug that sometimes caused Z motors to move in the wrong directions. This is believed fixed but we are waiting for community feedback to be certain.
 - [Duet Maestro] is no longer supported because the MCU on that board does not have floating point hardware.
 - The RAM usage of this release may be higher than 3.5.2 especially when the more advanced forms of input shaping are used. If the system runs out of RAM during a print it will reset and a subsequent M122 report will show that the cause was an OutOfMemory error. This is most likely to be an issue in Duet 2 and in Duet 3 Mini Ethernet standalone configurations having many tools or many global variables.
 - If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. Please report any such messages. You will need to restart the Duet to enable motion again and you will lose the print.
@@ -10,16 +9,19 @@ Upgrade notes for users coming from 3.5.2:
 - When input shaping is used, pressure advance may need to be reduced compared to 3.5.2
 
 Limitations and known issues:
-- If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. You can see the cumulative hiccup time in the main board M122 report. Values below 0.1ms are unlikely to cause noticeable problems.
+- If the main board introduces hiccups then the expansion board(s) will not be aware of this; so if the main board introduces more than a few hiccups then the expansion board motion will get ahead of it. Likewise, hiccups introduced by expansion boards are not yet reported to the main board and may cause sync issues. You can see the cumulative hiccup time in the M122 reports. Values below 1ms are unlikely to cause noticeable problems.
 
-New features since 3.5.2:
-- Input shaping is now applied to all moves including very short ones, without reducing sprint speed
-- M115 is now executed when a file is being simulated instead of being ignored
-- M300 now accepts a C parameter to allow any PWM-capable port to be used for the buzzer
+New features since 3.6.0-alpha.2:
+- Binaries for tool boards and expansion boards are provided, except for the closed loop boards (EXP1HCL and M23CL)
 - [Duet 3] M260.1 and M261.1 commands for Modbus RTU register read/write are supported, however the V parameter of M261.1 is not yet supported
 
+New features since 3.5.2:
+- Input shaping is now applied to all moves including very short ones, without reducing print speed
+- M115 is now executed when a file is being simulated instead of being ignored
+- M300 now accepts a C parameter to allow any PWM-capable port to be used for the buzzer
+
 Bug fixes (bugs in 3.6.0-alpha.2):
-- Bed tramming moves sometimes moved the Z motors in the wrong direction. This fix has not been fully tested yet, see the Upgrade Notes.
+- Bed tramming moves (initiated by G32 probing sequences) moved all Z motors in the same direction, instead of in the required directions
 - Scanning Z probes did not work
 - The positions of extruders driven by CAN-connected tool/expansion boards were not updated in the object model
 - The positions of axes driven by CAN-connected expansion boards were not updated smoothly in the object model. Typically the reported position jumped to the position at the end of the current move segment too early.
@@ -32,8 +34,8 @@ Bug fixes (bugs also in 3.5.2):
 - In some contexts, using the # operator to take the length of an array within an array didn't work and the inner array was returned (issue 1020)
 - If the # operator was used to take the length of an array within an array in an unevaluated context (e.g. in a ternary operator) a spurious parsing error could be raised (issue 1021)
 - When sending MQTT messages a crash might occur if the 'will' message had not been configured
-- In SBC mode, when a numeric parameter was expected but a string parameter was provided, the value defaulted to 0 instead of an error being raised (issue 1022, fix not tested yet)
-- Fixed Github issue 1029
+- [Duet + SBC] When a numeric parameter was expected but a string parameter was provided, the value defaulted to 0 instead of an error being raised (issue 1022)
+- Fixed crash when creating a variable from a nested Object Model array (issue 1029)
 - [Duet 3 MB6HC] [Duet 3 MB6XD] An attempt to send a MQTT message resulted in a crash if the WILL message had not been set
 
 RepRapFirmware 3.6.0-alpha.2
