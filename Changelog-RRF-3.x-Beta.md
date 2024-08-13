@@ -1,4 +1,4 @@
-RepRapFirmware 3.6.0-alpha.4 (in preparation)
+RepRapFirmware 3.6.0-alpha.4
 ============================
 
 Upgrade notes for users coming from 3.5.2: 
@@ -26,6 +26,8 @@ Bug fixes (bugs in 3.6.0-alpha.2):
 - The positions of extruders driven by CAN-connected tool/expansion boards were not updated in the object model
 - The positions of axes driven by CAN-connected expansion boards were not updated smoothly in the object model. Typically the reported position jumped to the position at the end of the current move segment too early.
 - When a directly-connected filament monitor was used a spurious filament error was raised when starting a print after completing the previous print
+- Homing didn't always work properly when an axis had multiple motors with independent endstop switches, depending on which switch triggered first and whether either switch was already triggered at the start of the homing move
+- When the X and Y motors of a CoreXY machine were driven from a CAN-connected expansion board a rapid movement command was commanded after the endstop switch triggered, typically causing the motors to squeal
 
 Bug fixes (bugs also in 3.5.2):
 - On main boards that support motor brake PWM (e.g. 6HC, 6XD) using M17 to disable the motor didn't re-engage the brake (issue 1023,)
