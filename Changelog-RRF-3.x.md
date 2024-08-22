@@ -644,7 +644,6 @@ New features and changed behaviour:
 - In conditional GCode, the unary + operator can now be used to convert a value of type DateTime to a number of seconds from the datum.
 - In conditional GCode, function datetime(X) is added, to convert X (an integer, or a string with format yyyy-mm-ddThh:mm:ss) to type DateTime
 - M404 no longer supports the D (nozzle diameter) parameter because it was not used by anything
-- M569.2 is now implemented on CAN-connected expansion boards
 - All main board firmware files now include a version string which can be found via the vector table. Previously this was implemented in expansion board and bootloader firmware only.
 - When switching out of laser mode using M451 or M453 the port assigned to control the laser is released automatically
 - M290 (babystepping) using relative mode is no longer permitted on an axis that has not been homed. Use of M290 to set absolute babystepping (e.g. to zero) is still permitted when the axis hasn't been homed.
