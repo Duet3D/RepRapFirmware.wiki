@@ -1,22 +1,23 @@
 RepRapFirmware 3.5.3-rc.1 (in preparation, changes since 3.5.2)
 =========================
 
-Upgrade notes:
+Upgrade notes: none since 3.5.2
 
 New features:
-- Version 1.02 of main board 6XD is recognised
-- Version 1.02b of main board 6HC is recognised
 - The four values reported by M558.1 are now labelled (issue 999)
+- [Duet 3 MB6XD] Version 1.02 of main board 6XD is recognised
+- [Duet 3 MB6HC] Version 1.02b of main board 6HC is recognised
+- [Duet 3 EXP1HCL] Pin names spi.cs0 and spi.cs1 are now available (cs1 is only present on some board versions)
 
 Bug fixes:
-- In SBC mode if a GCode command expected an integer parameter but a string parameter was supplied, the value defaulted to 0 instead of reporting an error (issue 1022)
+- It was not possible to create a local variable with the same name as a parameter (issue 1003)
 - [Duet 3] Motor idle current percent was not implemented on main boards used as expansion boards (issue 1019)
+- The # operator returned the wrong result when its operand was an array of arrays (issue 1020)
+- A spurious parsing error was reported under some conditions when parsing a ternary expression (issue 1021)
+- In SBC mode if a GCode command expected an integer parameter but a string parameter was supplied, the value defaulted to 0 instead of reporting an error (issue 1022)
 - M17 did not energise the motor brake solenoid (issue 1023)
 - A reset could occur if MQTT was used when the WILL message had not been set
 - The machine state was set to Cancelling while stop.g was being run at the end of a print (issue 1024)
-- The # operator returned the wrong result when its operand was an array of arrays (issue 1020)
-- A spurious parsing error was reported under some conditions when parsing a ternary expression (issue 1021)
-- It was not possible to create a local variable with the same name as a parameter (issue 1003)
 - Under some conditions a reset occurred when creating a variable from an object model array (issue 1029)
 - Resuming a simulation was not possible when only 5V power was supplied to the main board
 
