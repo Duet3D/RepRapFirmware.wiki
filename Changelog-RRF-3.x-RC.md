@@ -1,3 +1,23 @@
+RepRapFirmware 3.5.3-rc.1 (in preparation, changes since 3.5.2)
+=========================
+
+Upgrade notes:
+
+New features:
+- Version 1.02 of main board 6XD is recognised
+- Version 1.02b of main board 6HC is recognised
+
+Bug fixes:
+- In SBC mode if a GCode command expected an integer parameter but a string parameter was supplied, the value defaulted to 0 instead of reporting an error (issue 1022)
+- [Duet 3] Motor idle current percent was not implemented on main boards used as expansion boards (issue 1019)
+- M17 did not energise the motor brake solenoid (issue 1023)
+- A reset could occur if MQTT was used when the WILL message had not been set
+- The machine state was set to Cancelling while stop.g was being run at the end of a print (issue 1024)
+- The # operator returned the wrong result when its operand was an array of arrays (issue 1020)
+- A spurious parsing error was reported under some conditions when parsing a ternary expression (issue 1021)
+- It was not possible to create a local variable with the same name as a parameter (issue 1003)
+
+
 RepRapFirmware 3.5.2-rc.1 (changes since 3.5.1)
 =========================
 Upgrade notes:
