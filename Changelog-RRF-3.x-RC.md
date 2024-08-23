@@ -18,6 +18,7 @@ Bug fixes:
 - A spurious parsing error was reported under some conditions when parsing a ternary expression (issue 1021)
 - It was not possible to create a local variable with the same name as a parameter (issue 1003)
 - Under some conditions a reset occurred when creating a variable from an object model array (issue 1029)
+- Resuming a simulation was not possible when only 5V power was supplied to the main board
 
 RepRapFirmware 3.5.2-rc.1 (changes since 3.5.1)
 =========================
