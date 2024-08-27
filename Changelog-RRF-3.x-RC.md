@@ -1,13 +1,16 @@
 RepRapFirmware 3.5.3-rc.1 (changes since 3.5.2)
 =========================
 
-Upgrade notes: none since 3.5.2
+Upgrade notes:
+- [Duet 3 Mini 5+] [Duet 3 EXP3HC] [Duet 3 TOOL1RR] The accuracy of reading thermistors and PT100 sensors has been improved. To get the best accuracy, the inputs should be recalibrated.
 
 New features:
 - The four values reported by M558.1 are now labelled (issue 999)
 - [Duet 3 MB6XD] Version 1.02 of main board 6XD is recognised
 - [Duet 3 MB6HC] Version 1.02b of main board 6HC is recognised
-- [Duet 3 EXP1HCL] Pin names spi.cs0 and spi.cs1 are now available (cs1 is only present on some board versions)
+- [Duet 3 EXP1HCL] Pin names spi.cs0 and spi.cs1 are now available (cs1 is only present on board version 2.0)
+- [Duet 3 TOOL1LC] A little more free RAM is available
+- OEM board F3PTB is supported
 
 Bug fixes:
 - It was not possible to create a local variable with the same name as a parameter (issue 1003)
@@ -21,6 +24,8 @@ Bug fixes:
 - Under some conditions a reset occurred when creating a variable from an object model array (issue 1029)
 - Resuming a simulation was not possible when only 5V power was supplied to the main board
 - In M569.2 is was not possible to write values of 2^31 or greater because they were converted to floating point
+- [Duet3 TOOL1LC] The colours of WS2812 (Neopixel) LEDs connected to the tool board were not set correctly
+- [Duet 3 scanning Z probe] The bootloader could not be updated over CAN
 
 RepRapFirmware 3.5.2-rc.1 (changes since 3.5.1)
 =========================
