@@ -20,6 +20,7 @@ Bug fixes:
 - The machine state was set to Cancelling while stop.g was being run at the end of a print (issue 1024)
 - Under some conditions a reset occurred when creating a variable from an object model array (issue 1029)
 - Resuming a simulation was not possible when only 5V power was supplied to the main board
+- In M569.2 is was not possible to write numbers of 2^31 or greater because they were converted to floating point
 
 RepRapFirmware 3.5.2-rc.1 (changes since 3.5.1)
 =========================
