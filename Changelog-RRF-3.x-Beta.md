@@ -1,3 +1,21 @@
+RepRapFirmware 3.6.0-alpha.4+3
+==============================
+
+Upgrade notes for users coming from 3.5.2: as for 3.6.0-alpha.4 (see below)
+
+Upgrade notes for users coming from earlier 3.6.0 releases:
+- Input shaping is now enabled on TOOL1LC and EXP1XD boards. A side-effect of this is that if you are using input shaping and you drive an extruder from a 1LC or 1XD board, you may need to increase pressure advance.
+
+New features since 3.6.0-alpha.4:
+- Input shaping is now enabled on TOOL1LC and EXP1XD boards
+- Hiccup insertion is synchronised between main and expansion/tool boards
+- Interrupt latency is reduced (thanks Andy S for the suggestion that made this possible)
+- M260.1 now supports writing to Modbus coils, and M261.1 supports reading coils and digital inputs
+- M260 and M260.1 commands now accept string input (S parameter) as an alternative to an array of numbers (B parameter)
+- M261 and M261.1 commands now support the V parameter
+- M260.2 and M261.2 are now supported
+- M260.3 is supported on 6HC and 6XD boards
+
 RepRapFirmware 3.6.0-alpha.4
 ============================
 
