@@ -6,6 +6,7 @@ Upgrade notes:
 
 New features:
 - The four values reported by M558.1 are now labelled (issue 999)
+- [Duet 3 MB6HC] Duet 3 MB6XD] When using DotStar LED strips the colour order of the strip can now be configured (M950 K parameter)
 - [Duet 3 MB6XD] Version 1.02 of main board 6XD is recognised
 - [Duet 3 MB6HC] Version 1.02b of main board 6HC is recognised
 - [Duet 3 EXP1HCL] Pin names spi.cs0 and spi.cs1 are now available (cs1 is only present on board version 2.0)
