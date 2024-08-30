@@ -16,6 +16,9 @@ New features since 3.6.0-alpha.4:
 - M260.2 and M261.2 are now supported
 - M260.3 is supported on 6HC and 6XD boards
 
+Bug fixes since 3.6.0-alpha.4:
+- Magnetic/laser/pulsed Filament monitors attached to tool/expansion boards didn't register any commanded extrusion, so didn't work
+
 RepRapFirmware 3.6.0-alpha.4
 ============================
 
