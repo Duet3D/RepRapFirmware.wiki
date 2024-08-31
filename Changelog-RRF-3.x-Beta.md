@@ -1,3 +1,16 @@
+RepRapFirmware 3.6.0-alpha.5
+============================
+
+Upgrade notes for users coming from 3.5.2: as for 3.6.0-alpha.4 (see below)
+
+Bug fixes since 3.6.0-alpha.4+3:
+- A cause of Code 3 step error resets has been fixed
+- Acceleration and deceleration segments were not executed correctly on 3HC, TOOL1RR, 1HCL and M23CL expansion boards
+- After a homing move was triggered by an endstop activating there was a short delay before further motion resumed
+
+Known confirmed issues:
+- When a homing move is terminated and some or all of the motor driver(s) concerned are on CAN-connected expansion boards, there is a slight delay before the CAN-connected drivers are stopped, and then the motors are commanded to revert to the correct position. This delay is longer than it was in 3.5.x so the reversion move is larger and may manifest itself as a jolt.
+
 RepRapFirmware 3.6.0-alpha.4+3
 ==============================
 
