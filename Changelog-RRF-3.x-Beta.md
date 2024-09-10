@@ -36,7 +36,8 @@ Bug fixes since 3.6.0-alpha.4:
 RepRapFirmware 3.6.0-alpha.4
 ============================
 
-Upgrade notes for users coming from 3.5.2: 
+Upgrade notes for users coming from 3.5.2:
+- Tool changers and similar machines: when input shaping is used, there is a slight overlap between successive movement commands. This can cause problems if one of the moves performs a tool lock or unlock operation. For example, if the preceding move lines the tool up with the pickup head then that move may not be complete when the move to engage the lock commences. Therefore you should either disable input shaping before performing these sequences of moves, or you should use M400 before and after every movement  command that controls a tool locking motor.
 - [Duet Maestro] is no longer supported because the MCU on that board does not have floating point hardware.
 - The RAM usage of this release may be higher than 3.5.2 especially when the more advanced forms of input shaping are used. If the system runs out of RAM during a print it will reset and a subsequent M122 report will show that the cause was an OutOfMemory error. This is most likely to be an issue in Duet 2 and in Duet 3 Mini Ethernet standalone configurations having many tools or many global variables.
 - If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. Please report any such messages. You will need to restart the Duet to enable motion again and you will lose the print.
