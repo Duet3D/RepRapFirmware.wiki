@@ -272,6 +272,8 @@ Thermostatic control parameters
 
 List of heaters to monitor (indices)
 
+*Note:* This is a bitmap represented as an array
+
 ##### fans[].thermostatic.highTemperature
 Upper temperature range required to turn on the fan (in C)
 
@@ -280,6 +282,8 @@ Lower temperature range required to turn on the fan (in C)
 
 ##### fans[].thermostatic.sensors[]
 List of sensors to monitor (indices)
+
+*Note:* This is a bitmap represented as an array
 
 ## global
 Dictionary of global variables vs JSON values
@@ -2301,13 +2305,16 @@ Associated axes. At present only X and Y can be mapped per tool.
 [0],        // X
 [1]         // Y
 ]
-Make sure to set each item individually so the change events are called
+Make sure to set each item individually so the change events are called.
+Each item is a bitmap represented as an array
 
 #### tools[].extruders[]
 Extruder drives of this tool
 
 #### tools[].fans[]
 List of associated fans (indices)
+
+*Note:* This is a bitmap represented as an array
 
 #### tools[].feedForward[]
 Feedforward coefficients to apply to the mapped heaters during extrusions
