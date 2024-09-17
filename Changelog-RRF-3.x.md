@@ -1,15 +1,40 @@
 RepRapFirmware 3.5.3 (in preparation)
 ====================
 
-Upgrade notes: none since 3.5.2
+Upgrade notes:
+- [Duet 3 Mini 5+] [Duet 3 EXP3HC] [Duet 3 TOOL1RR] The accuracy of reading thermistors and PT100 sensors has been improved. To get the best accuracy, the inputs should be recalibrated.
 
-Feature improvements:
-- Ram usage has been reduced slightly in some configurations
+New features:
+- The four values reported by M558.1 are now labelled (issue 999)
+- A simulation can now be resumed when the Duet has 5V power but not VIN power
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When using DotStar LED strips the colour order of the strip can now be configured (M950 K parameter)
+- [Duet 3 MB6XD] Version 1.02 of main board 6XD is recognised
+- [Duet 3 MB6HC] Version 1.02b of main board 6HC is recognised
+- [Duet 3 EXP1HCL] Pin names spi.cs0 and spi.cs1 are now available (cs1 is only present on board version 2.0)
+- [Duet 3 TOOL1LC] A little more free RAM is available
+- OEM board F3PTB is supported
 
 Bug fixes:
-- In SBC mode, when a numeric parameter was expected but a string parameter was provided, the value defaulted to 0 instead of an error being raised (issue 1022)
-- On main boards that support motor brake PWM (e.g. 6HC, 6XD) using M17 to disable the motor didn't re-engage the brake (issue 1023)
-- A main board used as an expansion board didn't use the idle current percentage commanded by the main board (issue 1019)
+- It was not possible to create a local variable with the same name as a parameter (issue 1003)
+- [Duet 3] Motor idle current percent was not implemented on main boards used as expansion boards (issue 1019)
+- The # operator returned the wrong result when its operand was an array of arrays (issue 1020)
+- A spurious parsing error was reported under some conditions when parsing a ternary expression (issue 1021)
+- In SBC mode if a GCode command expected an integer parameter but a string parameter was supplied, the value defaulted to 0 instead of reporting an error (issue 1022)
+- M17 did not energise the motor brake solenoid (issue 1023)
+- A reset could occur if MQTT was used when the WILL message had not been set
+- The machine state was set to Cancelling while stop.g was being run at the end of a print (issue 1024)
+- Under some conditions a reset occurred when creating a variable from an object model array (issue 1029)
+- Resuming a simulation was not possible when only 5V power was supplied to the main board
+- In M569.2 is was not possible to write values of 2^31 or greater because they were converted to floating point
+- G17/18/19 and G68/69 were not processed in simulation mode. This could give rise to spurious error messages on G2/G3 commands.
+- If M584 with the R1 parameter was used to create a linear axis using an axis letter defaulted to rotational then in feed rate calculations it was treated as a rotational axis unless parameter S0 was also present (issue 1043)
+- Assigning an indexed part of an an object model to a variable didn't work and provoked an error message (issue 1029)
+- It was not possible to use positive numeric literals greater than 2^32-1 in expressions. This was a particular problem when constructing hex value to write to stepper driver registers. Values up to 2^32-1 are now supported.
+- [Duet 3] If M569.7 was used to configure a brake on a main board used as an expansion board, the command returned "Error: M569.7" even though there was no error (issue 1039)
+- [Duet 3 TOOL1LC] The colours of WS2812 (Neopixel) LEDs connected to the tool board were not set correctly
+- [Duet 3 scanning Z probe] The bootloader could not be updated over CAN
+- [Duet 3 main boards] The green ACT LED is no longer triggered when a normal filament monitor status message is received
+- [Duet 3 + SBC] a race condition occasionally caused the file pointer to be corrupted after running a macro, typically resulting an an error message because the file pointer did not point to the start of a line
 
 RepRapFirmware 3.5.2
 ====================
