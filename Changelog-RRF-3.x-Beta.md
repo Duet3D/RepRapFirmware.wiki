@@ -1,3 +1,31 @@
+RepRapFirmware 3.6.0-beta.1 (in preparation)
+===========================
+
+Upgrade notes (breaking changes since 3.5.3):
+- Tool changers and similar machines: when input shaping is used, there is a slight overlap between successive movement commands. This can cause problems if one of the moves performs a tool lock or unlock operation. For example, if the preceding move lines the tool up with the pickup head then that move may not be complete when the move to engage the lock commences. Therefore you should either disable input shaping before performing these sequences of moves, or use M400 before and after every movement command that controls a tool locking motor.
+- [Duet Maestro] is no longer supported because the MCU on that board does not have floating point hardware.
+- If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. Please report any such messages. You will need to restart the Duet to enable motion again and you will lose the print.
+- Delta kinematics now uses segmentation. The default segmentation parameters (max 100 segments/second, minimum segment length 0.2mm) should be suitable for most delta printers.
+- When input shaping is used, pressure advance may need to be reduced compared to 3.5.x firmware
+- When using input shaping with custom times and amplitudes, the corresponding parameters of the M593 command have been changed. 
+
+New features and behaviour changes since 3.5.3:
+- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
+- When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping).
+- The M593 L parameter no longer serves any purpose so it is ignored.
+- In the M122 report the driver status report is now in the Move section instead of the Platform section
+- M115 is now executed when a file is being simulated instead of being ignored
+- M300 now accepts a C parameter to allow any PWM-capable port to be used for the buzzer
+- M260.2 and M261.2 (UART read/write) are now supported
+- [Duet 3] M260.1 and M261.1 (Modbus RTU read/write) are supported.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] M260.3 is supported
+- [Duet 3 Mini] The M122 report has been shortened a little by removing information that is no longer useful
+- [Duet 3 Mini] Increased available RAM especially when in WiFi and SBC modes
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Increased available RAM by about 16kb 
+
+Bug fixes since 3.5.3:
+- In the object model the machine position of axes controlled by CAN-connected drivers is now updated about every 100ms instead of only at the end of each move ([issue 922](https://github.com/Duet3D/RepRapFirmware/issues/922))
+
 RepRapFirmware 3.6.0-alpha.5+1 (main board), -alpha.5 (expansion boards)
 ======================================================================
 
