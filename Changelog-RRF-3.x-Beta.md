@@ -24,6 +24,7 @@ New features and behaviour changes since 3.5.3:
 - [Duet 3 Mini] The M122 report has been shortened a little by removing information that is no longer useful
 - [Duet 3 Mini] Increased available RAM especially when in WiFi and SBC modes
 - [Duet 3 MB6HC] [Duet 3 MB6XD] Increased available RAM by about 16kb 
+- [Duet 3 EXP1XD] Virtual pin override.step is available. When a GpOut port is attached to this pin, writing 1 to that port using M42 will set the STEP+ output high and the STEP- output low. Writing 0 to it will allow normal step pulse generation.
 
 Bug fixes since 3.5.3:
 - In the object model the machine position of axes controlled by CAN-connected drivers is now updated about every 100ms instead of only at the end of each move ([issue 922](https://github.com/Duet3D/RepRapFirmware/issues/922))
