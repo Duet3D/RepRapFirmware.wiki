@@ -158,7 +158,7 @@ Feature improvements and changed behaviour:
 - The resurrect.g file now restored the M204 acceleration settings
 - When heater model parameters are validated, parameters are no longer rejected just because the estimated maximum temperature rise is too high
 - When heater model parameter validation fails the "bad model parameters" message now includes the reason
-- The Z axis can now be mapped on a per-tool basis (previously only X and Y could be mapped)
+- The Z axis can now be mapped on a per-tool basis with M563 (previously only X and Y could be mapped)
 - When RRF needs to deploy a Z probe, it first tries to run deployprobe#.g where # is the probe number. If that file is not found then it used to be the case the for probe only it tries to run deployprobe.g. Now, if deployprobe#.g is not found it tries to run deployprobe.g regardless of the probe number and it passes the probe number as the K parameter. This makes it possible to use a single deployprobe.g file to handle all probes. Similarly for retractprobe.g.
 - Live filament monitor data is now available in the object model
 - Live statistics from Duet3D closed loop drivers are now available in the object model
