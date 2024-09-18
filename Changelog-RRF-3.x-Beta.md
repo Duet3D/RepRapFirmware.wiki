@@ -19,6 +19,8 @@ New features and behaviour changes since 3.5.3:
 - M260.2 and M261.2 (UART read/write) are now supported
 - [Duet 3] M260.1 and M261.1 (Modbus RTU read/write) are supported.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] M260.3 is supported
+- [Duet 3 MB6HC] Drivers can be switched into phase stepping mode. See the new M970 command.
+- [Duet 3 MB6HC] [Duet 3 EXP3HC] [Duet 3 EXP1HCL] M569 has a new U parameter which allows the stepper driver current scaling factor to be adjusted. This may allow the motors to run more quietly in some situations.
 - [Duet 3 Mini] The M122 report has been shortened a little by removing information that is no longer useful
 - [Duet 3 Mini] Increased available RAM especially when in WiFi and SBC modes
 - [Duet 3 MB6HC] [Duet 3 MB6XD] Increased available RAM by about 16kb 
