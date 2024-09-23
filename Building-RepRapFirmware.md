@@ -53,7 +53,7 @@ To build RepRapFirmware 3.4.x from the latest development sources, use the follo
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.4-dev ||
 |[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
-To build RepRapFirmware 3.5.2 from the latest development sources, use the following branches:
+To build RepRapFirmware 3.5.3 from the latest development sources, use the following branches:
 
 | project | branch | notes | 
 | :-- | --: | --- |
@@ -66,6 +66,18 @@ To build RepRapFirmware 3.5.2 from the latest development sources, use the follo
 |[WiFiSocketServerRTOS](https://github.com/Duet3D/WifiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
 
 ** Note, only one of the last two projects listed above is actually needed in your workspace. From 2024-04-23 the second one is needed; prior to that the first one is needed. **
+
+To build RepRapFirmware 3.6.x from the latest development sources, use the following branches:
+
+| project | branch | notes | 
+| :-- | --: | --- |
+|[RepRapFirmware](https://github.com/Duet3D/RepRapFirmware)| 3.6-dev ||
+|[CANlib](https://github.com/Duet3D/CANlib)| 3.6-dev | _this is needed for Duet 2 as well as Duet 3_ |
+|[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.6-dev ||
+|[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.5-dev ||
+|[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.5-dev ||
+|[WiFiSocketServerRTOS](https://github.com/Duet3D/WifiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
+|[LibTinyUSB](https://github.com/Duet3D/LibTinyusb) | master | _needed for Duet 3 Mini, 6HX and 6XD build configurations only_ |
 
 ## Additional Tools
 
