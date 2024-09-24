@@ -4,6 +4,10 @@ RepRapFirmware 3.5.3
 Upgrade notes:
 - [Duet 3 Mini 5+] [Duet 3 EXP3HC] [Duet 3 TOOL1RR] The accuracy of reading thermistors and PT100 sensors has been improved. To get the best accuracy, the inputs should be recalibrated.
 
+Known issues:
+- When a print is simulated, the printer may become stuck at the end of the simulation.
+- [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port is issued but the specified port name is invalid, then following a subsequent M569.7 command with a valid port name PWM may not be applied to the brake solenoid, instead the full voltage is applied. This bug has been reproduced on the EXP1HCL but has not been confirmed on the M23CL.
+
 New features:
 - The four values reported by M558.1 are now labelled (issue 999)
 - A simulation can now be resumed when the Duet has 5V power but not VIN power
