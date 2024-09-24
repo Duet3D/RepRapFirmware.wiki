@@ -3,16 +3,20 @@ RepRapFirmware 3.6.0-beta.1
 
 Upgrade notes (breaking changes since 3.5.3):
 - Tool changers and similar machines: when input shaping is used, there is a slight overlap between successive movement commands. This can cause problems if one of the moves performs a tool lock or unlock operation. For example, if the preceding move lines the tool up with the pickup head then that move may not be complete when the move to engage the lock commences. Therefore you should either disable input shaping before performing these sequences of moves, or use M400 before and after every movement command that controls a tool locking motor.
-- [Duet Maestro] is no longer supported because the MCU on that board does not have floating point hardware.
-- If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. Please report any such messages. You will need to restart the Duet to enable motion again and you will lose the print.
 - Delta kinematics now uses segmentation. The default segmentation parameters (max 100 segments/second, minimum segment length 0.2mm) should be suitable for most delta printers.
 - When input shaping is used, pressure advance may need to be reduced compared to 3.5.x firmware
-- When using input shaping with custom times and amplitudes, the corresponding parameters of the M593 command have been changed. 
+- When using input shaping with custom times and amplitudes, the corresponding parameters of the M593 command have been changed.
+- [Duet Maestro] is no longer supported because the MCU on that board does not have floating point hardware.
+
+Known issues:
+- If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. These conditions are rare in this release and if/when they occur, additional debug information is printed to the console. Please report any such messages including the debug information. You will need to restart the Duet to enable motion again and you will lose the print.
+- [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port is issued but the specified port name is invalid, then following a subsequent M569.7 command with a valid port name PWM may not be applied to the brake solenoid, instead the full voltage is applied. This bug has been reproduced on the EXP1HCL but has not been confirmed on the M23CL.
 
 New features and behaviour changes since 3.5.3:
 - The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
 - When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping).
 - The M593 L parameter no longer serves any purpose so it is ignored.
+- G38 F parameter is implemented.
 - In the M122 report the driver status report is now in the Move section instead of the Platform section
 - M115 is now executed when a file is being simulated instead of being ignored
 - M300 now accepts a C parameter to allow any PWM-capable port to be used for the buzzer
