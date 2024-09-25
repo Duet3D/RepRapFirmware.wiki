@@ -6,7 +6,7 @@ Upgrade notes:
 
 Known issues:
 - When a print is simulated, the printer may become stuck at the end of the simulation.
-- [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port is issued but the specified port name is invalid, then following a subsequent M569.7 command with a valid port name PWM may not be applied to the brake solenoid, instead the full voltage is applied. This bug has been reproduced on the EXP1HCL but has not been confirmed on the M23CL.
+- [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port is issued after the associated driver has already been enabled, then PWM may not be applied to the brake solenoid, instead the full voltage is applied. This bug has been reproduced on the EXP1HCL but has not been confirmed on the M23CL.
 
 New features:
 - The four values reported by M558.1 are now labelled (issue 999)
