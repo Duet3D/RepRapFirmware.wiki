@@ -10,7 +10,7 @@ Upgrade notes (breaking changes since 3.5.3):
 
 Known issues:
 - If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. These conditions are rare in this release and if/when they occur, additional debug information is printed to the console. Please report any such messages including the debug information. You will need to restart the Duet to enable motion again and you will lose the print.
-- [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port is issued but the specified port name is invalid, then following a subsequent M569.7 command with a valid port name PWM may not be applied to the brake solenoid, instead the full voltage is applied. This bug has been reproduced on the EXP1HCL but has not been confirmed on the M23CL.
+- [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port is issued after the associated driver has already been enabled, then PWM may not be applied to the brake solenoid, instead the full voltage is applied. This bug has been reproduced on the EXP1HCL but has not been confirmed on the M23CL.
 
 New features and behaviour changes since 3.5.3:
 - The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
