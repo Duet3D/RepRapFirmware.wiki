@@ -18,6 +18,7 @@ Bug fixes since beta 1:
 - Sending M122 P104 with invalid S parameter would reset the board with reset reason "Terminate called"
 - Sending M500 with invalid P parameter would reset the board with reset reason "Terminate called"
 - Using a 12864 display to attempt to set a heater temperature higher than the maximum allowed  for that heater would reset the board with reset reason "Terminate called"
+- [EXP3HC] If a current loop SPI daughterboard was attached to a EXP3HC board then the M308 parameters were not correctly processed
 - [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port was issued after the associated driver has already been enabled, then PWM may not have been applied to the brake solenoid, instead the full voltage may have been applied.
 
 RepRapFirmware 3.6.0-beta.1
