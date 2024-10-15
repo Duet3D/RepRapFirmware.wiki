@@ -1,3 +1,14 @@
+RepRapFirmware 3.6.0-beta.2 (in preparation)
+===========================
+
+Upgrade notes (breaking changes since beta 1):
+- Jerk limits set using M566 (or the default jerk limits if M566 has never been used) can no longer be overridden using M205. See under New Features and Behaviour Changes. In config.g you should use M566 to set the maximum jerk values that the machine can use reliably. You may also set default values using M205 if you want these to be lower.
+
+New features and behaviour changes since beta 1:
+- In previous firmware versions, M566 and M205 both adjusted a single set of jerk limits with the only difference being the units that were provided (mm/min for M566 and mm/sec for M205). In this release, RRF maintains separate machine jerk limits and jerk limits for the current job. M566 sets both jerk limits, whereas M205 sets only the jerk limits for the current job. The current job jerk limits are constrained to be no higher than the machine jerk limits.
+
+Bug fixes since beta 1:
+
 RepRapFirmware 3.6.0-beta.1
 ===========================
 
@@ -10,6 +21,8 @@ Upgrade notes (breaking changes since 3.5.3):
 
 Known issues:
 - If certain movement error conditions are detected, the machine will halt and a diagnostic message will be generated. This is to reduce the possibility of damage to the machine due to e.g. movement out of limits, or attempted movement too fast for the mechanics to execute. These conditions are rare in this release and if/when they occur, additional debug information is printed to the console. Please report any such messages including the debug information. You will need to restart the Duet to enable motion again and you will lose the print.
+- If a sequence of G30 probes is used to tram the bed by adjusting bed leadscrews individually and a Z move is commanded after final G30 command with S parameter, incorrect Z motion may result. Workaround: use a G4 delay command after the final G30 command with S parameter, with the G4 delay being long enough for the bed tramming adjustment to complete.
+- Heater feedforward does not work.
 - [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port is issued after the associated driver has already been enabled, then PWM may not be applied to the brake solenoid, instead the full voltage is applied. This bug has been reproduced on the EXP1HCL but has not been confirmed on the M23CL.
 
 New features and behaviour changes since 3.5.3:
