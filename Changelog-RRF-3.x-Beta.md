@@ -6,7 +6,7 @@ Upgrade notes (breaking changes since beta 1):
 
 New features and behaviour changes since beta 1:
 - In previous firmware versions, M566 and M205 both adjusted a single set of jerk limits with the only difference being the units that were provided (mm/min for M566 and mm/sec for M205). In this release, RRF maintains separate machine jerk limits and jerk limits for the current job. M566 sets both jerk limits, whereas M205 sets only the jerk limits for the current job. The current job jerk limits are constrained to be no higher than the machine jerk limits.
-- The header and footer of a job file may now contain comments of the form ";custom Info <key>=<value>" where <key> is an identifier and <value> is an expression. Such comments will result in the specified key-value pairs being added to the object model under job.file.customInfo.
+- The header and footer of a job file may now contain comments of the form `;custom Info <key>=<value>` where `<key>` is an identifier and ```<value>``` is an expression. Such comments will result in the specified key-value pairs being added to the object model under `job.file.customInfo`.
 - When stall detect endstops are configured, G1 H1/H3/H4 moves are vetted to ensure that stall detection has been configured and suitable parameters and movement speed have been selected to make stall detection possible; otherwise the move is abandoned and an error message generated.
 
 Internal changes:
