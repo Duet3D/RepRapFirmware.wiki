@@ -2,7 +2,7 @@ RepRapFirmware 3.6.0-beta.2 (in preparation)
 ===========================
 
 Upgrade notes (breaking changes since beta 1):
-- Jerk limits set using M566 (or the default jerk limits if M566 has never been used) can no longer be overridden using M205. See under New Features and Behaviour Changes. In config.g you should use M566 to set the maximum jerk values that the machine can use reliably. You may also set default values using M205 if you want these to be lower.
+- Jerk limits set using M566 (or the default jerk limits if M566 has never been used) can no longer be exceeded by a subsequent M205 command. See under New Features and Behaviour Changes. In config.g you should use M566 to set the maximum jerk values that the machine can use reliably. You may also set default values using M205 if you want these to be lower.
 
 New features and behaviour changes since beta 1:
 - In previous firmware versions, M566 and M205 both adjusted a single set of jerk limits with the only difference being the units that were provided (mm/min for M566 and mm/sec for M205). In this release, RRF maintains separate machine jerk limits and jerk limits for the current job. M566 sets both jerk limits, whereas M205 sets only the jerk limits for the current job. The current job jerk limits are constrained to be no higher than the machine jerk limits.
