@@ -6,8 +6,19 @@ Upgrade notes (breaking changes since beta 1):
 
 New features and behaviour changes since beta 1:
 - In previous firmware versions, M566 and M205 both adjusted a single set of jerk limits with the only difference being the units that were provided (mm/min for M566 and mm/sec for M205). In this release, RRF maintains separate machine jerk limits and jerk limits for the current job. M566 sets both jerk limits, whereas M205 sets only the jerk limits for the current job. The current job jerk limits are constrained to be no higher than the machine jerk limits.
+- The header and footer of a job file may now contain comments of the form ";custom Info <key>=<value>" where <key> is an identifier and <value> is an expression. Such comments will result in the specified key-value pairs being added to the object model under job.file.customInfo.
+- When stall detect endstops are configured, G1 H1/H3/H4 moves are vetted to ensure that stall detection has been configured and suitable parameters and movement speed have been selected to make stall detection possible; otherwise the move is abandoned and an error message generated.
+
+Internal changes:
+- The mechanism used to create new sensors according to the type names specified in M308 commands has been changed, to make adding new sensor types easier.
+- Scanning job files for relevant information has been rewritten and is faster than in previous releases.
 
 Bug fixes since beta 1:
+- Incorrect Z movement could occur if a Z move or G30 was commanded immediately after bed tramming was commanded by G30 with S parameter.
+- Sending M122 P104 with invalid S parameter would reset the board with reset reason "Terminate called"
+- Sending M500 with invalid P parameter would reset the board with reset reason "Terminate called"
+- Using a 12864 display to attempt to set a heater temperature higher than the maximum allowed  for that heater would reset the board with reset reason "Terminate called"
+- [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port was issued after the associated driver has already been enabled, then PWM may not have been applied to the brake solenoid, instead the full voltage may have been applied.
 
 RepRapFirmware 3.6.0-beta.1
 ===========================
