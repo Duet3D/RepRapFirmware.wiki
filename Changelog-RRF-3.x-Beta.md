@@ -23,6 +23,7 @@ RepRapFirmware 3.6.0-beta.2 (in preparation)
 - Sending M500 with invalid P parameter would reset the board with reset reason "Terminate called" (bug also present in 3.5.3 and earlier)
 - Using a 12864 display to attempt to set a heater temperature higher than the maximum allowed for that heater would reset the board with reset reason "Terminate called" (bug also present in 3.5.3 and earlier)
 - If M5 was used with no P parameter and no current tool with an associated spindle, unconfigured spindles were sets to state 'stopped' causing them to appear in DWC (bug also present in 3.5.x).
+- Fixed support for M99 in SBC mode (bug also present in 3.5.x)
 - [Duet 2 Ethernet] If MDNS was used on the network then memory on the network stack may have been corrupted. The effects of this are not known (bug also present in 3.5.3 and earlier).
 - [EXP3HC] If a current loop SPI daughterboard was attached to a EXP3HC board then the M308 parameters were not correctly processed (bug also present in 3.5.3 and earlier.
 - [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port was issued after the associated driver has already been enabled, then PWM may not have been applied to the brake solenoid, instead the full voltage may have been applied.
