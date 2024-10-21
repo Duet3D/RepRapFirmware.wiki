@@ -84,7 +84,7 @@ To build RepRapFirmware 3.6.x from the latest development sources, use the follo
 Building RepRapFirmware lately requires a tool called `CrcAppender` to be in
 the user's `PATH` as it will be called at the end of the compilating process.  It
 can be found as Golang source code in `Tools/CrcAppender` together with
-pre-compiled binaries for Windows, Linux and MacOS x86-64. This tool requires the .NET runtime to be installed on your PC.
+pre-compiled binaries for Windows, Linux and MacOS x86-64. For versions older than v3.6, this tool requires the .NET 6 runtime to be installed on your PC.
 
 ## Instructions for building under Windows
 
