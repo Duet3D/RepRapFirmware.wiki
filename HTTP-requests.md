@@ -269,6 +269,7 @@ Supported parameters:
 
 - `dir`: Directory to query
 - `first` (optional): First item index to return. Defaults to `0`
+- `max` (optional): Maximum number of items to return (RRF 3.6.0-beta.2 and newer). Defaults to `-1`
 
 Returns
 ```
@@ -319,6 +320,7 @@ Supported parameters:
 
 - `dir`: Directory to query
 - `first` (optional): First item index to return. Defaults to `0`
+- `max` (optional): Maximum number of items to return (RRF 3.6.0-beta.2 and newer). Defaults to `-1`
 - `flagDirs` (optional): Set this to `1` to prefix directory items with `*`. Defaults to `0`
 
 Returns
