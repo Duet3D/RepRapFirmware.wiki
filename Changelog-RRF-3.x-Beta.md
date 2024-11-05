@@ -8,10 +8,13 @@ RepRapFirmware 3.6.0-beta.2 (in preparation)
 - In previous firmware versions, M566 and M205 both adjusted a single set of jerk limits with the only difference being the units that were provided (mm/min for M566 and mm/sec for M205). In this release, RRF maintains separate machine jerk limits and jerk limits for the current job. M566 sets both jerk limits, whereas M205 sets only the jerk limits for the current job. The current job jerk limits are constrained to be no higher than the machine jerk limits. This allows slicers to user M205 to change the allowed jerk without exceeding machine limits.
 - The header and footer of a job file may now contain comments of the form `;custom Info <key>=<value>` where `<key>` is an identifier and `<value>` is an expression. Such comments will result in the specified key-value pairs being added to the object model under `job.file.customInfo`.
 - When stall detect endstops are configured, G1 H1/H3/H4 moves are vetted to ensure that stall detection has been configured and suitable parameters and movement speed have been selected to make stall detection possible; otherwise the move is abandoned and an error message generated.
+- M950 with R parameter: a new parameter T has been added to specify the type of spindle control. T0 (default) = enable/direction inputs, T1 = forward/reverse inputs.
+- M950 with just R parameter now reports on that spindle.
 
 ## Object model changes:
 - Field move.axes[].printingJerk is added
 - Field move.extruders[].printingJerk is added
+- Field spindles[].type is added
 
 ## Internal changes:
 - The mechanism used to create new sensors according to the type names specified in M308 commands has been changed, to make adding new sensor types easier.
