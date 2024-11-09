@@ -8,13 +8,18 @@ RepRapFirmware 3.6.0-beta.2 (in preparation)
 - In previous firmware versions, M566 and M205 both adjusted a single set of jerk limits with the only difference being the units that were provided (mm/min for M566 and mm/sec for M205). In this release, RRF maintains separate machine jerk limits and jerk limits for the current job. M566 sets both jerk limits, whereas M205 sets only the jerk limits for the current job. The current job jerk limits are constrained to be no higher than the machine jerk limits. This allows slicers to user M205 to change the allowed jerk without exceeding machine limits.
 - The header and footer of a job file may now contain comments of the form `;custom Info <key>=<value>` where `<key>` is an identifier and `<value>` is an expression. Such comments will result in the specified key-value pairs being added to the object model under `job.file.customInfo`.
 - When stall detect endstops are configured, G1 H1/H3/H4 moves are vetted to ensure that stall detection has been configured and suitable parameters and movement speed have been selected to make stall detection possible; otherwise the move is abandoned and an error message generated.
+- M906 has a new T parameter to set the motor idle timeout. Use of M84 to set idle timeout is deprecated.
 - M950 with R parameter: a new parameter T has been added to specify the type of spindle control. T0 (default) = enable/direction inputs, T1 = forward/reverse inputs.
 - M950 with just R parameter now reports on that spindle.
+- Tool heater feedforward based on extrusion rate now works on heaters attached to CAN-connected expansion and tool boards
 
 ## Object model changes:
 - Field move.axes[].printingJerk is added
 - Field move.extruders[].printingJerk is added
 - Field spindles[].type is added
+- Field tools[].feedForward[] is replaced by feedForwardPwm[]. Field feedForward[] is still available but it flagged obsolete.
+- Field tools[].feedForwardAdvance is added (time advance for applying feedforward in milliseconds)
+- Field tools[].feedForwardTemp[] is added (temperature increase per mm/dec extrusion speed)
 
 ## Internal changes:
 - The mechanism used to create new sensors according to the type names specified in M308 commands has been changed, to make adding new sensor types easier.
@@ -27,6 +32,7 @@ RepRapFirmware 3.6.0-beta.2 (in preparation)
 - Using a 12864 display to attempt to set a heater temperature higher than the maximum allowed for that heater would reset the board with reset reason "Terminate called" (bug also present in 3.5.3 and earlier)
 - If M5 was used with no P parameter and no current tool with an associated spindle, unconfigured spindles were sets to state 'stopped' causing them to appear in DWC (bug also present in 3.5.x).
 - Fixed support for M99 in SBC mode (bug also present in 3.5.x)
+- Tool heater feedforward based on extrusion rate is working again
 - [Duet 2 Ethernet] If MDNS was used on the network then memory on the network stack may have been corrupted. The effects of this are not known (bug also present in 3.5.3 and earlier).
 - [EXP3HC] If a current loop SPI daughterboard was attached to a EXP3HC board then the M308 parameters were not correctly processed (bug also present in 3.5.3 and earlier.
 - [EXP1HCL] [M23CL] If a M569.7 command to configure the brake port was issued after the associated driver has already been enabled, then PWM may not have been applied to the brake solenoid, instead the full voltage may have been applied.
