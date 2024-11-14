@@ -1,4 +1,4 @@
-RepRapFirmware 3.6.0-beta.2 (in preparation)
+RepRapFirmware 3.6.0-beta.2
 ===========================
 
 ## Upgrade notes (breaking changes since beta 1):
