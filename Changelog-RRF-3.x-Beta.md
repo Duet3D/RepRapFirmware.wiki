@@ -1,3 +1,13 @@
+RepRapFirmware 3.6.0-beta.3 (in preparation)
+===========================
+
+##Upgrade notes: none since beta 2.
+
+##Bug fixes:
+- Scanning Z probes did not work in beta 1 because only the first point in each row scanned was stored
+- In SBC mode some object model fields relating to expansion boards could not be retrieved (issue 1059)
+- [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0
+
 RepRapFirmware 3.6.0-beta.2
 ===========================
 
@@ -47,6 +57,7 @@ Upgrade notes (breaking changes since 3.5.3):
 - Delta kinematics now uses segmentation. The default segmentation parameters (max 100 segments/second, minimum segment length 0.2mm) should be suitable for most delta printers.
 - When input shaping is used, pressure advance may need to be reduced compared to 3.5.x firmware
 - When using input shaping with custom times and amplitudes, the corresponding parameters of the M593 command have been changed.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When using a terminal emulator to communicate with the USB port, the terminal emulator must raise the virtual DTR line, otherwise RRF will not transmit data. This applies to YAT in particular.
 - [Duet Maestro] is no longer supported because the MCU on that board does not have floating point hardware.
 
 Known issues:
