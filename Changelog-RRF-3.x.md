@@ -5,10 +5,19 @@ Upgrade notes: none since 3.5.3
 
 New features:
 - [Duet 3 EXP1HCL] "brake" is a new alias for the pin already called "out1" and "brake.neg"
-- [Duet 3 EXP1HCL] Brake PWM was not applied under some conditions, see #1050
 
 Bug fixes:
-- When a print was simulated, the printer sometimes became stuck at the end of the simulation.
+- When a print was simulated the printer sometimes became stuck at the end of the simulation, see [#1049](https://github.com/Duet3D/RepRapFirmware/issues/1049)
+- Corrected behaviour of G30 with S0 parameter, see [#1046](https://github.com/Duet3D/RepRapFirmware/issues/1046)
+- If an attempt was made to stop a spindle number that was in the allowed range but had not been configured then the spindle was no longer recorded as not configured and it appeared in the object model
+- If a G- or M-code command number was queued than RRF also attempted to queue any code with the same number and an added fractional part
+- When the configuration of a LED strip was changed, DWC and DSF were not notified of the change
+- If a GCode job file used M106 with a P parameter to change the speed of the print cooling fan then heater feedforward for that speed change was not applied, see [#1054](https://github.com/Duet3D/RepRapFirmware/issues/1054)
+- [Duet + SBC] Fixed issue with aborting the last file, see [DSF #205](https://github.com/Duet3D/RepRapFirmware/issues/205)
+- [Duet + SBC] Some fields of boards[n] for n>=1 were not passed to DSF, see [#1059](https://github.com/Duet3D/RepRapFirmware/issues/1059)
+- [Duet 3 Mini WiFi] Unexpected resets might occur occasionally whenever a a browser running DWC was connected to the Duet, see [#935](https://github.com/Duet3D/RepRapFirmware/issues/935)
+- [Duet 2 Ethernet] [Duet Maestro] The MDNS responder code did not correctly handle the case of the the name being too long. The symptoms (if any) of this bug are not known.
+- [Duet 3 EXP1HCL] Brake PWM was not applied under some conditions, see [#1050](https://github.com/Duet3D/RepRapFirmware/issues/1050)
 
 RepRapFirmware 3.5.3
 ====================
