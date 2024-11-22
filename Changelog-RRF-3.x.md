@@ -13,6 +13,7 @@ Bug fixes:
 - If a G- or M-code command number was queued than RRF also attempted to queue any code with the same number and an added fractional part
 - When the configuration of a LED strip was changed, DWC and DSF were not notified of the change
 - If a GCode job file used M106 with a P parameter to change the speed of the print cooling fan then heater feedforward for that speed change was not applied, see [#1054](https://github.com/Duet3D/RepRapFirmware/issues/1054)
+- A G69 command did not notify DWC/DSF about the change to the rotation value in the object model
 - [Duet + SBC] Fixed issue with aborting the last file, see [DSF #205](https://github.com/Duet3D/RepRapFirmware/issues/205)
 - [Duet + SBC] Some fields of boards[n] for n>=1 were not passed to DSF, see [#1059](https://github.com/Duet3D/RepRapFirmware/issues/1059)
 - [Duet 3 Mini WiFi] Unexpected resets might occur occasionally whenever a a browser running DWC was connected to the Duet, see [#935](https://github.com/Duet3D/RepRapFirmware/issues/935)
