@@ -1,11 +1,15 @@
 RepRapFirmware 3.6.0-beta.3 (in preparation)
 ===========================
 
-##Upgrade notes: none since beta 2.
+## Upgrade notes:
+- Some fields have been removed from the M408 status response, in particular the names of fans and temperature sensors. Note, M408 has been deprecated for some time. It is used by versions of PanelDueFirmware prior to 3.0.
 
-##Bug fixes:
+## New features
+- M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
+## Bug fixes:
 - Scanning Z probes did not work in beta 1 because only the first point in each row scanned was stored
 - In SBC mode some object model fields relating to expansion boards could not be retrieved (issue 1059)
+- A G69 command did not notify DWC/DSF about the change to the rotation value in the object model
 - [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0
 
 RepRapFirmware 3.6.0-beta.2
