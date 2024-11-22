@@ -1,3 +1,15 @@
+RepRapFirmware 3.5.4 (in preparation)
+====================
+
+Upgrade notes: none since 3.5.3
+
+New features:
+- [Duet 3 EXP1HCL] "brake" is a new alias for the pin already called "out1" and "brake.neg"
+- [Duet 3 EXP1HCL] Brake PWM was not applied under some conditions, see #1050
+
+Bug fixes:
+- When a print was simulated, the printer sometimes became stuck at the end of the simulation.
+
 RepRapFirmware 3.5.3
 ====================
 
