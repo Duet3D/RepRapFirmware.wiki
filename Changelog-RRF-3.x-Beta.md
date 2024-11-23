@@ -2,10 +2,15 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 ===========================
 
 ## Upgrade notes:
-- Some fields have been removed from the M408 status response, in particular the names of fans and temperature sensors. Note, M408 has been deprecated for some time. It is used by versions of PanelDueFirmware prior to 3.0.
+- Some fields have been removed from the M408 status response, in particular the names of tool, fans and temperature sensors. Note, M408 has been deprecated for some time. It is used by versions of PanelDueFirmware prior to 3.0 but PanelDueFirmware does not use these names.
 
 ## New features
 - M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
+- The maximum length of a fan name has been increased to 50 and the name is now stored on the heap, see [#743](https://github.com/Duet3D/RepRapFirmware/issues/743)
+- The maximum length of a tool name has been increased to 50 and the name is now stored on the heap
+- The maximum length of a sensor name has been increased to 50 and the name is now stored on the heap
+- G69 now sets the rotation centre coordinates to zero
+
 ## Bug fixes:
 - Scanning Z probes did not work in beta 1 because only the first point in each row scanned was stored
 - In SBC mode some object model fields relating to expansion boards could not be retrieved (issue 1059)
