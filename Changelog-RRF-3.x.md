@@ -4,6 +4,7 @@ RepRapFirmware 3.5.4 (in preparation)
 Upgrade notes: none since 3.5.3
 
 New features:
+- When G69 is used to clear the rotation, the rotation centre is reset to zero
 - [Duet 3 EXP1HCL] "brake" is a new alias for the pin already called "out1" and "brake.neg"
 
 Bug fixes:
