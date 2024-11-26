@@ -10,6 +10,7 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - The maximum length of a tool name has been increased to 50 and the name is now stored on the heap
 - The maximum length of a sensor name has been increased to 50 and the name is now stored on the heap
 - G69 now sets the rotation centre coordinates to zero
+- New command M260.4 added to support communication with devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
 
 ## Bug fixes:
 - Scanning Z probes did not work in beta 1 because only the first point in each row scanned was stored
