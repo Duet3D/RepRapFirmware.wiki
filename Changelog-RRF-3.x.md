@@ -11,7 +11,7 @@ Bug fixes:
 - When a print was simulated the printer sometimes became stuck at the end of the simulation, see [#1049](https://github.com/Duet3D/RepRapFirmware/issues/1049)
 - Corrected behaviour of G30 with S0 parameter, see [#1046](https://github.com/Duet3D/RepRapFirmware/issues/1046)
 - If an attempt was made to stop a spindle number that was in the allowed range but had not been configured then the spindle was no longer recorded as not configured and it appeared in the object model
-- If a G- or M-code command number was queued than RRF also attempted to queue any code with the same number and an added fractional part
+- Some G- or M-code command numbers are queued when movement is in progress so as to synchronise them with the corresponding point in the movement queue. RRF also attempted to queue any code with the same number and an added fractional part, which was not appropriate.
 - When the configuration of a LED strip was changed, DWC and DSF were not notified of the change
 - If a GCode job file used M106 with a P parameter to change the speed of the print cooling fan then heater feedforward for that speed change was not applied, see [#1054](https://github.com/Duet3D/RepRapFirmware/issues/1054)
 - A G69 command did not notify DWC/DSF about the change to the rotation value in the object model
