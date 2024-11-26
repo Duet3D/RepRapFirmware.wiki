@@ -1,4 +1,4 @@
-RepRapFirmware 3.5.4 (in preparation)
+RepRapFirmware 3.5.4
 ====================
 
 Upgrade notes: none since 3.5.3
