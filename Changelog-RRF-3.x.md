@@ -14,6 +14,7 @@ Bug fixes:
 - Some G- or M-code command numbers are queued when movement is in progress so as to synchronise them with the corresponding point in the movement queue. RRF also attempted to queue any code with the same number and an added fractional part, which was not appropriate.
 - When the configuration of a LED strip was changed, DWC and DSF were not notified of the change
 - If a GCode job file used M106 with a P parameter to change the speed of the print cooling fan then heater feedforward for that speed change was not applied, see [#1054](https://github.com/Duet3D/RepRapFirmware/issues/1054)
+- When a print completed, during the time that stop.g was executing the state was set to 'cancelling', see [#1024](https://github.com/Duet3D/RepRapFirmware/issues/1024)
 - A G69 command did not notify DWC/DSF about the change to the rotation value in the object model
 - [Duet + SBC] Fixed issue with aborting the last file, see [DSF #205](https://github.com/Duet3D/RepRapFirmware/issues/205)
 - [Duet + SBC] Some fields of boards[n] for n>=1 were not passed to DSF, see [#1059](https://github.com/Duet3D/RepRapFirmware/issues/1059)
