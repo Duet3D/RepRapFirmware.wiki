@@ -13,9 +13,13 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - New command M260.4 added to support communication with devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
 
 ## Bug fixes:
-- Scanning Z probes did not work in beta 1 because only the first point in each row scanned was stored
+- Scanning Z probes did not work in beta 2 because only the first point in each row scanned was stored
+- The object height computed by RRF in beta 2 (displayed in DWC and by M36) was calculated incorrectly for some files
 - In SBC mode some object model fields relating to expansion boards could not be retrieved (issue 1059)
+- The machine coordinates reported in the object model by all previous 3.6beta releases were the physical coordinates after applying bed compensation and axis skew compensation. This has been changed to report the coordinates before bed and skew compensation as in earlier RRF versions.
 - A G69 command did not notify DWC/DSF about the change to the rotation value in the object model
+- A M592 command did not notify DWC/DSF about changes to nonlinear extrusion coefficients
+- [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value
 - [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0
 
 RepRapFirmware 3.6.0-beta.2
