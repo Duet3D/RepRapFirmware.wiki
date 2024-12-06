@@ -2,7 +2,8 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 ===========================
 
 ## Upgrade notes:
-- Some fields have been removed from the M408 status response, in particular the names of tool, fans and temperature sensors. Note, M408 has been deprecated for some time. It is used by versions of PanelDueFirmware prior to 3.0 but PanelDueFirmware does not use these names.
+- Floating point values in the object model are now expressed using exponential format if they are very large or very small. This means that the JSON parser in any external program that reads the object model must be able to understand exponential format. In particular, if you use a PanelDue running version 3 firmware then you will need to upgrade it to firmware 3.5.0+1 or later.
+- Some fields have been removed from the M408 status response, in particular the names of tool, fans and temperature sensors. Note, M408 has been deprecated for some time. It is used by versions of PanelDueFirmware prior to 3.0 but PanelDueFirmware does not use the removed fields, so should be unaffected.
 
 ## New features
 - M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
@@ -10,7 +11,10 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - The maximum length of a tool name has been increased to 50 and the name is now stored on the heap
 - The maximum length of a sensor name has been increased to 50 and the name is now stored on the heap
 - G69 now sets the rotation centre coordinates to zero
-- New command M260.4 added to support communication with devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
+- New command M260.4 added to support communication with RS485 devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
+
+## Object model changes
+- On WiFi-equipped boards the RSSI (WiFi signal strength) now appears in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later
 
 ## Bug fixes:
 - Scanning Z probes did not work in beta 2 because only the first point in each row scanned was stored
@@ -19,6 +23,8 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - The machine coordinates reported in the object model by all previous 3.6beta releases were the physical coordinates after applying bed compensation and axis skew compensation. This has been changed to report the coordinates before bed and skew compensation as in earlier RRF versions.
 - A G69 command did not notify DWC/DSF about the change to the rotation value in the object model
 - A M592 command did not notify DWC/DSF about changes to nonlinear extrusion coefficients
+- [Duet 2] On a delta printer the move back to the print when resuming after a pause was not segmented, causing the effector to dip (new bug in 3.6).
+- [Duet 3] Under certain conditions, loss of time sync between expansion boards and the main board occurred for short periods, leading to lost motion on the expansion board
 - [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value
 - [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0
 
