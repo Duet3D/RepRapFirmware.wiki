@@ -12,9 +12,10 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - The maximum length of a sensor name has been increased to 50 and the name is now stored on the heap
 - G69 now sets the rotation centre coordinates to zero
 - New command M260.4 added to support communication with RS485 devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
+- M38 has been reinstated, however in order to use less program memory than before it now returns the CRC32 of the specified file instead of the SHA1 hash
 
 ## Object model changes
-- On WiFi-equipped boards the RSSI (WiFi signal strength) now appears in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later
+- On WiFi-equipped boards field 'rssi' has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field 'signal' which was previous available in SBC mode only is deprecated.
 
 ## Bug fixes:
 - Scanning Z probes did not work in beta 2 because only the first point in each row scanned was stored
