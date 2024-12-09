@@ -14,6 +14,7 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - G69 now sets the rotation centre coordinates to zero
 - New command M260.4 added to support communication with RS485 devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
 - M38 has been reinstated, however in order to use less program memory than before it now returns the CRC32 of the specified file instead of the SHA1 hash
+- M409 and HTTP request rr_model support new flag `p` which causes them not to return fields that PanelDue does not need, thereby shortening the response
 
 ## Object model changes
 - On WiFi-equipped boards field `rssi` has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field `signal` which was previous available in SBC mode only is deprecated.
