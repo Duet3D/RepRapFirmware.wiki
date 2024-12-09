@@ -2,8 +2,9 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 ===========================
 
 ## Upgrade notes:
-- Floating point values in the object model are now expressed using exponential format if they are very large or very small. This means that the JSON parser in any external program that reads the object model must be able to understand exponential format. In particular, if you use a PanelDue running version 3 firmware then you will need to upgrade it to firmware 3.5.0+1 or later.
-- Some fields have been removed from the M408 status response, in particular the names of tool, fans and temperature sensors. Note, M408 has been deprecated for some time. It is used by versions of PanelDueFirmware prior to 3.0 but PanelDueFirmware does not use the removed fields, so should be unaffected.
+- If you use a PanelDue running version 3.x firmware then you will need to upgrade it to firmware 3.5.1 or later. This is because some floating point values in the object model returned by M409 and HTTP call rr_model are now expressed using exponential format, which older versions of PanelDueFirmware don't handle. Likewise the JSON parser in any external program that reads the object model must be able to understand exponential format. 
+- The indentation of comment lines in meta GCode is no longer significant. This could cause the meaning of a sequence of commands to change, if a comment line was indented less than the previous command.
+- Some fields have been removed from the M408 status response, in particular the names of tools, fans and temperature sensors. Note, M408 has been deprecated for some time. PanelDueFirmware prior to version 3.0 uses M408 but should be unaffected because it doesn't need the removed fields.
 
 ## New features
 - M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
@@ -20,10 +21,13 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 ## Bug fixes:
 - Scanning Z probes did not work in beta 2 because only the first point in each row scanned was stored
 - The object height computed by RRF in beta 2 (displayed in DWC and by M36) was calculated incorrectly for some files
-- In SBC mode some object model fields relating to expansion boards could not be retrieved (issue 1059)
+- In SBC mode some object model fields relating to expansion boards could not be retrieved (issue 1059, )
 - The machine coordinates reported in the object model by all previous 3.6beta releases were the physical coordinates after applying bed compensation and axis skew compensation. This has been changed to report the coordinates before bed and skew compensation as in earlier RRF versions.
 - A G69 command did not notify DWC/DSF about the change to the rotation value in the object model
 - A M592 command did not notify DWC/DSF about changes to nonlinear extrusion coefficients
+- A M569.7 command with no string after the C parameter or no number after the S parameter would reset the board
+- When executing meta GCode commands the indentation of comments was significant, so adding a comment that was not indented at least as much as the previous line could be treated as indicating the end of the block (#860, https://github.com/Duet3D/RepRapFirmware/issues/860. The indentation of command lines beginning with semicolon is no longer significant.
+- Very slow G0 and G1 commands that would take longer than about 45 minutes to execute (a little less on Duet 2) were not executed properly. RRF now breaks up long slow moves into segments with duration no longer than 10 minutes each.
 - [Duet 2] On a delta printer the move back to the print when resuming after a pause was not segmented, causing the effector to dip (new bug in 3.6).
 - [Duet 3] Under certain conditions, loss of time sync between expansion boards and the main board occurred for short periods, leading to lost motion on the expansion board
 - [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value
