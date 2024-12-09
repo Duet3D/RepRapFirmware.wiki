@@ -16,22 +16,22 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - M38 has been reinstated, however in order to use less program memory than before it now returns the CRC32 of the specified file instead of the SHA1 hash
 
 ## Object model changes
-- On WiFi-equipped boards field 'rssi' has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field 'signal' which was previous available in SBC mode only is deprecated.
+- On WiFi-equipped boards field `rssi` has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field `signal` which was previous available in SBC mode only is deprecated.
 
 ## Bug fixes:
 - Scanning Z probes did not work in beta 2 because only the first point in each row scanned was stored
 - The object height computed by RRF in beta 2 (displayed in DWC and by M36) was calculated incorrectly for some files
-- In SBC mode some object model fields relating to expansion boards could not be retrieved (issue 1059, )
+- In SBC mode some object model fields relating to expansion boards could not be retrieved, see [#1059](https://github.com/Duet3D/RepRapFirmware/issues/1059)
 - The machine coordinates reported in the object model by all previous 3.6beta releases were the physical coordinates after applying bed compensation and axis skew compensation. This has been changed to report the coordinates before bed and skew compensation as in earlier RRF versions.
 - A G69 command did not notify DWC/DSF about the change to the rotation value in the object model
 - A M592 command did not notify DWC/DSF about changes to nonlinear extrusion coefficients
 - A M569.7 command with no string after the C parameter or no number after the S parameter would reset the board
-- When executing meta GCode commands the indentation of comments was significant, so adding a comment that was not indented at least as much as the previous line could be treated as indicating the end of the block (#860, https://github.com/Duet3D/RepRapFirmware/issues/860. The indentation of command lines beginning with semicolon is no longer significant.
-- Very slow G0 and G1 commands that would take longer than about 45 minutes to execute (a little less on Duet 2) were not executed properly. RRF now breaks up long slow moves into segments with duration no longer than 10 minutes each.
-- [Duet 2] On a delta printer the move back to the print when resuming after a pause was not segmented, causing the effector to dip (new bug in 3.6).
+- When executing meta GCode commands the indentation of comments was significant, so adding a comment that was not indented at least as much as the previous line could be treated as indicating the end of the block [#860](https://github.com/Duet3D/RepRapFirmware/issues/860). The indentation of command lines beginning with semicolon is no longer significant.
+- Very slow G0 and G1 commands that would take longer than about 45 minutes to execute (a little less on Duet 2) were not executed properly. RRF now breaks up long slow moves into segments with duration no longer than 10 minutes each. [#904](https://github.com/Duet3D/RepRapFirmware/issues/904).
+- [Duet 2] On a delta printer the move back to the print when resuming after a pause was not segmented, causing the effector to dip (new bug in 3.6)
 - [Duet 3] Under certain conditions, loss of time sync between expansion boards and the main board occurred for short periods, leading to lost motion on the expansion board
 - [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value
-- [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0
+- [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0 (new bug in 3.6 beta 2)
 
 RepRapFirmware 3.6.0-beta.2
 ===========================
