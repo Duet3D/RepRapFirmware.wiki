@@ -15,9 +15,11 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - New command M260.4 added to support communication with RS485 devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
 - M38 has been reinstated, however in order to use less program memory than before it now returns the CRC32 of the specified file instead of the SHA1 hash
 - M409 and HTTP request rr_model support new flag `p` which causes them not to return fields that PanelDue does not need, thereby shortening the response
+- The Duet3D high resolution ADC sensor daughter board is supported (sensor types ads131.chan0.u, ads131.chan0.b and ads131.chan1)
 
 ## Object model changes
 - On WiFi-equipped boards field `rssi` has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field `signal` which was previous available in SBC mode only is deprecated.
+- A LinearAnalog sensor of high resolution ADC sensor (see under New Features) connected to the main board now has additional object model fields lowReading and highReading
 
 ## Bug fixes:
 - Scanning Z probes did not work in beta 2 because only the first point in each row scanned was stored
