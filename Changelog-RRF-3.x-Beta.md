@@ -3,7 +3,7 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 
 ## Upgrade notes:
 - If you use a PanelDue running version 3.x firmware then you will need to upgrade it to firmware 3.5.1 or later. This is because some floating point values in the object model returned by M409 and HTTP call rr_model are now expressed using exponential format, which older versions of PanelDueFirmware don't handle. Likewise the JSON parser in any external program that reads the object model must be able to understand exponential format. 
-- The indentation of comment lines in meta GCode is no longer significant. This could cause the meaning of a sequence of commands to change, if a comment line was indented less than the previous command.
+- The indentation of comment lines in meta GCode is no longer significant. This could cause the meaning of a sequence of commands to change, if a comment line was indented less than the previous command and the macro relied on that signifying the end of a block.
 - Some fields have been removed from the M408 status response, in particular the names of tools, fans and temperature sensors. Note, M408 has been deprecated for some time. PanelDueFirmware prior to version 3.0 uses M408 but should be unaffected because it doesn't need the removed fields.
 
 ## New features
@@ -15,11 +15,13 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - New command M260.4 added to support communication with RS485 devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
 - M38 has been reinstated, however in order to use less program memory than before it now returns the CRC32 of the specified file instead of the SHA1 hash
 - M409 and HTTP request rr_model support new flag `p` which causes them not to return fields that PanelDue does not need, thereby shortening the response
-- The Duet3D high resolution ADC sensor daughter board is supported (sensor types ads131.chan0.u, ads131.chan0.b and ads131.chan1)
+- If a step timing error occurs then additional debug information is provided
+- if a step timing error occurs resulting in motion being halted then all heaters are turned off, however GCode commands can turn them on again
+- [Duet 3] The Duet3D high resolution ADC sensor daughter board is supported on Duet 3 main boards and Expansion 3HC (sensor types ads131.chan0.u, ads131.chan0.b and ads131.chan1)
 
 ## Object model changes
 - On WiFi-equipped boards field `rssi` has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field `signal` which was previous available in SBC mode only is deprecated.
-- A LinearAnalog sensor of high resolution ADC sensor (see under New Features) connected to the main board now has additional object model fields lowReading and highReading
+- A LinearAnalog sensor or high resolution ADC sensor (see under New Features) connected to the main board now has additional object model fields lowReading and highReading
 
 ## Bug fixes:
 - Scanning Z probes did not work in beta 2 because only the first point in each row scanned was stored
