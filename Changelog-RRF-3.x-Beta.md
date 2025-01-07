@@ -21,7 +21,7 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 
 ## Object model changes
 - On WiFi-equipped boards field `rssi` has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field `signal` which was previous available in SBC mode only is deprecated.
-- A LinearAnalog sensor or high resolution ADC sensor (see under New Features) connected to the main board now has additional object model fields lowReading and highReading
+- A LinearAnalog sensor or high resolution ADC sensor (see under New Features) connected to the main board now has additional object model fields ```lowReading``` and ```highReading```.
 
 ## Bug fixes:
 - Scanning Z probes did not work in beta 2 because only the first point in each row scanned was stored
