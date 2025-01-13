@@ -38,6 +38,7 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - [Duet 2] On a delta printer the move back to the print when resuming after a pause was not segmented, causing the effector to dip (new bug in 3.6)
 - [Duet 3] If a CAN-connected board was capable of driving LEDs using DMA or another technique that didn't require motion to be stopped, motion was stopped nevertheless for the second and subsequent M150 commands sent to that strip (existing bug also present in 3.5.x)
 - [Duet 3] Under certain conditions, loss of time sync between expansion boards and the main board occurred for short periods, leading to lost motion on the expansion board
+- [Duet 3] If M906 was used to change the idle current % when the drivers are already idle then the normal operating current of any drives on CAN-connected expansion boards (including main boards used as expansion boards) was set to the idle current, instead of the idle current being updated.
 - [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value
 - [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0 (new bug in 3.6 beta 2)
 
