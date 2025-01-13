@@ -15,7 +15,7 @@ To build RepRapFirmware v3.1.1, use the following tags:
 |[CoreNG](https://github.com/Duet3D/CoreNG)| 3.1.0||
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.1.0||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.1.0||
-| [DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| master| _this project must be present but you don't need to build it_ |
+| [DuetWiFiSocketServer](https://github.com/Duet3D/DuetWiFiSocketServer)| master| _this project must be present but you don't need to build it_ |
 
  >**Note**: CoreNG, FreeRTOS, RRFLibraries do not have v3.1.1 tags because the  3.1.0 tagged releases are the base for v3.1.1 (no changes in the dependencies, only in RepRapFirmware) 
 
@@ -29,7 +29,7 @@ To build RepRapFirmware 3.2 from the latest development sources, use the followi
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| master | _only needed for Duet 3 Mini5+_ |
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| dev ||
-|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
+|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWiFiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
 To build RepRapFirmware 3.3 from the latest development sources, use the following branches:
 
@@ -40,7 +40,7 @@ To build RepRapFirmware 3.3 from the latest development sources, use the followi
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.3-dev ||
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.3-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.3-dev ||
-|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
+|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWiFiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
 To build RepRapFirmware 3.4.x from the latest development sources, use the following branches:
 
@@ -51,7 +51,7 @@ To build RepRapFirmware 3.4.x from the latest development sources, use the follo
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.4-dev ||
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.4-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.4-dev ||
-|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
+|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWiFiSocketServer)| dev | _this project must be present but you don't need to build it_ |
 
 To build RepRapFirmware 3.5.3 from the latest development sources, use the following branches:
 
@@ -62,8 +62,8 @@ To build RepRapFirmware 3.5.3 from the latest development sources, use the follo
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.5-dev ||
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.5-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.5-dev ||
-|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer)| dev | _this project must be present but you don't need to build it_ |
-|[WiFiSocketServerRTOS](https://github.com/Duet3D/WifiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
+|[DuetWiFiSocketServer](https://github.com/Duet3D/DuetWiFiSocketServer)| dev | _this project must be present but you don't need to build it_ |
+|[WiFiSocketServerRTOS](https://github.com/Duet3D/WiFiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
 
 ** Note, only one of the last two projects listed above is actually needed in your workspace. From 2024-04-23 the second one is needed; prior to that the first one is needed. **
 
@@ -76,7 +76,7 @@ To build RepRapFirmware 3.6.x from the latest development sources, use the follo
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.6-dev ||
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.5-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.5-dev ||
-|[WiFiSocketServerRTOS](https://github.com/Duet3D/WifiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
+|[WiFiSocketServerRTOS](https://github.com/Duet3D/WiFiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
 |[LibTinyUSB](https://github.com/Duet3D/LibTinyusb) | master | _needed for Duet 3 Mini, 6HX and 6XD build configurations only_ |
 
 ## Additional Tools
@@ -129,7 +129,7 @@ Using a more recent version of gcc than the ones listed may work in some cases.
       [FreeRTOS](https://github.com/Duet3D/FreeRTOS),
       [CANlib](https://github.com/Duet3D/CANlib) and
       [RRFLibraries](https://github.com/Duet3D/RRFLibraries).
-      They also require [DuetWifiSocketServer](https://github.com/Duet3D/DuetWifiSocketServer) as outlined above.
+      They also require [DuetWiFiSocketServer](https://github.com/Duet3D/DuetWiFiSocketServer) as outlined above.
     - Duet 3 MB6HC builds have the same dependencies as for Duet 3 Mini.
     - Duet 2 builds have the same dependencies as Duet 3 Mini, except that older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G.
     - Duet Maestro builds have the same dependencies as Duet 3 Mini but do not need DuetWiFiSocketServer. Older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G.
@@ -138,7 +138,7 @@ Using a more recent version of gcc than the ones listed may work in some cases.
 11. The required build configurations  are already set up in the project file so the following is for information only. The build configurations used by each target are:
     | Board | Project | Build Configuation|  
     | :-- | :-- | :-- |
-    |**Duet3 Mini** (Wifi and Ethernet)||
+    |**Duet3 Mini** (WiFi and Ethernet)||
     ||CoreN2G| SAME5X_RTOS|
     ||FreeRTOS | SAME51|
     ||RRFLibraries|SAME51_RTOS|
@@ -149,7 +149,7 @@ Using a more recent version of gcc than the ones listed may work in some cases.
     ||FreeRTOS|SAME70|
     ||RRFLibraries|SAME70_RTOS|
     ||RepRapFirmware|Duet3_V06 or Duet3|
-    |**Duet2** (DuetWifi and Duet Ethernet)||
+    |**Duet2** (DuetWiFi and Duet Ethernet)||
     ||CoreNG or CoreN2G|SAM4E8E or SAM4E_SDHC_USB_RTOS|
     ||FreeRTOS|SAM4E|
     ||RRFLibraries|SAM4E_RTOS|
