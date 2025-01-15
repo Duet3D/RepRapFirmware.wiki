@@ -14,6 +14,7 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - G69 now sets the rotation centre coordinates to zero
 - M38 has been reinstated, however in order to use less program memory than before it now returns the CRC32 of the specified file instead of the SHA1 hash
 - M409 and HTTP request rr_model support new flag `p` which causes them not to return fields that PanelDue does not need, thereby shortening the response
+- When stall detection is used to feed filament until it reaches the hot end using a G1 H1 E move, the acceleration is reduced to the E value specified by M201.1. This makes it easier to use stall detection to feed filament when the extruder drive motor runs at high speed or has high inertia.
 - If a step timing error occurs then additional debug information is provided
 - if a step timing error occurs resulting in motion being halted then all heaters are turned off, however GCode commands can turn them on again
 - [Duet 3] The vetting of G1 H1/3/4 moves that rely on stall detection now includes a check that the move is not too fast for stall detection to work
