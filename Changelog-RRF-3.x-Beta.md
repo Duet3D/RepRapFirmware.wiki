@@ -17,6 +17,7 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - M409 and HTTP request rr_model support new flag `p` which causes them not to return fields that PanelDue does not need, thereby shortening the response
 - If a step timing error occurs then additional debug information is provided
 - if a step timing error occurs resulting in motion being halted then all heaters are turned off, however GCode commands can turn them on again
+- The vetting of G1 H1/3/4 moves that rely on stall detection now includes a check that the move is not too fast for stall detection to work
 - [Duet 3] Stall endstops for motors driven from CAN-connected expansion/tool boards are now supported. Note, this has so far only been tested using a 3HC expansion board.
 - [Duet 3] The Duet3D high resolution ADC sensor daughter board is supported on Duet 3 main boards and Expansion 3HC (sensor types ads131.chan0.u, ads131.chan0.b and ads131.chan1)
 - [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of CAN-connected expansion/tool boards has been increased to 30.
@@ -40,6 +41,7 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - [Duet 3] If a CAN-connected board was capable of driving LEDs using DMA or another technique that didn't require motion to be stopped, motion was stopped nevertheless for the second and subsequent M150 commands sent to that strip (existing bug also present in 3.5.x)
 - [Duet 3] Under certain conditions, loss of time sync between expansion boards and the main board occurred for short periods, leading to lost motion on the expansion board
 - [Duet 3] If M906 was used to change the idle current % when the drivers are already idle then the normal operating current of any drives on CAN-connected expansion boards (including main boards used as expansion boards) was set to the idle current, instead of the idle current being updated.
+- [Duet 3] The M915 F parameter was not processed
 - [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value
 - [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0 (new bug in 3.6 beta 2)
 
