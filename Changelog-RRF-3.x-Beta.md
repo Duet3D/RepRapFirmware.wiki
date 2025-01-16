@@ -1,10 +1,11 @@
-RepRapFirmware 3.6.0-beta.3 (in preparation)
+RepRapFirmware 3.6.0-beta.3
 ===========================
 
 ## Upgrade notes:
 - If you use a PanelDue running version 3.x firmware then you will need to upgrade it to firmware 3.5.1 or later. This is because some floating point values in the object model returned by M409 and HTTP call rr_model are now expressed using exponential format, which older versions of PanelDueFirmware don't handle. Likewise the JSON parser in any external program that reads the object model must be able to understand exponential format. 
 - The indentation of comment lines in meta GCode is no longer significant. This could cause the meaning of a sequence of commands to change, if a comment line was indented less than the previous command and the macro relied on that signifying the end of a block.
 - Some fields have been removed from the M408 status response, in particular the names of tools, fans and temperature sensors. Note, M408 has been deprecated for some time. PanelDueFirmware prior to version 3.0 uses M408 but should be unaffected because it doesn't need the removed fields.
+- If you are using stall homing, please test it carefully after upgrading. In this release, a homing move that uses stall endstops will be cancelled and an error message generated if the speed is too low (and also if it is too high when using TMC2209 or TMC2240 drivers) for stall detection to be guaranteed. There are small speed ranges that will be rejected by this release but may sometimes have worked using previous firmware versions.
 
 ## New features
 - M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
@@ -19,9 +20,9 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - if a step timing error occurs resulting in motion being halted then all heaters are turned off, however GCode commands can turn them on again
 - [Duet 3] The vetting of G1 H1/3/4 moves that rely on stall detection by TMC2209 or TMC2240 drivers now includes a check that the move is not too fast for stall detection to work
 - [Duet 3] New command M260.4 added to support communication with RS485 devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
-- [Duet 3] Stall endstops for motors driven from CAN-connected expansion/tool boards are now supported. Note, this has so far only been tested using a 3HC expansion board.
+- [Duet 3] Stall endstops for motors driven from CAN-connected expansion/tool boards are now supported
 - [Duet 3] The Duet3D high resolution ADC sensor daughter board is supported on Duet 3 main boards and Expansion 3HC (sensor types ads131.chan0.u, ads131.chan0.b and ads131.chan1)
-- [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of CAN-connected expansion/tool boards has been increased to 30.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of CAN-connected expansion/tool boards has been increased to 30
 
 ## Object model changes
 - On WiFi-equipped boards field `rssi` has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field `signal` which was previous available in SBC mode only is deprecated.
@@ -42,9 +43,9 @@ RepRapFirmware 3.6.0-beta.3 (in preparation)
 - [Duet 2] On a delta printer the move back to the print when resuming after a pause was not segmented, causing the effector to dip (new bug in 3.6)
 - [Duet 3] If a CAN-connected board was capable of driving LEDs using DMA or another technique that didn't require motion to be stopped, motion was stopped nevertheless for the second and subsequent M150 commands sent to that strip (existing bug also present in 3.5.x)
 - [Duet 3] Under certain conditions, loss of time sync between expansion boards and the main board occurred for short periods, leading to lost motion on the expansion board (new bug in 3.6 alpha/beta)
-- [Duet 3] If M906 was used to change the idle current % when the drivers are already idle then the normal operating current of any drives on CAN-connected expansion boards (including main boards used as expansion boards) was set to the idle current, instead of the idle current being updated.
-- [Duet 3] The M915 F parameter was not processed when the command referred to a driver on a CAN-connected expansion/tool board
-- [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value
+- [Duet 3] If M906 was used to change the idle current % when the drivers are already idle then the normal operating current of any drives on CAN-connected expansion boards (including main boards used as expansion boards) was set to the idle current, instead of the idle current being updated (existing bug also present in 3.5.x)
+- [Duet 3] The M915 F parameter was not processed when the command referred to a driver on a CAN-connected expansion/tool board (existing bug also present in 3.5.x)
+- [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value (existing bug also present in 3.5.x)
 - [Duet 3 TOOL1LC] Some tool boards reported temperature readings 10 to 20C lower than they should for thermistors connected to TEMP0 (new bug in 3.6 beta 2)
 
 RepRapFirmware 3.6.0-beta.2
