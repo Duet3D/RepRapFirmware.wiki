@@ -20,7 +20,7 @@ RepRapFirmware 3.6.0-beta.3
 - if a step timing error occurs resulting in motion being halted then all heaters are turned off, however GCode commands can turn them on again
 - [Duet 3] The vetting of G1 H1/3/4 moves that rely on stall detection by TMC2209 or TMC2240 drivers now includes a check that the move is not too fast for stall detection to work
 - [Duet 3] New command M260.4 added to support communication with RS485 devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
-- [Duet 3] Stall endstops for motors driven from CAN-connected expansion/tool boards are now supported
+- [Duet 3] Stall endstops for motors driven from CAN-connected expansion/tool boards are now supported. Note this is not yet working on mainboards used as expansion boards
 - [Duet 3] The Duet3D high resolution ADC sensor daughter board is supported on Duet 3 main boards and Expansion 3HC (sensor types ads131.chan0.u, ads131.chan0.b and ads131.chan1)
 - [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of CAN-connected expansion/tool boards has been increased to 30
 
