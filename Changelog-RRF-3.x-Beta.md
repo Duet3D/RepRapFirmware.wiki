@@ -1,3 +1,17 @@
+RepRapFirmware 3.6.0-rc.1 (changes since 3.6.0-beta.3)
+=========================
+
+## Upgrade notes since beta.3:
+- Some more fields have been removed from the M408 and rr_status responses
+
+## New features since beta.3
+- The M205 jerk settings are now include din the resurrect.g file
+
+## Bug fixes since beta.3
+- When movement stopped the net number of microsteps sent to an axis driver might be one less than the expected number, leaving the outstanding microstep to be carried forwards and added to or subtracted from the next move
+- [Duet 3 MB6XD] At high step rates the intervals between step pulses might be shorter than the requested value and adjacent step pulses might even merge, leading to lost steps
+- [Duet 3 Mini] When configured in expansion mode, stall endstops only worked on drivers 0, 2 and 5
+
 RepRapFirmware 3.6.0-beta.3
 ===========================
 
