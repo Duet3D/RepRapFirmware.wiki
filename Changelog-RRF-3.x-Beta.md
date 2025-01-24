@@ -10,6 +10,8 @@ RepRapFirmware 3.6.0-rc.1 (changes since 3.6.0-beta.3)
 ## Bug fixes since beta.3
 - When movement stopped the net number of microsteps sent to an axis driver might be one less than the expected number, leaving the outstanding microstep to be carried forwards and added to or subtracted from the next move
 - When a 12864 display was attached, in the menu system jogging buttons for axes other than X, Y, Z would not work
+- [Duet 2] If the last movement command in file resume.g included extrusion, that extrusion was repeated (perhaps at a different speed) after resume.g completed
+- [Duet 2 Ethernet] On startup the firmware might fail to respond to network requests, and a M122 command sent from USB would cause a reset after 20 seconds
 - [Duet 3 MB6XD] At high step rates the intervals between step pulses might be shorter than the requested value and adjacent step pulses might merge, leading to lost steps
 - [Duet 3 Mini] When configured as an expansion board, stall endstops only worked on drivers 0, 2 and 5
 - [Duet 3 TOOL1RR] The reported value of the minimum stallGuard load register was sometimes incorrect
