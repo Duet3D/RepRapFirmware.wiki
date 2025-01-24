@@ -2,15 +2,18 @@ RepRapFirmware 3.6.0-rc.1 (changes since 3.6.0-beta.3)
 =========================
 
 ## Upgrade notes since beta.3:
-- Some more fields have been removed from the M408 and rr_status responses
+- Support for the HTTP rr_status and rr_config calls has been removed. Support for M408 with S parameter other than 0 and 1 has been removed. These functions have been deprecated for a long time. For the time being, M408 with S-0 and S=1 is still supported for the benefit of users with very old PanelDue displays; however it is likely that we will need to remove this support too in future in order to free up flash memory space for other features.
 
 ## New features since beta.3
 - The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
 
 ## Bug fixes since beta.3
 - When movement stopped the net number of microsteps sent to an axis driver might be one less than the expected number, leaving the outstanding microstep to be carried forwards and added to or subtracted from the next move
-- [Duet 3 MB6XD] At high step rates the intervals between step pulses might be shorter than the requested value and adjacent step pulses might merge leading to lost steps
-- [Duet 3 Mini] When configured in expansion mode, stall endstops only worked on drivers 0, 2 and 5
+- When a 12864 display was attached, in the menu system jogging buttons for axes other than X, Y, Z would not work
+- [Duet 3 MB6XD] At high step rates the intervals between step pulses might be shorter than the requested value and adjacent step pulses might merge, leading to lost steps
+- [Duet 3 Mini] When configured as an expansion board, stall endstops only worked on drivers 0, 2 and 5
+- [Duet 3 TOOL1RR] The reported value of the minimum stallGuard load register was sometimes incorrect
+- [Duet 3 EXP1HCL] [Motor M23CL] Torque mode did not work if the driver was not already enabled
 
 RepRapFirmware 3.6.0-beta.3
 ===========================
