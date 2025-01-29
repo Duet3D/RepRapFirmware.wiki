@@ -136,6 +136,7 @@ New features and behaviour changes since 3.5.3:
 - M300 now accepts a C parameter to allow any PWM-capable port to be used for the buzzer
 - M260.2 and M261.2 (UART read/write) are now supported
 - [Duet 3] M260.1 and M261.1 (Modbus RTU read/write) are supported.
+- [Duet 3] MQTT is now supported on Ethernet interfaces as well as on WiFi interfaces
 - [Duet 3 MB6HC] [Duet 3 MB6XD] M260.3 is supported
 - [Duet 3 MB6HC] Drivers can be switched into phase stepping mode. See the new M970 command.
 - [Duet 3 MB6HC] [Duet 3 EXP3HC] [Duet 3 EXP1HCL] M569 has a new U parameter which allows the stepper driver current scaling factor to be adjusted. This may allow the motors to run more quietly in some situations.
