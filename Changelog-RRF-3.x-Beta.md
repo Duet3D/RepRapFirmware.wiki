@@ -7,6 +7,7 @@ RepRapFirmware 3.6.0-rc.1 (in preparation, changes since 3.6.0-beta.3)
 ## New features since beta.3
 - The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
 - Additional information is output when a movement error causes motion to be halted
+- Expressions can now use functions take, drop and find 
 - [Duet 3] Experimental support for using supported scanning inductive Z probes (i.e. Duet3D Scanning Z Probe and TOOL1RR tool board) in touch mode is available in firmware 3.6.0-beta.3+2 and later. This support is enabled using the new M558.3 command. Use it with caution!
 
 ## Bug fixes since beta.3
