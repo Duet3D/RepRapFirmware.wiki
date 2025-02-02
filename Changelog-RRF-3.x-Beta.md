@@ -11,7 +11,8 @@ RepRapFirmware 3.6.0-rc.1 (in preparation, changes since 3.6.0-beta.3)
 
 ## Bug fixes since beta.3
 - When movement stopped the net number of microsteps sent to an axis driver might be one less than the expected number, leaving the outstanding microstep to be carried forwards and added to or subtracted from the next move
-- When a 12864 display was attached, in the menu system jogging buttons for axes other than X, Y, Z would not work
+- When a 12864 display was attached, in the menu system jogging buttons for axes other than X, Y, Z would not work (old bug also in 3.5.x)
+- When an axis was homed with a tool selected, the reported positions of extruders used by that tool were corrupted (new bug in beta3)
 - [Duet 2] If the last movement command in file resume.g included extrusion, that extrusion was repeated (perhaps at a different speed) after resume.g completed
 - [Duet 2 Ethernet] On startup the firmware might fail to respond to network requests, and a M122 command sent from USB would cause a reset after 20 seconds
 - [Duet 3 MB6XD] At high step rates the intervals between step pulses might be shorter than the requested value and adjacent step pulses might merge, leading to lost steps
