@@ -16,6 +16,7 @@ RepRapFirmware 3.6.0-rc.1 (in preparation, changes since 3.6.0-beta.3)
 - When an axis was homed with a tool selected, the reported positions of extruders used by that tool were corrupted (new bug in beta3)
 - [Duet 2] If the last movement command in file resume.g included extrusion, that extrusion was repeated (perhaps at a different speed) after resume.g completed
 - [Duet 2 Ethernet] On startup the firmware might fail to respond to network requests, and a M122 command sent from USB would cause a reset after 20 seconds
+- [Duet 3] Stall detection using motors on expansion boards worked when using M574 mode S3, but mode S4 behaved the same as S3 instead of stopping each motor individually as it stalled
 - [Duet 3 MB6XD] At high step rates the intervals between step pulses might be shorter than the requested value and adjacent step pulses might merge, leading to lost steps
 - [Duet 3 Mini] When configured as an expansion board, stall endstops only worked on drivers 0, 2 and 5
 - [Duet 3 TOOL1RR] The reported value of the minimum stallGuard load register was sometimes incorrect
