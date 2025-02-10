@@ -5,7 +5,7 @@ RepRapFirmware 3.6.0-rc.1 (in preparation, changes since 3.6.0-beta.3)
 
 ## Upgrade notes since beta.3:
 - Support for the HTTP rr_status and rr_config calls has been removed. Support for M408 with S parameter other than 0 and 1 has been removed. These functions have been deprecated for a long time. For the time being, M408 with S-0 and S=1 is still supported for the benefit of users with very old PanelDue displays; however it is likely that we will need to remove this support too in future in order to free up flash memory space for other features.
-- The code used to implement touch mode for scanning Z probes has changed and the sensitivity parameter is handled differently. So if you are using touch mode then you will need to recalibrate the sensitivity. We suggest you start with a high value (e.g. 0.9) which causes the probe to trigger prematurely; then reduce it until you no longer get false triggering. If you set it too low then the probe will not trigger.
+- The code used to implement touch mode for scanning Z probes has changed in beta.3+4 and the sensitivity parameter is handled differently. So if you are using touch mode then you will need to recalibrate the sensitivity. We suggest you start with a high value (e.g. 0.9) which causes the probe to trigger prematurely; then reduce it until you no longer get false triggering. If you set it too low then the probe will not trigger.
 
 ## New features since beta.3
 - The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
