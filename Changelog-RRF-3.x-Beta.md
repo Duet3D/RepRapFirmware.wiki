@@ -1,19 +1,26 @@
 RepRapFirmware 3.6.0-rc.1 (in preparation, changes since 3.6.0-beta.3)
 =========================
 
+[Updated to cover 3.6.0-beta3+4 internal build]
+
 ## Upgrade notes since beta.3:
 - Support for the HTTP rr_status and rr_config calls has been removed. Support for M408 with S parameter other than 0 and 1 has been removed. These functions have been deprecated for a long time. For the time being, M408 with S-0 and S=1 is still supported for the benefit of users with very old PanelDue displays; however it is likely that we will need to remove this support too in future in order to free up flash memory space for other features.
+- The code used to implement touch mode for scanning Z probes has changed and the sensitivity parameter is handled differently. So if you are using touch mode then you will need to recalibrate the sensitivity. We suggest you start with a high value (e.g. 0.9) which causes the probe to trigger prematurely; then reduce it until you no longer get false triggering. If you set it too low then the probe will not trigger.
 
 ## New features since beta.3
 - The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
 - Additional information is output when a movement error causes motion to be halted
-- Expressions can now use functions take, drop and find 
+- Expressions can now use new functions take, drop and find
+- Indexing into strings to retrieve individual characters is now supported
+- Minimum input shaping frequency has been reduced to 4Hz for all boards
 - [Duet 3] Experimental support for using supported scanning inductive Z probes (i.e. Duet3D Scanning Z Probe and TOOL1RR tool board) in touch mode is available in firmware 3.6.0-beta.3+2 and later. This support is enabled using the new M558.3 command. Use it with caution!
+- [Duet 3] When a scanning probe is used in touch mode the probe reading continues to be available in the object model and in DWC
 
 ## Bug fixes since beta.3
 - When movement stopped the net number of microsteps sent to an axis driver might be one less than the expected number, leaving the outstanding microstep to be carried forwards and added to or subtracted from the next move
 - When a 12864 display was attached, in the menu system jogging buttons for axes other than X, Y, Z would not work (old bug also in 3.5.x)
 - When an axis was homed with a tool selected, the reported positions of extruders used by that tool were corrupted (new bug in beta3)
+- Under rare conditions the movement system halted with a Code 2 error message
 - [Duet 2] If the last movement command in file resume.g included extrusion, that extrusion was repeated (perhaps at a different speed) after resume.g completed
 - [Duet 2 Ethernet] On startup the firmware might fail to respond to network requests, and a M122 command sent from USB would cause a reset after 20 seconds
 - [Duet 3] Stall detection using motors on expansion boards worked when using M574 mode S3, but mode S4 behaved the same as S3 instead of stopping each motor individually as it stalled
