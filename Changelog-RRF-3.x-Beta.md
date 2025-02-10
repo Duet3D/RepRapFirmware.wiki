@@ -1,11 +1,8 @@
-RepRapFirmware 3.6.0-rc.1 (in preparation, changes since 3.6.0-beta.3)
-=========================
-
-[Updated to cover 3.6.0-beta3+4 internal build]
+RepRapFirmware 3.6.0-beta.4
+===========================
 
 ## Upgrade notes since beta.3:
 - Support for the HTTP rr_status and rr_config calls has been removed. Support for M408 with S parameter other than 0 and 1 has been removed. These functions have been deprecated for a long time. For the time being, M408 with S-0 and S=1 is still supported for the benefit of users with very old PanelDue displays; however it is likely that we will need to remove this support too in future in order to free up flash memory space for other features.
-- The code used to implement touch mode for scanning Z probes has changed in beta.3+4 and the sensitivity parameter is handled differently. So if you are using touch mode then you will need to recalibrate the sensitivity. We suggest you start with a high value (e.g. 0.9) which causes the probe to trigger prematurely; then reduce it until you no longer get false triggering. If you set it too low then the probe will not trigger.
 
 ## New features since beta.3
 - The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
@@ -13,8 +10,7 @@ RepRapFirmware 3.6.0-rc.1 (in preparation, changes since 3.6.0-beta.3)
 - Expressions can now use new functions take, drop and find
 - Indexing into strings to retrieve individual characters is now supported
 - Minimum input shaping frequency has been reduced to 4Hz for all boards
-- [Duet 3] Experimental support for using supported scanning inductive Z probes (i.e. Duet3D Scanning Z Probe and TOOL1RR tool board) in touch mode is available in firmware 3.6.0-beta.3+2 and later. This support is enabled using the new M558.3 command. Use it with caution!
-- [Duet 3] When a scanning probe is used in touch mode the probe reading continues to be available in the object model and in DWC
+- [Duet 3] Experimental support for using supported scanning inductive Z probes (i.e. Duet3D Scanning Z Probe and TOOL1RR tool board) in touch mode is available. This support is enabled using the new M558.3 command. See https://docs.duet3d.com/en/User_manual/Tuning/scanning_z_probe_calibration#using-the-szp-in-touch-mode-to-set-z-height. Use it with caution!
 
 ## Bug fixes since beta.3
 - When movement stopped the net number of microsteps sent to an axis driver might be one less than the expected number, leaving the outstanding microstep to be carried forwards and added to or subtracted from the next move
