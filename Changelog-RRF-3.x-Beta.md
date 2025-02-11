@@ -2,7 +2,7 @@ RepRapFirmware 3.6.0-beta.4
 ===========================
 
 ## Upgrade notes since beta.3:
-- Support for the HTTP rr_status and rr_config calls has been removed. Support for M408 with S parameter other than 0 and 1 has been removed. These functions have been deprecated for a long time. For the time being, M408 with S-0 and S=1 is still supported for the benefit of users with very old PanelDue displays; however it is likely that we will need to remove this support too in future in order to free up flash memory space for other features.
+- Support for the HTTP rr_status and rr_config calls has been removed. Support for M408 with S parameter other than 0 and 1 has been removed. These functions have been deprecated for a long time. For the time being, M408 with S=0 and S=1 is still supported for the benefit of users with very old PanelDue displays; however it is likely that we will need to remove this support too in future in order to free up flash memory space for other features.
 
 ## New features since beta.3
 - The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
@@ -11,6 +11,7 @@ RepRapFirmware 3.6.0-beta.4
 - Indexing into strings to retrieve individual characters is now supported
 - Minimum input shaping frequency has been reduced to 4Hz for all boards
 - [Duet 3] Experimental support for using supported scanning inductive Z probes (i.e. Duet3D Scanning Z Probe and TOOL1RR tool board) in touch mode is available. This support is enabled using the new M558.3 command. See https://docs.duet3d.com/en/User_manual/Tuning/scanning_z_probe_calibration#using-the-szp-in-touch-mode-to-set-z-height. Use it with caution!
+- [Duet 3] When a main board is used as an expansion board, M122 B# for that board returns the same data that it would as a normal main board, less any parts not relevant to expansion mode operation
 
 ## Bug fixes since beta.3
 - When movement stopped the net number of microsteps sent to an axis driver might be one less than the expected number, leaving the outstanding microstep to be carried forwards and added to or subtracted from the next move
@@ -19,6 +20,7 @@ RepRapFirmware 3.6.0-beta.4
 - Under rare conditions the movement system halted with a Code 2 error message
 - [Duet 2] If the last movement command in file resume.g included extrusion, that extrusion was repeated (perhaps at a different speed) after resume.g completed
 - [Duet 2 Ethernet] On startup the firmware might fail to respond to network requests, and a M122 command sent from USB would cause a reset after 20 seconds
+- [Duet 2] When a lot of output data was requested (for example, sending multiple M122 commands in the same line) the system might run out of buffers and become deadlocked, resulting in a network disconnection
 - [Duet 3] Stall detection using motors on expansion boards worked when using M574 mode S3, but mode S4 behaved the same as S3 instead of stopping each motor individually as it stalled
 - [Duet 3 MB6XD] At high step rates the intervals between step pulses might be shorter than the requested value and adjacent step pulses might merge, leading to lost steps
 - [Duet 3 Mini] When configured as an expansion board, stall endstops only worked on drivers 0, 2 and 5
