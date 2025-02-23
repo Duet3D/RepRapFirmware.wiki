@@ -1,3 +1,17 @@
+RepRapFirmware changes after 3.6.0-beta.4
+=========================================
+
+## Upgrade notes since beta.4: none.
+
+## New features since beta.4:
+[TODO] improvements to scanning Z probes in touch mode
+- The USB port can now be switched into PanelDue mode (support for this may be incomplete in some areas)
+
+## Bug fixes since beta.4:
+- Mainboards used as expansion boards didn't work reliably in previous 3.6 beta releases
+- When M555 was used to change the emulation mode it always set it to RepRapFirmware
+- In SBC mode some types of error when evaluating expressions did not provoke an error message 
+
 RepRapFirmware 3.6.0-beta.4
 ===========================
 
