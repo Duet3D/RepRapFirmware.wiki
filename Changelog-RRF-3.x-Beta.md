@@ -15,7 +15,7 @@ RepRapFirmware changes from 3.6.0-beta.4 to 3.6.0-rc.1
 ## Bug fixes since beta.4:
 - Code 7 motion errors occurred rarely [1076](https://github.com/Duet3D/RepRapFirmware/issues/1076)
 - Mainboards used as expansion boards didn't work reliably in any previous 3.6 beta release [1081](https://github.com/Duet3D/RepRapFirmware/issues/1081)
-- When M555 was used to change the emulation mode it always set it to RepRapFirmware
+- When M555 was used to change the emulation mode it always set it to RepRapFirmware (new bug in 3.6.0-beta.4)
 - In SBC mode some types of error when evaluating expressions did not provoke an error message 
 
 RepRapFirmware 3.6.0-beta.4
