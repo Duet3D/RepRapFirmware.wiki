@@ -1,5 +1,7 @@
-RepRapFirmware 3.6.0-rc.1 (changes since 3.5.4)
+RepRapFirmware 3.6.0-rc.1
 =========================
+
+This lists the changes since release 3.5.4.
 
 To be written.
 
