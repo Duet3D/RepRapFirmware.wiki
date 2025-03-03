@@ -54,7 +54,7 @@ RepRapFirmware 3.6.0-rc.1
 - [Duet 3] M260.1 and M261.1 (Modbus RTU read/write) are supported.
 - [Duet 3] MQTT is now supported on Ethernet interfaces as well as on WiFi interfaces
 - [Duet 3] Hiccup insertion is synchronised between main and CAN-connected expansion/tool boards
-- [Duet 3 MB6HC][Duet 3 MB6HD] Debouncing is now applied to all IO_x inputs and tacho inputs. The debounce time constant is currently set to 60us, which means that glitches shorter than 60us will definitely be ignored and input changes lasting more than 120us will definitely be recognised. There is now a latency of up to 180us before changes n the input are seen by RRF.
+- [Duet 3 MB6HC] [Duet 3 MB6HD] Debouncing is now applied to all IO_x inputs and tacho inputs. The debounce time constant is currently set to 60us, which means that glitches shorter than 60us will definitely be ignored and input changes lasting more than 120us will definitely be recognised. There is now a latency of up to 180us before changes n the input are seen by RRF.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of CAN-connected expansion/tool boards has been increased to 30
 - [Duet 3 MB6HC] [Duet 3 MB6XD] M260.3 is supported
 - [Duet 3 MB6HC] Drivers can be switched into phase stepping mode. See the new M970 command.
@@ -690,9 +690,9 @@ New features and changed behaviour:
 - [Duet 2] Increased maximum number of RGB NeoPixel LEDs from 60 to 80
 - [Duet 2] RRF now recognises whether an attached DueX board is version 0.11 or an earlier version. If version 0.11 then it shows that in the M115 response and adjusts the default M308 R parameter for thermistors and PT1000 sensors configured on ports E2TEMP to E6TEMP.
 - [Duet 2 SBC] The aux port is now configured for a PanelDue at 57600 baud by default so that automatic test equipment can test the board when there is no SBC connected
-- [Duet 3 Mini][Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
+- [Duet 3 Mini] [Duet Maestro] The stepper drivers no longer default to stealthchop mode, because of the risk of excessive motor current if the correct tuning move is not executed
 - [Duet 3 Mini] The maximum number of bed and chamber heaters has been increased to 4 of each (previously was 2 of each)
-- [Duet 2 WiFi][Duet 3 Mini WiFi] Added support for additional ESP reset codes in preparation for new WiFi module code
+- [Duet 2 WiFi] [Duet 3 Mini WiFi] Added support for additional ESP reset codes in preparation for new WiFi module code
 - [Duet 3 MB6HC in standalone mode] It is now possible to use the external SD card on an attached PanelDue, using a special wiring scheme
 - [Duet 3 MB6HC] The second CAN port is now configured and enabled. It uses plain CAN 2.0 protocol (not CAN-FD) and a default bit rate of 250kbps. It is provided primarily to facilitate configuration of external devices (e.g. ODrive) in forks or future versions of RRF.
 - [Duet 3 MB6XD] Support for these prototype boards has been added
@@ -809,7 +809,7 @@ Bug fixes:
 - [Duet] With PanelDue, if a macro file was initiated from PanelDue, and that file used a M291 S3 command followed later by a M291 S2 command followed later by another command that took some time to execute (e.g. another M291 S3 command) then the M291 S2 message was not displayed
 - [Duet 3 expansion/tool boards] If a Linear Analog sensor was configured on an expansion or tool board, the board crashed
 - [Duet 3] If M122 was run when the printer was halted, the machine reset and recorded a Hard Fault
-- [Duet 3 Mini][TOOL1LC] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
+- [Duet 3 Mini] [TOOL1LC] On a small number of systems it has been observed that a TMC2209 driver would occasionally increase motor current unexpectedly. We don't believe this was a software issue. However, the software now checks the chopper control register frequently; and if it is found to be wrong then the firmware corrects is and records a "cc" error. The count of these errors can be seen in the M122 diagnostics report for the driver.
 - [Duet 3] If the M150 command was used to control RGBW Neopixels connected to the dedicated output, and the F1 option was used to set different LEDs to different colours, then the colours were incorrect
 - [Duet 2 and DueX] If you used M591 to try to configure a laser or magnetic or pulse-generating sensor on a DueX endstop input or GPIO port then it should have failed with an "unsuitable pin" error, but this check was broken in firmware 3.3
 - [TOOL1LC] Temperature readings were inaccurate on some boards using 3.4.0beta7
