@@ -1,14 +1,20 @@
-RepRapFirmware changes after 3.6.0-beta.4
-=========================================
+RepRapFirmware changes from 3.6.0-beta.4 to 3.6.0-rc.1
+======================================================
 
-## Upgrade notes since beta.4: none.
+## Upgrade notes since beta.4:
+- If you are using the experimental facility to use a scanning Z probe in touch mode, you will need to calibrate the touch mode threshold parameter, which has replaced the touch mode sensitivity parameter. Failure to do so may cause the nozzle to crash into the bed.
 
 ## New features since beta.4:
-[TODO] improvements to scanning Z probes in touch mode
-- The USB port can now be switched into PanelDue mode (support for this may be incomplete in some areas)
+- M558.3 to use a scanning Z probe in touch mode has changed. The algorithm to sense nozzle contact with the bed has been improved and the M558.3 V parameter now represents a threshold, which works in reverse compared to the previous use where is represented a sensitivity. See the Upgrade Notes above.
+- The USB port can now be switched into PanelDue mode (support for this may not be complete)
+- When serial Scara or Polar kinematics is configured, the kinematics parameters are now available in the object model
+- The M36 response now includes any customInfo found in the GCode file, although there is a known issue with this feature, see [1096](https://github.com/Duet3D/RepRapFirmware/issues/1096)
+- [Duet 3 MB6HC][Duet 3 MB6HD] Debouncing is now applied to all IO_x inputs and tacho inputs. The debounce time constant is currently set to 60us, which means that glitches shorter than 60us will definitely be ignored and input changes lasting more than 120us will definitely be recognised. There is now a latency of up to 180us before changes n the input are seen by RRF.
+- [Duet 3 EXP1HCL] If the linear part of a linear composite encoder has high backlash, this is now reported as a warning instead of an error
 
 ## Bug fixes since beta.4:
-- Mainboards used as expansion boards didn't work reliably in previous 3.6 beta releases
+- Code 7 motion errors occurred rarely [1076](https://github.com/Duet3D/RepRapFirmware/issues/1076)
+- Mainboards used as expansion boards didn't work reliably in any previous 3.6 beta release [1081](https://github.com/Duet3D/RepRapFirmware/issues/1081)
 - When M555 was used to change the emulation mode it always set it to RepRapFirmware
 - In SBC mode some types of error when evaluating expressions did not provoke an error message 
 
