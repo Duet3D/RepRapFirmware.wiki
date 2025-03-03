@@ -1,3 +1,8 @@
+RepRapFirmware 3.6.0-rc.1 (changes since 3.5.4)
+=========================
+
+To be written.
+
 RepRapFirmware 3.5.3-rc.1 (changes since 3.5.2)
 =========================
 
