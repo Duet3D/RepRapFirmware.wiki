@@ -8,6 +8,8 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 
 ## Bug fixes since rc.1:
 - G30 with P parameter and large negative Z value but no X parameter adjusted X by minus the probe offset before probing, instead of probing at the current X coordinate. Similarly if no Y parameter was provided (issue [1095](https://github.com/Duet3D/RepRapFirmware/issues/1095)) (bug inherited from 3.5.4)
+- M116 with no P, H or C parameter would wait on heaters to reach temperature that were not bed or chamber heaters and did not belong to the current tool (bug inherited from 3.5.x)
+- [Duet 3] The initial state of a remote digital Z probe was not set when it was created (new bug in rc.1)
 - [Duet 3] M597 failed to set collision avoidance if the axis with the lower parameter value was declared prior to the axis with the high parameter value (bug inherited from 3.5.4)
 - [Duet 3] Some object model values relating to CAN-connected board types such as ```boards[1].shortName``` could not be compared with strings (bug inherited from 3.5.4)
 - [Duet 2] [Duet 3 MB6HC] [Duet 3 MB6XD] Duet magnetic and laser filament monitors connected to main boards suffered from excessive numbers of framing errors (new bug in rc.1)
