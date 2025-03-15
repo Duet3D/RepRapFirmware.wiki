@@ -1,10 +1,12 @@
 RepRapFirmware 3.6.0-rc.2 (in preparation)
 =========================
 
-## Upgrade notes from rc.1: none
+## Upgrade notes from rc.1:
+- The M670 command has changed. Instead of providing a list of pin names using the C parameter, a list of GpOut ports (which must have been created previously using M950) is provided in the P parameter.
 
 ## New features since rc.1:
 - Improved the error message when a stall homing move is aborted because stall detection is not possible. Additionally the speeds reported by M569 are now computed using worst-case TMC driver clock speeds instead of nominal clock speeds.
+- M950 now takes a list of GpOut port numbers instead of a list of pin names. This allows the ports to be controlled using M42 as well as by the G1 P parameter.
 - [EXP1HCL] When a linear composite encoder is selected, extra tolerance is now allowed when calibrating the linear quadrature encoder. However, this may still not be sufficient if there is a lot of backlash in the drive chain.
 
 ## Bug fixes since rc.1:
@@ -16,6 +18,8 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 - [Duet 3] M597 failed to set collision avoidance if the axis with the lower parameter value was declared prior to the axis with the high parameter value (bug inherited from 3.5.4)
 - [Duet 3] Some object model values relating to CAN-connected board types such as ```boards[1].shortName``` could not be compared with strings (bug inherited from 3.5.4)
 - [Duet 3 EXP1HCL] PWM did not work on port io1.out (bug inherited from 3.5.4)
+- [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] [Duet 3 F3PTB] Stall homing did not work
+- [Duet 3 TOOL1LC] If an attempt was made to update the bootloader then it was not updated and an OutOfMemory error was logged
 
 RepRapFirmware 3.6.0-rc.1
 =========================
