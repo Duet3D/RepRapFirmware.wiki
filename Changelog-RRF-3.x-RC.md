@@ -2,14 +2,15 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 =========================
 
 ## Upgrade notes from rc.1:
-- The M670 command has changed. Instead of providing a list of pin names using the C parameter, a list of GpOut ports (which must have been created previously using M950) is provided in the P parameter.
+- The M670 command has changed. Instead of providing a list of pin names using the C parameter, a list of GpOut port numbers (which must have been created previously using M950) is provided in the P parameter.
+- The M571 command has changed. The P parameter is no longer a pin name, it is now the number of a GpOut port that has previously been created using M950, or alternatively -1 to disable output on extrude.
 - The maximum advance time in M309 has been reduced to 50ms. Larger values did not work.
 
 ## New features since rc.1:
 - Improved the error message when a stall homing move is aborted because stall detection is not possible. Additionally the speeds reported by M569 are now computed using worst-case TMC driver clock speeds instead of nominal clock speeds.
 - M950 now takes a list of GpOut port numbers instead of a list of pin names. This allows the ports to be controlled using M42 as well as by the G1 P parameter.
 - New function 'square' is available in the expression evaluator
-- [EXP1HCL] When a linear composite encoder is selected, extra tolerance is now allowed when calibrating the linear quadrature encoder. However, this may still not be sufficient if there is a lot of backlash in the drive chain.
+- [EXP1HCL] When a linear composite encoder is selected, extra tolerance is now allowed when calibrating the linear quadrature encoder. However, this may still not be sufficient if there is a lot of backlash between the stepper motor shaft and the linear encoder.
 
 ## Object model changes
 - Added fields heat.heaters[].extrPwmBoost and heat.heaters[].extrTempBoost. These fields hold the current feedforward PWM and temperature boost applied to the heater. They are only present on heaters associated with tools that have been used since a M309 command was executed. 
@@ -18,6 +19,7 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 - G30 with P parameter and large negative Z value but no X parameter adjusted X by minus the probe offset before probing, instead of probing at the current X coordinate. Similarly if no Y parameter was provided (issue [1095](https://github.com/Duet3D/RepRapFirmware/issues/1095)) (bug inherited from 3.5.4)
 - M116 with no P, H or C parameter would wait on heaters to reach temperature that were not bed or chamber heaters and did not belong to the current tool (bug inherited from 3.5.x)
 - In laser mode the laser did not turn on
+- M571 did not work (the output pin was never turned on)
 - If a print had already started when M309 was first used, extruder/heater feedforward was not applied until the movement system came to a halt
 - [Duet 2] [Duet 3 MB6HC] [Duet 3 MB6XD] Duet magnetic and laser filament monitors connected to main boards suffered from excessive numbers of framing errors (new bug in rc.1)
 - [Duet 3] The initial state of a remote digital Z probe was not set when it was created (new bug in rc.1)
