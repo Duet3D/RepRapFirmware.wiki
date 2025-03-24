@@ -23,6 +23,7 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 - If a print had already started when M309 was first used, extruder/heater feedforward was not applied until the movement system came to a halt
 - [Duet 2] [Duet 3 MB6HC] [Duet 3 MB6XD] Duet magnetic and laser filament monitors connected to main boards suffered from excessive numbers of framing errors (new bug in rc.1)
 - [Duet 3] The initial state of a remote digital Z probe was not set when it was created (new bug in rc.1)
+- [Duet 3] When using multiple motion systems, axes were never released once allocated to a motion system.
 - [Duet 3] M597 failed to set collision avoidance if the axis with the lower parameter value was declared prior to the axis with the high parameter value (bug inherited from 3.5.4)
 - [Duet 3] Some object model values relating to CAN-connected board types such as ```boards[1].shortName``` could not be compared with strings (bug inherited from 3.5.4)
 - [Duet 3 EXP1HCL] PWM did not work on port io1.out (bug inherited from 3.5.4)
