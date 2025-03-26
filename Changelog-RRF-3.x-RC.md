@@ -13,7 +13,10 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 - [EXP1HCL] When a linear composite encoder is selected, extra tolerance is now allowed when calibrating the linear quadrature encoder. However, this may still not be sufficient if there is a lot of backlash between the stepper motor shaft and the linear encoder.
 
 ## Object model changes
-- Added fields heat.heaters[].extrPwmBoost and heat.heaters[].extrTempBoost. These fields hold the current feedforward PWM and temperature boost applied to the heater. They are only present on heaters associated with tools that have been used since a M309 command was executed. 
+- Added fields heat.heaters[].extrPwmBoost and heat.heaters[].extrTempBoost. These fields hold the current feedforward PWM and temperature boost applied to the heater. They are only present on heaters associated with tools that have been used since a M309 command was executed.
+- Added fields move.axes[].phaseStep and move.extruders[].phaseStep which have value 1 if the axis or extruder uses phase stepping, otherwise 0. These fields are only present in builds that support phase stepping (currently just the Duet 3 MB6HC).
+- Added field move.usingSCurve which has value 1 if using S-curve acceleration, else 0. This field is only present in experimental builds that support S-curve acceleration.
+- Added field move.accelerationTime which returns the value of the M201 T parameter. This field is only present in experimental builds that support S-curve acceleration.
 
 ## Bug fixes since rc.1:
 - G30 with P parameter and large negative Z value but no X parameter adjusted X by minus the probe offset before probing, instead of probing at the current X coordinate. Similarly if no Y parameter was provided (issue [1095](https://github.com/Duet3D/RepRapFirmware/issues/1095)) (bug inherited from 3.5.4)
