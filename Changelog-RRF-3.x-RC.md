@@ -8,7 +8,9 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 
 ## New features since rc.1:
 - Improved the error message when a stall homing move is aborted because stall detection is not possible. Additionally the speeds reported by M569 are now computed using worst-case TMC driver clock speeds instead of nominal clock speeds.
-- M950 now takes a list of GpOut port numbers instead of a list of pin names. This allows the ports to be controlled using M42 as well as by the G1 P parameter.
+- M571 now takes a GpOut port number instead of a pin name. This allows the port to be controlled by M42 as well as by extrusion.
+- M701 and M702 now accept an optional P parameter to specify whether the corresponding load/unload scripts should be run. P0 means do not run the scripts; P1 (the default) means run the scripts.
+- M950 now takes a list of GpOut port numbers instead of a list of pin names. This allows the ports to be controlled by M42 as well as by the G1 P parameter.
 - New function 'square' is available in the expression evaluator
 - [EXP1HCL] When a linear composite encoder is selected, extra tolerance is now allowed when calibrating the linear quadrature encoder. However, this may still not be sufficient if there is a lot of backlash between the stepper motor shaft and the linear encoder.
 
