@@ -29,6 +29,7 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 - [Duet 3] When using multiple motion systems, axes were never released once allocated to a motion system.
 - [Duet 3] M597 failed to set collision avoidance if the axis with the lower parameter value was declared prior to the axis with the high parameter value (bug inherited from 3.5.4)
 - [Duet 3] Some object model values relating to CAN-connected board types such as ```boards[1].shortName``` could not be compared with strings (bug inherited from 3.5.4)
+- [Duet 3] When a scanning Z probe was used, sometimes the last point in each row was read prematurely, causing is to be in effect a duplicate of the penultimate point (bug inherited from 3.5.4)
 - [Duet 3 EXP1HCL] PWM did not work on port io1.out (bug inherited from 3.5.4)
 - [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] [Duet 3 F3PTB] Stall homing did not work
 - [Duet 3 TOOL1LC] If an attempt was made to update the bootloader then it was not updated and an OutOfMemory error was logged
