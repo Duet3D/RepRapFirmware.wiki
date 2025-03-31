@@ -1,7 +1,7 @@
 How to add support for additional kinematics to RepRapFirmware
 ==============================================================
 
-The supported kinematics are defined in files in folder src/Movement/Kinematics. It is organised as a class hierarchy. Each supported kinematics has its own class definition. For example, class LinearDeltaKinematics supports standard Delta motion kinematics. The class declaration is in file LinearDeltaKinematics .h and the implementation is in class LinearDeltaKinematics .cpp.
+The supported kinematics are defined in files in folder src/Movement/Kinematics. It is organised as a class hierarchy. Each supported kinematics has its own class definition. For example, class `LinearDeltaKinematics` supports standard Delta motion kinematics. The class declaration is in file `LinearDeltaKinematics.h` and the implementation is in file `LinearDeltaKinematics.cpp`.
 
 To add new kinematics:
 
