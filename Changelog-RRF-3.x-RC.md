@@ -1,10 +1,11 @@
-RepRapFirmware 3.6.0-rc.2 (in preparation)
+RepRapFirmware 3.6.0-rc.2
 =========================
 
 ## Upgrade notes from rc.1:
 - The M670 command has changed. Instead of providing a list of pin names using the C parameter, a list of GpOut port numbers (which must have been created previously using M950) is provided in the P parameter.
 - The M571 command has changed. The P parameter is no longer a pin name, it is now the number of a GpOut port that has previously been created using M950, or alternatively -1 to disable output on extrude.
 - The maximum advance time in M309 has been reduced to 50ms. Larger values did not work.
+- If you are using a scanning Z probe in touch mode, be sure to update both the main board and the expansion board firmware to rc2 before using the probe in touch mode.
 
 ## New features since rc.1:
 - Improved the error message when a stall homing move is aborted because stall detection is not possible. Additionally the speeds reported by M569 are now computed using worst-case TMC driver clock speeds instead of nominal clock speeds.
@@ -12,6 +13,7 @@ RepRapFirmware 3.6.0-rc.2 (in preparation)
 - M701 and M702 now accept an optional P parameter to specify whether the corresponding load/unload scripts should be run. P0 means do not run the scripts; P1 (the default) means run the scripts.
 - M950 now takes a list of GpOut port numbers instead of a list of pin names. This allows the ports to be controlled by M42 as well as by the G1 P parameter.
 - New function 'square' is available in the expression evaluator
+- Maximum threshold that can be set for a scanning Z probe in touch mode is increased from 5 to 10.
 - [EXP1HCL] When a linear composite encoder is selected, extra tolerance is now allowed when calibrating the linear quadrature encoder. However, this may still not be sufficient if there is a lot of backlash between the stepper motor shaft and the linear encoder.
 
 ## Object model changes
