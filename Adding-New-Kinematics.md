@@ -1,7 +1,7 @@
 How to add support for additional kinematics to RepRapFirmware
 ==============================================================
 
-The supported kinematics are defined in files in folder src/Movement/Kinematics. It is organised as a class hierarchy. Each supported kinematics has its own class definition. For example, class CartesianKinematics supports standard Cartesian motion kinematics. The class declaration is in file CartesianKinematics.h and the implementation is in class CartesianKinematics.cpp.
+The supported kinematics are defined in files in folder src/Movement/Kinematics. It is organised as a class hierarchy. Each supported kinematics has its own class definition. For example, class LinearDeltaKinematics supports standard Delta motion kinematics. The class declaration is in file LinearDeltaKinematics .h and the implementation is in class LinearDeltaKinematics .cpp.
 
 To add new kinematics:
 
@@ -17,4 +17,4 @@ To add new kinematics:
 
 4. Modify file Kinematics.cpp by adding a #include directive to include the .h file that declares your new kinematics. Also modify function Create by adding a new case to create an instance of your new kinematics class when the appropriate kinematics type number is passed.
 
-DC updated 2022-05-22.
+DC updated 2025-03-30.
