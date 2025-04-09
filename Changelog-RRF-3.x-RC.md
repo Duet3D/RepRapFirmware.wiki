@@ -1,5 +1,18 @@
-RepRapFirmware 3.6.0-rc.2
-=========================
+# RepRapFirmware 3.6.0-rc.2+1 (unofficial build)
+
+## Upgrade notes from rc.2: none
+
+## New features since rc.2:
+- The lowest Vin and V12 voltages for both main and expansion boards now ignore the voltage during the first second after startup
+- When M557 specifies ranges for axes U and Y, the U axis is now used for the rows instead of the Y axis for the benefit of IDEX machines
+
+## Bug fixes since rc.2:
+- M122 for main boards omitted reporting voltages and some other data in the Platform section
+- M122 added P1008 function to test crash reporting when the system runs out of RAM
+- M670 did not work on Duet 2
+- The upTime value in the object model rolled over to zero after 2^32 milliseconds (about 50 days)
+
+# RepRapFirmware 3.6.0-rc.2
 
 ## Upgrade notes from rc.1:
 - The M670 command has changed. Instead of providing a list of pin names using the C parameter, a list of GpOut port numbers (which must have been created previously using M950) is provided in the P parameter.
