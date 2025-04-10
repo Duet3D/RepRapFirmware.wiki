@@ -4,11 +4,11 @@
 
 ## New features since rc.2:
 - The lowest Vin and V12 voltages for both main and expansion boards now ignore the voltage during the first second after startup
+- M122 added P1008 function to test crash reporting when the system runs out of RAM
 - When M557 specifies ranges for axes U and Y, the U axis is now used for the rows instead of the Y axis for the benefit of IDEX machines
 
 ## Bug fixes since rc.2:
 - M122 for main boards omitted reporting voltages and some other data in the Platform section
-- M122 added P1008 function to test crash reporting when the system runs out of RAM
 - M670 did not work on Duet 2
 - The upTime value in the object model rolled over to zero after 2^32 milliseconds (about 50 days)
 
