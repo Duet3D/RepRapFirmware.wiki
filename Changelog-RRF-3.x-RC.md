@@ -1,3 +1,8 @@
+# ReprapFirmware changes post 3.6.0-rc.2+1
+
+## Bug fixes:
+- When G38.1 was used on a machine with mapped axes (e.g. IDEX) some axes moved incorrectly, for example when probing in the X direction and the current tool mapped X to U then both X and U axes moves instead of just U.
+
 # RepRapFirmware 3.6.0-rc.2+1 (unofficial build)
 
 ## Upgrade notes from rc.2: none
