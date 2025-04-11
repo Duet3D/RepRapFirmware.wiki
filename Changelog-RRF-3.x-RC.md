@@ -1,7 +1,9 @@
-# ReprapFirmware changes post 3.6.0-rc.2+1
+# ReprapFirmware 3.6.0-rc.2+2 (unofficial build)
 
 ## Bug fixes:
+- Code 3 movement halts could occur when using input shaping frequencies below about 12Hz
 - When G38.1 was used on a machine with mapped axes (e.g. IDEX) some axes moved incorrectly, for example when probing in the X direction and the current tool mapped X to U then both X and U axes moves instead of just U.
+- [Duet 3] When G29 S0 was used on an IDEX machine to generate a height map for axes U and Y, the U axis did not move unless it was already owned by the current motion system
 
 # RepRapFirmware 3.6.0-rc.2+1 (unofficial build)
 
