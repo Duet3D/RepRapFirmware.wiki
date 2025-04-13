@@ -1,3 +1,8 @@
+# ReprapFirmware changes since 3.6.0-rc.2+2
+
+## Bug fixes:
+- [Duet 3 SZP] [Duet 3 TOOL1RR] The board might reset with a Hard Fault if the scanning probe was deleted or deleted and recreated while a reading was being taken
+
 # ReprapFirmware 3.6.0-rc.2+2 (unofficial build)
 
 ## Bug fixes:
