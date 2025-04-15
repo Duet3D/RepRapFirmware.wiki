@@ -1,7 +1,7 @@
 # Overview
 
 **This page is auto-generated. If you find any errors, please report them on the [forum](https://forum.duet3d.com) and DO NOT EDIT this page!**
-If you are capable of editing source code, it is encouraged to make pull requests for the original [DSF API code](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.4-dev/src/DuetAPI/ObjectModel) instead.
+If you are capable of editing source code, it is encouraged to make pull requests for the original [DSF API code](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.6-dev/src/DuetAPI/ObjectModel) instead.
 
 This page refers to version 3.5 of the Object Model.
 
@@ -108,22 +108,22 @@ Drivers of this board
 Closed-loop settings (if applicable)
 
 ##### boards[].drivers[].closedLoop.currentFraction
-Current fraction
+Current fraction f the configured motor current used
 
 ##### boards[].drivers[].closedLoop.currentFraction.avg
-Average fraction
+Average fraction of the configured motor current used
 
 ##### boards[].drivers[].closedLoop.currentFraction.max
-Maximum fraction
+Maximum fraction of the configured motor current used
 
 ##### boards[].drivers[].closedLoop.positionError
-Position error
+Position error in full steps of the motor
 
 ##### boards[].drivers[].closedLoop.positionError.max
-Maximum position error
+Maximum position error in full steps of the motor
 
 ##### boards[].drivers[].closedLoop.positionError.rms
-RMS of the position error
+RMS of the position error in full steps of the motor
 
 ##### boards[].drivers[].status
 Driver status register value
@@ -168,6 +168,15 @@ Maximum number of motors this board can drive
 #### boards[].mcuTemp
 Minimum, maximum, and current temperatures of the MCU or null if unknown
 
+##### boards[].mcuTemp.current
+Current value
+
+##### boards[].mcuTemp.min
+Minimum value
+
+##### boards[].mcuTemp.max
+Maximum value
+
 #### boards[].name
 Full name of the board
 
@@ -198,8 +207,26 @@ Unique identifier of the board or null if unknown
 #### boards[].v12
 Minimum, maximum, and current voltages on the 12V rail or null if unknown
 
+##### boards[].v12.current
+Current value
+
+##### boards[].v12.min
+Minimum value
+
+##### boards[].v12.max
+Maximum value
+
 #### boards[].vIn
 Minimum, maximum, and current voltages on the input rail or null if unknown
+
+##### boards[].vIn.current
+Current value
+
+##### boards[].vIn.min
+Minimum value
+
+##### boards[].vIn.max
+Maximum value
 
 #### boards[].wifiFirmwareFileName
 Filename of the on-board WiFi chip or null if not present
@@ -272,6 +299,8 @@ Thermostatic control parameters
 
 List of heaters to monitor (indices)
 
+*Note:* This is a bitmap represented as an array
+
 ##### fans[].thermostatic.highTemperature
 Upper temperature range required to turn on the fan (in C)
 
@@ -280,6 +309,8 @@ Lower temperature range required to turn on the fan (in C)
 
 ##### fans[].thermostatic.sensors[]
 List of sensors to monitor (indices)
+
+*Note:* This is a bitmap represented as an array
 
 ## global
 Dictionary of global variables vs JSON values
@@ -316,6 +347,12 @@ Average heater PWM value (0..1)
 
 ##### heat.heaters[].current
 Current temperature of the heater (in C)
+
+##### heat.heaters[].extrPwmBoost
+Current feedforward PWM boost applied to the heater
+
+##### heat.heaters[].extrTempBoost
+Current temperature boost applied to the heater
 
 ##### heat.heaters[].max
 Maximum temperature allowed for this heater (in C)
@@ -558,6 +595,11 @@ Total active duration of the current job file (in s or null)
 #### job.file
 Information about the file being processed
 
+##### job.file.customInfo
+*This field is maintained by DSF in SBC mode*
+
+User-defined key-value pairs
+
 ##### job.file.filament[]
 Filament consumption per extruder drive (in mm)
 
@@ -655,7 +697,7 @@ Number of the current layer or null not available
 
 Information about the past layers
 
-*Note:* In previous API versions this was a <see cref="T:DuetAPI.ObjectModel.ModelGrowingCollection`1" /> but it has been changed to <see cref="T:DuetAPI.ObjectModel.ModelCollection`1" /> to
+*Note:* In previous API versions this was a <see cref="T:DuetAPI.ObjectModel.MessageCollection" /> but it has been changed to <see cref="T:DuetAPI.ObjectModel.StaticModelCollection`1" /> to
 allow past layers to be modified again when needed. Note that previous plugins subscribing to this property will not receive any more
 updates about this property to avoid memory leaks
 
@@ -777,6 +819,11 @@ Maximum number of monitors per heater or null if unknown
 #### limits.portsPerHeater
 Maximum number of output ports per heater or null if unknown
 
+#### limits.reportedAxes
+Maximum number of axes reported when the move key is requested.
+If the number of reported axes is greater than or equal to this value, a client
+may need to request move.axes explicitly in order to get the full move.axes array
+
 #### limits.restorePoints
 Maximum number of restore points or null if unknown
 
@@ -813,24 +860,11 @@ Maximum number of Z-probes or null if unknown
 Generic messages that do not belong explicitly to codes being executed.
 This includes status messages, generic errors and outputs generated by M118
 
-#### messages[].content
-Content of this message
-
-*Note:* May be empty but not null
-
-#### messages[].time
-Time at which the message was generated
-
-#### messages[].type
-Type of this message
-
-This property may be one of the following:
-- 0: This is a success message
-- 1: This is a warning message
-- 2: This is an error message
-
 ## move
 Information about the move subsystem
+
+#### move.accelerationTime
+Value of the M201 T parameter. Only present in builds that support S-curve acceleration
 
 #### move.axes[]
 *Standard model responses return up to 9 elements of this field. It may be necessary to request more of this field using the 'a' flag.*
@@ -892,6 +926,12 @@ Percentage applied to the motor current (0..100)
 
 ##### move.axes[].percentStstCurrent
 Percentage applied to the motor current during standstill (0..100 or null if not supported)
+
+##### move.axes[].phaseStep
+Whether or not this axis uses phase stepping
+
+##### move.axes[].printingJerk
+Motor jerk during the current print only (in mm/s)
 
 ##### move.axes[].reducedAcceleration
 Reduced accelerations used by Z probing and stall homing moves (in mm/s^2)
@@ -1088,11 +1128,17 @@ Percentage applied to the motor current (0..100)
 ##### move.extruders[].percentStstCurrent
 Percentage applied to the motor current during standstill (0..100 or null if not supported)
 
+##### move.extruders[].phaseStep
+Whether or not this axis uses phase stepping
+
 ##### move.extruders[].position
 Extruder position (in mm)
 
 ##### move.extruders[].pressureAdvance
 Pressure advance
+
+##### move.extruders[].printingJerk
+Motor jerk during the current print only (in mm/s)
 
 ##### move.extruders[].rawPosition
 Raw extruder position as commanded by the slicer without extrusion factor applied (in mm)
@@ -1214,8 +1260,38 @@ Minimum length of a segment (in mm)
 ##### move.kinematics (PolarKinematics : Kinematics)
 Kinematics class for polar kinematics
 
+##### move.kinematics.radiusHomed (PolarKinematics : Kinematics)
+Homed radius (in mm)
+
+##### move.kinematics.radiusMax (PolarKinematics : Kinematics)
+Maximum radius (in mm)
+
+##### move.kinematics.radiusMin (PolarKinematics : Kinematics)
+Minimum radius (in mm)
+
+##### move.kinematics.ttAccMax (PolarKinematics : Kinematics)
+Maximum turntable acceleration (in mm/s^2)
+
+##### move.kinematics.ttSpeedMax (PolarKinematics : Kinematics)
+Maximum turntable speed (in mm/s)
+
 ##### move.kinematics (ScaraKinematics : ZLeadscrewKinematics)
 Kinematics class for SCARA kinematics
+
+##### move.kinematics.distalLength (ScaraKinematics : ZLeadscrewKinematics)
+Distal arm length (in mm)
+
+##### move.kinematics.minRadius (ScaraKinematics : ZLeadscrewKinematics)
+Requested minimum radius (in mm)
+
+##### move.kinematics.proximalLength (ScaraKinematics : ZLeadscrewKinematics)
+Proximal arm length (in mm)
+
+##### move.kinematics.xOffset (ScaraKinematics : ZLeadscrewKinematics)
+X offset (in mm)
+
+##### move.kinematics.yOffset (ScaraKinematics : ZLeadscrewKinematics)
+Y offset (in mm)
 
 ##### move.kinematics (ZLeadscrewKinematics : Kinematics)
 Base kinematics class that provides the ability to level the bed using Z leadscrews
@@ -1277,15 +1353,11 @@ Amplitudes of the input shaper
 ##### move.shaping.damping
 Damping factor
 
-##### move.shaping.durations[]
-Input shaper durations (in s)
+##### move.shaping.delays[]
+Input shaper delays (in s)
 
 ##### move.shaping.frequency
 Frequency (in Hz)
-
-##### move.shaping.reductionLimit
-Minimum fraction of the original acceleration or feed rate to which the acceleration or
-feed rate may be reduced in order to apply input shaping
 
 ##### move.shaping.type
 Configured input shaping type
@@ -1296,8 +1368,8 @@ This property may be one of the following:
 - zvd: ZVD
 - zvdd: ZVDD
 - zvddd: ZVDDD
-- ei2: EI2 (2-hump)
-- ei3: EI3 (3-hump)
+- eI2: EI2 (2-hump)
+- eI3: EI3 (3-hump)
 - custom: Custom
 
 #### move.speedFactor
@@ -1305,6 +1377,9 @@ Speed factor applied to every regular move (0.01..1 or greater)
 
 #### move.travelAcceleration
 Maximum acceleration allowed while travelling (in mm/s^2)
+
+#### move.usingSCurve
+Indicates if S-curve acceleration is used. Only present in builds that support it
 
 #### move.virtualEPos
 Virtual total extruder position
@@ -1368,7 +1443,13 @@ Physical address of the network adapter or null if unknown
 Number of reconnect attempts or null if unknown.
 This is only reported by ESP-based boards in standalone mode
 
+##### network.interfaces[].rssi
+*This field is maintained by DSF in SBC mode*
+
+Received signal strength indicator of the WiFi adapter (only WiFi, in dBm, or null if unknown)
+
 ##### network.interfaces[].signal
+*This field is obsolete and will be removed in the future: Use RSSI instead*
 *This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
 Signal of the WiFi adapter (only WiFi, in dBm, or null if unknown)
@@ -1693,8 +1774,14 @@ Beta value of this sensor (if applicable)
 ##### sensors.analog[].c
 C value of this sensor
 
+##### sensors.analog[].highReading
+High sensor reading (only linear analog sensors, otherwise null)
+
 ##### sensors.analog[].lastReading
 Last sensor reading (in C) or null if invalid
+
+##### sensors.analog[].lowReading
+Low sensor reading (only linear analog sensors, otherwise null)
 
 ##### sensors.analog[].name
 Name of this sensor or null if not configured
@@ -1757,8 +1844,8 @@ This property may be one of the following:
 - dht22: DHT22 sensor
 - dhthumidity: DHT humidity sensor
 - bme280: BME280 sensor
-- bme280-pressure: BME280 pressure sensor
-- bme280-humidity: BME280 humidity sensor
+- bmepressure: BME280 pressure sensor
+- bmehumidity: BME280 humidity sensor
 - currentlooppyro: Current loop sensor
 - mcutemp: MCU temperature
 - drivers: On-board stepper driver sensors
@@ -1804,6 +1891,9 @@ Maximum ratio of measured vs. commanded movement
 
 ##### sensors.filamentMonitors[].minPercentage (Duet3DFilamentMonitor : FilamentMonitor)
 Minimum ratio of measured vs. commanded movement
+
+##### sensors.filamentMonitors[].position (Duet3DFilamentMonitor : FilamentMonitor)
+Position of the sensor (in mm)
 
 ##### sensors.filamentMonitors[].totalExtrusion (Duet3DFilamentMonitor : FilamentMonitor)
 Total extrusion commanded (in mm)
@@ -1915,6 +2005,9 @@ Minimum percentage (0..1)
 ##### sensors.filamentMonitors[].configured.sampleDistance (PulsedFilamentMonitor : FilamentMonitor)
 Sample distance (in mm)
 
+##### sensors.filamentMonitors[].position (PulsedFilamentMonitor : FilamentMonitor)
+Current position of the filament monitor (in mm)
+
 ##### sensors.filamentMonitors[] (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Information about a rotating magnet filament monitor
 
@@ -2018,6 +2111,21 @@ Configured trigger threshold (0..1023)
 ##### sensors.probes[].tolerance
 Allowed tolerance deviation between two measures (in mm)
 
+##### sensors.probes[].touchMode
+Touch mode options (if supported, otherwise null)
+
+##### sensors.probes[].touchMode.active
+Indicates if the touch probe is enabled
+
+##### sensors.probes[].touchMode.speed
+Speed while probing in touch mode (in mm/s)
+
+##### sensors.probes[].touchMode.threshold
+Threshold value of the touch probe
+
+##### sensors.probes[].touchMode.triggerHeight
+Height of the trigger point of the touch probe (in mm)
+
 ##### sensors.probes[].travelSpeed
 Travel speed when probing multiple points (in mm/min)
 
@@ -2081,6 +2189,13 @@ This property may be one of the following:
 - stopped: Spindle is stopped (inactive)
 - forward: Spindle is going forwards
 - reverse: Spindle is going in reverse
+
+#### spindles[].type
+Spindle type
+
+This property may be one of the following:
+- enaDir: Enable and direction
+- fwdRev: Forward and reverse
 
 ## state
 Information about the machine state
@@ -2301,7 +2416,8 @@ Associated axes. At present only X and Y can be mapped per tool.
 [0],        // X
 [1]         // Y
 ]
-Make sure to set each item individually so the change events are called
+Make sure to set each item individually so the change events are called.
+Each item is a bitmap represented as an array
 
 #### tools[].extruders[]
 Extruder drives of this tool
@@ -2309,8 +2425,21 @@ Extruder drives of this tool
 #### tools[].fans[]
 List of associated fans (indices)
 
+*Note:* This is a bitmap represented as an array
+
 #### tools[].feedForward[]
+*This field is obsolete and will be removed in the future: Use FeedForwardPwm instead*
+
 Feedforward coefficients to apply to the mapped heaters during extrusions
+
+#### tools[].feedForwardAdvance
+Time advance for applying feedforward in milliseconds
+
+#### tools[].feedForwardPwm[]
+Feedforward coefficients to apply to the mapped heaters during extrusions
+
+#### tools[].feedForwardTemp[]
+Temperature increase per mm/dec extrusion speed
 
 #### tools[].filamentExtruder
 Extruder drive index for resolving the tool filament (index or -1)
@@ -2387,6 +2516,8 @@ How much space is still available on this device (in bytes or null)
 Whether the storage device is mounted
 
 #### volumes[].name
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
 Name of this volume
 
 #### volumes[].openFiles
@@ -2396,6 +2527,8 @@ Number of currently open files or null if unknown
 Total size of this volume (in bytes or null)
 
 #### volumes[].path
+*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
+
 Logical path of the storage device
 
 #### volumes[].speed
@@ -2403,4 +2536,4 @@ Speed of the storage device (in bytes/s or null if unknown)
 
 # About
 
-This documentation file was generated by [DocGen](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.5-dev/src/DocGen).
+This documentation file was generated by [DocGen](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.6-dev/src/DocGen).
