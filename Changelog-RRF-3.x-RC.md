@@ -1,28 +1,31 @@
-# ReprapFirmware changes since 3.6.0-rc.2+2
+# ReprapFirmware 3.6.0-rc.3 (in preparation)
 
-## Bug fixes:
-- [Duet 3 SZP] [Duet 3 TOOL1RR] The board might reset with a Hard Fault if the scanning probe was deleted or deleted and recreated while a reading was being taken
-
-# ReprapFirmware 3.6.0-rc.2+2 (unofficial build)
-
-## Bug fixes:
-- Code 3 movement halts could occur when using input shaping frequencies below about 12Hz
-- When G38.1 was used on a machine with mapped axes (e.g. IDEX) some axes moved incorrectly, for example when probing in the X direction and the current tool mapped X to U then both X and U axes moves instead of just U.
-- [Duet 3] When G29 S0 was used on an IDEX machine to generate a height map for axes U and Y, the U axis did not move unless it was already owned by the current motion system
-
-# RepRapFirmware 3.6.0-rc.2+1 (unofficial build)
-
-## Upgrade notes from rc.2: none
+## Upgrade notes from rc.2:
+- If you previously used M111 with the B parameter to allocate a debug buffer, that parameter letter has been changed to F
 
 ## New features since rc.2:
 - The lowest Vin and V12 voltages for both main and expansion boards now ignore the voltage during the first second after startup
 - M122 added P1008 function to test crash reporting when the system runs out of RAM
+- M122 now displays SD card requested speed as well as actual speed
 - When M557 specifies ranges for axes U and Y, the U axis is now used for the rows instead of the Y axis for the benefit of IDEX machines
+- GCode expressions can now use the round() function
+- [Duet 3] M111 is now supported on CAN-connected expansion boards , using the B parameter to select the board. The parameter letter used to set the local debug buffer size has been changed from B to F.
+- [Duet 3 Mini] Maximum SD card access speed has been improved from 22.5 to 24Mbytes/sec
 
 ## Bug fixes since rc.2:
+- Code 3 movement halts could occur when using input shaping frequencies below about 12Hz
+- When G38.x (x = 2 to 5) was used on a machine with mapped axes (e.g. IDEX) some axes moved incorrectly, for example when probing in the X direction and the current tool mapped X to U then both X and U axes moves instead of just U.
 - M122 for main boards omitted reporting voltages and some other data in the Platform section
-- M670 did not work on Duet 2
-- The upTime value in the object model rolled over to zero after 2^32 milliseconds (about 50 days)
+- The state.upTime value in the object model rolled over to zero after 2^32 milliseconds (about 50 days)
+- Heating faults were likely to occur when feedforward temperature boost was used
+- If a move would take the microstep counter for an axis outside the range of a 32-bit integer, or it would take more than 2^31 step clocks to execute, the machine might reset or report a Code 7 movement error, see [1094](https://github.com/Duet3D/RepRapFirmware/issues/1094)
+- PanelDue mode on the USB port was only partly functional
+- [Duet 2] M670 did not work on Duet 2 boards
+- [Duet 3] When G29 S0 was used on an IDEX machine to generate a height map for axes U and Y, the U axis did not move unless it was already owned by the current motion system
+- [Duet 3] There could be excessive jitter in the CAN and step timing clocks on CAN-connected expansion boards because of poor CAN timing synchronisation
+- [Duet 3 Mini] The code used to correct for the transmit delay of CAN clock messages could read stale data from the CAN transmit event fifo, leading to incorrect corrections being broadcast. On one system this resulted in an axis motor making clicking noises every 210ms when the motor was moving.
+- [Duet 3 Mini] The SD card clock speed might be set higher than the speed requested by the driver under some conditions
+- [Duet 3 SZP] [Duet 3 TOOL1RR] The board might reset with a Hard Fault if the scanning probe was deleted or deleted and recreated while a reading was being taken
 
 # RepRapFirmware 3.6.0-rc.2
 
