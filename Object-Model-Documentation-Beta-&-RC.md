@@ -740,7 +740,10 @@ Time left based on file progress (in s or null)
 Time left based on the layer progress (in s or null)
 
 ##### job.timesLeft.slicer
-Time left based on the slicer reports (see M73, in s or null)
+Time left based on the slicer reports (see M73 R, in s or null)
+
+##### job.timesLeft.toPause
+Time left before the next colour change is expected (see M73 C, in s or null)
 
 #### job.warmUpDuration
 Time needed to heat up the heaters (in s or null)
@@ -1893,7 +1896,8 @@ Maximum ratio of measured vs. commanded movement
 Minimum ratio of measured vs. commanded movement
 
 ##### sensors.filamentMonitors[].position (Duet3DFilamentMonitor : FilamentMonitor)
-Position of the sensor (in mm)
+Reported sensor position of this filament monitor.
+The maximum value depends on the type of the sensor, e.g. 0..1023 for a Duet3D MFM.
 
 ##### sensors.filamentMonitors[].totalExtrusion (Duet3DFilamentMonitor : FilamentMonitor)
 Total extrusion commanded (in mm)
