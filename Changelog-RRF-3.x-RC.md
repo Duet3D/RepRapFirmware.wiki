@@ -1,4 +1,4 @@
-# ReprapFirmware 3.6.0-rc.3 (in preparation)
+# ReprapFirmware 3.6.0-rc.3
 
 ## Upgrade notes from rc.2:
 - If you previously used M111 with the B parameter to allocate a debug buffer, that parameter letter has been changed to F
@@ -12,6 +12,7 @@
 - GCode expressions can now use the round() function
 - [Duet 3] M111 is now supported on CAN-connected expansion boards , using the B parameter to select the board. The parameter letter used to set the local debug buffer size has been changed from B to F.
 - [Duet 3 Mini] Maximum SD card access speed has been improved from 22.5 to 24Mbytes/sec
+- [Duet 3 Mini] Maximum number of heaters per tool is increased from 2 to 8
 
 ## Object model changes since rc.2:
 - Field `job.timesLeft.toPause` is added. It has the value null if no job is running, or if no data has been collected an M73 command with C parameter in the job file, or if the estimated time has passed already; otherwise it is the estimated tie in seconds until user interaction will be required (e.g. to change filament).
