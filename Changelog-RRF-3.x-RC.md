@@ -4,32 +4,35 @@
 - If you previously used M111 with the B parameter to allocate a debug buffer, that parameter letter has been changed to F
 
 ## New features since rc.2:
-- The lowest Vin and V12 voltages for both main and expansion boards now ignore the voltage during the first second after startup
-- M73 C parameter is processed
+- The lowest Vin and V12 voltages reported for both main and expansion boards now exclude the voltage during the first second after startup
+- M73 C parameter is processed, see [1108](https://github.com/Duet3D/RepRapFirmware/issues/1108)
 - M122 added P1008 function to test crash reporting when the system runs out of RAM
 - M122 now displays SD card requested speed as well as actual speed
 - When M557 specifies ranges for axes U and Y, the U axis is now used for the rows instead of the Y axis for the benefit of IDEX machines
-- GCode expressions can now use the round() function
-- [Duet 3] M111 is now supported on CAN-connected expansion boards , using the B parameter to select the board. The parameter letter used to set the local debug buffer size has been changed from B to F.
+- GCode expressions can now use the `round` function
+- [Duet 3] M111 is now supported on CAN-connected expansion boards. The B parameter selects the board. The parameter letter used to set the local debug buffer size has been changed from B to F.
 - [Duet 3 Mini] Maximum SD card access speed has been improved from 22.5 to 24Mbytes/sec
 - [Duet 3 Mini] Maximum number of heaters per tool is increased from 2 to 8
 
 ## Object model changes since rc.2:
-- Field `job.timesLeft.toPause` is added. It has the value null if no job is running, or if no data has been collected an M73 command with C parameter in the job file, or if the estimated time has passed already; otherwise it is the estimated tie in seconds until user interaction will be required (e.g. to change filament).
+- Field `job.timesLeft.toPause` is added. It has the value `null` if no job is running, or if no data has been provided by a M73 command with C parameter in the job file, or if the estimated time has passed already; otherwise it is the estimated time in seconds until user interaction will be required, for example to change filament.
+
 ## Bug fixes since rc.2:
 - Code 3 movement halts could occur when using input shaping frequencies below about 12Hz
-- When G38.x (x = 2 to 5) was used on a machine with mapped axes (e.g. IDEX) some axes moved incorrectly, for example when probing in the X direction and the current tool mapped X to U then both X and U axes moves instead of just U.
-- M122 for main boards omitted reporting voltages and some other data in the Platform section
+- When G38.x (x = 2 to 5) was used on a machine with mapped axes (e.g. IDEX) some axes moved incorrectly, for example when probing in the X direction and the current tool mapped X to U then both X and U axes moved instead of just U.
+- M122 for main boards omitted reporting voltages and some other data in the Platform section (this was a new bug in rc.2)
 - The state.upTime value in the object model rolled over to zero after 2^32 milliseconds (about 50 days)
 - Heating faults were likely to occur when feedforward temperature boost was used
 - If a move would take the microstep counter for an axis outside the range of a 32-bit integer, or it would take more than 2^31 step clocks to execute, the machine might reset or report a Code 7 movement error, see [1094](https://github.com/Duet3D/RepRapFirmware/issues/1094)
 - PanelDue mode on the USB port was only partly functional
-- [Duet 2] M670 did not work on Duet 2 boards
+- [Duet 2] M670 did not work on Duet 2 boards (new bug in rc.2)
 - [Duet 3] When G29 S0 was used on an IDEX machine to generate a height map for axes U and Y, the U axis did not move unless it was already owned by the current motion system
-- [Duet 3] There could be excessive jitter in the CAN and step timing clocks on CAN-connected expansion boards because of poor CAN timing synchronisation
-- [Duet 3 Mini] The code used to correct for the transmit delay of CAN clock messages could read stale data from the CAN transmit event fifo, leading to incorrect corrections being broadcast. On one system this resulted in an axis motor making clicking noises every 210ms when the motor was moving.
+- [Duet 3] There could be excessive jitter in the CAN and step timing clocks on CAN-connected expansion boards because of poor CAN timing synchronisation, especially if the main bard was a Duet 3 Mini
+- [Duet 3 Mini] The code used to correct for the transmit delay of CAN clock messages could read stale data from the CAN transmit event fifo, leading to incorrect clock corrections being broadcast. On one system this resulted in an axis motor making clicking noises every 210ms when the motor was moving.
 - [Duet 3 Mini] The SD card clock speed might be set higher than the speed requested by the driver under some conditions
-- [Duet 3 SZP] [Duet 3 TOOL1RR] The board might reset with a Hard Fault if the scanning probe was deleted or deleted and recreated while a reading was being taken
+- [Duet 3 SZP] [Duet 3 TOOL1RR] The board might reset with a Hard Fault if the scanning probe was deleted or deleted and recreated while a reading was 
+being taken
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When upgrading the main board firmware, occasionally the update would fail and firmware would need to be installed using Bossa. This is believed fixed in the new versions of the IAP programs included in this release.
 
 # RepRapFirmware 3.6.0-rc.2
 
