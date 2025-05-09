@@ -1,5 +1,14 @@
-RepRapFirmware changes from 3.6.0-beta.4 to 3.6.0-rc.1
-======================================================
+# RepRapFirmware changes from 3.6.0-rc.3 to 3.7.0-beta.1 (in preparation)
+
+## Upgrade notes
+- The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
+- Some of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
+- Because of the above change, if you have a delta printer with an attached PaneDue then you should update the PanelDue to firmware 3.5.2 or later.
+
+## Object model changes
+- The names of most kinematics have changed. See the Upgrade notes above.
+
+# RepRapFirmware changes from 3.6.0-beta.4 to 3.6.0-rc.1
 
 ## Upgrade notes since beta.4:
 - If you are using the experimental facility to use a scanning Z probe in touch mode, you will need to calibrate the touch mode threshold parameter, which has replaced the touch mode sensitivity parameter. Failure to do so may cause the nozzle to crash into the bed.
