@@ -8,8 +8,8 @@
 
 ## Bug fixes
 - When input shaping was used with a frequency lower than about 12Hz was used, Code 3 movement halts might occur. See [1114](https://github.com/Duet3D/RepRapFirmware/issues/1114).
-- When M556 skew compensation was in use, the position after homing X and Y and then commanding a move to another location varied depending on whether X was homed before Y, Y was homed before X, or X and Y were homed simultaneously. See [1117](https://github.com/Duet3D/RepRapFirmware/issues/1117).
-- When executing M291 in a macro and waiting for the response, if additional commands had been queued on the same input channel, those commands would be executed. For example, if a button that invokes was pressed several times in quick succession then nested calls to the macro were made. RRF now discards most commands received while a message box is active. See [117](https://github.com/Duet3D/RepRapFirmware/issues/1117).
+- When M556 skew compensation was in use, the position after homing X and Y and then commanding a move to another location varied depending on whether X was homed before Y, Y was homed before X, or X and Y were homed simultaneously. See [1116](https://github.com/Duet3D/RepRapFirmware/issues/1116).
+- When executing M291 in a macro and waiting for the response, if additional commands had been queued on the same input channel, those commands would be executed. For example, if a button that invokes was pressed several times in quick succession then nested calls to the macro were made. RRF now discards most commands received while a message box is active. See [1117](https://github.com/Duet3D/RepRapFirmware/issues/1117).
 - When using PanelDueFirmware version 3.5.1 the print progress status bar didn't update.
 - [Duet 3] G4 commands were executed by both motion systems. They are now executed only by the active motion system.
 - [Duet 3 EXP1HCL] [Duet3 EXP3HC] [Duet 3 TOOL1RR] If a Z probe or endstop switch exhibited severe contact bounce then the some input transitions might not be reported to the main board. This also applied to Duet 3 Mini main boards used as expansion boards. See [1115](https://github.com/Duet3D/RepRapFirmware/issues/1115)
