@@ -13,7 +13,7 @@
 ## Bug fixes
 - When input shaping was used with a frequency lower than about 12Hz was used, Code 3 movement halts might occur. See [1114](https://github.com/Duet3D/RepRapFirmware/issues/1114).
 - When M556 skew compensation was in use, the position after homing X and Y and then commanding a move to another location varied depending on whether X was homed before Y, Y was homed before X, or X and Y were homed simultaneously. See [1116](https://github.com/Duet3D/RepRapFirmware/issues/1116).
-- When executing M291 in a macro and waiting for the response, if additional commands had been queued on the same input channel, those commands would be executed. For example, if a button that invokes was pressed several times in quick succession then nested calls to the macro were made. RRF now discards most commands received while a message box is active. See [1117](https://github.com/Duet3D/RepRapFirmware/issues/1117).
+- When executing M291 in a macro and waiting for the response, if additional commands had been queued on the same input channel, those commands would be executed. For example, if a button that invokes a macro was pressed several times in quick succession and the macro used M291 then nested calls to the macro were made. RRF now discards most commands received while a message box is active. See [1117](https://github.com/Duet3D/RepRapFirmware/issues/1117).
 - When using PanelDueFirmware version 3.5.1 the print progress status bar didn't update.
 - The new functions `take`, `drop` and `find` threw evaluation errors when called with invalid operands even when they were used in an unevaluated context
 - [Duet 3] G4 commands were executed by both motion systems. They are now executed only by the active motion system.
@@ -88,7 +88,7 @@ being taken
 - [Duet 3] The initial state of a remote digital Z probe was not set when it was created (new bug in rc.1)
 - [Duet 3] When using multiple motion systems, axes were never released once allocated to a motion system.
 - [Duet 3] M597 failed to set collision avoidance if the axis with the lower parameter value was declared prior to the axis with the high parameter value (bug inherited from 3.5.4)
-- [Duet 3] Some object model values relating to CAN-connected board types such as ```boards[1].shortName``` could not be compared with strings (bug inherited from 3.5.4)
+- [Duet 3] Some object model values relating to CAN-connected board types such as `boards[1].shortName` could not be compared with strings (bug inherited from 3.5.4)
 - [Duet 3] When a scanning Z probe was used, sometimes the last point in each row was read prematurely, causing is to be in effect a duplicate of the penultimate point (bug inherited from 3.5.4)
 - [Duet 3] It was not possible to control a fan connected to an expansion board thermostatically using a sensor connected to the main board (bug inherited from 3.5.x)
 - [Duet 3 EXP1HCL] PWM did not work on port io1.out (bug inherited from 3.5.4)
