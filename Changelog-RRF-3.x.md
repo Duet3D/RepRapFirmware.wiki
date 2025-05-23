@@ -1,3 +1,146 @@
+# RepRapFirmware 3.6.0
+
+## Upgrade notes and breaking changes from 3.5.4:
+- If you use a PanelDue running version 3.x firmware then you will need to upgrade it to firmware 3.5.1 or later. This is because some floating point values in the object model returned by M409 and HTTP call rr_model are now expressed using exponential format, which older versions of PanelDueFirmware don't handle. Likewise the JSON parser in any external program that reads the object model must be able to understand exponential format. 
+- The indentation of comment lines in meta GCode is no longer significant. This could cause the meaning of a sequence of commands to change, if a comment line was indented less than the previous command and the macro relied on that signifying the end of a block.
+- Support for the HTTP rr_status and rr_config calls has been removed. Support for M408 with S parameter other than 0 and 1 has been removed. Note, M408 has been deprecated for a long time. For the time being, M408 with S=0 and S=1 is still supported for the benefit of users with very old PanelDue displays; however it is likely that we will need to remove this support in firmware 3.7.0 to free up flash memory space for other features.
+- If you are using stall homing, please test it after upgrading to this release. In this version, a homing move that uses stall endstops will be cancelled and an error message generated if the movement speed is too low (also if it is too high when using TMC2209 or TMC2240 drivers) for stall detection to be definitely feasible. There are small speed ranges that will be rejected by this release but may in practice have worked on some boards using previous firmware versions.
+- Jerk limits set using M566 (or the default jerk limits if M566 has never been used) can no longer be exceeded by a subsequent M205 command. See under "New features and behaviour changes". In config.g you should use M566 to set the maximum jerk values that the machine can use reliably. You may also set default values using M205 if you want these to be lower.
+- Tool changers and similar machines: when input shaping is used, there is a slight overlap between successive movement commands. This can cause problems if one of the moves performs a tool lock or unlock operation. For example, if the preceding move lines the tool up with the pickup head then that move may not be complete when the move to engage the lock commences. Therefore you should either disable input shaping before performing these sequences of moves, or use M400 before and after every movement command that controls a tool locking motor.
+- Delta kinematics now uses segmentation. The default segmentation parameters (max 100 segments/second, minimum segment length 0.2mm) should be suitable for most delta printers.
+- When input shaping is used, pressure advance may need to be reduced compared to 3.5.x firmware
+- When using input shaping with custom times and amplitudes, the corresponding parameters of the M593 command have been changed.
+- The M670 command has changed. Instead of taking a list of pin names in the C parameter, a list of GpOut port numbers (which must have been created previously using M950) must be provided in the P parameter.
+- M571 now takes a GpOut port number instead of a pin name. This allows the port to be controlled by M42 as well as by extrusion.
+- If you previously used M111 with the B parameter to allocate a debug buffer, that parameter letter has been changed to F
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When using a terminal emulator to communicate with the USB port, the terminal emulator must raise the virtual DTR line, otherwise RRF will not transmit data. This applies to YAT in particular.
+- [Duet Maestro] is no longer supported because the MCU on that board does not have floating point hardware.
+- [Duet 3 EXP3HC] [Duet 3 EXP1HCL] [Duet 3 TOOL1RR] [Duet 3 F3PTB] Debouncing is now applied to input pins used for endstops, Z probes and GpIn pins. This also applied to Duet 3 Mini boards in expanbson mode. Debouncing increases latency by about 120us.
+
+## New features since 3.5.4
+- The USB port can now be switched into PanelDue mode using M574
+- The M36 response now includes any customInfo found in the GCode file, although there is a known issue with this feature, see [1096](https://github.com/Duet3D/RepRapFirmware/issues/1096)
+- The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
+- Expressions can now use new functions `take`, `drop`, `find`, `round` and `square`
+- Indexing into strings to retrieve individual characters is now supported
+- Minimum input shaping frequency has been reduced to 4Hz for all boards
+- M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
+- The maximum length of a fan name has been increased to 50 and the name is now stored on the heap, see [#743](https://github.com/Duet3D/RepRapFirmware/issues/743)
+- The maximum length of a tool name has been increased to 50 and the name is now stored on the heap
+- The maximum length of a sensor name has been increased to 50 and the name is now stored on the heap
+- M409 and HTTP request rr_model support new flag `p` which causes them not to return fields that PanelDue does not need, thereby shortening the response
+- When stall detection is used to feed filament until it reaches the hot end using a G1 H1 E move, the acceleration is reduced to the E value specified by M201.1. This makes it easier to use stall detection to feed filament when the extruder drive motor runs at high speed or has high inertia.
+- In previous firmware versions, M566 and M205 both adjusted a single set of jerk limits with the only difference being the units that were provided (mm/min for M566 and mm/sec for M205). In this release, RRF maintains separate machine jerk limits and jerk limits for the current job. M566 sets both jerk limits, whereas M205 sets only the jerk limits for the current job. The current job jerk limits are constrained to be no higher than the machine jerk limits. This allows slicers to user M205 to change the allowed jerk without exceeding machine limits.
+- The header and footer of a job file may now contain comments of the form `;customInfo <key>=<value>` where `<key>` is an identifier and `<value>` is an expression. Such comments will result in the specified key-value pairs being added to the object model under `job.file.customInfo`. In SBC mode they are also returned as additional information in the rr_fileinfo response.
+- When stall detect endstops are configured, G1 H1/H3/H4 moves are vetted to ensure that stall detection has been configured and suitable parameters and movement speed have been selected to make stall detection possible; otherwise the move is abandoned and an error message generated.
+- M309 has new T and A parameters to set heater feedforward temperature increase and feedforward advance time.
+- M906 has a new T parameter to set the motor idle timeout. Use of M84 to set idle timeout is deprecated.
+- M950 with R parameter: a new parameter T has been added to specify the type of spindle control. T0 (default) = enable/direction inputs, T1 = forward/reverse inputs.
+- M950 with just R parameter now reports on that spindle.
+- Tool heater feedforward based on extrusion rate now works on heaters attached to CAN-connected expansion and tool boards
+- Scanning job files for relevant information has been rewritten and is faster than in previous releases.
+- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
+- When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping). The M593 L parameter no longer serves any purpose so it is ignored.
+- G38 F parameter is implemented.
+- In the M122 report the driver status report is now in the Move section instead of the Platform section
+- M115 is now executed when a file is being simulated instead of being ignored
+- M300 now accepts a C parameter to allow any PWM-capable port to be used for the buzzer
+- M260.2 and M261.2 (UART read/write) are now supported
+- M260 and M260.1 commands now accept string input (S parameter) as an alternative to an array of numbers (B parameter)
+- M261 and M261.1 commands now support the V parameter
+- The lowest Vin and V12 voltages reported for both main and expansion boards now exclude the voltage during the first second after startup
+- M73 C parameter is processed, see [1108](https://github.com/Duet3D/RepRapFirmware/issues/1108)
+- M122 added P1008 function to test crash reporting when the system runs out of RAM
+- M122 now displays SD card requested speed as well as actual speed
+- When M557 specifies ranges for axes U and Y, the U axis is now used for the rows instead of the Y axis for the benefit of IDEX machines
+- M701 and M702 now accept an optional P parameter to specify whether the corresponding load/unload scripts should be run. P0 means do not run the scripts; P1 (the default) means run the scripts.
+- [Duet 3] Experimental support for using supported scanning inductive Z probes (i.e. Duet3D Scanning Z Probe and TOOL1RR tool board) in touch mode is available. This support is enabled using the new M558.3 command. See https://docs.duet3d.com/en/User_manual/Tuning/scanning_z_probe_calibration#using-the-szp-in-touch-mode-to-set-z-height. Use it with caution!
+- [Duet 3] When a main board is used as an expansion board, M122 B# for that board returns the same data that it would as a normal main board, less any parts not relevant to expansion mode operation
+- [Duet 3] New command M260.4 added to support communication with RS485 devices (e.g. spindle drivers) that don't properly support the Modbus RTU specification
+- [Duet 3] Stall endstops for motors driven from CAN-connected expansion/tool boards are now supported. Note this is not yet working on Duet 3 Mini boards used as expansion boards.
+- [Duet 3] The Duet3D high resolution ADC sensor daughter board is supported on Duet 3 main boards and Expansion 3HC (sensor types ads131.chan0.u, ads131.chan0.b and ads131.chan1)
+- [Duet 3] M260.1 and M261.1 (Modbus RTU read/write) are supported.
+- [Duet 3] MQTT is now supported on Ethernet interfaces as well as on WiFi interfaces
+- [Duet 3] Hiccup insertion is synchronised between main and CAN-connected expansion/tool boards
+- [Duet 3] M111 is now supported on CAN-connected expansion boards. The B parameter selects the board. The parameter letter used to set the local debug buffer size has been changed from B to F.
+- [Duet 3 MB6HC] [Duet 3 MB6HD] Debouncing is now applied to all IO_x inputs and tacho inputs. The debounce time constant is currently set to 60us, which means that glitches shorter than 60us will definitely be ignored and input changes lasting more than 120us will definitely be recognised. There is now a latency of up to 180us before changes n the input are seen by RRF.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of CAN-connected expansion/tool boards has been increased to 30
+- [Duet 3 MB6HC] [Duet 3 MB6XD] M260.3 is supported
+- [Duet 3 MB6HC] Drivers can be switched into phase stepping mode. See the new M970 command.
+- [Duet 3 MB6HC] [Duet 3 EXP3HC] [Duet 3 EXP1HCL] M569 has a new U parameter which allows the stepper driver current scaling factor to be adjusted. This may allow the motors to run more quietly in some situations.
+- [Duet 3 Mini] The M122 report has been shortened a little by removing information that is no longer useful
+- [Duet 3 Mini] Increased available RAM especially when in WiFi and SBC modes
+- [Duet 3 Mini] Maximum SD card access speed has been improved from 22.5 to 24Mbytes/sec
+- [Duet 3 Mini] Maximum number of heaters per tool is increased from 2 to 8
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Increased available RAM by about 16kb 
+- [Duet 3 EXP1XD] Virtual pin override.step is available. When a GpOut port is attached to this pin, writing 1 to that port using M42 will set the STEP+ output high and the STEP- output low. Writing 0 to it will allow normal step pulse generation.
+- [Duet 3 EXP1HCL] If the linear part of a linear composite encoder has high backlash, this is now reported as a warning instead of an error
+- [Duet 3 EXP1HCL] When a linear composite encoder is selected, extra tolerance is now allowed when calibrating the linear quadrature encoder. This may still not be sufficient if there is a lot of backlash between the stepper motor shaft and the linear encoder.
+- [Duet 3 TOOL1RR] The maximum peak motor current that can be set by M906 has been increased from 1000 to 1600mA. Our testing indicates that running at 1600mA without additional cooling should be OK at chamber temperatures up to about 60C.
+
+
+## Object model changes since 3.5.4
+- On WiFi-equipped boards field `rssi` has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field `signal` which was previous available in SBC mode only is deprecated.
+- A LinearAnalog sensor or high resolution ADC sensor (see under New Features) connected to the main board now has additional object model fields ```lowReading``` and ```highReading```.
+- When serial Scara or Polar kinematics is configured, the kinematics parameters are now available in the object model
+- Field `move.axes[].printingJerk` is added
+- Field `move.axes[].stepPos` has been added
+- Field `move.extruders[].printingJerk` is added
+- Field `spindles[].type` is added
+- Field `tools[].feedForward[] is replaced by feedForwardPwm[]`. Field feedForward[] is still available but it flagged obsolete.
+- Field `tools[].feedForwardAdvance is added` (time advance for applying feedforward in milliseconds)
+- Field `tools[].feedForwardTemp[] is added` (temperature increase per mm/dec extrusion speed)
+- Field `sensors.filamentMonitors[].position` is added for magnetic, laser and pulsed filament monitors
+- Field `move.shaping.delays` is added
+- Field `move.shaping.durations` is removed
+- Field `move.shaping.reductionLimit` is removed
+- Field `job.timesLeft.toPause` is added. It has the value `null` if no job is running, or if no data has been provided by a M73 command with C parameter in the job file, or if the estimated time has passed already; otherwise it is the estimated time in seconds until user interaction will be required, for example to change filament.
+- Added fields `heat.heaters[].extrPwmBoost` and `heat.heaters[].extrTempBoost`. These fields hold the current feedforward PWM and temperature boost applied to the heater. They are only present on heaters associated with tools that have been used since a M309 command was executed.
+- Added `fields move.axes[].phaseStep` and `move.extruders[].phaseStep` which have value 1 if the axis or extruder uses phase stepping, otherwise 0. These fields are only present in builds that support phase stepping (currently just the Duet 3 MB6HC).
+- Added field `move.usingSCurve` which has value 1 if using S-curve acceleration, else 0. This field is only present in experimental builds that support S-curve acceleration.
+- Added field `move.accelerationTime` which returns the value of the M201 T parameter. This field is only present in experimental builds that support S-curve acceleration.
+
+## Bug fixes since 3.5.4
+- When a 12864 display was attached, in the menu system jogging buttons for axes other than X, Y, Z would not work (old bug also in 3.5.x)
+- In SBC mode some types of error when evaluating expressions did not provoke an error message 
+- In SBC mode some object model fields relating to expansion boards could not be retrieved, see [#1059](https://github.com/Duet3D/RepRapFirmware/issues/1059)
+- A M592 command did not notify DWC/DSF about changes to nonlinear extrusion coefficients
+- A M569.7 command with no string after the C parameter or no number after the S parameter would reset the board
+- When executing meta GCode commands the indentation of comments was significant, so adding a comment that was not indented at least as much as the previous line could be treated as indicating the end of the block [#860](https://github.com/Duet3D/RepRapFirmware/issues/860). The indentation of lines beginning with semicolon is no longer significant.
+- Very slow G0 and G1 commands that would take longer than about 45 minutes to execute (a little less on Duet 2) were not executed properly. RRF now breaks up long slow moves into segments with duration no longer than 10 minutes each. [#904](https://github.com/Duet3D/RepRapFirmware/issues/904).
+- In SBC mode the IDs of drivers on CAN-connected boards were not passed to DSF correctly
+- Sending M122 P104 with invalid S parameter would reset the board with reset reason "Terminate called"
+- Sending M500 with invalid P parameter would reset the board with reset reason "Terminate called"
+- Using a 12864 display to attempt to set a heater temperature higher than the maximum allowed for that heater would reset the board with reset reason "Terminate called"
+- If M5 was used with no P parameter and no current tool with an associated spindle, unconfigured spindles were sets to state 'stopped' causing them to appear in DWC
+- Fixed support for M99 in SBC mode
+- Heater feedforward with fan speed changes did not work if a P parameter was used in the M106 command to change the fan speed (issue 1054)
+- Heating faults were likely to occur when feedforward temperature boost was used
+- When executing M291 in a macro and waiting for the response, if additional commands had been queued on the same input channel, those commands would be executed. For example, if a button that invokes a macro was pressed several times in quick succession then nested calls to the macro were made. RRF now discards most commands received while a message box is active. See [1117](https://github.com/Duet3D/RepRapFirmware/issues/1117).
+- The state.upTime value in the object model rolled over to zero after 2^32 milliseconds (about 50 days)
+- [Duet 2 Ethernet] On startup the firmware might fail to respond to network requests, and a M122 command sent from USB would cause a reset after 20 seconds
+- [Duet 2 Ethernet] If MDNS was used on the network then memory on the network stack may have been corrupted. The effects of this are not known.
+- [Duet 2] When a lot of output data was requested (for example, sending multiple M122 commands in the same line) the system might run out of buffers and become deadlocked, resulting in a network disconnection
+- [Duet 3] If a CAN-connected board was capable of driving LEDs using DMA or another technique that didn't require motion to be stopped, motion was stopped nevertheless for the second and subsequent M150 commands sent to that strip (existing bug also present in 3.5.x)
+- [Duet 3] If a CAN-connected board was capable of driving LEDs using DMA or another technique that didn't require motion to be stopped, motion was stopped nevertheless for the second and subsequent M150 commands sent to that strip (existing bug also present in 3.5.x)
+- [Duet 3] If M906 was used to change the idle current % when the drivers are already idle then the normal operating current of any drives on CAN-connected expansion boards (including main boards used as expansion boards) was set to the idle current, instead of the idle current being updated
+- [Duet 3] The M915 F parameter was not processed when the command referred to a driver on a CAN-connected expansion/tool board
+- [Duet 3] In the object model the machine position of axes controlled by CAN-connected drivers is now updated about every 100ms instead of only at the end of each move ([issue 922](https://github.com/Duet3D/RepRapFirmware/issues/922))
+- [Duet 3] There could be excessive jitter in the CAN and step timing clocks on CAN-connected expansion boards because of poor CAN timing synchronisation, especially if the main board was a Duet 3 Mini
+- [Duet 3] M597 failed to set collision avoidance if the axis with the lower parameter value was declared prior to the axis with the high parameter value
+- [Duet 3] Some object model values relating to CAN-connected board types such as `boards[1].shortName` could not be compared with strings
+- [Duet 3] It was not possible to control a fan connected to an expansion board thermostatically using a sensor connected to the main board
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When upgrading the main board firmware, occasionally the update would fail and firmware would need to be installed using Bossa. This is believed fixed in the new versions of the IAP programs included in this release.
+- [Duet 3 Mini] M122 P1 checked the SD card speed against an incorrect value
+- [Duet 3 Mini] The SD card clock speed might be set higher than the speed requested by the driver under some conditions
+- [Duet 3 TOOL1RR] The reported value of the minimum stallGuard load register was sometimes incorrect
+- [Duet 3 EXP1HCL] PWM did not work on port io1.out
+- [Duet 3 EXP1HCL] [Motor M23CL] Torque mode did not work if the driver was not already enabled
+- [Duet 3 EXP3HC] If a current loop SPI daughterboard was attached to a EXP3HC board then the M308 parameters were not correctly processed (bug also present in 3.5.3 and earlier.
+- [Duet 3] G4 commands were executed by both motion systems. They are now executed only by the active motion system.
+- [Duet 3 EXP1HCL] [Duet3 EXP3HC] [Duet 3 TOOL1RR] If a Z probe or endstop switch exhibited severe contact bounce then the some input transitions might not be reported to the main board. This also applied to Duet 3 Mini main boards used as expansion boards. See [1115](https://github.com/Duet3D/RepRapFirmware/issues/1115)
+- [Duet 3 SZP] [Duet 3 TOOL1RR] The board might reset with a Hard Fault if the scanning probe was deleted or deleted and recreated while a reading was 
+
 RepRapFirmware 3.5.4
 ====================
 
