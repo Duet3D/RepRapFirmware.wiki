@@ -18,20 +18,22 @@
 - [Duet 3 EXP3HC] [Duet 3 EXP1HCL] [Duet 3 TOOL1RR] [Duet 3 F3PTB] Debouncing is now applied to input pins used for endstops, Z probes and GpIn pins. This also applied to Duet 3 Mini boards in expanbson mode. Debouncing increases latency by about 120us.
 
 ## New features since 3.5.4
+- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
+- When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping). The M593 L parameter no longer serves any purpose so it is ignored.
+- M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
+- When stall detect endstops are configured, G1 H1/H3/H4 moves are vetted to ensure that stall detection has been configured and suitable parameters and movement speed have been selected to make stall detection possible; otherwise the move is abandoned and an error message generated.
 - The USB port can now be switched into PanelDue mode using M574
-- The M36 response now includes any customInfo found in the GCode file, although there is a known issue with this feature, see [1096](https://github.com/Duet3D/RepRapFirmware/issues/1096)
 - The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
 - Expressions can now use new functions `take`, `drop`, `find`, `round` and `square`
 - Indexing into strings to retrieve individual characters is now supported
 - Minimum input shaping frequency has been reduced to 4Hz for all boards
-- M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
 - The maximum length of a fan name has been increased to 50 and the name is now stored on the heap, see [#743](https://github.com/Duet3D/RepRapFirmware/issues/743)
 - The maximum length of a tool name has been increased to 50 and the name is now stored on the heap
 - The maximum length of a sensor name has been increased to 50 and the name is now stored on the heap
 - M409 and HTTP request rr_model support new flag `p` which causes them not to return fields that PanelDue does not need, thereby shortening the response
 - When stall detection is used to feed filament until it reaches the hot end using a G1 H1 E move, the acceleration is reduced to the E value specified by M201.1. This makes it easier to use stall detection to feed filament when the extruder drive motor runs at high speed or has high inertia.
 - In previous firmware versions, M566 and M205 both adjusted a single set of jerk limits with the only difference being the units that were provided (mm/min for M566 and mm/sec for M205). In this release, RRF maintains separate machine jerk limits and jerk limits for the current job. M566 sets both jerk limits, whereas M205 sets only the jerk limits for the current job. The current job jerk limits are constrained to be no higher than the machine jerk limits. This allows slicers to user M205 to change the allowed jerk without exceeding machine limits.
-- The header and footer of a job file may now contain comments of the form `;customInfo <key>=<value>` where `<key>` is an identifier and `<value>` is an expression. Such comments will result in the specified key-value pairs being added to the object model under `job.file.customInfo`. In SBC mode they are also returned as additional information in the rr_fileinfo response.
+- The header and footer of a job file may now contain comments of the form `;customInfo <key>=<value>` where `<key>` is an identifier and `<value>` is an expression. Such comments will result in the specified key-value pairs being added to the object model under `job.file.customInfo`. They are also returned as additional information in the rr_fileinfo response. The M36 response now includes any customInfo found in the GCode file although there is a known issue with this feature, see [1096](https://github.com/Duet3D/RepRapFirmware/issues/1096)
 - When stall detect endstops are configured, G1 H1/H3/H4 moves are vetted to ensure that stall detection has been configured and suitable parameters and movement speed have been selected to make stall detection possible; otherwise the move is abandoned and an error message generated.
 - M309 has new T and A parameters to set heater feedforward temperature increase and feedforward advance time.
 - M906 has a new T parameter to set the motor idle timeout. Use of M84 to set idle timeout is deprecated.
@@ -39,8 +41,6 @@
 - M950 with just R parameter now reports on that spindle.
 - Tool heater feedforward based on extrusion rate now works on heaters attached to CAN-connected expansion and tool boards
 - Scanning job files for relevant information has been rewritten and is faster than in previous releases.
-- The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
-- When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping). The M593 L parameter no longer serves any purpose so it is ignored.
 - G38 F parameter is implemented.
 - In the M122 report the driver status report is now in the Move section instead of the Platform section
 - M115 is now executed when a file is being simulated instead of being ignored
