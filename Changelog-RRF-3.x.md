@@ -15,7 +15,10 @@
 - If you previously used M111 with the B parameter to allocate a debug buffer, that parameter letter has been changed to F
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini] When using a terminal emulator to communicate with the USB port, the terminal emulator must raise the virtual DTR line, otherwise RRF will not transmit data. This applies to YAT in particular.
 - [Duet Maestro] is no longer supported because the MCU on that board does not have floating point hardware.
-- [Duet 3 EXP3HC] [Duet 3 EXP1HCL] [Duet 3 TOOL1RR] [Duet 3 F3PTB] Debouncing is now applied to input pins used for endstops, Z probes and GpIn pins. This also applied to Duet 3 Mini boards in expanbson mode. Debouncing increases latency by about 120us.
+- [Duet 3 EXP3HC] [Duet 3 EXP1HCL] [Duet 3 TOOL1RR] [Duet 3 F3PTB] Debouncing is now applied to input pins used for endstops, Z probes and GpIn pins. This also applied to Duet 3 Mini boards in expansion mode. Debouncing increases latency by about 120us.
+
+## Known issues
+- Manual bed probing (G30 with no Z probe) and jogging axes in M291 dialogs does not work correctly. See https://github.com/Duet3D/RepRapFirmware/issues/1121. Temporary RRF binaries that include a provisional fix for this are available at https://www.dropbox.com/scl/fo/voozf7t89z62xtsuvujpw/AFCw88c8AD9KkIJWu1WUWQw?rlkey=1v4avgwztmfawesphfqu6hbw7&dl=0.
 
 ## New features since 3.5.4
 - The input shaping algorithm has been changed. The new algorithm is similar to the one used by Klipper firmware. Compared to the algorithm used in RRF 3.5.x it has the advantage that it can be (and is) applied to any type of move, including short segmented moves. The disadvantage that it introduces artefacts at direction changes (a process which the Klipper documentation optimistically calls "smoothing").
