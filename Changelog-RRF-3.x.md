@@ -289,7 +289,7 @@ Feature improvements and changed behaviour:
 - WiFi-enabled boards now support some WPA2-Enterprise experimentally using WiFi module firmware 2.1.0. Duet 2 and Duet 3 Mini boards support modes EAP_PEAP_MSCHAPV2 and EAP_TTLS_MSCHAPV2. Duet 3 MB6HC with the optional WiFi module supports those modes and also EAP_TLS.
 - G17/18/19 no longer wait for motion to stop if the plane being selected is the same as the current one
 - G69 command now waits for all motion to stop before being executed
-- G73 (inverse time mode) and G74 (normal feed rate mode) commands are now supported experimentally
+- G93 (inverse time mode) and G94 (normal feed rate mode) commands are now supported experimentally
 - M0 no longer sets drivers to idle current immediately
 - M2 (end job) command is now supported. It behaves the same as M0.
 - M3 M4 and M5 commands are now supported in FDM mode (previously they were supported in CNC mode and M3 was supported in laser mode)
