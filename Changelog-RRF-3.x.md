@@ -25,7 +25,7 @@
 - When configuring custom input shaping using M593 the meaning of the H and T parameters is changed. See [this documentation](https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m593-configure-input-shaping). The M593 L parameter no longer serves any purpose so it is ignored.
 - M291 now supports parameter J2. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m291-display-message-and-optionally-wait-for-response.
 - When stall detect endstops are configured, G1 H1/H3/H4 moves are vetted to ensure that stall detection has been configured and suitable parameters and movement speed have been selected to make stall detection possible; otherwise the move is abandoned and an error message generated.
-- The USB port can now be switched into PanelDue mode using M574
+- The USB port can now be switched into PanelDue mode using M575
 - The M205 jerk settings are now included in the resurrect.g file, see [971](https://github.com/Duet3D/RepRapFirmware/issues/971)
 - Expressions can now use new functions `take`, `drop`, `find`, `round` and `square`
 - Indexing into strings to retrieve individual characters is now supported
