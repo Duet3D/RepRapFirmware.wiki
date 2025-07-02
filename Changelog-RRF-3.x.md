@@ -1,3 +1,5 @@
+# RepRapFirmware 3.6.1 (in preparation)
+
 # RepRapFirmware 3.6.0
 
 ## Upgrade notes and breaking changes from 3.5.4:
