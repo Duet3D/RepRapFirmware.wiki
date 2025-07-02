@@ -1,5 +1,13 @@
 # RepRapFirmware 3.6.1 (in preparation)
 
+## Upgrade notes and breaking changes from 3.6.0: none
+
+## Bug fixes
+- Fixed issue 1124 (M915 for expansion board with parameter H0 caused the board to reset), see [1124](https://github.com/Duet3D/RepRapFirmware/issues/1124)
+- Fixed issue 1126 (incorrect movement when using MarkForged and similar kinematics), see [1126](https://github.com/Duet3D/RepRapFirmware/issues/1126)
+- Fixed issue 1128 (M122 report Tasks section was sometimes truncated), see [1128](https://github.com/Duet3D/RepRapFirmware/issues/1128)
+- Fixed issue 1129 (inverse time mode was not reset when starting a job), see [1129](https://github.com/Duet3D/RepRapFirmware/issues/1129)
+
 # RepRapFirmware 3.6.0
 
 ## Upgrade notes and breaking changes from 3.5.4:
