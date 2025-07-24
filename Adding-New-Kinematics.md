@@ -21,19 +21,30 @@ static Kinematics *_ecv_from _ecv_null Create(const char *_ecv_array _ecv_null n
 In your .cpp file:
 
 ```
-/*static*/ Kinematics *_ecv_from _ecv_null YourKinematicsClassName::Create(const char *_ecv_array _ecv_null name, int legacyNumber) noexcept
+/*static*/ Kinematics *_ecv_from _ecv_null MyKinematicsClassName::Create(const char *_ecv_array _ecv_null name, int legacyNumber) noexcept
 {
-	if (ReducedStringEquals(name, "yourKinematicsShortName"))
+	if (ReducedStringEquals(name, "myKinematicsShortName"))
 	{
-		return new YourKinematicsClassName();
+		return new MyKinematicsClassName();
 	}
 	return nullptr;
 }
 ```
 
-Replace _YourKinematicsClassName_ by your chosen class name and _yourKinematicsShortName_ by your agreed short name. Your kinematics will **not** have a legacy number, so don't worry about that parameter.
+Replace _MyKinematicsClassName_ by your chosen class name and _myKinematicsShortName_ by your agreed short name. Your kinematics will **not** have a legacy number, so don't worry about that parameter.
 
-4. In your kinematics class, declare an object of type `KinematicsTypeDescriptor` in the `private` section of the class declaration in your .h file and define it in the .cpp file. It should be initialised with your `Create` function as parameter.
+4. In your kinematics class, declare a static member of type `KinematicsTypeDescriptor` in the `private` section of the class declaration in your .h file and define it in the .cpp file. It should be initialised with your `Create` function as parameter, like this:
+
+In your .h file, inside the class declaration:
+```
+private:
+    static KinematicsTypeDescriptor myKinematicsDescriptor;
+```
+
+In your .cpp file:
+```
+Kinematics::KinematicsTypeDescriptor MyKinematicsClassName::myKinematicsDescriptor(MyKinematicsClassName::Create);
+```
 
 5. In your kinematics class, override virtual functions as needed. See the comments in file Kinematics.h for a description of those functions. In particular you must override the `GetName()` function to return the short name of your kinematics, so that it can be found and matched to the value of the M669 K parameter.
 
@@ -55,4 +66,4 @@ It's possible to support multiple different (but related) kinematics in a single
 
 4. Modify file Kinematics.cpp by adding a #include directive to include the .h file that declares your new kinematics. Also modify function Create by adding a new case to create an instance of your new kinematics class when the appropriate kinematics type number is passed.
 
-DC updated 2025-05-09.
+DC updated 2025-07-24.
