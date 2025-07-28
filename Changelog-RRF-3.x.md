@@ -2,12 +2,20 @@
 
 ## Upgrade notes and breaking changes from 3.6.0: none
 
+## New features
+- Implemented M36.2 (facility to fetch height maps over serial)
+- Enhancement 1132 (support for Duet 3 Mini 2XD expansion board)
+- [Duet 3 MB6HC] [Duet 3 EXP3HC] Clear TMC2160/5160 driver global status registers after initialisation so that we can check for errors later
+
 ## Bug fixes
 - Fixed issue 1124 (M915 for expansion board with parameter H0 caused the board to reset), see [1124](https://github.com/Duet3D/RepRapFirmware/issues/1124)
 - Fixed issue 1126 (incorrect movement when using MarkForged and similar kinematics), see [1126](https://github.com/Duet3D/RepRapFirmware/issues/1126)
 - Fixed issue 1128 (M122 report Tasks section was sometimes truncated), see [1128](https://github.com/Duet3D/RepRapFirmware/issues/1128)
 - Fixed issue 1129 (inverse time mode was not reset when starting a job), see [1129](https://github.com/Duet3D/RepRapFirmware/issues/1129)
 - Fixed issue in SBC mode where triggers in short succession could be ignored
+- Fixed issue 1130 (resume after power failure not working in SBC mode)
+- Fixed issue 1134 (M106 speed change commands executed from tfree#.g changed the saved virtual fan speed)
+- [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words in case stack overflow was occurring
 
 # RepRapFirmware 3.6.0
 
