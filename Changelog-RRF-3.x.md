@@ -14,7 +14,6 @@
 - Fixed issue 1129 (inverse time mode was not reset when starting a job), see [1129](https://github.com/Duet3D/RepRapFirmware/issues/1129)
 - Fixed issue in SBC mode where triggers in short succession could be ignored
 - Fixed issue 1130 (resume after power failure not working in SBC mode)
-- Fixed issue 1134 (M106 speed change commands executed from tfree#.g changed the saved virtual fan speed)
 - [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words in case stack overflow was occurring
 
 # RepRapFirmware 3.6.0
