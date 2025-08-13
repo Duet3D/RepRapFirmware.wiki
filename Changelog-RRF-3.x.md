@@ -14,7 +14,9 @@
 - Fixed issue 1129 (inverse time mode was not reset when starting a job), see [1129](https://github.com/Duet3D/RepRapFirmware/issues/1129)
 - Fixed issue in SBC mode where triggers in short succession could be ignored
 - Fixed issue 1130 (resume after power failure not working in SBC mode)
-- [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words in case stack overflow was occurring
+- [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words because stack overflow was probably occurring for one user
+- [Duet 3 MB6HC] Fixed TMC driver transfer timeouts and associated side effects
+- [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] Using motor stall as an endstop did not work
 
 # RepRapFirmware 3.6.0
 
