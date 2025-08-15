@@ -8,6 +8,7 @@
 - [Duet 3 MB6HC] [Duet 3 EXP3HC] Clear TMC2160/5160 driver global status registers after initialisation so that we can check for errors later
 
 ## Bug fixes
+- When Z probe type 0 (i.e. manual probing) was used the movement commands were interpreted as absolute instead of relative
 - Fixed issue 1124 (M915 for expansion board with parameter H0 caused the board to reset), see [1124](https://github.com/Duet3D/RepRapFirmware/issues/1124)
 - Fixed issue 1126 (incorrect movement when using MarkForged and similar kinematics), see [1126](https://github.com/Duet3D/RepRapFirmware/issues/1126)
 - Fixed issue 1128 (M122 report Tasks section was sometimes truncated), see [1128](https://github.com/Duet3D/RepRapFirmware/issues/1128)
@@ -15,8 +16,9 @@
 - Fixed issue in SBC mode where triggers in short succession could be ignored
 - Fixed issue 1130 (resume after power failure not working in SBC mode)
 - [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words because stack overflow was probably occurring for one user
-- [Duet 3 MB6HC] Fixed TMC driver transfer timeouts and associated side effects
-- [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] Using motor stall as an endstop did not work
+- [Duet 3] Fixed Code 6 error halt when manual extrusion is commanded and a print is commanded before the extrusion has finished
+- [Duet 3 MB6HC] Fixed TMC driver transfer timeouts and associated side effects (typically incorrect axis or extruder motion)
+- [Duet 3 TOOL1LC] [Duet 3 TOOL1RR] [Duet 3 F3PTB] Using motor stall as an endstop did not work
 
 # RepRapFirmware 3.6.0
 
