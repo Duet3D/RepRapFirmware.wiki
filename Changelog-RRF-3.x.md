@@ -21,6 +21,7 @@
 - Fixed issue 1148 (backlash correction causing incorrect coordinates), see [1148](https://github.com/Duet3D/RepRapFirmware/issues/1148)
 - Fixed issue 1149 (incorrect direction of G68 coordinate rotation), see [1149](https://github.com/Duet3D/RepRapFirmware/issues/1149)
 - Fixed issue 1150 (incorrect resume location after deferred pause), see [1150](https://github.com/Duet3D/RepRapFirmware/issues/1150)
+- Fixed issue 1151 (pause executed before tool change complete), see [1151](https://github.com/Duet3D/RepRapFirmware/issues/1151)
 - [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words because stack overflow was probably occurring for one user
 - [Duet 3] Fixed Code 6 error halt when manual extrusion is commanded and a print is commanded before the extrusion has finished
 - [Duet 3 MB6HC] Fixed TMC driver transfer timeouts and associated side effects (typically incorrect axis or extruder motion)
