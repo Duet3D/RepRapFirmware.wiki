@@ -12,6 +12,7 @@
 
 ## Bug fixes
 - When Z probe type 0 (i.e. manual probing) was used the movement commands were interpreted as absolute instead of relative
+- Fixed issue 333 (G38 doesn't respect G91), see [333](https://github.com/Duet3D/RepRapFirmware/issues/333)
 - Fixed issue 1124 (M915 for expansion board with parameter H0 caused the board to reset), see [1124](https://github.com/Duet3D/RepRapFirmware/issues/1124)
 - Fixed issue 1126 (incorrect movement when using MarkForged and similar kinematics), see [1126](https://github.com/Duet3D/RepRapFirmware/issues/1126)
 - Fixed issue 1128 (M122 report Tasks section was sometimes truncated), see [1128](https://github.com/Duet3D/RepRapFirmware/issues/1128)
@@ -21,6 +22,7 @@
 - Fixed issue 1149 (incorrect direction of G68 coordinate rotation), see [1149](https://github.com/Duet3D/RepRapFirmware/issues/1149)
 - Fixed issue 1150 (incorrect resume location after deferred pause), see [1150](https://github.com/Duet3D/RepRapFirmware/issues/1150)
 - Fixed issue 1151 (pause executed before tool change complete), see [1151](https://github.com/Duet3D/RepRapFirmware/issues/1151)
+- Fixed issue 1152 (G38 doesn't respect G68), see [1152](https://github.com/Duet3D/RepRapFirmware/issues/1152)
 - Fixed issue in SBC mode where triggers in short succession could be ignored
 - [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words because stack overflow was probably occurring for one user
 - [Duet 3] Fixed Code 6 error halt when manual extrusion is commanded and a print is commanded before the extrusion has finished
