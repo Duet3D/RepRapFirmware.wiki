@@ -16,12 +16,12 @@
 - Fixed issue 1126 (incorrect movement when using MarkForged and similar kinematics), see [1126](https://github.com/Duet3D/RepRapFirmware/issues/1126)
 - Fixed issue 1128 (M122 report Tasks section was sometimes truncated), see [1128](https://github.com/Duet3D/RepRapFirmware/issues/1128)
 - Fixed issue 1129 (inverse time mode was not reset when starting a job), see [1129](https://github.com/Duet3D/RepRapFirmware/issues/1129)
-- Fixed issue in SBC mode where triggers in short succession could be ignored
 - Fixed issue 1130 (resume after power failure not working in SBC mode)
 - Fixed issue 1148 (backlash correction causing incorrect coordinates), see [1148](https://github.com/Duet3D/RepRapFirmware/issues/1148)
 - Fixed issue 1149 (incorrect direction of G68 coordinate rotation), see [1149](https://github.com/Duet3D/RepRapFirmware/issues/1149)
 - Fixed issue 1150 (incorrect resume location after deferred pause), see [1150](https://github.com/Duet3D/RepRapFirmware/issues/1150)
 - Fixed issue 1151 (pause executed before tool change complete), see [1151](https://github.com/Duet3D/RepRapFirmware/issues/1151)
+- Fixed issue in SBC mode where triggers in short succession could be ignored
 - [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words because stack overflow was probably occurring for one user
 - [Duet 3] Fixed Code 6 error halt when manual extrusion is commanded and a print is commanded before the extrusion has finished
 - [Duet 3 MB6HC] Fixed TMC driver transfer timeouts and associated side effects (typically incorrect axis or extruder motion)
