@@ -1,10 +1,13 @@
 # RepRapFirmware 3.6.1 (in preparation)
 
-## Upgrade notes and breaking changes from 3.6.0: none
+## Upgrade notes and breaking changes from 3.6.0:
+- The direction of coordinate rotation implemented by G68 is now anticlockwise, which is in accordance with the documentation and the behaviour of other CNC firmware. Previously it was (incorrectly) clockwise.
 
 ## New features
-- Implemented M36.2 (facility to fetch height maps over serial)
-- Enhancement 1132 (support for Duet 3 Mini 2XD expansion board)
+- Implemented M36.2 (facility to fetch height maps over serial and USB channels)
+- Implemented temporary M505.1 command (facility to use alternative HTTP root folder)
+- Added support for Duet 3 Mini 2XD expansion board, see [1132](https://github.com/Duet3D/RepRapFirmware/issues/1132)
+- M108 commands received via HTTP now bypass the command queue
 - [Duet 3 MB6HC] [Duet 3 EXP3HC] Clear TMC2160/5160 driver global status registers after initialisation so that we can check for errors later
 
 ## Bug fixes
@@ -15,6 +18,7 @@
 - Fixed issue 1129 (inverse time mode was not reset when starting a job), see [1129](https://github.com/Duet3D/RepRapFirmware/issues/1129)
 - Fixed issue in SBC mode where triggers in short succession could be ignored
 - Fixed issue 1130 (resume after power failure not working in SBC mode)
+- Fixed issue 1149 (incorrect direction of G68 coordinate rotation), see [1149](https://github.com/Duet3D/RepRapFirmware/issues/1149)
 - [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words because stack overflow was probably occurring for one user
 - [Duet 3] Fixed Code 6 error halt when manual extrusion is commanded and a print is commanded before the extrusion has finished
 - [Duet 3 MB6HC] Fixed TMC driver transfer timeouts and associated side effects (typically incorrect axis or extruder motion)
