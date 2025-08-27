@@ -1,4 +1,4 @@
-# RepRapFirmware 3.6.1 (in preparation)
+# RepRapFirmware 3.6.1
 
 ## Upgrade notes and breaking changes from 3.6.0:
 - The direction of coordinate rotation implemented by G68 is now anticlockwise, which is in accordance with the documentation and the behaviour of other CNC firmware. Previously it was (incorrectly) clockwise.
