@@ -23,6 +23,7 @@
 - Fixed issue 1150 (incorrect resume location after deferred pause), see [1150](https://github.com/Duet3D/RepRapFirmware/issues/1150)
 - Fixed issue 1151 (pause executed before tool change complete), see [1151](https://github.com/Duet3D/RepRapFirmware/issues/1151)
 - Fixed issue 1152 (G38 doesn't respect G68), see [1152](https://github.com/Duet3D/RepRapFirmware/issues/1152)
+- Fixed ussie 1155 (M118 P2 doesn't send message to PaneDue), see [1155](https://github.com/Duet3D/RepRapFirmware/issues/1155)
 - Fixed issue in SBC mode where triggers in short succession could be ignored
 - [Duet 2 + DueX] Increased DueXn stack size from 100 to 128 words because stack overflow was probably occurring for one user
 - [Duet 3] Fixed Code 6 error halt when manual extrusion is commanded and a print is commanded before the extrusion has finished
