@@ -1,3 +1,17 @@
+# RepRapFirmware 3.6.2 (in preparation)
+
+## Upgrade notes and breaking changes from 3.6.0: none.
+
+## New features:
+- Implemented P68 option for M500, see [1160](https://github.com/Duet3D/RepRapFirmware/issues/1160)
+- G68 rotation is now implemented per motion system instead of globally
+- G68 rotation is now saved in the resurrect.g file, see [1159](https://github.com/Duet3D/RepRapFirmware/issues/1159)
+- M208 now reports axis limits to 2 decimal places, the same as in the object model
+
+## Bug fixes:
+- When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
+- When phase stepping was enabled, under some conditions the machine became stuck in the Busy state, see [1158](https://github.com/Duet3D/RepRapFirmware/issues/1158)
+
 # RepRapFirmware 3.6.1
 
 ## Upgrade notes and breaking changes from 3.6.0:
