@@ -1,16 +1,23 @@
 # RepRapFirmware changes from 3.6.1 to 3.7.0-beta.1 (in preparation)
 
-## Upgrade notes
-- The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
-- Some of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
-- Because of the above change, if you have a delta printer with an attached PaneDue then you should update the PanelDue to firmware 3.5.2 or later.
+The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x#reprapfirmware-362-in-preparation are also included in this version.
 
-# New features
+## Upgrade notes
+- Duet 2 is no longer supported because of flash memory constraints. You may be able to compile a binary for Duet 2 if you change the Pins_DuetNG.h file to remove some features, for example kinematics types that you don't need.
+- Some of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
+- Because of the above change, if you have a delta printer with an attached PanelDue then you should update the PanelDue to firmware 3.5.2 or later.
+
+## New features
+- The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
+- The mechanism for adding new kinematics to RRF has changed. It is no longer necessary to allocate a unique kinematics number to each new kinematics; a unique short name is used instead. Adding new kinematics no longer requires changes to existing files.
 - Implemented M581.1 (triggering on an object model expression becoming true)
 - Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations
+- [Duet 3 MB6HC] Experimental 3rd-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. 3rd order motion control is not supported on expansion or tool boards, so synchronisation between motors connected to expansion boards and main board motors will not be precise because the acceleration and deceleration segments will be different. Therefore this feature will only work well if the primary axes (e.g. X and Y) and extruders are all driven by the main board.
 
 ## Object model changes
-- The names of most kinematics have changed. See the Upgrade notes above.
+- The short names of most kinematics have changed. See the Upgrade notes above.
+
+## Bug fixes
 
 # RepRapFirmware changes from 3.6.0-beta.4 to 3.6.0-rc.1
 
