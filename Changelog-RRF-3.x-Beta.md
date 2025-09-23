@@ -18,6 +18,7 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - The short names of most kinematics have changed. See the Upgrade notes above.
 
 ## Bug fixes
+- All bug fixes from the 3.6.x development branch are included
 
 # RepRapFirmware changes from 3.6.0-beta.4 to 3.6.0-rc.1
 
