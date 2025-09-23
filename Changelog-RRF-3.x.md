@@ -7,10 +7,17 @@
 - G68 rotation is now implemented per motion system instead of globally
 - G68 rotation is now saved in the resurrect.g file, see [1159](https://github.com/Duet3D/RepRapFirmware/issues/1159)
 - M208 now reports axis limits to 2 decimal places, the same as in the object model
+- Maximum allowed babystepping in relative mode is increased from 1mm to 10mm
 
 ## Bug fixes:
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
 - When phase stepping was enabled, under some conditions the machine became stuck in the Busy state, see [1158](https://github.com/Duet3D/RepRapFirmware/issues/1158)
+- After a tool change the extruder position reported in the object model was sometimes incorrect, see [1162](https://github.com/Duet3D/RepRapFirmware/issues/1162)
+- After simulating a file the tool position was sometimes incorrect, see [1154](https://github.com/Duet3D/RepRapFirmware/issues/1154)
+- G2/G3 commands that are invalid according to the NIST standard because the endpoint was too far away from the arc did not raise an error, see [914](https://github.com/Duet3D/RepRapFirmware/issues/914)
+- In the M122 report the unused stack reported for each task was 4 words too high because it did not allow for the canary
+- [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
+- [Duet 3 EXP3HC] [Duet 3 EXP1HCL] [Duet 3 TOOL1RR] [Duet 3 F3PTB] If CAN debugging was enabled using M122 B# P4 S1 then after a little while the expansion board reset because of a stack overflow. This bug might also affect TOOL1LC, EXP1XD and SZP boards.
 
 # RepRapFirmware 3.6.1
 
