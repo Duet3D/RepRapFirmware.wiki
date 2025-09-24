@@ -77,9 +77,9 @@ To build RepRapFirmware 3.6.x from the latest development sources, use the follo
 |[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.5-dev ||
 |[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.5-dev ||
 |[WiFiSocketServerRTOS](https://github.com/Duet3D/WiFiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
-|[LibTinyUSB](https://github.com/Duet3D/LibTinyusb) | master | _needed for Duet 3 Mini, 6HC and 6XD build configurations only_ |
+|[LibTinyusb](https://github.com/Duet3D/LibTinyusb) | master | _needed for Duet 3 Mini, 6HC and 6XD build configurations only_ |
 
-Be aware that the `LibTinyUSB` repository contains submodules. Hence it is necessary to download them as well when the repo is cloned (e.g. by running `git submodule update --init` in its directory).
+Be aware that the `LibTinyusb` repository contains submodules. Hence it is necessary to download them as well when the repo is cloned (e.g. by running `git submodule update --init` in its directory).
 
 ## Additional Tools
 
