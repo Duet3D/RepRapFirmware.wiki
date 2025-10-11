@@ -8,6 +8,8 @@
 - G68 rotation is now saved in the resurrect.g file, see [1159](https://github.com/Duet3D/RepRapFirmware/issues/1159)
 - M208 now reports axis limits to 2 decimal places, the same as in the object model
 - Maximum allowed babystepping in relative mode is increased from 1mm to 10mm
+- Minimum retraction temperature can now be set higher than minimum extrusion temperature, see [1171](https://github.com/Duet3D/RepRapFirmware/issues/1171)
+- Minimum allowed feedrate reduced from 0.01mm/sec to 0.001mm/sec, see [1172](https://github.com/Duet3D/RepRapFirmware/issues/1172)
 
 ## Bug fixes:
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
@@ -19,6 +21,7 @@
 - [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
 - [Duet 3 MB6HC] If phase stepping was enabled then the motion system might freeze and the board reset with an Out Of Memory error after a little while, see [1165](https://github.com/Duet3D/RepRapFirmware/issues/1165)
 - [Duet 3 EXP3HC] [Duet 3 EXP1HCL] [Duet 3 TOOL1RR] [Duet 3 F3PTB] If CAN debugging was enabled using M122 B# P4 S1 then after a little while the expansion board reset because of a stack overflow. This bug might also affect TOOL1LC, EXP1XD and SZP boards.
+- [Duet 3 TOOL1LC] The board might run out of RAM if a combination of complex input shaping, a sequence of short moves and filament monitoring was used.  See [1170](https://github.com/Duet3D/RepRapFirmware/issues/1170)Free RAM has been increased by about 2kb in this release.
 
 # RepRapFirmware 3.6.1
 
