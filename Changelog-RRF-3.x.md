@@ -1,6 +1,6 @@
 # RepRapFirmware 3.6.2 (in preparation)
 
-## Upgrade notes and breaking changes from 3.6.0: none.
+## Upgrade notes and breaking changes from 3.6.1: none.
 
 ## New features:
 - Implemented P68 option for M500, see [1160](https://github.com/Duet3D/RepRapFirmware/issues/1160)
