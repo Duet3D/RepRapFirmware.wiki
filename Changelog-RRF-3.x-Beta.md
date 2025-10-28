@@ -13,6 +13,11 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - Implemented M581.1 (triggering on an object model expression becoming true)
 - Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations
 - [Duet 3 MB6HC] Experimental 3rd-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. 3rd order motion control is not supported on expansion or tool boards, so synchronisation between motors connected to expansion boards and main board motors will not be precise because the acceleration and deceleration segments will be different. Therefore this feature will only work well if the primary axes (e.g. X and Y) and extruders are all driven by the main board.
+- The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
+ * exists(E[n]) when E is not an array returns false instead of reporting an error
+ * exists(#E) when E is not an array returns false instead of reporting an error
+ * exists(E.f) when E is not an object with a field f returns false instead of reporting an error
+ * E[n], #E and E.f when E has the value null return null instead of reporting an error.
 
 ## Object model changes
 - The short names of most kinematics have changed. See the Upgrade notes above.
