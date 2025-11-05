@@ -1,6 +1,7 @@
 # RepRapFirmware 3.6.2 (in preparation)
 
-## Upgrade notes and breaking changes from 3.6.1: none.
+## Upgrade notes and breaking changes from 3.6.1:
+- Object model field `inputs[N].feedRate` is reported differently when G20 is in effect. See under Object Model Changes.
 
 ## New features:
 - Implemented P68 option for M500, see [1160](https://github.com/Duet3D/RepRapFirmware/issues/1160)
@@ -19,7 +20,7 @@
 - Some error messages have been updated, for example to use common text where different commands used different messages that had the same meaning
 
 ## Object model changes
-- Field inputs[N].feedRate used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
+- Field `inputs[N].feedRate` used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
 
 ## Bug fixes:
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
