@@ -12,7 +12,7 @@
 - Minimum retraction temperature can now be set higher than minimum extrusion temperature, see [1171](https://github.com/Duet3D/RepRapFirmware/issues/1171)
 - Minimum allowed feedrate reduced from 0.01mm/sec to 0.001mm/sec, see [1172](https://github.com/Duet3D/RepRapFirmware/issues/1172)
 - Whenever the response to a command is returned in JSON format (for example, because the command always returns JSON, or returns JSON when a particular parameter is provided, or the input channel is in PanelDue mode), if a line number was provided with the command (i.e. N and a number at the start of the line of GCode) then that line number is included in the response as a `"line":nnnn field`. This does not apply to M122 reponses.
-- [Duet 3 Mini] [Duet MB6HC] [Duet MB6XD] If initialisation of the Ethernet PHY chip fails, this fact is recorded and the Ethernet status is set to "initFailed" where previously it would have been "establishingLink"
+- [Duet 3 Mini] [Duet MB6HC] [Duet MB6XD] If initialisation of the Ethernet PHY chip fails, this fact is recorded and the Ethernet status reported by M122 is "initFailed" where previously it would have been "establishingLink"
 
 ## Internal enhancements
 - G1 Fxxx commands with no axis or extrusion parameters are processed more efficiently, see [1113](https://github.com/Duet3D/RepRapFirmware/issues/1113)
