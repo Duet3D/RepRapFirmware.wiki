@@ -8,8 +8,16 @@
 - G68 rotation is now saved in the resurrect.g file, see [1159](https://github.com/Duet3D/RepRapFirmware/issues/1159)
 - M208 now reports axis limits to 2 decimal places, the same as in the object model
 - Maximum allowed babystepping in relative mode is increased from 1mm to 10mm
+- If a M400 command was used in pause.g then anh babystepping commanded while the job was paused did not happen until the job was resumed. See [1169](https://github.com/Duet3D/RepRapFirmware/issues/1169)
 - Minimum retraction temperature can now be set higher than minimum extrusion temperature, see [1171](https://github.com/Duet3D/RepRapFirmware/issues/1171)
 - Minimum allowed feedrate reduced from 0.01mm/sec to 0.001mm/sec, see [1172](https://github.com/Duet3D/RepRapFirmware/issues/1172)
+- Whenever the response to a command is returned in JSON format (for example, because the command always returns JSON, or returns JSON when a particular parameter is provided, or the input channel is in PanelDue mode), if a line number was provided with the command (i.e. N and a number at the start of the line of GCode) then that line number is included in the response as a `"line":nnnn field`. This does not apply to M122 reponses.
+
+## Internal enhancements
+- G1 Fxxx commands with no axis or extrusion parameters are processed more efficiently
+
+## Object model changes
+- Field inputs[N].feedRate used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
 
 ## Bug fixes:
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
@@ -18,6 +26,9 @@
 - G2/G3 commands that are invalid according to the NIST standard because the endpoint was too far away from the arc did not raise an error, see [914](https://github.com/Duet3D/RepRapFirmware/issues/914)
 - In the M122 report the unused stack reported for each task was 4 words too high because it did not allow for the canary
 - If M292 S# was used to enable logging and it is subsequently disabled using M929 S0 then DWC and DSF were not notified of the change to state.logLevel. See [1174](https://github.com/Duet3D/RepRapFirmware/issues/1174).
+- When phase stepping was enabled on extruders the extrusion amount was incorrect, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175).
+- When using a Duet with attached Single Board Computer, under rare conditions file G-codes can be queued by RRF while the machine is pausing. This can lead to unexpected moves when the print is cancelled or resumed. See [1177](https://github.com/Duet3D/RepRapFirmware/issues/1177).
+- When G20 was used to change the units to inches, the wrong distances and speeds were used for commands that moved rotary axes but no linear axes, see [1182](https://github.com/Duet3D/RepRapFirmware/issues/1182)
 - [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
 - [Duet 3 MB6HC] When phase stepping was enabled the motion system might freeze and the board reset with an Out Of Memory error after a little while, see [1165](https://github.com/Duet3D/RepRapFirmware/issues/1165)
 - [Duet 3 MB6HC] When phase stepping was enabled, under some conditions the machine became stuck in the Busy state, see [1158](https://github.com/Duet3D/RepRapFirmware/issues/1158)
