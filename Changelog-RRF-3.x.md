@@ -9,7 +9,6 @@
 - G68 rotation is now saved in the resurrect.g file, see [1159](https://github.com/Duet3D/RepRapFirmware/issues/1159)
 - M208 now reports axis limits to 2 decimal places, the same as in the object model
 - Maximum allowed babystepping in relative mode is increased from 1mm to 10mm
-- If a M400 command was used in pause.g then anh babystepping commanded while the job was paused did not happen until the job was resumed. See [1169](https://github.com/Duet3D/RepRapFirmware/issues/1169)
 - Minimum retraction temperature can now be set higher than minimum extrusion temperature, see [1171](https://github.com/Duet3D/RepRapFirmware/issues/1171)
 - Minimum allowed feedrate reduced from 0.01mm/sec to 0.001mm/sec, see [1172](https://github.com/Duet3D/RepRapFirmware/issues/1172)
 - Whenever the response to a command is returned in JSON format (for example, because the command always returns JSON, or returns JSON when a particular parameter is provided, or the input channel is in PanelDue mode), if a line number was provided with the command (i.e. N and a number at the start of the line of GCode) then that line number is included in the response as a `"line":nnnn field`. This does not apply to M122 reponses.
@@ -28,6 +27,7 @@
 - After simulating a file the tool position was sometimes incorrect, see [1154](https://github.com/Duet3D/RepRapFirmware/issues/1154)
 - G2/G3 commands that are invalid according to the NIST standard because the endpoint was too far away from the arc did not raise an error, see [914](https://github.com/Duet3D/RepRapFirmware/issues/914)
 - In the M122 report the unused stack reported for each task was 4 words too high because it did not allow for the canary
+- If a M400 command was used in pause.g then any babystepping commanded while the job was paused did not happen until the job was resumed. See [1169](https://github.com/Duet3D/RepRapFirmware/issues/1169)
 - If M292 S# was used to enable logging and was subsequently disabled using M929 S0 then DWC and DSF were not notified of the change to `state.logLevel`. See [1174](https://github.com/Duet3D/RepRapFirmware/issues/1174).
 - When using a Duet with attached Single Board Computer, under rare conditions file G-codes could be queued by RRF while the machine is pausing. This could lead to unexpected moves when the print was cancelled or resumed. See [1177](https://github.com/Duet3D/RepRapFirmware/issues/1177).
 - When G20 was used to change the units to inches, the wrong distances and speeds were used for commands that moved rotary axes but no linear axes. See [1182](https://github.com/Duet3D/RepRapFirmware/issues/1182)
