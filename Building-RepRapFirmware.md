@@ -145,7 +145,7 @@ Using a more recent version of gcc than the ones listed may work in some cases.
     ||FreeRTOS | SAME51|
     ||RRFLibraries|SAME51_RTOS|
     ||RepRapFirmware|Duet_5LC or Duet3Mini5plus|
-    |**Duet3**||
+    |**Duet3 6HC and 6XD**||
     ||CANlib|SAME70_RTOS|
     ||CoreNG or CoreN2G|SAME70 or SAME70_CAN_SDHC_USB_RTOS|
     ||FreeRTOS|SAME70|
