@@ -74,9 +74,9 @@ To build RepRapFirmware 3.6.x from the latest development sources, use the follo
 |[RepRapFirmware](https://github.com/Duet3D/RepRapFirmware)| 3.6-dev ||
 |[CANlib](https://github.com/Duet3D/CANlib)| 3.6-dev | _this is needed for Duet 2 as well as Duet 3_ |
 |[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.6-dev ||
-|[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.5-dev ||
-|[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.5-dev ||
-|[WiFiSocketServerRTOS](https://github.com/Duet3D/WiFiSocketServerRTOS)| main | _this project must be present but you don't need to build it_ |
+|[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.6-dev ||
+|[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.6-dev ||
+|[WiFiSocketServerRTOS](https://github.com/Duet3D/WiFiSocketServerRTOS)| main | _this project must be present to provide include files when building WiFi-enabled configurations, but you don't need to build it_ |
 |[LibTinyusb](https://github.com/Duet3D/LibTinyusb) | master | _needed for Duet 3 Mini, 6HC and 6XD build configurations only_ |
 
 Be aware that the `LibTinyusb` repository contains submodules. Hence it is necessary to download them as well when the repo is cloned (e.g. by running `git submodule update --init` in its directory).
@@ -137,7 +137,7 @@ Using a more recent version of gcc than the ones listed may work in some cases.
     - Duet Maestro builds have the same dependencies as Duet 3 Mini but do not need DuetWiFiSocketServer. Older versions do not need CANlib and (depending on version) may need CoreNG instead of CoreN2G.
     - Duet085 builds (also running on Duet06) depend on [CoreNG](https://github.com/Duet3D/CoreNG) and [RRFLibraries](https://github.com/Duet3D/RRFLibraries). **Note:** Duet085 does not run RepRapFirmware 2 or later, the last official build is v1.26.
 
-11. The required build configurations  are already set up in the project file so the following is for information only. The build configurations used by each target are:
+11. The required build configurations are already set up in the project file so the following is for information only. The build configurations used by each target are:
     | Board | Project | Build Configuation|  
     | :-- | :-- | :-- |
     |**Duet3 Mini** (WiFi and Ethernet)||
@@ -166,7 +166,7 @@ Using a more recent version of gcc than the ones listed may work in some cases.
     ||RRFLibraries|SAM3X|
     ||RepRapFirmware|Duet085| 
 
-12. When you build RepRapFirmware, Eclipse will build the other projects that it depends on automatically; so the following is for information only. If you build manually then the only constraint is that you build all the other projects (except DuetWiFiSocketServer, which you do not need to build) before you build RepRapFirmware.
+12. When you build RepRapFirmware, Eclipse will build the other projects that it depends on automatically. If you build manually then the only constraint is that you build all the other projects (except DuetWiFiSocketServer, which you do not need to build) before you build RepRapFirmware.
 
 ## Instructions for building under macOS
 
