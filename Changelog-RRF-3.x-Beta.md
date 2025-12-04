@@ -10,7 +10,7 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 ## New features
 - The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
 - The mechanism for adding new kinematics to RRF has changed. It is no longer necessary to allocate a unique kinematics number to each new kinematics; a unique short name is used instead. Adding new kinematics no longer requires changes to existing files.
-- Implemented M581.1 (triggering on an object model expression becoming true)
+- Implemented M581.1 (triggering on an object model expression becoming true). FR#[741](https://github.com/Duet3D/RepRapFirmware/issues/741)
 - Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations
 - [Duet 3 MB6HC] Experimental 3rd-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. 3rd order motion control is not supported on expansion or tool boards, so synchronisation between motors connected to expansion boards and main board motors will not be precise because the acceleration and deceleration segments will be different. Therefore this feature will only work well if the primary axes (e.g. X and Y) and extruders are all driven by the main board.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
