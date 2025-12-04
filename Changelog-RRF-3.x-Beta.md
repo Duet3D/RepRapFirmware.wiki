@@ -25,6 +25,54 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 ## Bug fixes
 - All bug fixes from the 3.6.x development branch are included
 
+# RepRapFirmware 3.6.2-beta.1
+
+## Upgrade notes and breaking changes:
+- Object model field `inputs[N].feedRate` is reported differently when G20 is in effect. See under Object Model Changes.
+
+## New features:
+- Implemented P68 option for M500, see [1160](https://github.com/Duet3D/RepRapFirmware/issues/1160)
+- G68 rotation is now implemented per motion system instead of globally
+- G68 rotation is now saved in the resurrect.g file, see [1159](https://github.com/Duet3D/RepRapFirmware/issues/1159)
+- M208 now reports axis limits to 2 decimal places, the same as in the object model
+- Maximum allowed babystepping in relative mode is increased from 1mm to 10mm
+- Minimum retraction temperature can now be set higher than minimum extrusion temperature, see [1171](https://github.com/Duet3D/RepRapFirmware/issues/1171)
+- Minimum allowed feedrate has been reduced from 0.01mm/sec to 0.001mm/sec, see [1172](https://github.com/Duet3D/RepRapFirmware/issues/1172)
+- Whenever the response to a command is returned in JSON format (for example, because the command always returns JSON, or returns JSON when a particular parameter is provided, or the input channel is in PanelDue mode), if a line number was provided with the command (i.e. N and a number at the start of the line of GCode) then that line number is included in the response as a `"line":nnnn field`. This does not apply to some responses, in particular responses from M112, M122 or M408.
+- [Duet 3] Default CAN timings have been adjusted to make the system better able to handle long CAN buses. To use the new timings on expansion boards you will need to use M952 to set the expansion board bit rate again.
+[Duet 3] New versions of the CANiap files are available (these are used on the SD cards of main boards used as expansion boards, to allow firmware updating over CAN). The new versions allow updating firmware when the CAN bit rate is set to 1Mbit/sec, 500kbit/sec or 250kbit/sec. Previous versions only worked ay 1Mbit/sec.
+- [Duet 3 Mini] [Duet MB6HC] [Duet MB6XD] If initialisation of the Ethernet PHY chip fails, this fact is recorded and the Ethernet status reported by M122 is "initFailed" where previously it would have been "establishingLink"
+- [TOOL1RR] [F3PTB] The temperature reported by the "drivers" temperature sensor is now the actual temperature reported by the TMC2240 driver instead of a value based on the over temperature warning and error flags
+- [EXP1HCL] The MT6835 magnetic encoder is supported experimentally as an alternative to the AS5047D
+
+## Internal enhancements
+- G1 Fxxx commands with no axis or extrusion parameters are processed more efficiently, see [1113](https://github.com/Duet3D/RepRapFirmware/issues/1113)
+- Some error messages have been updated, for example to use common text where different commands used different messages that had the same meaning
+
+## Object model changes
+- Field `inputs[N].feedRate` used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
+
+## Bug fixes:
+- When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
+- After a tool change the extruder position reported in the object model was sometimes incorrect, see [1162](https://github.com/Duet3D/RepRapFirmware/issues/1162)
+- After simulating a file the tool position was sometimes incorrect, see [1154](https://github.com/Duet3D/RepRapFirmware/issues/1154)
+- G2/G3 commands that are invalid according to the NIST standard because the endpoint was too far away from the arc did not raise an error, see [914](https://github.com/Duet3D/RepRapFirmware/issues/914)
+- In the M122 report the unused stack reported for each task was 4 words too high because it did not allow for the canary
+- If a M400 command was used in pause.g then any babystepping commanded while the job was paused did not happen until the job was resumed. See [1169](https://github.com/Duet3D/RepRapFirmware/issues/1169)
+- If M292 S# was used to enable logging and was subsequently disabled using M929 S0 then DWC and DSF were not notified of the change to `state.logLevel`. See [1174](https://github.com/Duet3D/RepRapFirmware/issues/1174).
+- When using a Duet with attached Single Board Computer, under rare conditions file G-codes could be queued by RRF while the machine is pausing. This could lead to unexpected moves when the print was cancelled or resumed. See [1177](https://github.com/Duet3D/RepRapFirmware/issues/1177).
+- When G20 was used to change the units to inches, the wrong distances and speeds were used for commands that moved rotary axes but no linear axes. See [1182](https://github.com/Duet3D/RepRapFirmware/issues/1182)
+- The numbers of Prepare and NoMove underruns reported by M122 for each DDA ring were always zero because they were not recorded. Prepare underruns no longer occur so reporting of these has been removed. NoMove underruns are now recorded.
+- When an error message included the G- or M- command that provoked it, any fractional part of the command was not reported. For example, an error message provoked by an incorrect M569.1 command would be reported as resulting from a M569 command.
+- When M571 was used the output was active only for moves with both forward extrusion and XY movement, instead of for all moves with forward extrusion as in firmware prior to 3.6.0. See [1191](https://github.com/Duet3D/RepRapFirmware/issues/1191).
+- [Duet 3 MB6HC] When phase stepping was enabled on extruders the extrusion amount was incorrect, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175).
+- [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
+- [Duet 3 MB6HC] When phase stepping was enabled the motion system might freeze and the board reset with an Out Of Memory error after a little while, see [1165](https://github.com/Duet3D/RepRapFirmware/issues/1165)
+- [Duet 3 MB6HC] When phase stepping was enabled, under some conditions the machine became stuck in the Busy state, see [1158](https://github.com/Duet3D/RepRapFirmware/issues/1158)
+- [Duet 3 MB6HC] When phase stepping was enabled the amount of movement was sometimes incorrect, especially for extruders, because the code might use the microstep factor for the wrong drive, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175)
+- [Duet 3 EXP3HC] [Duet 3 EXP1HCL] [Duet 3 TOOL1RR] [Duet 3 F3PTB] If CAN debugging was enabled using M122 B# P4 S1 then after a little while the expansion board reset because of a stack overflow. This bug might also affect TOOL1LC, EXP1XD and SZP boards. See [1173](https://github.com/Duet3D/RepRapFirmware/issues/1173).
+- [Duet 3 TOOL1LC] The board might run out of RAM if a combination of complex input shaping, a sequence of short moves and filament monitoring was used.  See [1170](https://github.com/Duet3D/RepRapFirmware/issues/1170). Free RAM has been increased by about 2kb in this release.
+
 # RepRapFirmware changes from 3.6.0-beta.4 to 3.6.0-rc.1
 
 ## Upgrade notes since beta.4:
