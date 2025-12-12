@@ -23,13 +23,12 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - The short names of most kinematics have changed. See the Upgrade notes above.
 
 ## Bug fixes
-- All bug fixes from the 3.6.x development branch are included
+- All bug fixes from 3.6.2-beta.1 are included
 
 # RepRapFirmware 3.6.2-beta.1
 
 ## Upgrade notes and breaking changes:
-- Object model field `inputs[N].feedRate` is reported differently when G20 is in effect. See under Object Model Changes.
-- Object model field `state.restorePoints[N].feedRate` is reported differently when G20 is in effect. See under Object Model Changes.
+- Object model fields `inputs[N].feedRate` and  `state.restorePoints[N].feedRate` are reported differently when G20 is in effect. See under Object Model Changes.
 
 ## New features:
 - Implemented P68 option for M500, see [1160](https://github.com/Duet3D/RepRapFirmware/issues/1160)
