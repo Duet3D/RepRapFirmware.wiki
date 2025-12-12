@@ -29,6 +29,7 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 
 ## Upgrade notes and breaking changes:
 - Object model field `inputs[N].feedRate` is reported differently when G20 is in effect. See under Object Model Changes.
+- Object model field `state.restorePoints[N].feedRate` is reported differently when G20 is in effect. See under Object Model Changes.
 
 ## New features:
 - Implemented P68 option for M500, see [1160](https://github.com/Duet3D/RepRapFirmware/issues/1160)
@@ -38,7 +39,7 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - Maximum allowed babystepping in relative mode is increased from 1mm to 10mm
 - Minimum retraction temperature can now be set higher than minimum extrusion temperature, see [1171](https://github.com/Duet3D/RepRapFirmware/issues/1171)
 - Minimum allowed feedrate has been reduced from 0.01mm/sec to 0.001mm/sec, see [1172](https://github.com/Duet3D/RepRapFirmware/issues/1172)
-- Whenever the response to a command is returned in JSON format (for example, because the command always returns JSON, or returns JSON when a particular parameter is provided, or the input channel is in PanelDue mode), if a line number was provided with the command (i.e. N and a number at the start of the line of GCode) then that line number is included in the response as a `"line":nnnn field`. This does not apply to some responses, in particular responses from M112, M122 or M408.
+- Whenever the response to a command is returned in JSON format (for example, because the command always returns JSON, or returns JSON when a particular parameter is provided, or the input channel is in PanelDue mode), if a line number was provided with the command (i.e. N and a number at the start of the line of GCode) then that line number is included in the response as a `"line":nnnn field`. This does not apply to some responses, in particular responses from M112, M122 or M408, and to responses form meta commands such as `echo`.
 - [Duet 3] Default CAN timings have been adjusted to make the system better able to handle long CAN buses. To use the new timings on expansion boards you will need to use M952 to set the expansion board bit rate again.
 - [Duet 3] New versions of the CANiap files are available (these are used on the SD cards of main boards used as expansion boards, to allow firmware updating over CAN). The new versions allow updating firmware when the CAN bit rate is set to 1Mbit/sec, 500kbit/sec or 250kbit/sec. Previous versions only worked ay 1Mbit/sec.
 - [Duet 3 Mini] [Duet MB6HC] [Duet MB6XD] If initialisation of the Ethernet PHY chip fails, this fact is recorded and the Ethernet status reported by M122 is "initFailed" where previously it would have been "establishingLink"
@@ -51,6 +52,7 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 
 ## Object model changes
 - Field `inputs[N].feedRate` used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
+- Field `state.restorePoints[N].feedRate` used to return the feed rate saved n the restore point converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
 
 ## Bug fixes:
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
@@ -60,11 +62,14 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - In the M122 report the unused stack reported for each task was 4 words too high because it did not allow for the canary
 - If a M400 command was used in pause.g then any babystepping commanded while the job was paused did not happen until the job was resumed. See [1169](https://github.com/Duet3D/RepRapFirmware/issues/1169)
 - If M292 S# was used to enable logging and was subsequently disabled using M929 S0 then DWC and DSF were not notified of the change to `state.logLevel`. See [1174](https://github.com/Duet3D/RepRapFirmware/issues/1174).
-- When using a Duet with attached Single Board Computer, under rare conditions file G-codes could be queued by RRF while the machine is pausing. This could lead to unexpected moves when the print was cancelled or resumed. See [1177](https://github.com/Duet3D/RepRapFirmware/issues/1177).
+- When using a Duet with attached Single Board Computer, under rare conditions file GCodes could be queued by RRF while the machine is pausing. This could lead to unexpected moves when the print was cancelled or resumed. See [1177](https://github.com/Duet3D/RepRapFirmware/issues/1177).
 - When G20 was used to change the units to inches, the wrong distances and speeds were used for commands that moved rotary axes but no linear axes. See [1182](https://github.com/Duet3D/RepRapFirmware/issues/1182)
 - The numbers of Prepare and NoMove underruns reported by M122 for each DDA ring were always zero because they were not recorded. Prepare underruns no longer occur so reporting of these has been removed. NoMove underruns are now recorded.
 - When an error message included the G- or M- command that provoked it, any fractional part of the command was not reported. For example, an error message provoked by an incorrect M569.1 command would be reported as resulting from a M569 command.
 - When M571 was used the output was active only for moves with both forward extrusion and XY movement, instead of for all moves with forward extrusion as in firmware prior to 3.6.0. See [1191](https://github.com/Duet3D/RepRapFirmware/issues/1191).
+- When an attached SBC was used, if the last command in the stop.g file was a G1 command then the system would stop responding to movement commands, see [1192](https://github.com/Duet3D/RepRapFirmware/issues/1192)
+- [Duet 2 + DueX5] if a heater was controlled from the DueX5 then in some configurations the system might occasionally reset with cause "Heat task stuck"
+- [Duet 3] Fixed a possible issue with object cancellation when the first move of the next object to be printed after a cancelled object included extrusion
 - [Duet 3 MB6HC] When phase stepping was enabled on extruders the extrusion amount was incorrect, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175).
 - [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
 - [Duet 3 MB6HC] When phase stepping was enabled the motion system might freeze and the board reset with an Out Of Memory error after a little while, see [1165](https://github.com/Duet3D/RepRapFirmware/issues/1165)
