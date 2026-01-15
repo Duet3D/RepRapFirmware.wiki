@@ -169,6 +169,8 @@ Using a more recent version of gcc than the ones listed may work in some cases.
 
 12. When you build RepRapFirmware, Eclipse will build the other projects that it depends on automatically. If you build manually then the only constraint is that you build all the other projects (except DuetWiFiSocketServer, which you do not need to build) before you build RepRapFirmware.
 
+13. If you want to build the .uf2 firmware file for the Duet 3 Mini then you also need to install Python because the binary-to-uf2 converter is written in Python. You can install Python from the Microsoft Store.
+
 ## Instructions for building under macOS
 
 1. Using Homebrew makes it very easy to install new software on macOS.
