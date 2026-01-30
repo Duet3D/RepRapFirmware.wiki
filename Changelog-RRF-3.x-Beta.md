@@ -6,7 +6,7 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - Duet 2 is no longer supported because of flash memory constraints. You may be able to compile a binary for Duet 2 if you change the Pins_DuetNG.h file to remove some features, for example kinematics types that you don't need.
 - Some of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
 - Because of the above change, if you have a delta printer with an attached PanelDue then you should update the PanelDue to firmware 3.5.2 or later.
-- When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { }.
+- When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
  * exists(E[n]) when E is not an array returns false instead of reporting an error
  * exists(#E) when E is not an array returns false instead of reporting an error
