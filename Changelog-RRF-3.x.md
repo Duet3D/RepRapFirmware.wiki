@@ -161,7 +161,6 @@
 - [Duet 3 EXP1HCL] When a linear composite encoder is selected, extra tolerance is now allowed when calibrating the linear quadrature encoder. This may still not be sufficient if there is a lot of backlash between the stepper motor shaft and the linear encoder.
 - [Duet 3 TOOL1RR] The maximum peak motor current that can be set by M906 has been increased from 1000 to 1600mA. Our testing indicates that running at 1600mA without additional cooling should be OK at chamber temperatures up to about 60C.
 
-
 ## Object model changes since 3.5.4
 - On WiFi-equipped boards field `rssi` has been added to the WiFi interface object in the object model, however it will read zero unless you use WiFi firmware 2.2.1 or later. Field `signal` which was previous available in SBC mode only is deprecated.
 - A LinearAnalog sensor or high resolution ADC sensor (see under New Features) connected to the main board now has additional object model fields ```lowReading``` and ```highReading```.
@@ -204,6 +203,7 @@
 - [Duet 2 Ethernet] On startup the firmware might fail to respond to network requests, and a M122 command sent from USB would cause a reset after 20 seconds
 - [Duet 2 Ethernet] If MDNS was used on the network then memory on the network stack may have been corrupted. The effects of this are not known.
 - [Duet 2] When a lot of output data was requested (for example, sending multiple M122 commands in the same line) the system might run out of buffers and become deadlocked, resulting in a network disconnection
+- [Duet 2] After pausing a print, a spurious extrusion move might occur upon resuming.
 - [Duet 3] If a CAN-connected board was capable of driving LEDs using DMA or another technique that didn't require motion to be stopped, motion was stopped nevertheless for the second and subsequent M150 commands sent to that strip (existing bug also present in 3.5.x)
 - [Duet 3] If M906 was used to change the idle current % when the drivers are already idle then the normal operating current of any drives on CAN-connected expansion boards (including main boards used as expansion boards) was set to the idle current, instead of the idle current being updated
 - [Duet 3] The M915 F parameter was not processed when the command referred to a driver on a CAN-connected expansion/tool board
@@ -227,6 +227,9 @@ RepRapFirmware 3.5.4
 ====================
 
 Upgrade notes: none since 3.5.3
+
+Known issues:
+- [Duet 2][Duet Maestro] After pausing a print, a spurious extrusion move may occur upon resuming. This move is typically very fast so that the extruder motor stalls and little or no extrusion takes place, however it may cause a squealing noise from the extruder motor. This issue is probably present in earlier 3.5.x versions too.
 
 New features:
 - When G69 is used to clear the rotation, the rotation centre is reset to zero
