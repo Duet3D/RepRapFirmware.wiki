@@ -229,7 +229,7 @@ RepRapFirmware 3.5.4
 Upgrade notes: none since 3.5.3
 
 Known issues:
-- [Duet 2][Duet Maestro] After pausing a print, a spurious extrusion move may occur upon resuming. This move is typically very fast so that the extruder motor stalls and little or no extrusion takes place, however it may cause a squealing noise from the extruder motor. This issue is probably present in earlier 3.5.x versions too.
+- [Duet 2][Duet Maestro] After pausing a print, a spurious extrusion move may occur upon resuming. This move is typically very fast so that the extruder motor stalls and little or no extrusion takes place, however it may cause a squealing noise from the extruder motor. This issue is probably present in earlier 3.5.x versions too. The Duet 2 and Duet Maestro firmware binaries on the 3.5.4 Github release have been updated to version 3.5.4+1 in which this issue has been fixed.
 
 New features:
 - When G69 is used to clear the rotation, the rotation centre is reset to zero
