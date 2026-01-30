@@ -6,18 +6,20 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - Duet 2 is no longer supported because of flash memory constraints. You may be able to compile a binary for Duet 2 if you change the Pins_DuetNG.h file to remove some features, for example kinematics types that you don't need.
 - Some of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
 - Because of the above change, if you have a delta printer with an attached PanelDue then you should update the PanelDue to firmware 3.5.2 or later.
-
-## New features
-- The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
-- The mechanism for adding new kinematics to RRF has changed. It is no longer necessary to allocate a unique kinematics number to each new kinematics; a unique short name is used instead. Adding new kinematics no longer requires changes to existing files.
-- Implemented M581.1 (triggering on an object model expression becoming true). FR#[741](https://github.com/Duet3D/RepRapFirmware/issues/741)
-- Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations
-- [Duet 3 MB6HC] Experimental 3rd-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. 3rd order motion control is not supported on expansion or tool boards, so synchronisation between motors connected to expansion boards and main board motors will not be precise because the acceleration and deceleration segments will be different. Therefore this feature will only work well if the primary axes (e.g. X and Y) and extruders are all driven by the main board.
+- When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { }.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
  * exists(E[n]) when E is not an array returns false instead of reporting an error
  * exists(#E) when E is not an array returns false instead of reporting an error
  * exists(E.f) when E is not an object with a field f returns false instead of reporting an error
  * E[n], #E and E.f when E has the value null return null instead of reporting an error.
+
+## New features
+- The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
+- The mechanism for adding new kinematics to RRF has changed. It is no longer necessary to allocate a unique kinematics number to each new kinematics; a unique short name is used instead. Adding new kinematics no longer requires changes to existing files.
+- Implemented M581.1 (triggering on an object model expression becoming true). See [741](https://github.com/Duet3D/RepRapFirmware/issues/741).
+- Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations
+- In expressions the preferred way to express an array is to enclose the elements in [ ] instead of in { }. Using [ ] has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
+- [Duet 3 MB6HC] Experimental 3rd-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. 3rd order motion control is not supported on expansion or tool boards, so synchronisation between motors connected to expansion boards and main board motors will not be precise because the acceleration and deceleration segments will be different. Therefore this feature will only work well if the primary axes (e.g. X and Y) and extruders are all driven by the main board.
 
 ## Object model changes
 - The short names of most kinematics have changed. See the Upgrade notes above.
