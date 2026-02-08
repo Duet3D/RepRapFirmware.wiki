@@ -8,10 +8,10 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - Because of the above change, if you have a delta printer with an attached PanelDue then you should update the PanelDue to firmware 3.5.2 or later.
 - When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
- * exists(E[n]) when E is not an array returns false instead of reporting an error
- * exists(#E) when E is not an array returns false instead of reporting an error
- * exists(E.f) when E is not an object with a field f returns false instead of reporting an error
- * E[n], #E and E.f when E has the value null return null instead of reporting an error.
+  - exists(E[n]) when E is not an array returns false instead of reporting an error
+  - exists(#E) when E is not an array returns false instead of reporting an error
+  - exists(E.f) when E is not an object with a field f returns false instead of reporting an error
+  - E[n], #E and E.f when E has the value null return null instead of reporting an error.
 
 ## New features
 - The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
