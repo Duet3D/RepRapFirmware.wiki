@@ -34,6 +34,7 @@
 - In GCode expressions evaluation of the ternary operator sometimes failed, see [1199](https://github.com/Duet3D/RepRapFirmware/issues/1199)
 - The build time estimates output by Simplify 3D version 4 and 5 were not correctly parsed and were therefore unavailable
 - When using a mixing extruder, object model field move.extruders[n].rawPosition was only updated for the first extruder, see [1208](https://github.com/Duet3D/RepRapFirmware/issues/1208)
+- When input shaping was used, retraction and Z-hop moves could start before the previous printing move had completed, see [1204](https://github.com/Duet3D/RepRapFirmware/issues/1204)
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
 - After a tool change the extruder position reported in the object model was sometimes incorrect, see [1162](https://github.com/Duet3D/RepRapFirmware/issues/1162)
 - After simulating a file the tool position was sometimes incorrect, see [1154](https://github.com/Duet3D/RepRapFirmware/issues/1154)
@@ -48,6 +49,7 @@
 - When M571 was used the output was active only for moves with both forward extrusion and XY movement, instead of for all moves with forward extrusion as in firmware prior to 3.6.0. See [1191](https://github.com/Duet3D/RepRapFirmware/issues/1191).
 - When an attached SBC was used, if the last command in the stop.g file was a G1 command then the system would stop responding to movement commands, see [1192](https://github.com/Duet3D/RepRapFirmware/issues/1192)
 - [Duet 2 + DueX5] if a heater was controlled from the DueX5 then in some configurations the system might occasionally reset with cause "Heat task stuck"
+- [Duet 3] When Z probing and the Z motors were drive from a CAN-connected expansion board, if the Z motors overshot the required position due to CAN bus delays, the overshoot was not reverted. This led to then actual Z position being slightly lower then the reported Z position. This effect was noticeable especially when using low Z steps/mm or high probing speeds. See [1190](https://github.com/Duet3D/RepRapFirmware/issues/1190)
 - [Duet 3] Fixed a possible issue with object cancellation when the first move of the next object to be printed after a cancelled object included extrusion
 - [Duet 3 + SBC] Some object model keys that were only available in SNC mode were not available in some commands
 - [Duet 3 MB6HC] When phase stepping was enabled on extruders the extrusion amount was incorrect, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175).
