@@ -1,4 +1,4 @@
-# Changes since RepRapFirmware 3.6.0-rc.3
+# RRF 3.6.0 changes since RepRapFirmware 3.6.0-rc.3
 
 ## Upgrade notes
 - On EXP3HC, EXP1HCL and TOOL1RR boards and also Duet 3 Mini boards used in expansion mode, debouncing is now applied to input pins used for endstops, Z probes and GpIn pins. This also increases latency by about 120us.
