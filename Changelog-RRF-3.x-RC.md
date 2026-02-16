@@ -28,7 +28,7 @@ Changes listed here are since 3.6.1 except where otherwise specified.
 ## Object model changes
 - Field `inputs[N].feedRate` used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
 - Field `state.restorePoints[N].feedRate` used to return the feed rate saved n the restore point converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
-- The current speed factor, max printing acceleration and max travel acceleration are now returned for the current motion system instead of always for motion system 0
+- `move.speedFactor`, `move.printingAcceleration` and `move.travelAcceleration` are now returned for the current motion system instead of always for motion system 0
 
 ## Bug fixes
 - Automatically-generated status reports (M105, M408, M409) were sometimes sent to the wrong input channel
@@ -36,7 +36,7 @@ Changes listed here are since 3.6.1 except where otherwise specified.
 - In firmware 3.6.2-beta.1 under some conditions the firmware might reset with a Heat Task Stuck or Watchdog Timeout error, see [1200](https://github.com/Duet3D/RepRapFirmware/issues/1200)
 - In GCode expressions evaluation of the ternary operator sometimes failed, see [1199](https://github.com/Duet3D/RepRapFirmware/issues/1199)
 - The build time estimates output by Simplify 3D version 4 and 5 were not correctly parsed and were therefore unavailable
-- When using a mixing extruder, object model field move.extruders[n].rawPosition was only updated for the first extruder, see [1208](https://github.com/Duet3D/RepRapFirmware/issues/1208)
+- When using a mixing extruder, object model field `move.extruders[n].rawPosition` was only updated for the first extruder, see [1208](https://github.com/Duet3D/RepRapFirmware/issues/1208)
 - When input shaping was used, retraction and Z-hop moves could start before the previous printing move had completed, see [1204](https://github.com/Duet3D/RepRapFirmware/issues/1204)
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
 - After a tool change the extruder position reported in the object model was sometimes incorrect, see [1162](https://github.com/Duet3D/RepRapFirmware/issues/1162)
@@ -62,6 +62,7 @@ Changes listed here are since 3.6.1 except where otherwise specified.
 - [Duet 3 MB6HC] When phase stepping was enabled the amount of movement was sometimes incorrect, especially for extruders, because the code might use the microstep factor for the wrong drive, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175)
 - [Duet 3 EXP3HC] [Duet 3 EXP1HCL] [Duet 3 TOOL1RR] [Duet 3 F3PTB] If CAN debugging was enabled using M122 B# P4 S1 then after a little while the expansion board reset because of a stack overflow. This bug might also affect TOOL1LC, EXP1XD and SZP boards. See [1173](https://github.com/Duet3D/RepRapFirmware/issues/1173).
 - [Duet 3 TOOL1LC] The board might run out of RAM if a combination of complex input shaping, a sequence of short moves and filament monitoring was used.  See [1170](https://github.com/Duet3D/RepRapFirmware/issues/1170). Free RAM has been increased by about 2kb in this release.
+
 # RRF 3.6.0 changes since RepRapFirmware 3.6.0-rc.3
 
 ## Upgrade notes
