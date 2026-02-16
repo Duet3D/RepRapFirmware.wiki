@@ -52,7 +52,7 @@
 - [Duet 2 + DueX5] if a heater was controlled from the DueX5 then in some configurations the system might occasionally reset with cause "Heat task stuck"
 - [Duet 3] When executing a probing move and the motor(s) concerned were driven from a CAN-connected expansion board, if the motors overshot the required position due to CAN bus delays, the overshoot was not reverted (whereas an overshoot after an endstop was triggered was correctly reverted). This led to the actual position being slightly different from the reported position. For example, if a point was Z-probed repeatedly then the apparent Z trigger height might increase after each probing. This effect was noticeable especially when using low Z steps/mm or high probing speeds. See [1190](https://github.com/Duet3D/RepRapFirmware/issues/1190)
 - [Duet 3] Fixed a possible issue with object cancellation when the first move of the next object to be printed after a cancelled object included extrusion
-- [Duet 3 + SBC] Some object model keys that were only available in SNC mode were not available in some commands
+- [Duet 3 + SBC] Some object model keys that were only available in SBC mode could not be queried via `M409`
 - [Duet 3 MB6HC] When phase stepping was enabled on extruders the extrusion amount was incorrect, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175).
 - [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
 - [Duet 3 MB6HC] When phase stepping was enabled the motion system might freeze and the board reset with an Out Of Memory error after a little while, see [1165](https://github.com/Duet3D/RepRapFirmware/issues/1165)
