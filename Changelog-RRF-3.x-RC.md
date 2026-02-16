@@ -4,7 +4,7 @@ Changes listed here are since 3.6.1 except where otherwise specified.
 
 ## Upgrade notes and breaking changes:
 - Object model fields `inputs[N].feedRate` and `state.restorePoints[N].feedRate` are reported differently when G20 is in effect. See under Object Model Changes.
-- Previously, when using a mixing tool, object mode field move.extruders[].rawPosition was only updated for the first extruder in the mix. This was incorrect and it is now updated for all extruders in the mix. We are looking at deprecating move.extruders[].rawPosition in future. If you want to track job completion according to extrusion command vs. total expected extrusion for the job as reported by the slicer, use job.rawExtrusion instead.
+- Previously, when using a mixing tool, object mode field `move.extruders[].rawPosition` was only updated for the first extruder in the mix. This was incorrect and it is now updated for all extruders in the mix. We are looking at deprecating `move.extruders[].rawPosition` in future. If you want to track job completion according to extrusion command vs. total expected extrusion for the job as reported by the slicer, use `job.rawExtrusion` instead.
 
 ## New features:
 - Implemented P68 option for M500, see [1160](https://github.com/Duet3D/RepRapFirmware/issues/1160)
