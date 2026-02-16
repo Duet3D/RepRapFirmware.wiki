@@ -1,4 +1,6 @@
-# RepRapFirmware 3.6.2-rc.1 changes (since 3.6.1 except where otherwise specified)
+# RepRapFirmware 3.6.2-rc.1
+
+Changes listed here are since 3.6.1 except where otherwise specified.
 
 ## Upgrade notes and breaking changes:
 - Object model fields `inputs[N].feedRate` and `state.restorePoints[N].feedRate` are reported differently when G20 is in effect. See under Object Model Changes.
