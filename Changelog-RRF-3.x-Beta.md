@@ -1,6 +1,6 @@
 # RepRapFirmware changes from 3.6.1 to 3.7.0-alpha
 
-The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x#reprapfirmware-362-rc1 are also included in this version.
+The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x-RC#reprapfirmware-362-rc1 are also included in this version.
 
 ## Upgrade notes
 - Duet 2 is no longer supported because of flash memory constraints. Currently it is still possible (just) to compile a binary for Duet 2.
