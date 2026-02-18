@@ -1,11 +1,12 @@
-# RepRapFirmware changes from 3.6.1 to 3.7.0-beta.1 (in preparation)
+# RepRapFirmware changes from 3.6.1 to 3.7.0-alpha
 
-The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x#reprapfirmware-362-in-preparation are also included in this version.
+The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x#reprapfirmware-362-rc1 are also included in this version.
 
 ## Upgrade notes
-- Duet 2 is no longer supported because of flash memory constraints. You may be able to compile a binary for Duet 2 if you change the Pins_DuetNG.h file to remove some features, for example kinematics types that you don't need.
+- Duet 2 is no longer supported because of flash memory constraints. Currently it is still possible (just) to compile a binary for Duet 2.
 - Some of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
 - Because of the above change, if you have a delta printer with an attached PanelDue then you should update the PanelDue to firmware 3.5.2 or later.
+- All Duet 3 main boards now provide two CDC channels over USB. This means that in M575 commands, device 1 is now the second USB CDC device, device 2 is now the first serial port, and device 3 is now the second serial port. In consequence, if you have a PanelDue attached to the first serial port then in the M575 command in config.g that sets up that port you must change P1 to P2.
 - When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
   - exists(E[n]) when E is not an array returns false instead of reporting an error
@@ -16,16 +17,17 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 ## New features
 - The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
 - The mechanism for adding new kinematics to RRF has changed. It is no longer necessary to allocate a unique kinematics number to each new kinematics; a unique short name is used instead. Adding new kinematics no longer requires changes to existing files.
+- All Duet 3 main now provides two CDC channels over USB. Until we produce a new device driver, Windows Device Manager shows them both as "USB Serial port". Debug messages are sent to the first one. Recommendation: use the first channel for normal commands, and the second channel only for non-blocking commands that return status information (e.g. M409, M105, M114, M119) and for emergency commands (e.g. M112, M108, M111, M122).
 - Implemented M581.1 (triggering on an object model expression becoming true). See [741](https://github.com/Duet3D/RepRapFirmware/issues/741).
 - Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations
-- In expressions the preferred way to express an array is to enclose the elements in [ ] instead of in { }. Using [ ] has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
-- [Duet 3 MB6HC] Experimental 3rd-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. 3rd order motion control is not supported on expansion or tool boards, so synchronisation between motors connected to expansion boards and main board motors will not be precise because the acceleration and deceleration segments will be different. Therefore this feature will only work well if the primary axes (e.g. X and Y) and extruders are all driven by the main board.
+- In expressions the preferred way to express an array is now to enclose the elements in [ ] instead of in { }. Using [ ] has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
+- [Duet 3 MB6HC] Third-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Third_order_motion for details. Jobs may take longer to run when third-order motion control is used. In part this is because RRF (unlike some other firmwares) continues to enforce the maximum acceleration configured in M201, so the average acceleration will be lower than when using second-order motion.
 
 ## Object model changes
 - The short names of most kinematics have changed. See the Upgrade notes above.
 
 ## Bug fixes
-- All bug fixes from 3.6.2-beta.1 are included
+- All bug fixes from 3.6.2-rc.1 are included
 
 # RepRapFirmware 3.6.2-beta.1
 
