@@ -38,6 +38,7 @@
 - When an error message included the G- or M- command that provoked it, any fractional part of the command was not reported. For example, an error message provoked by an incorrect M569.1 command would be reported as resulting from a M569 command.
 - When M571 was used the output was active only for moves with both forward extrusion and XY movement, instead of for all moves with forward extrusion as in firmware prior to 3.6.0. See [1191](https://github.com/Duet3D/RepRapFirmware/issues/1191).
 - The estimated build time was not extracted from files created by Simplify 3D
+- Under some conditions the GCodes section of the M122 report was truncated
 - [Duet 3 MB6HC] When phase stepping was enabled on extruders the extrusion amount was incorrect, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175).
 - [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
 - [Duet 3 MB6HC] When phase stepping was enabled the motion system might freeze and the board reset with an Out Of Memory error after a little while, see [1165](https://github.com/Duet3D/RepRapFirmware/issues/1165)
