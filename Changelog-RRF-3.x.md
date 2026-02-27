@@ -1,4 +1,4 @@
-# RepRapFirmware 3.6.2 (in preparation)
+# RepRapFirmware 3.6.2
 
 ## Upgrade notes and breaking changes from 3.6.1:
 - Object model field `inputs[N].feedRate` is reported differently when G20 is in effect. See under Object Model Changes.
