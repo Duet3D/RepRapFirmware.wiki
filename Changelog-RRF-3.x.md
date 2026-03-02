@@ -22,8 +22,8 @@
 - Some error messages have been updated, for example to use common text where different commands used different messages that had the same meaning
 
 ## Object model changes
-- Field `inputs[N].feedRate` used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
-- When using a mixing extruder, OM field `move.extruders[n].rawPosition` was only updated for the first extruder. It is now updated for all extruders in use. See [1208](https://github.com/Duet3D/RepRapFirmware/issues/1208).
+- Field `inputs[N].feedRate` used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value requested by the most recent relevant GCode command received on that channel without any conversion.
+- When using a mixing extruder, OM field `move.extruders[N].rawPosition` was only updated for the first extruder. It is now updated for all extruders in use. See [1208](https://github.com/Duet3D/RepRapFirmware/issues/1208).
 - Previously, OM field `move.speedFactor` was always reported for the movement system 0. It is now reported for the movement system that is currently selected by the input channel requesting the object model.
 
 ## Bug fixes:
