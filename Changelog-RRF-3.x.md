@@ -41,8 +41,10 @@
 - When M571 was used the output was active only for moves with both forward extrusion and XY movement, instead of for all moves with forward extrusion as in firmware prior to 3.6.0. See [1191](https://github.com/Duet3D/RepRapFirmware/issues/1191).
 - The estimated build time was not extracted from files created by Simplify 3D
 - Under some conditions the GCodes section of the M122 report was truncated
-- When using input shaping and firmware retraction, retraction and Z hop might be started slightly before the previous extruding move had completed, see [1204](https://github.com/Duet3D/RepRapFirmware/issues/1204).
-- A spurious parsing error occurred under some conditions when using the ternary operator in an expression, see [1199](https://github.com/Duet3D/RepRapFirmware/issues/1199).
+- Thumbnail offsets were not returned correctly by M36 when CRLF line endings were used in the GCode file, which prevented PanelDue from displaying them. See [1198](https://github.com/Duet3D/RepRapFirmware/issues/1198)
+- A spurious parsing error occurred under some conditions when using the ternary operator in an expression, see [1199](https://github.com/Duet3D/RepRapFirmware/issues/1199)
+- When using input shaping and firmware retraction, retraction and Z hop might be started slightly before the previous extruding move had completed, see [1204](https://github.com/Duet3D/RepRapFirmware/issues/1204)
+- Status responses (M409, M408 and M105 responses) generated automatically when an input channel was busy were sometimes sent to the wrong channel
 - [Duet 3] When probing (e.g. with G30) and the motor(s) used were driven from expansion boards, when the probe was triggered no reversion message was sent to compensate for any overshoot of the motor, see [1190](https://github.com/Duet3D/RepRapFirmware/issues/1190).
 - [Duet 3 MB6HC] When phase stepping was enabled on extruders the extrusion amount was incorrect, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175).
 - [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
