@@ -23,6 +23,8 @@
 
 ## Object model changes
 - Field `inputs[N].feedRate` used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value without any conversion.
+- When using a mixing extruder, OM field `move.extruders[n].rawPosition` was only updated for the first extruder. It is now updated for all extruders in use. See [1208](https://github.com/Duet3D/RepRapFirmware/issues/1208).
+- Previously, OM field `move.speedFactor` was always reported for the movement system 0. It is now reported for the movement system that is currently selected by the input channel requesting the object model.
 
 ## Bug fixes:
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
@@ -39,6 +41,9 @@
 - When M571 was used the output was active only for moves with both forward extrusion and XY movement, instead of for all moves with forward extrusion as in firmware prior to 3.6.0. See [1191](https://github.com/Duet3D/RepRapFirmware/issues/1191).
 - The estimated build time was not extracted from files created by Simplify 3D
 - Under some conditions the GCodes section of the M122 report was truncated
+- When using input shaping and firmware retraction, retraction and Z hop might be started slightly before the previous extruding move had completed, see [1204](https://github.com/Duet3D/RepRapFirmware/issues/1204).
+- A spurious parsing error occurred under some conditions when using the ternary operator in an expression, see [1199](https://github.com/Duet3D/RepRapFirmware/issues/1199).
+- [Duet 3] When probing (e.g. with G30) and the motor(s) used were driven from expansion boards, when the probe was triggered no reversion message was sent to compensate for any overshoot of the motor, see [1190](https://github.com/Duet3D/RepRapFirmware/issues/1190).
 - [Duet 3 MB6HC] When phase stepping was enabled on extruders the extrusion amount was incorrect, see [1175](https://github.com/Duet3D/RepRapFirmware/issues/1175).
 - [Duet 3 MB6HC] If phase stepping was enabled while a job was being executed then a movement error occurred, see [1166](https://github.com/Duet3D/RepRapFirmware/issues/1166)
 - [Duet 3 MB6HC] When phase stepping was enabled the motion system might freeze and the board reset with an Out Of Memory error after a little while, see [1165](https://github.com/Duet3D/RepRapFirmware/issues/1165)
