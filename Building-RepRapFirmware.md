@@ -141,13 +141,14 @@ Using a more recent version of gcc than the ones listed may work in some cases.
 11. The required build configurations are already set up in the project file so the following is for information only. The build configurations used by each target are:
     | Board | Project | Build Configuation|  
     | :-- | :-- | :-- |
-    |**Duet3 Mini** (WiFi and Ethernet)||
-    ||CoreN2G| SAME5X_RTOS|
+    |**Duet3 Mini**||
+    ||CANlib| SAME5X_CAN_RTOS|
+    ||CoreN2G| SAME5X_CAN_SDHC_USB_RTOS|
     ||FreeRTOS | SAME51|
     ||RRFLibraries|SAME51_RTOS|
     ||RepRapFirmware|Duet_5LC or Duet3Mini5plus|
     |**Duet3 6HC and 6XD**||
-    ||CANlib|SAME70_RTOS|
+    ||CANlib|SAME70_CAN_RTOS|
     ||CoreNG or CoreN2G|SAME70 or SAME70_CAN_SDHC_USB_RTOS|
     ||FreeRTOS|SAME70|
     ||RRFLibraries|SAME70_RTOS|
