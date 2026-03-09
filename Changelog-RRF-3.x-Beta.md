@@ -1,4 +1,4 @@
-# RepRapFirmware changes from 3.6.1 to 3.7.0-alpha
+# RepRapFirmware changes from 3.6.2 to 3.7.0-alpha.2
 
 The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x-RC#reprapfirmware-362-rc1 are also included in this version.
 
@@ -6,7 +6,13 @@ The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RR
 - Duet 2 is no longer supported because of flash memory constraints. Currently it is still possible (just) to compile a binary for Duet 2.
 - Some of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
 - Because of the above change, if you have a delta printer with an attached PanelDue then you should update the PanelDue to firmware 3.5.2 or later.
-- All Duet 3 main boards now provide two CDC channels over USB. This means that in M575 commands, device 1 is now the second USB CDC device, device 2 is now the first serial port, and device 3 is now the second serial port. In consequence, if you have a PanelDue attached to the first serial port then in the M575 command in config.g that sets up that port you must change P1 to P2.
+- All Duet 3 main boards now provide two CDC channels over USB. This means that in M575 commands, device 1 is now the second USB CDC device, device 2 is now the first serial port, and device 3 is now the second serial port. In consequence, if you have a PanelDue attached to the first serial port then in the M575 command in config.g that sets up that port you must change P1 to P2. If you wish to be able to switch between 3.6.x and 3.7.x firmware then you can use a conditional block in config.g like this:
+```
+if take(boards[0].firmwareVersion,3) = "3.6"
+  M575 P1 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
+else
+  M575 P2 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
+```
 - When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
   - exists(E[n]) when E is not an array returns false instead of reporting an error
