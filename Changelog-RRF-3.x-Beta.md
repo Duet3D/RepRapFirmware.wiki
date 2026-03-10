@@ -19,6 +19,7 @@ else
   - exists(#E) when E is not an array returns false instead of reporting an error
   - exists(E.f) when E is not an object with a field f returns false instead of reporting an error
   - E[n], #E and E.f when E has the value null return null instead of reporting an error.
+- In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 such a move is treated as illegal, just as it was already when the machine is in Laser or CNC mode.
 
 ## New features
 - The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
