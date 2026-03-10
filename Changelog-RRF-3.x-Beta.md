@@ -33,7 +33,7 @@ else
 - The short names of most kinematics have changed. See the Upgrade notes above.
 
 ## Bug fixes
-- All bug fixes from 3.6.2-rc.1 are included
+- All bug fixes from 3.6.2+1 are included.
 
 # RepRapFirmware 3.6.2-beta.1
 
