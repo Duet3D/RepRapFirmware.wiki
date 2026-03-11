@@ -25,6 +25,9 @@
 - Field `inputs[N].feedRate` used to return the current feed rate converted to mm/min from inches/min if G20 was in effect. It now returns the raw value requested by the most recent relevant GCode command received on that channel without any conversion.
 - When using a mixing extruder, OM field `move.extruders[N].rawPosition` was only updated for the first extruder. It is now updated for all extruders in use. See [1208](https://github.com/Duet3D/RepRapFirmware/issues/1208).
 - Previously, OM field `move.speedFactor` was always reported for the movement system 0. It is now reported for the movement system that is currently selected by the input channel requesting the object model.
+- Field `inputs[]` has a new element (index 14) for the new USB2 input channel
+- Field `inputs[].state` now takes new value `unused` for inputs that have not been used since startup
+- Field `move.currentMove` has new fields `distance` and `duration`
 
 ## Bug fixes:
 - When object cancellation was used, under some circumstances the first move after skipping a cancelled object was performed at too high a speed, which could lead to skipped steps, see [1161](https://github.com/Duet3D/RepRapFirmware/issues/1161)
