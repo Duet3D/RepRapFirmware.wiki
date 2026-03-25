@@ -32,7 +32,8 @@ else
 
 ## Object model changes
 - The short names of most kinematics have changed. See the Upgrade notes above.
-- Added `move.motionSystems[]` to report per-motion-system values. Each element contains fields `currentMove` (with fields `acceleration`, `deceleration`, `distance`, `duration`, `extrusionRate`, `requestedSpeed`, `topSpeed`), `currentTool`, `nextTool`, `previousTool`, `printingAcceleration`, `restorePoints[]`, `rotation`, `speedFactor`, `travelAcceleration`, `userPosition[]`, `virtualEpos` and `workplaceNumber`. The corresponding fields in `move` and `state` have been flagged as obsolete, except for `move.axes[].userPosition`.
+- Added `move.motionSystems[]` to report per-motion-system values. Each element contains fields `currentMove` (with fields `acceleration`, `deceleration`, `distance`, `duration`, `extrusionRate`, `requestedSpeed`, `topSpeed`), `currentTool`, `nextTool`, `previousTool`, `printingAcceleration`, `restorePoints[]`, `rotation`, `speedFactor`, `travelAcceleration`, `userPosition[]`, `virtualEpos` and `workplaceNumber`.
+- The fields/objects in `move` and `state` that correspond to the fields/object now provided in `move.motionSystems[]` are now flagged as obsolete, except for `move.axes[].userPosition`.
 
 ## Bug fixes
 - All bug fixes from 3.6.2+1 are included.
