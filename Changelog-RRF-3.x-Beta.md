@@ -15,10 +15,10 @@ else
 ```
 - When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
-  - exists(E[n]) when E is not an array returns false instead of reporting an error
-  - exists(#E) when E is not an array returns false instead of reporting an error
-  - exists(E.f) when E is not an object with a field f returns false instead of reporting an error
-  - E[n], #E and E.f when E has the value null return null instead of reporting an error.
+  - `exists(E[n])` when `E` is not an array returns `false` instead of reporting an error
+  - `exists(#E)` when `E` is not an array returns `false` instead of reporting an error
+  - `exists(E.f)` when `E` is not an object with a field `f` returns `false` instead of reporting an error
+  - `E[n]`, `#E` and `E.f` when `E` has the value `null` return `null` instead of reporting an error.
 - In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 such a move is treated as illegal, just as it was already when the machine is in Laser or CNC mode.
 
 ## New features
