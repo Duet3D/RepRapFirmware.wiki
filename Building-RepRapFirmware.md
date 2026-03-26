@@ -81,6 +81,20 @@ To build RepRapFirmware 3.6.x from the latest development sources, use the follo
 
 Be aware that the `LibTinyusb` repository contains submodules. Hence it is necessary to download them as well when the repo is cloned (e.g. by running `git submodule update --init` in its directory).
 
+To build RepRapFirmware 3.7.x from the latest development sources, use the following branches:
+
+| project | branch | notes | 
+| :-- | --: | --- |
+|[RepRapFirmware](https://github.com/Duet3D/RepRapFirmware)| 3.7-dev ||
+|[CoreN2G](https://github.com/Duet3D/CoreN2G)| 3.7-dev ||
+|[FreeRTOS](https://github.com/Duet3D/FreeRTOS)| 3.7-dev ||
+|[RRFLibraries](https://github.com/Duet3D/RRFLibraries)| 3.7-dev ||
+|[WiFiSocketServerRTOS](https://github.com/Duet3D/WiFiSocketServerRTOS)| main | _this project must be present to provide include files when building WiFi-enabled configurations, but you don't need to build it_ |
+|[LibTinyusb](https://github.com/Duet3D/LibTinyusb) | 3.7-dev | _needed for Duet 3 Mini, 6HC and 6XD build configurations only_ |
+|[LibMbedTls](https://github.com/Duet3D/LibMbedTls) | master | _needed for Duet 3 Mini, 6HC and 6XD build configurations only_ |
+
+Be aware that the `LibTinyusb` repository contains submodules. Hence it is necessary to download them as well when the repo is cloned (e.g. by running `git submodule update --init` in its directory).
+
 ## Additional Tools
 
 Building RepRapFirmware lately requires a tool called `CrcAppender` to be in
