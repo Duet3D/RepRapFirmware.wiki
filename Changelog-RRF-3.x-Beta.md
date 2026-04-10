@@ -3,9 +3,9 @@
 The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x-RC#reprapfirmware-362-rc1 are also included in this version.
 
 ## Upgrade notes
-- Duet 2 is no longer supported because of flash memory constraints. Currently it is still possible (just) to compile a binary for Duet 2.
-- Some of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
-- Because of the above change, if you have a delta printer with an attached PanelDue then you should update the PanelDue to firmware 3.5.2 or later.
+- Duet 2 is no longer supported because of flash memory constraints. Currently it is still possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
+- The M408 command has been withdrawn. This means that old versions of PanelDue with ATSAM3S2BA processors (which have too little flash memory to run version 3 firmware) are no longer supported.
+- Due to object model changes, any attached PanelDue must be upgraded to firmware 3.7.0 or later; otherwise the PanelDue will not detect or display bed or chamber heaters, also PanelDue firmware versions prior to 3.5.2 will not recognise linear delta kinematics.
 - All Duet 3 main boards now provide two CDC channels over USB. This means that in M575 commands, device 1 is now the second USB CDC device, device 2 is now the first serial port, and device 3 is now the second serial port. In consequence, if you have a PanelDue attached to the first serial port then in the M575 command in config.g that sets up that port you must change P1 to P2. If you wish to be able to switch between 3.6.x and 3.7.x firmware then you can use a conditional block in config.g like this:
 ```
 if take(boards[0].firmwareVersion,3) = "3.6"
@@ -20,20 +20,24 @@ else
   - `exists(E.f)` when `E` is not an object with a field `f` returns `false` instead of reporting an error
   - `E[n]`, `#E` and `E.f` when `E` has the value `null` return `null` instead of reporting an error.
 - In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 such a move is treated as illegal, just as it was already when the machine is in Laser or CNC mode.
+- When evaluating expressions in GCode commands the `^` operator can now be used to concatenate arrays as well as strings. This means that an expression of the form `e1 ^ e2` where `e1` and `e2` are both arrays is treated differently. In RRF 3.6.x and earlier, `e1` and `e2` are converted to strings and these strings are concatenated. In RRF 3.7.0 the arrays are concatenated and the result is an array, which will only be converted to a string if the context requires it (e.g. if it is an argument of the `echo` command). So a command such as `echo [1,2] ^ [3,4,5]` will give different results depending on the RRF version.
 
 ## New features
-- The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old kinematics numbers are still supported.
-- The mechanism for adding new kinematics to RRF has changed. It is no longer necessary to allocate a unique kinematics number to each new kinematics; a unique short name is used instead. Adding new kinematics no longer requires changes to existing files.
-- All Duet 3 main now provides two CDC channels over USB. Until we produce a new device driver, Windows Device Manager shows them both as "USB Serial port". Debug messages are sent to the first one. Recommendation: use the first channel for normal commands, and the second channel only for non-blocking commands that return status information (e.g. M409, M105, M114, M119) and for emergency commands (e.g. M112, M108, M111, M122).
+- The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old numbers of existing kinematics numbers are still supported for backwards compatibility. Any new kinematics added to RRF will not have kinematics numbers.
+- The mechanism for adding new kinematics to RRF has changed. It is no longer necessary to allocate a unique kinematics number to each new kinematics; a unique short name is used instead. Adding new kinematics no longer requires changes to existing source files.
+- All Duet 3 main boards now provide two CDC channels over USB. Until we produce a new device driver, Windows Device Manager shows them both as "USB Serial port". Linux hosts typically show them as "/dev/ttyACM0" and "/dev/ttyACM1". Debug messages are sent to the first one. Recommendation: use the first channel for normal commands, and the second channel only for non-blocking commands that return status information (e.g. M409, M105, M114, M119) and for emergency commands (e.g. M112, M108, M111, M122).
 - Implemented M581.1 (triggering on an object model expression becoming true). See [741](https://github.com/Duet3D/RepRapFirmware/issues/741).
-- Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations
-- In expressions the preferred way to express an array is now to enclose the elements in [ ] instead of in { }. Using [ ] has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
-- [Duet 3 MB6HC] Third-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Third_order_motion for details. Jobs may take longer to run when third-order motion control is used. In part this is because RRF (unlike some other firmwares) continues to enforce the maximum acceleration configured in M201, so the average acceleration will be lower than when using second-order motion.
+- Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations.
+- M140 and M141 now allow each bed or chamber heater number to be mapped to multiple physical heaters.
+- In expressions the preferred way to express an array is now to enclose the elements in `[ ]` instead of in `{ }`. Using `[ ]` has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
+- In expressions the `^` operator may now be used to concatenate arrays.
+- [Duet 3 MB6HC] Third-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Third_order_motion for details. Jobs may take longer to run when third-order motion control is used. In part this is because RRF (unlike some other firmwares) continues to enforce the maximum acceleration configured in M201, so the average acceleration will be lower than when using second-order motion. Third-order motion is not yet supported on any expansion boards.
 
 ## Object model changes
-- The short names of most kinematics have changed. See the Upgrade notes above.
+- Most of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
 - Added `move.motionSystems[]` to report per-motion-system values. Each element contains fields `currentMove` (with fields `acceleration`, `deceleration`, `distance`, `duration`, `extrusionRate`, `requestedSpeed`, `topSpeed`), `currentTool`, `nextTool`, `previousTool`, `printingAcceleration`, `restorePoints[]`, `rotation`, `speedFactor`, `travelAcceleration`, `userPosition[]`, `virtualEpos` and `workplaceNumber`.
 - The fields/objects in `move` and `state` that correspond to the fields/object now provided in `move.motionSystems[]` are now flagged as obsolete, except for `move.axes[].userPosition`.
+- Fields heat.bedHeaters and heat.chamberHeaters have been replaced by heat.bedHeaterMapping and heat.chamberHeaterMapping. These are arrays of arrays, corresponding to the ability to map a bed or chamber heater to multiple physical heaters in RRF 3.7.
 
 ## Bug fixes
 - All bug fixes from 3.6.2+1 are included.
