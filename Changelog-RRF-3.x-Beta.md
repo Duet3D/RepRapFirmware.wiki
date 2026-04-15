@@ -31,6 +31,7 @@ else
 - M140 and M141 now allow each bed or chamber heater number to be mapped to multiple physical heaters.
 - In expressions the preferred way to express an array is now to enclose the elements in `[ ]` instead of in `{ }`. Using `[ ]` has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
 - In expressions the `^` operator may now be used to concatenate arrays.
+- Two-slope pressure advance is implemented. This provides for one pressure advance constant being used up to a specified pressure advance distance and a second constant (normally a lower value, or zero) being used above that. See the documentation for the M572 command.
 - [Duet 3 MB6HC] Third-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. See https://docs.duet3d.com/en/User_manual/RepRapFirmware/Third_order_motion for details. Jobs may take longer to run when third-order motion control is used. In part this is because RRF (unlike some other firmwares) continues to enforce the maximum acceleration configured in M201, so the average acceleration will be lower than when using second-order motion. Third-order motion is not yet supported on any expansion boards.
 
 ## Object model changes
@@ -38,6 +39,7 @@ else
 - Added `move.motionSystems[]` to report per-motion-system values. Each element contains fields `currentMove` (with fields `acceleration`, `deceleration`, `distance`, `duration`, `extrusionRate`, `requestedSpeed`, `topSpeed`), `currentTool`, `nextTool`, `previousTool`, `printingAcceleration`, `restorePoints[]`, `rotation`, `speedFactor`, `travelAcceleration`, `userPosition[]`, `virtualEpos` and `workplaceNumber`.
 - The fields/objects in `move` and `state` that correspond to the fields/object now provided in `move.motionSystems[]` are now flagged as obsolete, except for `move.axes[].userPosition`.
 - Fields heat.bedHeaters and heat.chamberHeaters have been replaced by heat.bedHeaterMapping and heat.chamberHeaterMapping. These are arrays of arrays, corresponding to the ability to map a bed or chamber heater to multiple physical heaters in RRF 3.7.
+- Field `move.extruders[].pressAdv` is added containing fields `k0` (the initial pressure advance constant), `k1` (the pressure advance constant used above the threshold pressure advance distance) and `d` (the threshold pressure advance distance). If single-slope pressure advance is configured then the value of `d` is infinite but will be reported as `null` due to the limitations of JSON. Field `move.extruders[].pressureAdvance` is now flagged as obsolete; its value is the same as `move.extruders[].pressAdv.k1`.
 
 ## Bug fixes
 - All bug fixes from 3.6.2+1 are included.
