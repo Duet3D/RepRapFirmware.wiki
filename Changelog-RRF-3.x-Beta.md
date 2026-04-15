@@ -1,7 +1,5 @@
 # RepRapFirmware changes from 3.6.2 to 3.7.0-alpha.2
 
-The changes listed at https://github.com/Duet3D/RepRapFirmware/wiki/Changelog-RRF-3.x-RC#reprapfirmware-362-rc1 are also included in this version.
-
 ## Upgrade notes
 - Duet 2 is no longer supported because of flash memory constraints. Currently it is still possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
 - The M408 command has been withdrawn. This means that old versions of PanelDue with ATSAM3S2BA processors (which have too little flash memory to run version 3 firmware) are no longer supported.
