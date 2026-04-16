@@ -3,6 +3,7 @@
 ## Upgrade notes
 - Duet 2 is no longer supported because of flash memory constraints. Currently it is still possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
 - The M408 command has been withdrawn. This means that old versions of PanelDue with ATSAM3S2BA processors (which have too little flash memory to run version 3 firmware) are no longer supported.
+- Multiple motion systems are no longer supported on the Duet 3 Mini due to RAM constraints.
 - Due to object model changes, any attached PanelDue must be upgraded to firmware 3.7.0 or later; otherwise the PanelDue will not detect or display bed or chamber heaters, also PanelDue firmware versions prior to 3.5.2 will not recognise linear delta kinematics.
 - All Duet 3 main boards now provide two CDC channels over USB. This means that in M575 commands, device 1 is now the second USB CDC device, device 2 is now the first serial port, and device 3 is now the second serial port. In consequence, if you have a PanelDue attached to the first serial port then in the M575 command in config.g that sets up that port you must change P1 to P2. If you wish to be able to switch between 3.6.x and 3.7.x firmware then you can use a conditional block in config.g like this:
 ```
