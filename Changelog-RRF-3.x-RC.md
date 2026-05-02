@@ -9,7 +9,7 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 
 ## Bug fixes
 
-- Bug fix when uploading to slow SD cards over HTTP
+- Fixed bug when uploading to slow SD cards over HTTP
 - Fixed spurious ".-1" after G/M code number in error messages
 - Fixed off-by-one bug in the GCodeInput reader class
 - The code to update brake PWM when the VIN voltage changes updated the PWM more often than necessary
