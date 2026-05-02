@@ -6,6 +6,8 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 
 ## New features
 - M112, M108 and M122 commands received from USB are, when possible, processed immediately instead of being executed after all previous commands received have been acted on. This is not completely reliable because if several commands from USB are waiting to be executed, the USB receive buffer may be full.
+- [All Duet 3 tool and expansion boards] An additional check is now made that the Heat task has not been shut out for more than a short time, similar to the check that was already implemented on main boards
+- [Duet 3 EXP1HCL] If a quadrature encoder was used then in closed loop mode a position error could be accumulated introduced when executing repeated forward and reverse moves
 
 ## Bug fixes
 
@@ -13,13 +15,13 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 - Fixed spurious ".-1" after G/M code number in error messages
 - Fixed off-by-one bug in the GCodeInput reader class
 - The code to update brake PWM when the VIN voltage changes updated the PWM more often than necessary
-- In SBC mode: fixed status reports for PanelDue (this fix was previously released in RRF 3.6.2+1)
-- In SBC mode: fixed potentially invalid reply emulation 
-- In SBC mode the order of codes sent from RRF to DSF could get out-of-sync if multiple text-based codes were pending
-- In SBC mode the final "ok" after G28 wasn't printed
-- In SBC mode M121 is only sent to DSF if MMS are supported
-- In SBC mode RRF handled too large object model replies to DSF incorrectly
-- In SBC mode if a code from RRF/USB/AUX runs multiple macros in a row, the stack could get out of sync causing spurious stack errors via DSF
+- [Duet + SBC] Fixed status reports for PanelDue (this fix was previously released in RRF 3.6.2+1)
+- [Duet + SBC] Fixed potentially invalid reply emulation 
+- [Duet + SBC] The order of codes sent from RRF to DSF could get out-of-sync if multiple text-based codes were pending
+- [Duet + SBC] The final "ok" after G28 wasn't printed
+- [Duet + SBC] M121 is only sent to DSF if MMS are supported
+- [Duet + SBC] RRF handled too large object model replies to DSF incorrectly
+- [Duet + SBC] If a code from RRF/USB/AUX ran multiple macros in a row, the stack could get out of sync causing spurious stack errors via DSF
 
 # RepRapFirmware 3.6.2-rc.1
 
