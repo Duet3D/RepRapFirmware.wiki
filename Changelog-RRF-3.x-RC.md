@@ -1,12 +1,35 @@
+# RepRapFirmware 3.6.3-rc.1
+
+Changes listed here are since 3.6.2 except where otherwise specified.
+
+## Upgrade notes and breaking changes: none
+
+## New features
+- M112, M108 and M122 commands received from USB are, when possible, processed immediately instead of being executed after all previous commands received have been acted on. This is not completely reliable because if several commands from USB are waiting to be executed, the USB receive buffer may be full.
+
+## Bug fixes
+
+- Bug fix when uploading to slow SD cards over HTTP
+- Fixed spurious ".-1" after G/M code number in error messages
+- Fixed off-by-one bug in the GCodeInput reader class
+- The code to update brake PWM when the VIN voltage changes updated the PWM more often than necessary
+- In SBC mode: fixed status reports for PanelDue (this fix was previously released in RRF 3.6.2+1)
+- In SBC mode: fixed potentially invalid reply emulation 
+- In SBC mode the order of codes sent from RRF to DSF could get out-of-sync if multiple text-based codes were pending
+- In SBC mode the final "ok" after G28 wasn't printed
+- In SBC mode M121 is only sent to DSF if MMS are supported
+- In SBC mode RRF handled too large object model replies to DSF incorrectly
+- In SBC mode if a code from RRF/USB/AUX runs multiple macros in a row, the stack could get out of sync causing spurious stack errors via DSF
+
 # RepRapFirmware 3.6.2-rc.1
 
 Changes listed here are since 3.6.1 except where otherwise specified.
 
-## Upgrade notes and breaking changes:
+## Upgrade notes and breaking changes
 - Object model fields `inputs[N].feedRate` and `state.restorePoints[N].feedRate` are reported differently when G20 is in effect. See under Object Model Changes.
 - Previously, when using a mixing tool, object mode field `move.extruders[].rawPosition` was only updated for the first extruder in the mix. This was incorrect and it is now updated for all extruders in the mix. We are looking at deprecating `move.extruders[].rawPosition` in future. If you want to track job completion according to extrusion command vs. total expected extrusion for the job as reported by the slicer, use `job.rawExtrusion` instead.
 
-## New features:
+## New features
 - Implemented P68 option for M500, see [1160](https://github.com/Duet3D/RepRapFirmware/issues/1160)
 - G68 rotation is now implemented per motion system instead of globally
 - G68 rotation is now saved in the resurrect.g file, see [1159](https://github.com/Duet3D/RepRapFirmware/issues/1159)
