@@ -7,7 +7,6 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 ## New features
 - M112, M108 and M122 commands received from USB are, when possible, processed immediately instead of being executed after all previous commands received have been acted on. This is not completely reliable because if several commands from USB are waiting to be executed, the USB receive buffer may be full.
 - [All Duet 3 tool and expansion boards] An additional check is now made that the Heat task has not been shut out for more than a short time, similar to the check that was already implemented on main boards
-- [Duet 3 EXP1HCL] If a quadrature encoder was used then in closed loop mode a position error could be accumulated introduced when executing repeated forward and reverse moves
 
 ## Bug fixes
 
@@ -22,6 +21,7 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 - [Duet + SBC] M121 is only sent to DSF if MMS are supported
 - [Duet + SBC] RRF handled too large object model replies to DSF incorrectly
 - [Duet + SBC] If a code from RRF/USB/AUX ran multiple macros in a row, the stack could get out of sync causing spurious stack errors via DSF
+- [Duet 3 EXP1HCL] If a quadrature encoder was used then in closed loop mode a position error could be accumulated introduced when executing repeated forward and reverse moves
 
 # RepRapFirmware 3.6.2-rc.1
 
