@@ -15,6 +15,8 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 - Fixed off-by-one bug in the GCodeInput reader class
 - The code to update brake PWM when the VIN voltage changes updated the PWM more often than necessary
 - Increased G2/G3 initial/final radius difference slightly to allow for rounding error
+- Fixed axis allocation for homing moves on MMS/IDEX setups
+- ISR could fire while a filament monitor was being destroyed; FMs are now disabled before deletion
 - [Duet + SBC] Fixed status reports for PanelDue (this fix was previously released in RRF 3.6.2+1)
 - [Duet + SBC] Fixed potentially invalid reply emulation 
 - [Duet + SBC] The order of codes sent from RRF to DSF could get out-of-sync if multiple text-based codes were pending
