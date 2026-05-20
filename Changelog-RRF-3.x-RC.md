@@ -25,6 +25,7 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 - [Duet + SBC] RRF handled too large object model replies to DSF incorrectly
 - [Duet + SBC] If a code from RRF/USB/AUX ran multiple macros in a row, the stack could get out of sync causing spurious stack errors via DSF
 - [Duet 3 EXP1HCL] If a quadrature encoder was used then in closed loop mode a position error could be accumulated introduced when executing repeated forward and reverse moves
+- [Duet 3 SZP] [Duet 3 TOOL1RR] SZP was sometimes not properly reset after emergency stops
 
 # RepRapFirmware 3.6.2-rc.1
 
