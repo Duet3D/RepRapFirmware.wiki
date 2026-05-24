@@ -6,10 +6,10 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 
 ## New features
 - M112, M108 and M122 commands received from USB are, when possible, processed immediately instead of being executed after all previous commands received have been acted on. This is not completely reliable because if several commands from USB are waiting to be executed, the USB receive buffer may be full.
+- Increased the maximum radius error allowed at the end of a G2 or G3 command slightly compared to the values specified in the NIST standard, to allow for rounding error
 - [All Duet 3 tool and expansion boards] An additional check is now made that the Heat task has not been shut out for more than a short time, similar to the check that was already implemented on main boards
 
 ## Bug fixes
-
 - Fixed bug when uploading to slow SD cards over HTTP
 - Fixed spurious ".-1" after G/M code number in error messages
 - Fixed off-by-one bug in the GCodeInput reader class
@@ -17,7 +17,9 @@ Changes listed here are since 3.6.2 except where otherwise specified.
 - Increased G2/G3 initial/final radius difference slightly to allow for rounding error
 - Fixed axis allocation for homing moves on MMS/IDEX setups
 - ISR could fire while a filament monitor was being destroyed; FMs are now disabled before deletion
+- On some kinematics (e.g. delta) G1 H4 moves should have been treated as raw motor moves, but were not
 - [Duet + SBC] Fixed status reports for PanelDue (this fix was previously released in RRF 3.6.2+1)
+- [Duet + SBC] Fixed Pop error messages that were sometimes reported when a macro was executed from PanelDue
 - [Duet + SBC] Fixed potentially invalid reply emulation 
 - [Duet + SBC] The order of codes sent from RRF to DSF could get out-of-sync if multiple text-based codes were pending
 - [Duet + SBC] The final "ok" after G28 wasn't printed
