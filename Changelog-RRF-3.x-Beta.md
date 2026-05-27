@@ -1,4 +1,4 @@
-# RepRapFirmware changes from 3.6.2 to 3.7.0-alpha.2
+# RepRapFirmware changes from 3.6.3-rc.1 to 3.7.0-alpha.2
 
 ## Upgrade notes
 - Duet 2 is no longer supported because of flash memory constraints. It may still be possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
