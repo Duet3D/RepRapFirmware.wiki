@@ -48,7 +48,7 @@ Kinematics::KinematicsTypeDescriptor MyKinematicsClassName::myKinematicsDescript
 
 5. In your kinematics class, override virtual functions as needed. See the comments in file Kinematics.h for a description of those functions. In particular you must override the `GetName()` function to return the short name of your kinematics, so that it can be found and matched to the value of the M669 K parameter.
 
-It's possible to support multiple different (but related) kinematics in a single kinematics class. If you wish to do that, you will need to change the Create function to recognise multiple short names, to store the actual kinematics being implemented in a class member variable, and to have the GetName function return the name of the kinematics being implemented.
+It's possible to support multiple different (but related) kinematics in a single kinematics class. If you wish to do that, you will need to change the Create function to recognise multiple short names, to store the actual kinematics being implemented in a class member variable, and to have the GetName function return the name of the kinematics being implemented. See class CoreKinematics for an example of doing this.
 
 ## To add new kinematics to firmware 3.6.x or earlier
 
