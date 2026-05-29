@@ -50,6 +50,8 @@ Kinematics::KinematicsTypeDescriptor MyKinematicsClassName::myKinematicsDescript
 
 It's possible to support multiple different (but related) kinematics in a single kinematics class. If you wish to do that, you will need to change the Create function to recognise multiple short names, to store the actual kinematics being implemented in a class member variable, and to have the GetName function return the name of the kinematics being implemented. See class CoreKinematics for an example of doing this.
 
+It's not normally necessary to change any existing files in RepRapFirmware to support your new kinematics, you just need to include your new .cpp fie in the project. The constructor for the static KinematicsTypeDescriptor object declared in your files will cause your kinematics to be included in the list of supported kinematics automatically.
+
 ## To add new kinematics to firmware 3.6.x or earlier
 
 *Note: we won't be accepting a further requests to assign kinematics type numbers. Please add your kinematics to the 3.7 source code instead.*
