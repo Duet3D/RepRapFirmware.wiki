@@ -15,6 +15,7 @@ else
   M575 P2 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
 ```
 - In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 such a move is treated as illegal, just as it was already when the machine is in Laser or CNC mode.
+- The M301 and M304 commands are no longer supported
 - When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
   - `exists(E[n])` when `E` is not an array returns `false` instead of reporting an error
