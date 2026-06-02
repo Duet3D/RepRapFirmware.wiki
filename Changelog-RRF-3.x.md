@@ -1,3 +1,37 @@
+# RepRapFirmware 3.6.3
+
+## Upgrade notes and breaking changes: none
+
+## New features
+- M112, M108 and M122 commands received from USB are, when possible, processed immediately instead of being executed after all previous commands received have been acted on. This is not completely reliable because if several commands from USB are waiting to be executed, the USB receive buffer may be full.
+- Increased the maximum radius error allowed at the end of a G2 or G3 command slightly compared to the values specified in the NIST standard, to allow for rounding error
+- The automatically-generated object model status responses generated on channels that are busy but previously made M409 requests no longer include line numbers, even if the command currently being executed had a line number. This is so that DuetScreen can more easily distinguish those responses from regular responses to M409 commands.
+- If a USB disconnection is detected, the input buffer is cleared
+- When heater tuning is taking place the status is now reported as Busy
+- Added support for forthcoming version 1.03 of EXP3HC
+- [All Duet 3 tool and expansion boards] An additional check is now made that the Heat task has not been shut out for more than a short time, similar to the check that was already implemented on main boards
+
+## Bug fixes
+- Fixed bug when uploading to slow SD cards over HTTP
+- Fixed spurious ".-1" after G/M code number in error messages
+- Fixed off-by-one bug in the GCodeInput reader class
+- The code to update brake PWM when the VIN voltage changes updated the PWM more often than necessary
+- Increased G2/G3 initial/final radius difference slightly to allow for rounding error
+- Fixed axis allocation for homing moves on MMS/IDEX setups
+- ISR could fire while a filament monitor was being destroyed; filament monitors are now disabled before deletion
+- On some kinematics (e.g. delta) G1 H4 moves should have been treated as raw motor moves, but were not
+- When axes were hidden, movement commands could cause spurious movement on the hidden axes, see [1179](https://github.com/Duet3D/RepRapFirmware/issues/1179)
+- [Duet + SBC] Fixed status reports for PanelDue (this fix was previously released in RRF 3.6.2+1)
+- [Duet + SBC] Fixed Pop error messages that were sometimes reported when a macro was executed from PanelDue
+- [Duet + SBC] Fixed potentially invalid reply emulation 
+- [Duet + SBC] The order of codes sent from RRF to DSF could get out-of-sync if multiple text-based codes were pending
+- [Duet + SBC] The final "ok" after G28 wasn't printed
+- [Duet + SBC] M121 is only sent to DSF if MMS are supported
+- [Duet + SBC] RRF handled too large object model replies to DSF incorrectly
+- [Duet + SBC] If a code from RRF/USB/AUX ran multiple macros in a row, the stack could get out of sync causing spurious stack errors via DSF
+- [Duet 3 EXP1HCL] If a quadrature encoder was used then in closed loop mode a position error could be accumulated introduced when executing repeated forward and reverse moves
+- [Duet 3 SZP] [Duet 3 TOOL1RR] SZP was sometimes not properly reset after emergency stops
+
 # RepRapFirmware 3.6.2
 
 ## Upgrade notes and breaking changes from 3.6.1:
