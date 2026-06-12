@@ -1,4 +1,4 @@
-# RepRapFirmware changes from 3.6.3-rc.1 to 3.7.0-alpha.2
+# RepRapFirmware changes from 3.6.3-rc.1 to 3.7.0-alpha.7
 
 ## Upgrade notes
 - Duet 2 is no longer supported because of flash memory constraints. It may still be possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
@@ -15,6 +15,7 @@ else
   M575 P2 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
 ```
 - In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 such a move is treated as illegal, just as it was already when the machine is in Laser or CNC mode.
+- An additional heater fault detection mechanism has been added for tool and bed heaters (not for chamber heaters). This mechanism raises a fault if the PWM level required to maintain temperature is well in excess of the values expected from the heater model, in order to detect if the temperature sensor starts under-reading, for example if it becomes detached after heating up. If you experience this type if heater fault, try re-running heater tuning.
 - The M301 and M304 commands are no longer supported
 - When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
@@ -35,8 +36,9 @@ else
 - In expressions the preferred way to express an array is now to enclose the elements in `[ ]` instead of in `{ }`. Using `[ ]` has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
 - In expressions the `^` operator may now be used to concatenate arrays.
 - Two-slope pressure advance is implemented. This provides for one pressure advance constant being used up to a specified pressure advance distance and a second constant (normally a lower value, or zero) being used above that. See the documentation for the M572 command.
-- Added a check that the average heater PWM needed to maintain temperature is no more than about 22.5% greater than the PWM calculated from the heater model, to provide extra safety in systems where external factors might cause the temperature sensor to under-read
+- Added a check that the average heater PWM needed to maintain temperature is no more than about 22.5% (for tool heaters) or 50% (for bed heaters) greater than the PWM calculated from the heater model, to provide extra safety in systems where external factors might cause the temperature sensor to under-read
 - IP and MAC address parameters to M-commands may now be string expressions when running in standalone mode. Previously this was permitted in SBC mode only.
+- Many error messages now include the filename of the command that provoked the error as well as the line and column numbers
 - [Duet 3] The Bondtech INDX tool head is supported. The CAN/USB switch on the tool board must be set to CAN. You can either use the Bondtech link board (in which case the switch on that board must be set to CAN) or the Duet 3 Tool Distribution Board version 1.0 to connect it to your Duet 3 system.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] CAN-FD bit rate switching is supported. It should work reliably when the only expansion boards on the CAN bus are additional 6HC or 6XD boards used in expansion mode. Further work needs to be done to determine whether it can work reliably with other expansion or tool boards when there is a lot of CAN traffic. See [Enabling bit rate switching](https://docs.duet3d.com/en/User_manual/Machine_configuration/CAN_connection#enabling-bit-rate-switching) for more details.
 - [Duet 3 MB6HC] Third-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. See [Support for third-order motion control](https://docs.duet3d.com/en/User_manual/RepRapFirmware/Third_order_motion) for details. Jobs may take longer to run when third-order motion control is used. In part this is because RRF (unlike some other firmwares) continues to enforce the maximum acceleration configured in M201, so the average acceleration will be lower than when using second-order motion. Third-order motion is not yet supported on any expansion boards.
@@ -51,7 +53,7 @@ else
 - Added fields `ledStrips[].colorOrder` and `ledStrings[].maxLeds`
 
 ## Bug fixes
-- All bug fixes from 3.6.3-rc.1 are included.
+- All bug fixes from 3.6.3 are included.
 
 # RepRapFirmware 3.6.2-beta.1
 
