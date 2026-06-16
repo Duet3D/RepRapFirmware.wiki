@@ -36,7 +36,7 @@ else
 - In expressions the preferred way to express an array is now to enclose the elements in `[ ]` instead of in `{ }`. Using `[ ]` has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
 - In expressions the `^` operator may now be used to concatenate arrays.
 - Two-slope pressure advance is implemented. This provides for one pressure advance constant being used up to a specified pressure advance distance and a second constant (normally a lower value, or zero) being used above that. See the documentation for the M572 command.
-- Added a check that the average heater PWM needed to maintain temperature is no more than about 22.5% (for tool heaters) or 50% (for bed heaters) greater than the PWM calculated from the heater model, to provide extra safety in systems where external factors might cause the temperature sensor to under-read
+- Added a check that the average heater PWM needed to maintain the temperature of a tool heater is no more than about 22.5% greater than the PWM calculated from the heater model, to provide extra safety in systems where external factors might cause the temperature sensor to under-read
 - IP and MAC address parameters to M-commands may now be string expressions when running in standalone mode. Previously this was permitted in SBC mode only.
 - Many error messages now include the filename of the command that provoked the error as well as the line and column numbers
 - When a default event handler is invoked and it produces a pop-up message (e.g. because a heater fault occurred), that message is also logged to the DWC console
