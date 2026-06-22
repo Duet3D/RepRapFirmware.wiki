@@ -1,4 +1,4 @@
-# RepRapFirmware changes from 3.6.3-rc.1 to 3.7.0-alpha.7
+# RepRapFirmware changes from 3.6.3-rc.1 to 3.7.0-beta.1
 
 ## Upgrade notes
 - Duet 2 is no longer supported because of flash memory constraints. It may still be possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
@@ -15,7 +15,6 @@ else
   M575 P2 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
 ```
 - In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 such a move is treated as illegal, just as it was already when the machine is in Laser or CNC mode.
-- An additional heater fault detection mechanism has been added for tool heaters (not for bed or chamber heaters). This mechanism raises a fault if the PWM level required to maintain temperature is well in excess of the values expected from the heater model, in order to detect if the temperature sensor starts under-reading, for example if it becomes detached after heating up. If you experience this type of heater fault, try re-running heater tuning.
 - The M301 and M304 commands are no longer supported
 - When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
@@ -36,7 +35,6 @@ else
 - In expressions the preferred way to express an array is now to enclose the elements in `[ ]` instead of in `{ }`. Using `[ ]` has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
 - In expressions the `^` operator may now be used to concatenate arrays.
 - Two-slope pressure advance is implemented. This provides for one pressure advance constant being used up to a specified pressure advance distance and a second constant (normally a lower value, or zero) being used above that. See the documentation for the M572 command.
-- Added a check that the average heater PWM needed to maintain the temperature of a tool heater is no more than about 22.5% greater than the PWM calculated from the heater model, to provide extra safety in systems where external factors might cause the temperature sensor to under-read
 - IP and MAC address parameters to M-commands may now be string expressions when running in standalone mode. Previously this was permitted in SBC mode only.
 - Many error messages now include the filename of the command that provoked the error as well as the line and column numbers
 - When a default event handler is invoked and it produces a pop-up message (e.g. because a heater fault occurred), that message is also logged to the DWC console
