@@ -1,3 +1,22 @@
+# RepRapFirmware changes from 3.7.0-beta.1 to 3.7.0-beta.2
+
+## Upgrade notes: none since beta.1
+
+## New features
+- Added F parameter to M575 to allow communication with Modbus devices that require a parity bit, see [1196](https://github.com/Duet3D/RepRapFirmware/issues/1196)
+- Added M950 B parameter to allow an ambient temperature sensor to be specified (use with heated chambers)
+- [Duet 3 Mini] Added support for Duet 3 Mini WiFi version 1.03
+- [Duet + SBC] Use high drive strength on SBC MISO pin to help support higher SPI clock rates
+- [Duet + SBC] Improved the detection of restarted SPI transfers
+
+## Bug fixes
+- In beta.1 the default colour order for Neopixel/WS2812-type LED strips connected to tool/expansion boards was incorrect
+- The USB subsystem was not properly shut down during a software reset
+- Fixed pause/resume when in CNC mode and the pause occurred before a GCode line that uses an implied G0 or G1 command, see [871](https://github.com/Duet3D/RepRapFirmware/issues/871)
+- Fixed duplicate execution of urgent commands (e.g. M122) received over USB
+- Fixed deadlock when the pause.g file was aborted because of an error
+- [Duet 3 MB6HC] [Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
+
 # RepRapFirmware changes from 3.6.3 to 3.7.0-beta.1
 
 ## Upgrade notes
