@@ -5,7 +5,7 @@
 ## New features
 - Added F parameter to M575 to allow communication with Modbus devices that require a parity bit, see [1196](https://github.com/Duet3D/RepRapFirmware/issues/1196)
 - Added M950 B parameter to allow an ambient temperature sensor to be specified (use with heated chambers)
-- [Duet 3 Mini] Added support for Duet 3 Mini WiFi version 1.03
+- [Duet 3 Mini WiFi] Added support for Duet 3 Mini WiFi version 1.03
 - [Duet + SBC] Use high drive strength on SBC MISO pin to help support higher SPI clock rates
 - [Duet + SBC] Improved the detection of restarted SPI transfers
 
