@@ -15,6 +15,7 @@
 - Fixed pause/resume when in CNC mode and the pause occurred before a GCode line that uses an implied G0 or G1 command, see [871](https://github.com/Duet3D/RepRapFirmware/issues/871)
 - Fixed duplicate execution of urgent commands (e.g. M122) received over USB
 - Fixed deadlock when the pause.g file was aborted because of an error
+- When USB disconnected incomplete lines of GCode were left in the buffer, causing the following command to be processed incorrectly
 - [Duet 3 MB6HC] [Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
 
 # RepRapFirmware changes from 3.6.3 to 3.7.0-beta.1
