@@ -1,3 +1,17 @@
+# RepRapFirmware 3.6.4 (in preparation)
+
+## Upgrade notes and breaking changes: none
+
+## New features
+- [Duet 3 Mini] Added support for Duet 3 Mini WiFi version 1.03
+- [Duet + SBC] Improved the detection of restarted SPI transfers
+
+## Bug fixes
+- Fixed duplicate execution of urgent commands (e.g. M122) received over USB
+- Fixed deadlock when the pause.g file was aborted because of an error
+- When USB disconnected incomplete lines of GCode were left in the buffer, causing the following command to be processed incorrectly
+- [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
+
 # RepRapFirmware 3.6.3
 
 ## Upgrade notes and breaking changes: none
