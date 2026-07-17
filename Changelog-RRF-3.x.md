@@ -3,7 +3,7 @@
 ## Upgrade notes and breaking changes: none
 
 ## New features
-- [Duet 3 Mini] Added support for Duet 3 Mini WiFi version 1.03
+- [Duet 3 Mini WiFi] Added support for Duet 3 Mini WiFi version 1.03
 - [Duet + SBC] Improved the detection of restarted SPI transfers
 
 ## Bug fixes
