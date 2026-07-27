@@ -4,10 +4,19 @@
 
 ## New features
 - Added F parameter to M575 to allow communication with Modbus devices that require a parity bit, see [1196](https://github.com/Duet3D/RepRapFirmware/issues/1196)
-- Added M950 B parameter to allow an ambient temperature sensor to be specified (use with heated chambers)
+- Added M950 B parameter to allow an ambient temperature sensor to be specified for a tool heater (for use with heated chambers)
+- Relative G0 and G1 moves are now stop at machine limits instead of throwing errors if they would go outside the limits
+- When a driver on an expansion board is stopped by a homing switch or probe also on an expansion board, the stop position is more accurate because the latency in sending the message from the switch or prove over CAN is compensated for
+- Simulation speed has been improved
+- When a sequence of move from standstill involves no CAN-connected drives, the delay before starting the first move is reduced from 50ms to 10ms
+- Added M959 command to shut down heaters etc. on CAN-connected boards that lose communication with the main board
 - [Duet 3 Mini WiFi] Added support for Duet 3 Mini WiFi version 1.03
 - [Duet + SBC] Use high drive strength on SBC MISO pin to help support higher SPI clock rates
 - [Duet + SBC] Improved the detection of restarted SPI transfers
+- [TOOL1LC] [EXP1XD] Improved the maximum step rate available especially when input shaping is used
+
+## Object model changes
+- Added field `move.currentMove.filePosition`
 
 ## Bug fixes
 - In beta.1 the default colour order for Neopixel/WS2812-type LED strips connected to tool/expansion boards was incorrect
@@ -15,7 +24,12 @@
 - Fixed pause/resume when in CNC mode and the pause occurred before a GCode line that uses an implied G0 or G1 command, see [871](https://github.com/Duet3D/RepRapFirmware/issues/871)
 - Fixed duplicate execution of urgent commands (e.g. M122) received over USB
 - Fixed deadlock when the pause.g file was aborted because of an error
+- Fixed invalid user position after an aborted move
+- Fixed blocking M591 command from macro file in standalone mode
+- Fixed slow probing when using a Z probe on a CAN-connected board
+- Fixed extrusion stopping when 3rd order motion is enabled
 - When USB disconnected incomplete lines of GCode were left in the buffer, causing the following command to be processed incorrectly
+- When probing at a defined point the user position wasn't updated after the move to the dive height above probe point, so it stayed at the trigger height until the next move
 - [Duet 3 MB6HC] [Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
 
 # RepRapFirmware changes from 3.6.3 to 3.7.0-beta.1
