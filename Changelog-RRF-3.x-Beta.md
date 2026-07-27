@@ -1,6 +1,7 @@
 # RepRapFirmware changes from 3.7.0-beta.1 to 3.7.0-beta.2
 
-## Upgrade notes: none since beta.1
+## Upgrade notes
+- If you are using a Z probe on a CAN-connected board and your Z motor(s) is/are also on CAN-connected boards then you may need to reduce the configured trigger height a little in the M558 command for the Z probe.
 
 ## New features
 - Added F parameter to M575 to allow communication with Modbus devices that require a parity bit, see [1196](https://github.com/Duet3D/RepRapFirmware/issues/1196)
