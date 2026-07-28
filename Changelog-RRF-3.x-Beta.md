@@ -18,6 +18,7 @@
 
 ## Object model changes
 - Added field `move.currentMove.filePosition`
+- `boards[0].firmwareDate` now includes the firmware build time
 
 ## Bug fixes
 - In beta.1 the default colour order for Neopixel/WS2812-type LED strips connected to tool/expansion boards was incorrect
