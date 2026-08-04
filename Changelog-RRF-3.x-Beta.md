@@ -1,3 +1,11 @@
+# RepRapFirmware changes from 3.7.0-beta.2 to 3.7.0-beta.3
+
+## Upgrade notes
+
+## New features
+
+## Bug fixes
+
 # RepRapFirmware changes from 3.7.0-beta.1 to 3.7.0-beta.2
 
 ## Upgrade notes
