@@ -15,6 +15,7 @@
 - [Duet + SBC] The Files menu of an attached 12864 display now works, and no longer tries to mount an SD card
 - [TOOLINDX] Improved handling of the inductive heater, including calibration of the coil drive
 - [TOOLINDX] The output of a loadcell input can be inverted by prefixing the pin name with !
+- [TOOLINDX] The load cell input now reports state changes as each ADC sample is taken, so it triggers a probing move within about 1ms instead of at the status reporting interval
 
 ## Object model changes
 - Added field `sensors.filamentMonitors[].filamentPresent`, which is reported for filament monitors that can detect the presence of filament
