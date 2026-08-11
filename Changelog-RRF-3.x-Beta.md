@@ -10,6 +10,8 @@
 - General-purpose input ports can now be fed by a filament monitor, using `M950 J C"fm<N>.switch"` for the filament sensing switch or `M950 J C"fm<N>.motion"` for its motion detection. See [#1185](https://github.com/Duet3D/RepRapFirmware/issues/1185)
 - Calibration data of filament monitors on CAN-connected boards is now reported in the object model. See [#756](https://github.com/Duet3D/RepRapFirmware/issues/756)
 - Error messages generated when tuning a heater on a CAN-connected board now include the reason for the failure
+- Added Z probe type 12 (load cell probe) for probes on CAN-connected boards, with the `M558 V` parameter setting the scale in grams per count
+- Marked the memory management fault dispatcher as externally visible, in preparation for building with link-time optimisation
 - [Duet + SBC] The Files menu of an attached 12864 display now works, and no longer tries to mount an SD card
 - [TOOLINDX] Improved handling of the inductive heater, including calibration of the coil drive
 - [TOOLINDX] The output of a loadcell input can be inverted by prefixing the pin name with !
@@ -17,6 +19,7 @@
 ## Object model changes
 - Added field `sensors.filamentMonitors[].filamentPresent`, which is reported for filament monitors that can detect the presence of filament
 - Field `sensors.filamentMonitors[].calibrated` is now populated for filament monitors on CAN-connected boards too
+- Added fields `sensors.probes[].force` and `sensors.probes[].gramsPerCount`, which are reported for load cell probes
 
 ## Bug fixes
 - [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)
