@@ -1,6 +1,7 @@
 # RepRapFirmware changes from 3.7.0-beta.2 to 3.7.0-beta.3
 
 ## Upgrade notes
+- If you have configured a load cell probe (type 12), the `G31 P` trigger threshold is now in grams instead of raw ADC counts. Multiply your previous threshold by the `M558 V` scale to convert it.
 - M116 with no parameters now waits for the tools used by the motion system it is running on, for tools that are not allocated to any motion system, and for slow heaters. Previously it waited only for the current tool and slow heaters.
 
 ## New features
@@ -11,6 +12,10 @@
 - Calibration data of filament monitors on CAN-connected boards is now reported in the object model. See [#756](https://github.com/Duet3D/RepRapFirmware/issues/756)
 - Error messages generated when tuning a heater on a CAN-connected board now include the reason for the failure
 - Added Z probe type 12 (load cell probe) for probes on CAN-connected boards, with the `M558 V` parameter setting the scale in grams per count
+- Load cell probes are now tared automatically when the probe is created and again at the start of each probing move, so no manual taring is needed before probing
+- The `G31 P` trigger threshold for load cell probes is now specified in grams and may be negative to trigger when the force falls to the threshold
+- Added `M558 U` parameter to define a safe window for the load cell preload in grams; probing is refused if the preload measured at the start of a probing move is outside this window
+- Probing with a load cell probe is refused if the load cell reading is invalid because the cell is dead or saturated
 - Marked the memory management fault dispatcher as externally visible, in preparation for building with link-time optimisation
 - [Duet + SBC] The Files menu of an attached 12864 display now works, and no longer tries to mount an SD card
 - [TOOLINDX] Improved handling of the inductive heater, including calibration of the coil drive
@@ -21,6 +26,8 @@
 - Added field `sensors.filamentMonitors[].filamentPresent`, which is reported for filament monitors that can detect the presence of filament
 - Field `sensors.filamentMonitors[].calibrated` is now populated for filament monitors on CAN-connected boards too
 - Added fields `sensors.probes[].force` and `sensors.probes[].gramsPerCount`, which are reported for load cell probes
+- Added field `sensors.probes[].preload`, which reports the load measured at the last tare of a load cell probe
+- Field `sensors.probes[].force` is now reported relative to the last tare, and `sensors.probes[].value` includes the tare baseline in raw counts as a second element
 
 ## Bug fixes
 - [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)
