@@ -9,6 +9,7 @@
 - The P parameter of M116 now accepts multiple tool numbers, and `M116 P` with no tool numbers waits for all tools. See [#1240](https://github.com/Duet3D/RepRapFirmware/issues/1240)
 - Added `M564 R` parameter to control what happens when a relative move exceeds the axis limits. `M564 R1` (the default) clamps the move to the limits, `M564 R0` throws an error as for absolute moves.
 - General-purpose input ports can now be fed by a filament monitor, using `M950 J C"fm<N>.switch"` for the filament sensing switch or `M950 J C"fm<N>.motion"` for its motion detection. See [#1185](https://github.com/Duet3D/RepRapFirmware/issues/1185)
+- General-purpose input ports can also be fed by the triggered state of a Z probe using `M950 J C"probe<N>"`; combined with `M574 E` this lets a load cell probe terminate filament loading moves when the filament presses against the nozzle
 - Calibration data of filament monitors on CAN-connected boards is now reported in the object model. See [#756](https://github.com/Duet3D/RepRapFirmware/issues/756)
 - Error messages generated when tuning a heater on a CAN-connected board now include the reason for the failure
 - Added Z probe type 12 (load cell probe) for probes on CAN-connected boards, with the `M558 V` parameter setting the scale in grams per count
@@ -16,18 +17,18 @@
 - The `G31 P` trigger threshold for load cell probes is now specified in grams and may be negative to trigger when the force falls to the threshold
 - Added `M558 U` parameter to define a safe window for the load cell preload in grams; probing is refused if the preload measured at the start of a probing move is outside this window
 - Probing with a load cell probe is refused if the load cell reading is invalid because the cell is dead or saturated
+- The baseline of a load cell probe now tracks slow drift continuously between probing moves and is held for the duration of each probing move
+- Added `M558.4` command to tare a load cell probe manually
 - Marked the memory management fault dispatcher as externally visible, in preparation for building with link-time optimisation
 - [Duet + SBC] The Files menu of an attached 12864 display now works, and no longer tries to mount an SD card
 - [TOOLINDX] Improved handling of the inductive heater, including calibration of the coil drive
-- [TOOLINDX] The output of a loadcell input can be inverted by prefixing the pin name with !
 - [TOOLINDX] The load cell input now reports state changes as each ADC sample is taken, so it triggers a probing move within about 1ms instead of at the status reporting interval
 
 ## Object model changes
 - Added field `sensors.filamentMonitors[].filamentPresent`, which is reported for filament monitors that can detect the presence of filament
 - Field `sensors.filamentMonitors[].calibrated` is now populated for filament monitors on CAN-connected boards too
-- Added fields `sensors.probes[].force` and `sensors.probes[].gramsPerCount`, which are reported for load cell probes
-- Added field `sensors.probes[].preload`, which reports the load measured at the last tare of a load cell probe
-- Field `sensors.probes[].force` is now reported relative to the last tare, and `sensors.probes[].value` includes the tare baseline in raw counts as a second element
+- Added object `sensors.probes[].loadCell` for load cell probes, containing `force` (relative to the last tare), `gramsPerCount`, `preload` (the load measured at the last tare) and `preloadWindow` (the `M558 U` limits)
+- `sensors.probes[].value` for load cell probes reports the tared reading, with the tare baseline in raw counts as a second element
 
 ## Bug fixes
 - [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)

@@ -2090,6 +2090,21 @@ Indicates if the scanning probe is calibrated
 ##### sensors.probes[].lastStopHeight
 Height of the probe where it stopped last time (in mm)
 
+##### sensors.probes[].loadCell
+Load cell parameters (only applicable for load cell probes, otherwise null)
+
+##### sensors.probes[].loadCell.force
+Force measured by the load cell relative to the last tare (in g)
+
+##### sensors.probes[].loadCell.gramsPerCount
+Scale of the load cell (in g per count)
+
+##### sensors.probes[].loadCell.preload
+Preload of the load cell at the last tare (in g)
+
+##### sensors.probes[].loadCell.preloadWindow[]
+Safe window for the preload (in g, low and high limit). Two equal values disable the check
+
 ##### sensors.probes[].maxProbeCount
 Maximum number of times to probe after a bad reading was determined
 
