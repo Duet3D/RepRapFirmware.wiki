@@ -11,6 +11,7 @@
 - General-purpose input ports can now be fed by a filament monitor, using `M950 J C"fm<N>.switch"` for the filament sensing switch or `M950 J C"fm<N>.motion"` for its motion detection. See [#1185](https://github.com/Duet3D/RepRapFirmware/issues/1185)
 - General-purpose input ports can also be fed by the triggered state of a Z probe using `M950 J C"probe<N>"`; combined with `M574 E` this lets a load cell probe terminate filament loading moves when the filament presses against the nozzle
 - Calibration data of filament monitors on CAN-connected boards is now reported in the object model. See [#756](https://github.com/Duet3D/RepRapFirmware/issues/756)
+- Rotating magnet filament monitors now report their AGC value, and laser filament monitors on CAN-connected boards report their shutter value. See [#756](https://github.com/Duet3D/RepRapFirmware/issues/756)
 - Error messages generated when tuning a heater on a CAN-connected board now include the reason for the failure
 - Added Z probe type 12 (load cell probe) for probes on CAN-connected boards, with the `M558 V` parameter setting the scale in grams per count
 - Load cell probes are now tared automatically when the probe is created and again at the start of each probing move, so no manual taring is needed before probing
@@ -27,16 +28,24 @@
 ## Object model changes
 - Added field `sensors.filamentMonitors[].filamentPresent`, which is reported for filament monitors that can detect the presence of filament
 - Field `sensors.filamentMonitors[].calibrated` is now populated for filament monitors on CAN-connected boards too
+- Added field `sensors.filamentMonitors[].agc` for rotating magnet filament monitors, reported for monitors on CAN-connected boards too
+- Field `sensors.filamentMonitors[].shutter` is now reported for laser filament monitors on CAN-connected boards
 - Added object `sensors.probes[].loadCell` for load cell probes, containing `force` (relative to the last tare), `gramsPerCount`, `preload` (the load measured at the last tare) and `preloadWindow` (the `M558 U` limits)
 - `sensors.probes[].value` for load cell probes reports the tared reading, with the tare baseline in raw counts as a second element
 
 ## Bug fixes
 - [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)
+- [Duet 3 MB6HC] Leadscrew adjustment moves had no effect on Z drivers running in phase stepping mode
+- The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
 - A move that could not be planned was executed anyway
+- The user position was not updated after an M558.1 calibration scan or a G29 grid probe, so it stayed at the value from before the scan
+- A Z probe created by M558 was leaked if configuring it afterwards failed
+- The number of decimal places used for the result of min() and max() was taken from the second operand instead of the larger of the two
 - CAN configuration messages containing an array parameter were built incorrectly if a further parameter followed the array
 - The position reported by rotating magnet filament monitors lagged one report behind
 - The position reported by laser filament monitors was extracted using the wrong bit mask
 - Creating or deleting an input port with `M950 J` updated the sequence number of the object model inputs key instead of the sensors key, so DWC and DSF did not pick up the change
+- [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 
 # RepRapFirmware changes from 3.7.0-beta.1 to 3.7.0-beta.2
 

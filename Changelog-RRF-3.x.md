@@ -7,9 +7,15 @@
 - [Duet + SBC] Improved the detection of restarted SPI transfers
 
 ## Bug fixes
+- The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
+- Fixed invalid user position after an aborted move
+- The user position was not updated after an M558.1 calibration scan or a G29 grid probe, so it stayed at the value from before the scan
+- The number of decimal places used for the result of min() and max() was taken from the second operand instead of the larger of the two
 - Fixed duplicate execution of urgent commands (e.g. M122) received over USB
 - Fixed deadlock when the pause.g file was aborted because of an error
 - When USB disconnected incomplete lines of GCode were left in the buffer, causing the following command to be processed incorrectly
+- CAN configuration messages containing an array parameter were built incorrectly if a further parameter followed the array
+- [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
 
 # RepRapFirmware 3.6.3
