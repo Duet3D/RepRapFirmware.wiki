@@ -91,13 +91,13 @@
 # RepRapFirmware changes from 3.6.3 to 3.7.0-beta.1
 
 ## Upgrade notes
-- Duet 2 is no longer supported because of flash memory constraints. It may still be possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
-- The M408 command has been withdrawn. This means that old versions of PanelDue with ATSAM3S2BA processors (which have too little flash memory to run version 3 firmware) are no longer supported.
-- Multiple motion systems are no longer supported on the Duet 3 Mini due to RAM constraints.
-- Due to object model changes, any attached PanelDue must be upgraded to firmware 3.7.0 or later; otherwise the PanelDue will not detect or display bed or chamber heaters, also PanelDue firmware versions prior to 3.5.2 will not recognise linear delta kinematics. The 3.7.0 PanelDueFimware is backwards-compatible so that it also works with 3.6.x series firmware.
-- HTTP protocol is no longer enabled by default. You can use the M586 command in config.g to enable HTTP or HTTPS. If you are using a WiFi module on the 6HC, `M586 I1 P0 S1` can be used to enable it there.
+- **Duet 2 is no longer supported because of flash memory constraints.** It may still be possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
+- The M408 command has been withdrawn. This means that **old versions of PanelDue with ATSAM3S2BA processors (which have too little flash memory to run version 3 firmware) are no longer supported**.
+- **Multiple motion systems are no longer supported on the Duet 3 Mini** due to RAM constraints.
+- Due to object model changes, **any attached PanelDue must be upgraded to firmware 3.7.0 or later**; otherwise the PanelDue will not detect or display bed or chamber heaters, also PanelDue firmware versions prior to 3.5.2 will not recognise linear delta kinematics. The 3.7.0 PanelDueFimware is backwards-compatible so that it also works with 3.6.x series firmware.
+- **HTTP protocol is no longer enabled by default**. You can use the M586 command in config.g to enable HTTP or HTTPS. If you are using a WiFi module on the 6HC, `M586 I1 P0 S1` can be used to enable it there.
 - The IAP files (the files used to update the main board firmware: Duet3_SDiap32_Mini5plus.bin, Duet3_SDiap32_MB6HC.bin and Duet3_SDiap32_MB6XD.bin) have been updated. You must upload these files to the SD card, because firmware 3.7 cannot use the old files to upgrade to future 3.7 series firmware or downgrade to older firmware. The new files also work with 3.6 series firmware, so if you downgrade to 3.6.x there is no need to downgrade these files.
-- All Duet 3 main boards now provide two CDC channels over USB. This means that in M575 commands, device 1 is now the second USB CDC device, device 2 is the first serial port, and device 3 is the second serial port. In consequence, if you have a PanelDue attached to the first serial port then in the M575 command in config.g that sets up that port you must change P1 to P2. If you wish to be able to switch between 3.6.x and 3.7.x firmware then you can use a conditional block in config.g like this:
+- All Duet 3 main boards now provide two CDC channels over USB. This means that **in M575 commands, device 1 is now the second USB CDC device, device 2 is the first serial port, and device 3 is the second serial port**. In consequence, **if you have a PanelDue attached to the first serial port then in the M575 command in config.g that sets up that port you must change P1 to P2**. If you wish to be able to switch between 3.6.x and 3.7.x firmware then you can use a conditional block in config.g like this:
 ```
 if take(boards[0].firmwareVersion,3) = "3.6"
   M575 P1 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
