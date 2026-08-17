@@ -20,9 +20,10 @@
 - Probing with a load cell probe is refused if the load cell reading is invalid because the cell is dead or saturated
 - The baseline of a load cell probe now tracks slow drift continuously between probing moves and is held for the duration of each probing move
 - Added `M558.4` command to tare a load cell probe manually
+- G68 without parameters now reports the current rotation angle and centre
 - Marked the memory management fault dispatcher as externally visible, in preparation for building with link-time optimisation
 - [Duet + SBC] The Files menu of an attached 12864 display now works, and no longer tries to mount an SD card
-- [TOOLINDX] Improved handling of the inductive heater, including calibration of the coil drive
+- [TOOLINDX] Improved handling of the inductive heater, including calibration of the coil drive and fast detection of missing tool
 - [TOOLINDX] The load cell input now reports state changes as each ADC sample is taken, so it triggers a probing move within about 1ms instead of at the status reporting interval
 
 ## Object model changes
@@ -34,8 +35,6 @@
 - `sensors.probes[].value` for load cell probes reports the tared reading, with the tare baseline in raw counts as a second element
 
 ## Bug fixes
-- [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)
-- [Duet 3 MB6HC] Leadscrew adjustment moves had no effect on Z drivers running in phase stepping mode
 - The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
 - A move that could not be planned was executed anyway
 - The user position was not updated after an M558.1 calibration scan or a G29 grid probe, so it stayed at the value from before the scan
@@ -45,7 +44,13 @@
 - The position reported by rotating magnet filament monitors lagged one report behind
 - The position reported by laser filament monitors was extracted using the wrong bit mask
 - Creating or deleting an input port with `M950 J` updated the sequence number of the object model inputs key instead of the sensors key, so DWC and DSF did not pick up the change
+- Fixed possible divide-by-zero when performing extruder-only moves on mixing tools
+- [Duet 3 Mini Ethernet] The Ethernet task stack could overflow, resulting in a restart due to a Hard Fault
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
+- [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)
+- [Duet 3 MB6HC] Leadscrew adjustment moves had no effect on Z drivers running in phase stepping mode
+- [Duet 3 expansion and tool boards] If a spin lockup was detected then the expansion or tool board reset with the software reset reason given as Assertion Failure instead of as Heat Task Stuck
+- [Duet 3 expansion and tool boards with I2C support] If a reset was commanded when an I2C transaction was in progress, the I2Ctransaction was aborted, which could prevent the I2C device being re-initialised after the reset 
 
 # RepRapFirmware changes from 3.7.0-beta.1 to 3.7.0-beta.2
 
