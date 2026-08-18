@@ -1,7 +1,8 @@
 # RepRapFirmware changes from 3.7.0-beta.2 to 3.7.0-beta.3
 
 ## Upgrade notes
-- If you have configured a load cell probe (type 12), the `G31 P` trigger threshold is now in grams instead of raw ADC counts. Multiply your previous threshold by the `M558 V` scale to convert it.
+- [INDX tool board] You must re-run heater tuning after upgrading from an earlier firmware version in order to calibrate the heater.
+- [INDX tool board] If you have configured a load cell probe (type 12), the `G31 P` trigger threshold is now in grams instead of raw ADC counts. Multiply your previous threshold by the `M558 V` scale to convert it.
 - M116 with no parameters now waits for the tools used by the motion system it is running on, for tools that are not allocated to any motion system, and for slow heaters. Previously it waited only for the current tool and slow heaters.
 
 ## New features
