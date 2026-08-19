@@ -42,8 +42,17 @@ Orientation of the accelerometer
 ##### boards[].accelerometer.points (Board)
 Number of collected data points in the last run or 0 if it failed
 
+##### boards[].accelerometer.resolution (Board)
+Resolution the accelerometer is programmed for (in bits) or 0 if unknown
+
 ##### boards[].accelerometer.runs (Board)
 Number of completed sampling runs
+
+##### boards[].accelerometer.samplingRate (Board)
+Rate the accelerometer is programmed for (in Hz) or 0 if unknown
+
+*Note:* This is the rate the accelerometer settled on, which may be lower than the one M955 asked for.
+Once it has completed a run, the rate measured during that run is reported instead
 
 #### boards[].canAddress (Board)
 CAN address of this board or null if not applicable
@@ -1670,8 +1679,8 @@ This property may be one of the following:
 - zvd: ZVD
 - zvdd: ZVDD
 - zvddd: ZVDDD
-- eI2: EI2 (2-hump)
-- eI3: EI3 (3-hump)
+- ei2: EI2 (2-hump)
+- ei3: EI3 (3-hump)
 - custom: Custom
 
 #### move.speedFactor
