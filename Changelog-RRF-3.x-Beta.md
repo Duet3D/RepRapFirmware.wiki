@@ -1,3 +1,8 @@
+# RepRapFirmware changes from 3.7.0-beta.3 to 3.7.0-beta.4
+
+## New features
+- [1HCL, Motor 23CL, INDX tool board] Motor load detection endstops (`M574 S3` and `M574 S4`) now work on drivers running in closed loop mode, using the encoder position error instead of StallGuard, which is unavailable in that mode. The endstop triggers when the position error exceeds the error threshold set by `M569.1 E`
+
 # RepRapFirmware changes from 3.7.0-beta.2 to 3.7.0-beta.3
 
 ## Upgrade notes
