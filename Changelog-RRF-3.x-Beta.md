@@ -56,6 +56,7 @@
 - The position reported by laser filament monitors was extracted using the wrong bit mask
 - Creating or deleting an input port with `M950 J` updated the sequence number of the object model inputs key instead of the sensors key, so DWC and DSF did not pick up the change
 - Fixed possible divide-by-zero when performing extruder-only moves on mixing tools
+- In 3.7.0-beta.2 it was not possible to tune a heater on an expansion board, see [#1255](https://github.com/Duet3D/RepRapFirmware/issues/1255)
 - [Duet 3 Mini Ethernet] The Ethernet task stack could overflow, resulting in a restart due to a Hard Fault
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)
