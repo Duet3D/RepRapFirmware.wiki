@@ -1,5 +1,8 @@
 # RepRapFirmware changes from 3.7.0-beta.3 to 3.7.0-beta.4
 
+## Upgrade notes
+- Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
+
 ## New features
 - Added endstop type `M574 S5`, which homes against the encoder of a driver on a CAN-connected board instead of against StallGuard. It triggers when the motor falls behind the commanded position by the first value of `M569.1 E`, works in open loop as well as closed loop mode, and needs no tuning
 - Added `M569.1 B` parameter to configure a position error deadband that is applied while no movement is commanded, to stop closed loop drivers reacting to encoder noise at standstill. See [#1258](https://github.com/Duet3D/RepRapFirmware/issues/1258)
