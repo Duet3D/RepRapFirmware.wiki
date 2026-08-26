@@ -1,3 +1,42 @@
+# RepRapFirmware 3.7.0-rc.1
+
+Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
+
+## Upgrade notes
+- Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
+
+## New features
+- Added endstop type `M574 S5`, which homes against the encoder of a driver on a CAN-connected board instead of against StallGuard. It triggers when the motor falls behind the commanded position by the first value of `M569.1 E`, works in open loop as well as closed loop mode, and needs no tuning
+- Added `M569.1 B` parameter to configure a position error deadband that is applied while no movement is commanded, to stop closed loop drivers reacting to encoder noise at standstill. See [#1258](https://github.com/Duet3D/RepRapFirmware/issues/1258)
+- Phase stepping is now supported for drivers on CAN-connected boards; M970 to M970.3 are forwarded to them. An axis cannot use phase stepping if it mixes local and CAN-connected drivers
+- Added S, J and O parameters to M569.2 to correct the microstep table of TMC5160-class drivers by harmonics of the electrical cycle, for local and CAN-connected drivers and on main boards running in expansion mode
+- Added M970.3 to apply the same correction to the commutation waveform in phase stepping mode
+- Phase stepping defers the driver status poll while stepping fast, raising the coil current update rate from 8kHz to about 10kHz and with it the maximum speed at which phase stepping remains accurate
+- [Duet + SBC] File writes are now buffered and performed in the background, so tasks writing files (for example the CAN receiver during remote accelerometer recordings) no longer block on the SBC transfer; the M576 F parameter is no longer used
+- [Duet 2] Added I2C bus recovery: a device left holding SDA low is now recovered automatically, and M122 reports the number of bus recoveries
+- Accelerometer collections on CAN-connected boards are no longer limited to 65535 samples
+
+## Object model changes
+- Added fields `boards[].accelerometer.samplingRate` and `boards[].accelerometer.resolution`, reporting the values the accelerometer actually settled on, which may be lower than the ones M955 asked for
+
+## Bug fixes
+- A homing move that used a stall endstop on a CAN-connected board jerked the axis back to almost the start of the move when the endstop triggered
+- A stall endstop on a CAN-connected board stayed triggered after the homing move ended, until the next homing move
+- After a job using multiple motion systems ended or was aborted, the second motion system kept its axes and its tool, so the next job could not allocate them
+- Syncing motion systems with M598 did not update the ring start coordinates, so the next move of a motion system could see a sub-step position error on every axis
+- A move that was rejected while reading its feed rate or extrusion amount left the user position updated, so the next move was planned from a position that was never reached; in G93 mode a missing F parameter triggered this on every move
+- Stall and open load detection used a stale step interval on drivers running in phase stepping mode
+- [Duet 3 MB6HC] M566 P1 was ignored, so retractions and Z hops no longer overlapped printing moves. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
+- [Duet 3 MB6HC] The first move after a standstill could include sub-step movements of axes that were not commanded to move, making it subject to input shaping and acceleration limits. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
+- [Duet 3 MB6HC] Extrusion could stop mid-print when pressure advance was used together with third order motion. See [#1257](https://github.com/Duet3D/RepRapFirmware/issues/1257)
+- Output to a USB host that stops reading now times out after 500ms instead of 2 seconds, so a stuck USB connection ties up output buffers for less time. See [#1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
+- The default SPI clock frequency for NeoPixel LED strips gave bit times outside the WS2812B timing specification
+- The main board status LED was updated only from the CAN clock loop, so it could lag the LEDs on expansion boards by up to 211ms
+- Changing the accelerometer orientation with M955 was not reflected in the object model until the boards key was updated for another reason
+- An accelerometer collection is no longer aborted when its expansion board reconnects without having restarted
+- An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
+- [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
+
 # RepRapFirmware 3.6.3-rc.1
 
 Changes listed here are since 3.6.2 except where otherwise specified.
