@@ -1508,6 +1508,9 @@ Y positions of the leadscrews (in mm)
 #### move.limitAxes
 Limit axis positions by their minima and maxima
 
+#### move.minSpeed
+Minimum allowed movement speed (in mm/min)
+
 #### move.noMovesBeforeHoming
 Indicates if standard moves are forbidden if the corresponding axis is not homed
 
