@@ -3,8 +3,12 @@
 ## Upgrade notes and breaking changes: none
 
 ## New features
-- [Duet 3 Mini WiFi] Added support for Duet 3 Mini WiFi version 1.03
+- [Duet 3 Mini WiFi] Added support for Duet 3 Mini WiFi version 1.04
+- [Duet 2] Added I2C bus recovery: a device left holding SDA low is now recovered automatically, and M122 reports the number of bus recoveries
+- Accelerometer collections on CAN-connected boards are no longer limited to 65535 samples
+- Enabling the Move debug bad-moves flag with M111 now also reports feed rate clamping, late and orphaned segment continuations, per-drive overspeed and a position residual audit at M400 on boards that support multiple motion systems; a further Move debug flag halts the machine when one of these is detected
 - [Duet + SBC] Improved the detection of restarted SPI transfers
+- [Duet + SBC] M598 is now forwarded to DSF like M596 and M606
 
 ## Bug fixes
 - The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
@@ -15,7 +19,19 @@
 - Fixed deadlock when the pause.g file was aborted because of an error
 - When USB disconnected incomplete lines of GCode were left in the buffer, causing the following command to be processed incorrectly
 - CAN configuration messages containing an array parameter were built incorrectly if a further parameter followed the array
+- A stall endstop on a CAN-connected board stayed triggered after the homing move ended, until the next homing move
+- After a job using multiple motion systems ended or was aborted, the second motion system kept its axes and its tool, so the next job could not allocate them
+- Syncing motion systems with M598 did not update the ring start coordinates, so the next move of a motion system could see a sub-step position error on every axis
+- M598 updated the coordinates of the commanded motion system instead of the channel's own one, corrupting the other motion system's position and feed rate when M596 was in effect
+- A move that was rejected while reading its feed rate or extrusion amount left the user position updated, so the next move was planned from a position that was never reached; in G93 mode a missing F parameter triggered this on every move
+- Locking all motion systems released the wrong locks when one of them could not be taken, see [1251](https://github.com/Duet3D/RepRapFirmware/issues/1251)
+- The K parameter of M574 was not range checked, so an out-of-range Z probe number created an endstop that never triggered, see [1275](https://github.com/Duet3D/RepRapFirmware/issues/1275)
+- Object model field move.axes[].reducedAcceleration reported the lower of the reduced and normal acceleration instead of the configured reduced value
+- Changing the accelerometer orientation with M955 was not reflected in the object model until the boards key was updated for another reason
+- An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
+- Output to a USB host that stops reading now times out after 500ms instead of 2 seconds, see [1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
+- [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
 
 # RepRapFirmware 3.6.3

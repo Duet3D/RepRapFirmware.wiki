@@ -15,9 +15,13 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - [Duet + SBC] File writes are now buffered and performed in the background, so tasks writing files (for example the CAN receiver during remote accelerometer recordings) no longer block on the SBC transfer; the M576 F parameter is no longer used
 - [Duet 2] Added I2C bus recovery: a device left holding SDA low is now recovered automatically, and M122 reports the number of bus recoveries
 - Accelerometer collections on CAN-connected boards are no longer limited to 65535 samples
+- Enabling the Move debug bad-moves flag with M111 now also reports feed rate clamping, late and orphaned segment continuations, per-drive overspeed and a position residual audit at M400 on boards that support multiple motion systems; a further Move debug flag halts the machine when one of these is detected
+- [Duet + SBC] M598 is now forwarded to DSF like M596 and M606
+- [Duet 3 INDX] M122 now includes the driver temperature for TMC2240 drivers used in SPI mode
 
 ## Object model changes
 - Added fields `boards[].accelerometer.samplingRate` and `boards[].accelerometer.resolution`, reporting the values the accelerometer actually settled on, which may be lower than the ones M955 asked for
+- Added field `move.minSpeed`
 
 ## Bug fixes
 - A homing move that used a stall endstop on a CAN-connected board jerked the axis back to almost the start of the move when the endstop triggered
@@ -25,6 +29,11 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - After a job using multiple motion systems ended or was aborted, the second motion system kept its axes and its tool, so the next job could not allocate them
 - Syncing motion systems with M598 did not update the ring start coordinates, so the next move of a motion system could see a sub-step position error on every axis
 - A move that was rejected while reading its feed rate or extrusion amount left the user position updated, so the next move was planned from a position that was never reached; in G93 mode a missing F parameter triggered this on every move
+- M598 updated the coordinates of the commanded motion system instead of the channel's own one, corrupting the other motion system's position and feed rate when M596 was in effect
+- Locking all motion systems released the wrong locks when one of them could not be taken. See [#1251](https://github.com/Duet3D/RepRapFirmware/issues/1251)
+- The K parameter of M574 was not range checked, so an out-of-range Z probe number created an endstop that never triggered. See [#1275](https://github.com/Duet3D/RepRapFirmware/issues/1275)
+- M591 reported bogus calibration data for a rotating magnet filament monitor when the filament had not moved; it now reports "filament not moving". See [#916](https://github.com/Duet3D/RepRapFirmware/issues/916)
+- Object model field move.axes[].reducedAcceleration reported the lower of the reduced and normal acceleration instead of the configured reduced value
 - Stall and open load detection used a stale step interval on drivers running in phase stepping mode
 - [Duet 3 MB6HC] M566 P1 was ignored, so retractions and Z hops no longer overlapped printing moves. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
 - [Duet 3 MB6HC] The first move after a standstill could include sub-step movements of axes that were not commanded to move, making it subject to input shaping and acceleration limits. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
