@@ -8,7 +8,7 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 ## New features
 - Added endstop type `M574 S5`, which homes against the encoder of a driver on a CAN-connected board instead of against StallGuard. It triggers when the motor falls behind the commanded position by the first value of `M569.1 E`, works in open loop as well as closed loop mode, and needs no tuning
 - Added `M569.1 B` parameter to configure a position error deadband that is applied while no movement is commanded, to stop closed loop drivers reacting to encoder noise at standstill. See [#1258](https://github.com/Duet3D/RepRapFirmware/issues/1258)
-- Phase stepping is now supported for drivers on CAN-connected boards; M970 to M970.3 are forwarded to them. An axis cannot use phase stepping if it mixes local and CAN-connected drivers
+- Phase stepping is now supported for drivers on CAN-connected boards; M970 to M970.3 are forwarded to them. Of the expansion boards only the EXP3HC supports it, the closed loop boards do not, and an axis cannot use phase stepping if it mixes local and CAN-connected drivers
 - Added S, J and O parameters to M569.2 to correct the microstep table of TMC5160-class drivers by harmonics of the electrical cycle, for local and CAN-connected drivers and on main boards running in expansion mode
 - Added M970.3 to apply the same correction to the commutation waveform in phase stepping mode
 - Phase stepping defers the driver status poll while stepping fast, raising the coil current update rate from 8kHz to about 10kHz and with it the maximum speed at which phase stepping remains accurate
