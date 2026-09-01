@@ -44,6 +44,7 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - Changing the accelerometer orientation with M955 was not reflected in the object model until the boards key was updated for another reason
 - An accelerometer collection is no longer aborted when its expansion board reconnects without having restarted
 - An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
+- [Duet 3 Mini] Port out6 did not work
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [INDX tool board] When a "drivers" temperature sensor was configured it returned a virtual temperature based on the over-temperature warning and error status instead of the actual measured temperature
 
