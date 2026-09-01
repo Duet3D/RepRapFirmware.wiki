@@ -47,6 +47,7 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - [Duet 3 Mini] Port out6 did not work
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [INDX tool board] When a "drivers" temperature sensor was configured it returned a virtual temperature based on the over-temperature warning and error status instead of the actual measured temperature
+- Data or CRC bytes on an auxiliary serial port in device mode could match the PanelDue emergency stop sequence and stop the machine at random
 
 # RepRapFirmware 3.6.3-rc.1
 
