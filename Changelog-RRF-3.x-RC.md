@@ -45,6 +45,7 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - An accelerometer collection is no longer aborted when its expansion board reconnects without having restarted
 - An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
+- [INDX tool board] When a "drivers" temperature sensor was configured it returned a virtual temperature based on the over-temperature warning and error status instead of the actual measured temperature
 
 # RepRapFirmware 3.6.3-rc.1
 
