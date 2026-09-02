@@ -6,6 +6,7 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
 
 ## New features
+- M260 I2C send/receive is now implemented on Duet 3 main boards (Duet 3 Mini 1.01 and later, Duet 3 6HC and 6XD 1.02 and later). Connect the I2C device to the IO2 port (SDA to the 'out' pin, SCL to the 'in' pin, 3.3V devices only) and fit the IO2 input bypass jumper.
 - Added endstop type `M574 S5`, which homes against the encoder of a driver on a CAN-connected board instead of against StallGuard. It triggers when the motor falls behind the commanded position by the first value of `M569.1 E`, works in open loop as well as closed loop mode, and needs no tuning
 - Added `M569.1 B` parameter to configure a position error deadband that is applied while no movement is commanded, to stop closed loop drivers reacting to encoder noise at standstill. See [#1258](https://github.com/Duet3D/RepRapFirmware/issues/1258)
 - Phase stepping is now supported for drivers on CAN-connected boards; M970 to M970.3 are forwarded to them. Of the expansion boards only the EXP3HC supports it, because the closed loop boards already drive the motor phases directly from their own control loop when running in closed loop mode. An axis cannot use phase stepping if it mixes local and CAN-connected drivers
