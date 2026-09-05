@@ -6,6 +6,8 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
 
 ## New features
+- M221 extrusion factor changes are implemented more quickly because they are applied to moves that are already queued but not yet committed. To get near-instant update of extrusion factor, enable segmentation with a segment duration default of 100ms (M669 S10) or even 50ms (M669 S20).
+- Pausing is implemented more quickly because moves that are already in the movement queue but not yet committed are turned into decelerating moves. To get near-instant pausing, enable segmentation with a segment duration default of 100ms (M669 S10) or even 50ms (M669 S20).
 - M260 I2C send/receive is now implemented on Duet 3 main boards (Duet 3 Mini 1.01 and later, Duet 3 6HC and 6XD 1.02 and later). Connect the I2C device to the IO2 port (SDA to the 'out' pin, SCL to the 'in' pin, 3.3V devices only) and fit the IO2 input bypass jumper.
 - Added endstop type `M574 S5`, which homes against the encoder of a driver on a CAN-connected board instead of against StallGuard. It triggers when the motor falls behind the commanded position by the first value of `M569.1 E`, works in open loop as well as closed loop mode, and needs no tuning
 - Added `M569.1 B` parameter to configure a position error deadband that is applied while no movement is commanded, to stop closed loop drivers reacting to encoder noise at standstill. See [#1258](https://github.com/Duet3D/RepRapFirmware/issues/1258)
