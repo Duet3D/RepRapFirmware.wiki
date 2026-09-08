@@ -3,6 +3,7 @@
 Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 
 ## Upgrade notes
+- The M955 (Configure accelerometer) and M956 (Start accelerometer data collection) commands have changed. The P parameter is optional and must be zero or omitted, and the C parameter is mandatory. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m955-configure-accelerometer for details.
 - Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
 
 ## New features
@@ -19,8 +20,9 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - [Duet + SBC] File writes are now buffered and performed in the background, so tasks writing files (for example the CAN receiver during remote accelerometer recordings) no longer block on the SBC transfer; the M576 F parameter is no longer used
 - [Duet 2] Added I2C bus recovery: a device left holding SDA low is now recovered automatically, and M122 reports the number of bus recoveries
 - Accelerometer collections on CAN-connected boards are no longer limited to 65535 samples
-- Enabling the Move debug bad-moves flag with M111 now also reports feed rate clamping, late and orphaned segment continuations, per-drive overspeed and a position residual audit at M400 on boards that support multiple motion systems; a further Move debug flag halts the machine when one of these is detected
+- Enabling the Move debug bad-moves flag with M111 now also reports late and orphaned segment continuations, per-drive overspeed and a position residual audit at M400 on boards that support multiple motion systems; a further Move debug flag halts the machine when one of these is detected
 - [Duet + SBC] M598 is now forwarded to DSF like M596 and M606
+- [Duet 3 EXP3HC] SPI-connected accelerometers are now supported
 - [Duet 3 INDX] M122 now includes the driver temperature for TMC2240 drivers used in SPI mode
 
 ## Object model changes
@@ -45,13 +47,14 @@ Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 - Output to a USB host that stops reading now times out after 500ms instead of 2 seconds, so a stuck USB connection ties up output buffers for less time. See [#1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
 - The default SPI clock frequency for NeoPixel LED strips gave bit times outside the WS2812B timing specification
 - The main board status LED was updated only from the CAN clock loop, so it could lag the LEDs on expansion boards by up to 211ms
+- Data or CRC bytes on an auxiliary serial port in device mode could match the PanelDue emergency stop sequence and stop the machine at random
 - Changing the accelerometer orientation with M955 was not reflected in the object model until the boards key was updated for another reason
 - An accelerometer collection is no longer aborted when its expansion board reconnects without having restarted
 - An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
 - [Duet 3 Mini] Port out6 did not work
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [INDX tool board] When a "drivers" temperature sensor was configured it returned a virtual temperature based on the over-temperature warning and error status instead of the actual measured temperature
-- Data or CRC bytes on an auxiliary serial port in device mode could match the PanelDue emergency stop sequence and stop the machine at random
+- [INDX tool board] When the tool was tuned with a strong part cooling fan and the nozzle close to a surface, when tuning completed RRF typically reported that the measured behaviour was inconsistent.
 
 # RepRapFirmware 3.6.3-rc.1
 
