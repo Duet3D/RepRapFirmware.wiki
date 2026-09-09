@@ -3,8 +3,9 @@
 Changes listed here are since 3.7.0-beta.3 except where otherwise specified.
 
 ## Upgrade notes
-- The M955 (Configure accelerometer) and M956 (Start accelerometer data collection) commands have changed. The P parameter is optional and must be zero or omitted, and the C parameter is mandatory. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m955-configure-accelerometer for details.
+- The M955 (Configure accelerometer) and M956 (Start accelerometer data collection) commands have changed. The P parameter must be zero and the C parameter is mandatory. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m955-configure-accelerometer for details.
 - Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
+- This release supports configuration of only one accelerometer at a time. If you have multiple tools each with its own accelerometer then you can configure the appropriate accelerometer in the tool change files. We intend to support configuring multiple accelerometers in RC2 and later.
 
 ## New features
 - M221 extrusion factor changes are implemented more quickly because they are applied to moves that are already queued but not yet committed. To get near-instant update of extrusion factor, enable segmentation with a segment duration default of 100ms (M669 S10) or even 50ms (M669 S20).
