@@ -2,6 +2,8 @@
 
 ## Upgrade notes: none since rc.1
 
+-The M955 (Configure accelerometer) and M956 (Start accelerometer data collection) commands have changed. The P parameter is mandatory
+
 ## New features
 - The ability to configure multiple accelerometers has been restored. Use a different M955/M956 P parameter (in the range 0 to 9) for each accelerometer. Only one accelerometer can be connected to each board.
 - The default fan PWM used during heater tuning has been increased from 0.7 to 0.8 to give better cooling rate prediction across the PWM range 0.4 to 1.0.
