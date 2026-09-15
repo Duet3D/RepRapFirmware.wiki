@@ -1,12 +1,14 @@
 # RepRapFirmware 3.7.0-rc.2 (in preparation)
 
-## Upgrade notes: none since rc.1
+## Upgrade notes
 
-- The M955 (Configure accelerometer) and M956 (Start accelerometer data collection) commands have changed. The P parameter is mandatory.
+- The P parameter in the M955 (Configure accelerometer) and M956 (Start accelerometer data collection) is now mandatory.
+- [M23CL] [TOOLINDX] The board temperature sensor is no longer addressable as a thermistor. Instead it must be addressed as sensor type "board-temp".
 
 ## New features
 - The ability to configure multiple accelerometers has been restored. Use a different M955/M956 P parameter (in the range 0 to 9) for each accelerometer. Only one accelerometer can be connected to each board.
 - The default fan PWM used during heater tuning has been increased from 0.7 to 0.8 to give better cooling rate prediction across the PWM range 0.4 to 1.0.
+- New sensor type `board-temp` has been added to support board temperature monitoring on those boards that support it (currently M23CL and INDX).
 
 ## Bug fixes:
 - The excess PWM protection on INDX did not take account of extra PWM required when melting filament.
