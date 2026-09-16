@@ -2229,6 +2229,7 @@ This property may be one of the following:
 - zProbeAsEndstop: Z-probe acts as an endstop
 - motorStallAny: Motor stall detection stops all the drives when triggered
 - motorStallIndividual: Motor stall detection stops individual drives when triggered
+- motorStallEncoder: Encoder position error stops all the drives when triggered
 - unknown: Unknown type
 
 #### sensors.filamentMonitors[]
