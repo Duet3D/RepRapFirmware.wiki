@@ -9,6 +9,10 @@
 - The ability to configure multiple accelerometers has been restored. Use a different M955/M956 P parameter (in the range 0 to 9) for each accelerometer. Only one accelerometer can be connected to each board.
 - The default fan PWM used during heater tuning has been increased from 0.7 to 0.8 to give better cooling rate prediction across the PWM range 0.4 to 1.0.
 - New sensor type `board-temp` has been added to support board temperature monitoring on those boards that support it (currently M23CL and INDX).
+- [EXP1HCL] [M23CL] [TOOLINDX] Phase stepping (M970) and waveform correction (M970.3) are now supported when the driver is in open loop mode
+- [EXP1HCL] [M23CL] [TOOLINDX] The M970.3 waveform correction is now applied in closed loop and assisted open loop modes, except while tuning or calibrating
+- [Duet 3 Mini 5+] [Duet 3 MB6XD] The M970 commands can now be used to configure phase stepping on CAN-connected drivers, even though these boards do not support phase stepping on their own drivers
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the M970 phase stepping commands and the M917 standstill current command are now supported. See [#1288](https://github.com/Duet3D/RepRapFirmware/issues/1288)
 
 ## Object model changes
 - Field `boards[].drivers[].direction` is now a boolean instead of an integer
@@ -24,6 +28,9 @@
 - [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the firmware date reported in the main board's object model lacked the build time. See [1279](https://github.com/Duet3D/RepRapFirmware/issues/1279)
 - [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, an unrecognised CAN message addressed to the board was ignored instead of being answered with an error
 - M201 with a T parameter did not warn that third-order motion is not applied to drivers on CAN-connected boards, nor that it is unsupported on boards other than the MB6HC
+- M584 sent a phase stepping mode reset to every CAN-connected driver it mapped even when phase stepping was not in use, which caused CAN timeouts or errors on boards that do not support phase stepping
+- M584 applied the phase stepping mode reset to the newly mapped drivers instead of the previously mapped ones
+- M970.1 and M970.2 stored the new Kv or Ka value even when a CAN-connected driver rejected it
 
 # RepRapFirmware 3.7.0-rc.1
 
