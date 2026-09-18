@@ -10,8 +10,19 @@
 - The default fan PWM used during heater tuning has been increased from 0.7 to 0.8 to give better cooling rate prediction across the PWM range 0.4 to 1.0.
 - New sensor type `board-temp` has been added to support board temperature monitoring on those boards that support it (currently M23CL and INDX).
 
-## Bug fixes:
+## Object model changes
+- Field `boards[].drivers[].direction` is now a boolean instead of an integer
+
+## Bug fixes
 - The excess PWM protection on INDX did not take account of extra PWM required when melting filament.
+- Fast pause planned the decelerating moves with wrong formulas, so pausing could command moves at far too high speeds and fail with a move error. The decelerating moves now keep the planned junction speeds and extrusion ratios, and when S-curve acceleration is in use the queued moves are run out before the pause instead
+- A pause could execute the move that was waiting to be added to the queue from the position reset by the pause, so the head moved in a straight line to the end of that move before pause.g ran
+- Every G-code processed reserved 2.2 KiB of stack in the Main task, which could cause a stack overflow when macros and expressions nest deeply
+- Object model fields move.extruders[].percentCurrent and move.extruders[].percentStstCurrent reported the values of the wrong driver
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Re-enabling a network protocol with M586 shortly after HTTP traffic failed while connections from the previous session were still in TIME_WAIT, and errors from binding the listening port were not reported
+- Messages about a CAN-connected board not responding were not flagged as errors, so DWC did not display them as such
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the firmware date reported in the main board's object model lacked the build time. See [1279](https://github.com/Duet3D/RepRapFirmware/issues/1279)
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, an unrecognised CAN message addressed to the board was ignored instead of being answered with an error
 
 # RepRapFirmware 3.7.0-rc.1
 
