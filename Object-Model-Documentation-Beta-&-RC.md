@@ -96,7 +96,8 @@ This property may be one of the following:
 - 2: SpreadCycle
 - 3: StealthChop (includes stealthChop2)
 - 4: Field-oriented control (direct)
-- 5: Driver mode is unknown
+- 5: Assisted open loop
+- 6: Driver mode is unknown
 
 ##### boards[].drivers[].status (Board)
 Driver status register value
