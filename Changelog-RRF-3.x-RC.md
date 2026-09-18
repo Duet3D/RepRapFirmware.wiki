@@ -23,6 +23,7 @@
 - Messages about a CAN-connected board not responding were not flagged as errors, so DWC did not display them as such
 - [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the firmware date reported in the main board's object model lacked the build time. See [1279](https://github.com/Duet3D/RepRapFirmware/issues/1279)
 - [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, an unrecognised CAN message addressed to the board was ignored instead of being answered with an error
+- M201 with a T parameter did not warn that third-order motion is not applied to drivers on CAN-connected boards, nor that it is unsupported on boards other than the MB6HC
 
 # RepRapFirmware 3.7.0-rc.1
 
