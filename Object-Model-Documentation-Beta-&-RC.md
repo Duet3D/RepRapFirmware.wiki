@@ -2204,6 +2204,7 @@ This property may be one of the following:
 - mcutemp: MCU temperature
 - drivers: On-board stepper driver sensors
 - driversduex: Stepper driver sensors on the DueX expansion board
+- remote: Sensor on a CAN-connected expansion board
 - unknown: Unknown temperature sensor
 
 #### sensors.endstops[]
@@ -2852,12 +2853,13 @@ List of configured tools
 Active temperatures of the associated heaters (in C)
 
 #### tools[].axes[]
-Associated axes. At present only X and Y can be mapped per tool.
+Associated axes. At present only X, Y and Z can be mapped per tool.
 
 *Note:* The order is the same as the visual axes, so by default the layout is
 [
 [0],        // X
-[1]         // Y
+[1],        // Y
+[2]         // Z
 ]
 Make sure to set each item individually so the change events are called.
 Each item is a bitmap represented as an array
