@@ -3,7 +3,7 @@
 ## Upgrade notes
 
 - The P parameter in the M955 (Configure accelerometer) and M956 (Start accelerometer data collection) is now mandatory.
-- Object model field `boards[].accelerometer` has been removed. Accelerometers are now reported as `sensors.accelerometers[]`, indexed by their M955/M956 P number, with the board they are connected to in the new `board` field. DWC and DSF from 3.7.0-rc.2 onwards expect the new location.
+- Object model field `boards[].accelerometer` has been removed. Accelerometers are now reported as `sensors.accelerometers[]`, indexed by their M955/M956 P number, with the port they were configured with in the new `port` field. DWC and DSF from 3.7.0-rc.2 onwards expect the new location.
 - [M23CL] [TOOLINDX] The board temperature sensor is no longer addressable as a thermistor. Instead it must be addressed as sensor type "board-temp".
 
 ## New features
@@ -20,7 +20,7 @@
 - [TOOL1LC] [EXP1XD] Upcoming move segments are now prepared outside the step interrupt, which avoids step timing hiccups when input shaping produces many short segments
 
 ## Object model changes
-- Added `sensors.accelerometers[]` with fields `board`, `orientation`, `points`, `resolution`, `runs` and `samplingRate`, one entry per configured M955 P number; the sensors key is updated whenever an accelerometer is configured or completes a run
+- Added `sensors.accelerometers[]` with fields `orientation`, `points`, `port`, `resolution`, `runs` and `samplingRate`, one entry per configured M955 P number; the sensors key is updated whenever an accelerometer is configured or completes a run
 - Removed `boards[].accelerometer`
 - Field `boards[].drivers[].direction` is now a boolean instead of an integer
 - Field `boards[].drivers[].config.mode` is no longer reported for drivers on expansion boards without smart drivers, such as the EXP1XD, instead of reporting spreadCycle. This requires the expansion board to run 3.7.0-rc.2 or later. See [#1285](https://github.com/Duet3D/RepRapFirmware/issues/1285)
