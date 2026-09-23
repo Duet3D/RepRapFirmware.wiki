@@ -13,9 +13,14 @@
 - [EXP1HCL] [M23CL] [TOOLINDX] The M970.3 waveform correction is now applied in closed loop and assisted open loop modes, except while tuning or calibrating
 - [Duet 3 Mini 5+] [Duet 3 MB6XD] The M970 commands can now be used to configure phase stepping on CAN-connected drivers, even though these boards do not support phase stepping on their own drivers
 - [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the M970 phase stepping commands and the M917 standstill current command are now supported. See [#1288](https://github.com/Duet3D/RepRapFirmware/issues/1288)
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the M959 connection timeout is now supported: the board turns its heaters off when time sync from the main board has been lost for longer than the timeout, and M122 reports the timeout, the number of sync losses and the number of timeout shutdowns. See [#858](https://github.com/Duet3D/RepRapFirmware/issues/858)
+- [M23CL] The drivers are disabled when the board temperature reaches 85C and re-enabled when it drops below that again. A board temperature warning event is raised above 80C and a board over-temperature event, which pauses the print, at 85C
+- [M23CL] The maximum motor current in open loop mode has been increased from 3.6A to 6.3A
+- [TOOL1LC] [EXP1XD] Upcoming move segments are now prepared outside the step interrupt, which avoids step timing hiccups when input shaping produces many short segments
 
 ## Object model changes
 - Field `boards[].drivers[].direction` is now a boolean instead of an integer
+- Field `boards[].drivers[].config.mode` is no longer reported for drivers on expansion boards without smart drivers, such as the EXP1XD, instead of reporting spreadCycle. This requires the expansion board to run 3.7.0-rc.2 or later. See [#1285](https://github.com/Duet3D/RepRapFirmware/issues/1285)
 
 ## Bug fixes
 - The excess PWM protection on INDX did not take account of extra PWM required when melting filament.
@@ -31,6 +36,9 @@
 - M584 sent a phase stepping mode reset to every CAN-connected driver it mapped even when phase stepping was not in use, which caused CAN timeouts or errors on boards that do not support phase stepping
 - M584 applied the phase stepping mode reset to the newly mapped drivers instead of the previously mapped ones
 - M970.1 and M970.2 stored the new Kv or Ka value even when a CAN-connected driver rejected it
+- M959 with B and T parameters updated the main board's copy of the connection timeout even when the expansion board did not receive the new value
+- M669 without parameters reported an error for five-bar SCARA kinematics instead of the configuration, and for SCARA kinematics its report lacked the kinematics name and showed the wrong continuous rotation setting for the distal arm. See [#1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
+- M669 K could not switch between SCARA and five-bar SCARA kinematics, the five-bar SCARA D parameter did not accept two values, and a rejected five-bar SCARA L parameter was applied anyway. See [#1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
 
 # RepRapFirmware 3.7.0-rc.1
 
