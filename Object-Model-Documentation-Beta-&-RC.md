@@ -2085,9 +2085,6 @@ Information about connected sensors including Z-probes and endstops
 #### sensors.accelerometers[]
 List of configured accelerometers, indexed by their M955/M956 P number
 
-##### sensors.accelerometers[].board
-CAN address of the board the accelerometer is connected to (0 for the main board)
-
 ##### sensors.accelerometers[].orientation
 Orientation of the accelerometer
 
@@ -2095,6 +2092,9 @@ Orientation of the accelerometer
 
 ##### sensors.accelerometers[].points
 Number of collected data points in the last run or 0 if it failed
+
+##### sensors.accelerometers[].port
+Port name(s) the accelerometer is connected to as passed to M955 C, including the CAN address prefix on expansion boards
 
 ##### sensors.accelerometers[].resolution
 Resolution the accelerometer is programmed for (in bits) or 0 if unknown
