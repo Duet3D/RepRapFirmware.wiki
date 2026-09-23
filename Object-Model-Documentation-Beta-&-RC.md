@@ -31,29 +31,6 @@ List of connected boards
 
 *Note:* The first item represents the main board
 
-#### boards[].accelerometer (Board)
-Accelerometer of this board or null if unknown
-
-##### boards[].accelerometer.orientation (Board)
-Orientation of the accelerometer
-
-*Note:* See https://docs.duet3d.com/en/Duet3D_hardware/Accessories/Duet3D_Accelerometer#orientation for a list of orientations
-
-##### boards[].accelerometer.points (Board)
-Number of collected data points in the last run or 0 if it failed
-
-##### boards[].accelerometer.resolution (Board)
-Resolution the accelerometer is programmed for (in bits) or 0 if unknown
-
-##### boards[].accelerometer.runs (Board)
-Number of completed sampling runs
-
-##### boards[].accelerometer.samplingRate (Board)
-Rate the accelerometer is programmed for (in Hz) or 0 if unknown
-
-*Note:* This is the rate the accelerometer settled on, which may be lower than the one M955 asked for.
-Once it has completed a run, the rate measured during that run is reported instead
-
 #### boards[].canAddress (Board)
 CAN address of this board or null if not applicable
 
@@ -2104,6 +2081,32 @@ Uptime of the running system (in s)
 *This field is live and can be queried using the 'f' flag*
 
 Information about connected sensors including Z-probes and endstops
+
+#### sensors.accelerometers[]
+List of configured accelerometers, indexed by their M955/M956 P number
+
+##### sensors.accelerometers[].board
+CAN address of the board the accelerometer is connected to (0 for the main board)
+
+##### sensors.accelerometers[].orientation
+Orientation of the accelerometer
+
+*Note:* See https://docs.duet3d.com/en/Duet3D_hardware/Accessories/Duet3D_Accelerometer#orientation for a list of orientations
+
+##### sensors.accelerometers[].points
+Number of collected data points in the last run or 0 if it failed
+
+##### sensors.accelerometers[].resolution
+Resolution the accelerometer is programmed for (in bits) or 0 if unknown
+
+##### sensors.accelerometers[].runs
+Number of completed sampling runs
+
+##### sensors.accelerometers[].samplingRate
+Rate the accelerometer is programmed for (in Hz) or 0 if unknown
+
+*Note:* This is the rate the accelerometer settled on, which may be lower than the one M955 asked for.
+Once it has completed a run, the rate measured during that run is reported instead
 
 #### sensors.analog[]
 *This field is live and can be queried using the 'f' flag*
