@@ -232,7 +232,7 @@
 - [Duet 3] Hiccup insertion is synchronised between main and CAN-connected expansion/tool boards
 - [Duet 3] M111 is now supported on CAN-connected expansion boards. The B parameter selects the board. The parameter letter used to set the local debug buffer size has been changed from B to F.
 - [Duet 3 MB6HC] [Duet 3 MB6HD] Debouncing is now applied to all IO_x inputs and tacho inputs. The debounce time constant is currently set to 60us, which means that glitches shorter than 60us will definitely be ignored and input changes lasting more than 120us will definitely be recognised. There is now a latency of up to 180us before changes n the input are seen by RRF.
-- [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of CAN-connected expansion/tool boards has been increased to 30
+- [Duet 3 MB6HC] [Duet 3 MB6XD] The maximum number of CAN-connected expansion/tool drivers has been increased to 30
 - [Duet 3 MB6HC] [Duet 3 MB6XD] M260.3 is supported
 - [Duet 3 MB6HC] Drivers can be switched into phase stepping mode. See the new M970 command.
 - [Duet 3 MB6HC] [Duet 3 EXP3HC] [Duet 3 EXP1HCL] M569 has a new U parameter which allows the stepper driver current scaling factor to be adjusted. This may allow the motors to run more quietly in some situations.
