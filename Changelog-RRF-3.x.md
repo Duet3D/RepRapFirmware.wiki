@@ -10,6 +10,9 @@
 - [Duet + SBC] Improved the detection of restarted SPI transfers
 - [Duet + SBC] M598 is now forwarded to DSF like M596 and M606
 
+## Object model changes
+- Field `boards[].accelerometer` is deprecated: it is only reported when M409 is called with the `o` flag, and RepRapFirmware 3.7 replaces it by `sensors.accelerometers[]`
+
 ## Bug fixes
 - The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
 - Fixed invalid user position after an aborted move
