@@ -4,7 +4,9 @@
 
 ## New features
 - [Duet 3 Mini WiFi] Added support for Duet 3 Mini WiFi version 1.04
-- [Duet 2] Added I2C bus recovery: a device left holding SDA low is now recovered automatically, and M122 reports the number of bus recoveries
+- [Duet 2][Duet 3 expansion boards] Added I2C bus recovery: a device left holding SDA low is now recovered automatically, and M122 reports the number of bus recoveries
+- [Duet 3 Toolboard 1RR] PA05 can now be used as an output
+- [Duet 3 expansion boards] Reduced the step interrupt time when adding linear move segments, which could cause hiccups on boards without a hardware FPU
 - Accelerometer collections on CAN-connected boards are no longer limited to 65535 samples
 - Enabling the Move debug bad-moves flag with M111 now also reports feed rate clamping, late and orphaned segment continuations, per-drive overspeed and a position residual audit at M400 on boards that support multiple motion systems; a further Move debug flag halts the machine when one of these is detected
 - [Duet + SBC] Improved the detection of restarted SPI transfers
@@ -33,9 +35,21 @@
 - Changing the accelerometer orientation with M955 was not reflected in the object model until the boards key was updated for another reason
 - An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
 - Output to a USB host that stops reading now times out after 500ms instead of 2 seconds, see [1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
+- Pausing could execute the waiting move from the wrong position
+- M957 driver event messages were missing a separator, see [1289](https://github.com/Duet3D/RepRapFirmware/issues/1289)
+- M669 on SCARA and five-bar SCARA kinematics: M669 without parameters reported an error on five-bar SCARA, the five-bar D parameter accepted only four values, switching between the two kinematics with M669 K did nothing, the SCARA report was malformed and a rejected L parameter was still applied, see [1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
+- FTP uploads could be corrupted because a buffer was released too early, see [1276](https://github.com/Duet3D/RepRapFirmware/issues/1276)
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
+- [Duet + SBC] The object model could get corrupted when output buffers ran low
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
+- [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] A network protocol could not be re-enabled with M586 shortly after HTTP traffic, and HTTP could stay unreachable after the Ethernet cable was reconnected
+- [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Network sockets could be recycled while still in use after a write timeout or send error, killing a newly accepted connection, and upload data was discarded when the client closed the connection before it was read
+- [Duet 3 MB6HC][Duet 3 MB6XD] io8.in no longer offers the unusable AFEC1 analog channel
+- [Duet 2 Ethernet] Unread FTP upload data was discarded when the client closed the connection, and FTP uploads reset by the client were reported as successful, see [1277](https://github.com/Duet3D/RepRapFirmware/issues/1277)
+- [Duet 3 expansion boards] A stuck spin loop detected by the tick interrupt caused an assertion failure that left heaters and drivers switched on
+- [Duet 3 expansion boards] Clearing the accelerometer FIFO could loop forever, and a slow accelerometer start was reported as a CAN timeout
+- [Duet 3 Toolboard 1LC] Fixed a temperature reading issue
 
 # RepRapFirmware 3.6.3
 
