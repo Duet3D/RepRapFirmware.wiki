@@ -39,6 +39,7 @@
 - M957 driver event messages were missing a separator, see [1289](https://github.com/Duet3D/RepRapFirmware/issues/1289)
 - M669 on SCARA and five-bar SCARA kinematics: M669 without parameters reported an error on five-bar SCARA, the five-bar D parameter accepted only four values, switching between the two kinematics with M669 K did nothing, the SCARA report was malformed and a rejected L parameter was still applied, see [1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
 - FTP uploads could be corrupted because a buffer was released too early, see [1276](https://github.com/Duet3D/RepRapFirmware/issues/1276)
+- Deleting a folder together with its contents, e.g. from DWC, failed in standalone mode when the folder contained subfolders, and only part of its contents was deleted
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [Duet + SBC] The object model could get corrupted when output buffers ran low

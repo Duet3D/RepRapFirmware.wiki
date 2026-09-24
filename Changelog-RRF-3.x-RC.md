@@ -35,9 +35,11 @@
 - Every G-code processed reserved 2.2 KiB of stack in the Main task, which could cause a stack overflow when macros and expressions nest deeply
 - Object model fields move.extruders[].percentCurrent and move.extruders[].percentStstCurrent reported the values of the wrong driver
 - M581.1 triggers whose expression contains a string value, for example a comparison against a string literal, hung the firmware
+- Deleting a folder together with its contents, e.g. from DWC, failed in standalone mode when the folder contained subfolders, and only part of its contents was deleted
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Re-enabling a network protocol with M586 shortly after HTTP traffic failed while connections from the previous session were still in TIME_WAIT, and errors from binding the listening port were not reported
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Network sockets were returned to the listening state after a write timeout or send error while a responder was still using them, so a new connection accepted on such a socket could be dropped
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Unread upload data was discarded when the client closed the connection before the responder had read it, so uploads that took longer than 4 seconds to process could be truncated
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Pin io8.in was accepted as an analog input although its ADC channel is never converted, so sensors configured on it reported stale readings. It can no longer be configured as an analog input
 - [Duet 2 Ethernet] Unread FTP upload data was discarded when the client closed the connection, and FTP uploads reset by the client were reported as successful. See [#1277](https://github.com/Duet3D/RepRapFirmware/issues/1277)
 - FTP uploads could be corrupted because the received data was released back to the network before it had been written to the file. See [#1276](https://github.com/Duet3D/RepRapFirmware/issues/1276)
 - Driver event messages raised by M957 lacked the separator between the event and its text. See [#1289](https://github.com/Duet3D/RepRapFirmware/issues/1289)
