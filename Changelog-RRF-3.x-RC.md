@@ -37,6 +37,7 @@
 - A pause could execute the move that was waiting to be added to the queue from the position reset by the pause, so the head moved in a straight line to the end of that move before pause.g ran
 - Every G-code processed reserved 2.2 KiB of stack in the Main task, which could cause a stack overflow when macros and expressions nest deeply
 - Object model fields move.extruders[].percentCurrent and move.extruders[].percentStstCurrent reported the values of the wrong driver
+- [Duet 3 MB6HC] Object model fields move.currentMove.acceleration and move.currentMove.deceleration reported meaningless values for moves without S-curve acceleration, and a negative deceleration for moves with it. See [#1299](https://github.com/Duet3D/RepRapFirmware/issues/1299)
 - M581.1 triggers whose expression contains a string value, for example a comparison against a string literal, hung the firmware
 - Deleting a folder together with its contents, e.g. from DWC, failed in standalone mode when the folder contained subfolders, and only part of its contents was deleted
 - M201 with a T parameter did not warn that third-order motion is not applied to drivers on CAN-connected boards, nor that it is unsupported on boards other than the MB6HC
