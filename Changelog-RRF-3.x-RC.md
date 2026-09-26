@@ -30,6 +30,9 @@
 
 ## Bug fixes
 - The excess PWM protection on INDX did not take account of extra PWM required when melting filament.
+- The excess PWM check on main board heaters did not allow for the extra power needed while extruding when extrusion feedforward (M309) is used
+- Heater feedforward for fan speed changes did not work when the fan was connected to an expansion board
+- Axes could end one microstep away from the commanded position after moves that used input shaping. This bug was also present in 3.6
 - Fast pause planned the decelerating moves with wrong formulas, so pausing could command moves at far too high speeds and fail with a move error. The decelerating moves now keep the planned junction speeds and extrusion ratios, and when S-curve acceleration is in use the queued moves are run out before the pause instead
 - A pause could execute the move that was waiting to be added to the queue from the position reset by the pause, so the head moved in a straight line to the end of that move before pause.g ran
 - Every G-code processed reserved 2.2 KiB of stack in the Main task, which could cause a stack overflow when macros and expressions nest deeply
