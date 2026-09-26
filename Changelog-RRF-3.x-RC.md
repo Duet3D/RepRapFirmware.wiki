@@ -1,4 +1,4 @@
-# RepRapFirmware 3.7.0-rc.2 (in preparation)
+# RepRapFirmware 3.7.0-rc.2
 
 ## Upgrade notes
 
