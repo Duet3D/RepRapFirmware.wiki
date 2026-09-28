@@ -388,9 +388,13 @@ Average heater PWM value (0..1)
 Current temperature of the heater (in C)
 
 ##### heat.heaters[].extrPwmBoost
+*This field is live and can be queried using the 'f' flag*
+
 Current feedforward PWM boost applied to the heater
 
 ##### heat.heaters[].extrTempBoost
+*This field is live and can be queried using the 'f' flag*
+
 Current temperature boost applied to the heater
 
 ##### heat.heaters[].max
@@ -2207,6 +2211,11 @@ This property may be one of the following:
 - mcutemp: MCU temperature
 - drivers: On-board stepper driver sensors
 - driversduex: Stepper driver sensors on the DueX expansion board
+- boardtemp: Board temperature sensor of an expansion board
+- current: Heater current sensor of an expansion board
+- thermopile_tpis.object: TPiS thermopile object temperature
+- thermopile_tpis.ambient: TPiS thermopile ambient temperature
+- thermopile_tpis.environment: TPiS thermopile environment temperature
 - remote: Sensor on a CAN-connected expansion board
 - unknown: Unknown temperature sensor
 
@@ -2376,7 +2385,7 @@ Minimum percentage (0..1)
 Sample distance (in mm)
 
 ##### sensors.filamentMonitors[].position (PulsedFilamentMonitor : FilamentMonitor)
-Current position of the filament monitor (in mm)
+Raw pulse count of this filament monitor (0..4095)
 
 ##### sensors.filamentMonitors[] (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Information about a rotating magnet filament monitor
@@ -2531,7 +2540,7 @@ This property may be one of the following:
 - 0: No probe
 - 1: A simple unmodulated probe (like dc42's infrared probe)
 - 2: A modulated probe (like the original one shipped with the RepRapPro Ormerod)
-- 3: Alternate analog probe (like the ultrasonic probe)
+- 3: Alternate analog probe (obsolete, should not be used any more)
 - 4: Endstop switch (obsolete, should not be used any more)
 - 5: A switch that is triggered when the probe is activated (filtered)
 - 6: Endstop switch on the E1 endstop pin (obsolete, should not be used any more)
@@ -2823,8 +2832,6 @@ This property may be one of the following:
 - idle: The machine is on but has nothing to do
 
 #### state.thisActive
-*This field is verbose and can be queried using the 'v' flag*
-
 Shorthand for inputs[state.thisInput].active
 
 #### state.thisInput
