@@ -3,6 +3,10 @@
 ## Object model changes since rc.2
 - Added `move.motionSystems[].currentMove.filePosition`, the file position of the move being executed, or null if it was not read from a file
 - Field `boards[].drivers[].config.mode` now uses the same values on every board: 4 = direct, 5 = assisted open loop, 6 = unknown. Previously boards without phase stepping support reported unknown as 4, which read as direct mode
+- Field `network.interfaces[].type` is now only reported in verbose mode on all network interfaces
+
+## Bug fixes since rc.2
+- When G29 was aborted at a grid point, for example because the probe was already triggered, the user position was left at the previous grid point. The retractprobe.g macro run at the end of G29 also saw the Z position at which the probe stopped instead of the dive height
 
 # RepRapFirmware 3.7.0-rc.2
 
