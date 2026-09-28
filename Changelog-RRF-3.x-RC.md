@@ -1,3 +1,9 @@
+# RepRapFirmware 3.7.0-rc.3 (in preparation)
+
+## Object model changes
+- Added `move.motionSystems[].currentMove.filePosition`, the file position of the move being executed, or null if it was not read from a file
+- Field `boards[].drivers[].config.mode` now uses the same values on every board: 4 = direct, 5 = assisted open loop, 6 = unknown. Previously boards without phase stepping support reported unknown as 4, which read as direct mode
+
 # RepRapFirmware 3.7.0-rc.2
 
 ## Upgrade notes
