@@ -105,8 +105,14 @@ Only the lowest 16 bits are passed in driver event messages
 #### boards[].firmwareDate (Board)
 Date of the firmware build
 
+*Note:* RRF reports this as verbose on the main board only, because expansion boards can be hot-plugged
+and verbose values are only fetched on the initial connect
+
 #### boards[].firmwareFileName (Board)
 Filename of the firmware binary
+
+*Note:* RRF reports this as verbose on the main board only, because expansion boards can be hot-plugged
+and verbose values are only fetched on the initial connect
 
 #### boards[].firmwareVersion (Board)
 Version of the firmware build
@@ -145,7 +151,13 @@ Full name of the board
 Short name of this board
 
 #### boards[].uniqueId (Board)
+*This field is verbose and can be queried using the 'v' flag*
+
 Unique identifier of the board or null if unknown
+
+*Note:* RRF reports this as verbose on the main board only, because expansion boards can be hot-plugged
+and verbose values are only fetched on the initial connect.
+It is flagged verbose here so that non-verbose board updates do not reset it on the main board.
 
 #### boards[].v12 (Board)
 *This field is live and can be queried using the 'f' flag*
@@ -256,9 +268,13 @@ Configured resistor ratio
 Name of the firmware build
 
 #### boards[].iapFileNameSBC (MainBoard : Board)
+*This field is verbose and can be queried using the 'v' flag*
+
 Filename of the IAP binary that is used for updates from the SBC or null if unsupported
 
 #### boards[].iapFileNameSD (MainBoard : Board)
+*This field is verbose and can be queried using the 'v' flag*
+
 Filename of the IAP binary that is used for updates from the SD card or null if unsupported
 
 #### boards[].maxHeaters (MainBoard : Board)
@@ -272,6 +288,8 @@ Maximum number of heaters this board can control
 Indicates if this board supports external displays
 
 #### boards[].wifiFirmwareFileName (MainBoard : Board)
+*This field is verbose and can be queried using the 'v' flag*
+
 Filename of the on-board WiFi chip or null if not present
 
 ## directories
