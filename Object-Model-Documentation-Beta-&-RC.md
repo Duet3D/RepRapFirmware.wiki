@@ -117,9 +117,10 @@ Version of the firmware build
 Amount of free RAM on this board (in bytes or null if unknown)
 
 #### boards[].maxMotors (Board)
-*This field is verbose and can be queried using the 'v' flag*
-
 Maximum number of motors this board can drive
+
+*Note:* RRF reports this as verbose on the main board only, because expansion boards can be hot-plugged
+and verbose values are only fetched on the initial connect
 
 #### boards[].mcuTemp (Board)
 *This field is live and can be queried using the 'f' flag*
