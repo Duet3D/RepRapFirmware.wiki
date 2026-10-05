@@ -21,6 +21,7 @@
 - The file info parser failed to parse a `;height` comment in a GCode file
 - Comments in the last 1 or 2 KiB of a GCode file could be ignored, so information that slicers write at the end of the file, for example the Simplify3D build time and filament usage, was not read
 - A PrusaSlicer `estimated printing time (silent mode)` comment overwrote the print time estimate with 1 second
+- M569 P{move.axes[N].drivers[M]} failed with "expected numeric operand" if the driver was on a CAN-connected expansion board
 - [TOOLINDX] The I2C0 SCL and SDA pins were the wrong way round, so the accelerometer, the LDC1612 and the encoder on that bus could not be used
 - [TOOLINDX] Temperature derating of the status LED current used integer arithmetic, so the current was not derated above 25C
 
