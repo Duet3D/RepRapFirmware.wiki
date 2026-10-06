@@ -23,6 +23,7 @@
 - A PrusaSlicer `estimated printing time (silent mode)` comment overwrote the print time estimate with 1 second
 - `M569 P{move.axes[N].drivers[M]}` failed with "expected numeric operand" if the driver was on a CAN-connected expansion board
 - `M569 P{5}` was interpreted as `M569 P5.0` instead of as `M569 P5`.
+- When collecting large amounts of data from an accelerometer connected to the main board, the board might reset with `Heat task stuck`
 - [TOOLINDX] The I2C0 SCL and SDA pin numbers were defined the wrong way round, so if an I2C error occurred on the I2C0 bus then the recovery code did not work
 - [TOOLINDX] Temperature derating of the status LED current used integer arithmetic, so the current was not derated above 25C
 
