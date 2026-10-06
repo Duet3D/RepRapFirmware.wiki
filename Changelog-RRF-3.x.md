@@ -1,3 +1,249 @@
+# RepRapFirmware 3.7.0
+
+## Upgrade notes and breaking changes from 3.6.3:
+
+- **Duet 2 is no longer supported because of flash memory constraints.** It may still be possible to compile a binary for Duet 2 if some configuration options are removed (e.g. support for linear delta kinematics).
+- The M408 command has been withdrawn. This means that **old versions of PanelDue with ATSAM3S2BA processors (which have too little flash memory to run version 3 firmware) are no longer supported**.
+- **Multiple motion systems are no longer supported on the Duet 3 Mini** due to RAM constraints.
+- Due to object model changes, **any attached PanelDue must be upgraded to firmware 3.7.0 or later**; otherwise the PanelDue will not detect or display bed or chamber heaters, also PanelDue firmware versions prior to 3.5.2 will not recognise linear delta kinematics. The 3.7.0 PanelDueFimware is backwards-compatible so that it also works with 3.6.x series firmware.
+- **HTTP protocol is no longer enabled by default**. You can use the M586 command in config.g to enable HTTP or HTTPS. If you are using a WiFi module on the 6HC, `M586 I1 P0 S1` can be used to enable it there.
+- The IAP files (the files used to update the main board firmware: Duet3_SDiap32_Mini5plus.bin, Duet3_SDiap32_MB6HC.bin and Duet3_SDiap32_MB6XD.bin) have been updated. You must upload these files to the SD card, because firmware 3.7 cannot use the old files to upgrade to future 3.7 series firmware or downgrade to older firmware. The new files also work with 3.6 series firmware, so if you downgrade to 3.6.x there is no need to downgrade these files.
+- All Duet 3 main boards now provide two CDC channels over USB. This means that **in M575 commands, device 1 is now the second USB CDC device, device 2 is the first serial port, and device 3 is the second serial port**. In consequence, **if you have a PanelDue attached to the first serial port then in the M575 command in config.g that sets up that port you must change P1 to P2**. If you wish to be able to switch between 3.6.x and 3.7.x firmware then you can use a conditional block in config.g like this:
+```
+if take(boards[0].firmwareVersion,3) = "3.6"
+  M575 P1 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
+else
+  M575 P2 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
+```
+- In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 such a move is treated as illegal, just as it was already when the machine is in Laser or CNC mode.
+- The M301 and M304 commands are no longer supported
+- When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
+- The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
+  - `exists(E[n])` when `E` is not an array returns `false` instead of reporting an error
+  - `exists(#E)` when `E` is not an array returns `false` instead of reporting an error
+  - `exists(E.f)` when `E` is not an object with a field `f` returns `false` instead of reporting an error
+  - `E[n]`, `#E` and `E.f` when `E` has the value `null` return `null` instead of reporting an error.
+- When evaluating expressions in GCode commands the `^` operator can now be used to concatenate arrays as well as strings. This means that an expression of the form `e1 ^ e2` where `e1` and `e2` are both arrays is treated differently. In RRF 3.6.x and earlier, `e1` and `e2` are converted to strings and these strings are concatenated. In RRF 3.7.0 the arrays are concatenated and the result is an array, which will only be converted to a string if the context requires it (e.g. if it is an argument of the `echo` command). So a command such as `echo [1,2] ^ [3,4,5]` will give different results depending on the RRF version.
+- If you are using a Z probe on a CAN-connected board and your Z motor(s) is/are also on CAN-connected boards then you may need to reduce the configured trigger height a little in the M558 command for the Z probe.
+- [INDX tool board] You must re-run heater tuning after upgrading from an earlier firmware version in order to calibrate the heater.
+- [INDX tool board] If you have configured a load cell probe (type 12), the `G31 P` trigger threshold is now in grams instead of raw ADC counts. Multiply your previous threshold by the `M558 V` scale to convert it.
+- M116 with no parameters now waits for the tools used by the motion system it is running on, for tools that are not allocated to any motion system, and for slow heaters. Previously it waited only for the current tool and slow heaters.
+- The M955 (Configure accelerometer) and M956 (Start accelerometer data collection) commands have changed. Both the C and the P parameter are now mandatory, and P selects which accelerometer is addressed, in the range 0 to 9, with only one accelerometer per board. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m955-configure-accelerometer for details.
+- Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
+- Object model field `boards[].accelerometer` has been removed. Accelerometers are now reported as `sensors.accelerometers[]`, indexed by their M955/M956 P number, with the port they were configured with in the new `port` field. DWC and DSF from 3.7.0-rc.2 onwards expect the new location.
+- [M23CL] [TOOLINDX] The board temperature sensor is no longer addressable as a thermistor. Instead it must be addressed as sensor type "board-temp".
+
+## New features since 3.6.3
+
+- Added support for TLS over Ethernet in standalone mode (6HC/6XD/Mini5+) and TLS over WiFi in standalone mode when the WiFi module is a ESP32S3 (e.g. MB6HC with optional WiFi module). This requires the `M552 T1` parameter to be present when the network interface is enabled for the first time after start-up. TLS protocols can be enabled using the `M586 T1` switch. See [HTTPS setup.md](https://github.com/Duet3D/RepRapFirmware/blob/3.7-dev/HTTPS%20setup.md) for instructions on how to generate suitable TLS certificates.
+- The M669 K parameter now accepts kinematics names in place of kinematics numbers. The old numbers of existing kinematics numbers are still supported for backwards compatibility. Any new kinematics added to RRF will not have kinematics numbers.
+- The mechanism for adding new kinematics to RRF has changed. It is no longer necessary to allocate a unique kinematics number to each new kinematics; a unique short name is used instead. Adding new kinematics no longer requires changes to existing source files.
+- All Duet 3 main boards now provide two CDC channels over USB. Until we produce a new device driver, Windows Device Manager shows them both as "USB Serial port". Linux hosts typically show them as "/dev/ttyACM0" and "/dev/ttyACM1". Debug messages are sent to the first one. Recommendation: use the first channel for normal commands, and the second channel only for non-blocking commands that return status information (e.g. M409, M105, M114, M119) and for emergency commands (e.g. M112, M108, M111, M122).
+- Implemented M581.1 (triggering on an object model expression becoming true). See [741](https://github.com/Duet3D/RepRapFirmware/issues/741).
+- Least-recently-used sector caching is now used when reading/writing files on the SD card, resulting in improved performance in some situations.
+- M140 and M141 now allow each bed or chamber heater number to be mapped to multiple physical heaters.
+- In expressions the preferred way to express an array is now to enclose the elements in `[ ]` instead of in `{ }`. Using `[ ]` has the advantages that an empty array can be expressed, and a single element array can be expressed without needing a trailing comma.
+- In expressions the `^` operator may now be used to concatenate arrays.
+- Two-slope pressure advance is implemented. This provides for one pressure advance constant being used up to a specified pressure advance distance and a second constant (normally a lower value, or zero) being used above that. See the documentation for the M572 command.
+- IP and MAC address parameters to M-commands may now be string expressions when running in standalone mode. Previously this was permitted in SBC mode only.
+- Many error messages now include the filename of the command that provoked the error as well as the line and column numbers
+- When a default event handler is invoked and it produces a pop-up message (e.g. because a heater fault occurred), that message is also logged to the DWC console
+- [Duet 3] The Bondtech INDX tool head is supported. The CAN/USB switch on the tool board must be set to CAN. You can either use the Bondtech link board (in which case the switch on that board must be set to CAN) or the Duet 3 Tool Distribution Board version 1.0 to connect it to your Duet 3 system.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] CAN-FD bit rate switching is supported. It should work reliably when the only expansion boards on the CAN bus are additional 6HC or 6XD boards used in expansion mode. Further work needs to be done to determine whether it can work reliably with other expansion or tool boards when there is a lot of CAN traffic. See [Enabling bit rate switching](https://docs.duet3d.com/en/User_manual/Machine_configuration/CAN_connection#enabling-bit-rate-switching) for more details.
+- [Duet 3 MB6HC] Third-order motion control (sometimes referred to as S-curve acceleration) is supported experimentally. See [Support for third-order motion control](https://docs.duet3d.com/en/User_manual/RepRapFirmware/Third_order_motion) for details. Jobs may take longer to run when third-order motion control is used. In part this is because RRF (unlike some other firmwares) continues to enforce the maximum acceleration configured in M201, so the average acceleration will be lower than when using second-order motion. Third-order motion is not yet supported on any expansion boards.
+- Added F parameter to M575 to allow communication with Modbus devices that require a parity bit, see [1196](https://github.com/Duet3D/RepRapFirmware/issues/1196)
+- Added M950 B parameter to allow an ambient temperature sensor to be specified for a tool heater (for use with heated chambers)
+- Relative G0 and G1 moves are now stop at machine limits instead of throwing errors if they would go outside the limits
+- When a driver on an expansion board is stopped by a homing switch or probe also on an expansion board, the stop position is more accurate because the latency in sending the message from the switch or prove over CAN is compensated for
+- Simulation speed has been improved
+- When a sequence of move from standstill involves no CAN-connected drives, the delay before starting the first move is reduced from 50ms to 10ms
+- Added M959 command to shut down heaters etc. on CAN-connected boards that lose communication with the main board
+- [Duet 3 Mini WiFi] Added support for Duet 3 Mini WiFi version 1.03
+- [Duet + SBC] Use high drive strength on SBC MISO pin to help support higher SPI clock rates
+- [Duet + SBC] Improved the detection of restarted SPI transfers
+- [TOOL1LC] [EXP1XD] Improved the maximum step rate available especially when input shaping is used
+- Added `M574 E` parameter to bind a general-purpose input port (created using `M950 J`) that terminates `G1 H1 E` moves. Loading moves stop when the input becomes active and unloading moves stop when it becomes inactive. `P-1` reverts to using stall detection. See [#822](https://github.com/Duet3D/RepRapFirmware/issues/822)
+- The P parameter of M116 now accepts multiple tool numbers, and `M116 P` with no tool numbers waits for all tools. See [#1240](https://github.com/Duet3D/RepRapFirmware/issues/1240)
+- Added `M564 R` parameter to control what happens when a relative move exceeds the axis limits. `M564 R1` (the default) clamps the move to the limits, `M564 R0` throws an error as for absolute moves.
+- General-purpose input ports can now be fed by a filament monitor, using `M950 J C"fm<N>.switch"` for the filament sensing switch or `M950 J C"fm<N>.motion"` for its motion detection. See [#1185](https://github.com/Duet3D/RepRapFirmware/issues/1185)
+- General-purpose input ports can also be fed by the triggered state of a Z probe using `M950 J C"probe<N>"`; combined with `M574 E` this lets a load cell probe terminate filament loading moves when the filament presses against the nozzle
+- Calibration data of filament monitors on CAN-connected boards is now reported in the object model. See [#756](https://github.com/Duet3D/RepRapFirmware/issues/756)
+- Rotating magnet filament monitors now report their AGC value, and laser filament monitors on CAN-connected boards report their shutter value. See [#756](https://github.com/Duet3D/RepRapFirmware/issues/756)
+- Error messages generated when tuning a heater on a CAN-connected board now include the reason for the failure
+- Added Z probe type 12 (load cell probe) for probes on CAN-connected boards, with the `M558 V` parameter setting the scale in grams per count
+- Load cell probes are now tared automatically when the probe is created and again at the start of each probing move, so no manual taring is needed before probing
+- The `G31 P` trigger threshold for load cell probes is now specified in grams and may be negative to trigger when the force falls to the threshold
+- Added `M558 U` parameter to define a safe window for the load cell preload in grams; probing is refused if the preload measured at the start of a probing move is outside this window
+- Probing with a load cell probe is refused if the load cell reading is invalid because the cell is dead or saturated
+- The baseline of a load cell probe now tracks slow drift continuously between probing moves and is held for the duration of each probing move
+- Added `M558.4` command to tare a load cell probe manually
+- G68 without parameters now reports the current rotation angle and centre
+- Marked the memory management fault dispatcher as externally visible, in preparation for building with link-time optimisation
+- [Duet + SBC] The Files menu of an attached 12864 display now works, and no longer tries to mount an SD card
+- [TOOLINDX] Improved handling of the inductive heater, including calibration of the coil drive and fast detection of missing tool
+- [TOOLINDX] The load cell input now reports state changes as each ADC sample is taken, so it triggers a probing move within about 1ms instead of at the status reporting interval
+- M221 extrusion factor changes are implemented more quickly because they are applied to moves that are already queued but not yet committed. To get near-instant update of extrusion factor, enable segmentation with a segment duration default of 100ms (M669 S10) or even 50ms (M669 S20).
+- Pausing is implemented more quickly because moves that are already in the movement queue but not yet committed are turned into decelerating moves. To get near-instant pausing, enable segmentation with a segment duration default of 100ms (M669 S10) or even 50ms (M669 S20).
+- M260 I2C send/receive is now implemented on Duet 3 main boards (Duet 3 Mini 1.01 and later, Duet 3 6HC and 6XD 1.02 and later). Connect the I2C device to the IO2 port (SDA to the 'out' pin, SCL to the 'in' pin, 3.3V devices only) and fit the IO2 input bypass jumper.
+- Added endstop type `M574 S5`, which homes against the encoder of a driver on a CAN-connected board instead of against StallGuard. It triggers when the motor falls behind the commanded position by the first value of `M569.1 E`, works in open loop as well as closed loop mode, and needs no tuning
+- Added `M569.1 B` parameter to configure a position error deadband that is applied while no movement is commanded, to stop closed loop drivers reacting to encoder noise at standstill. See [#1258](https://github.com/Duet3D/RepRapFirmware/issues/1258)
+- Phase stepping is now supported for drivers on CAN-connected boards; M970 to M970.3 are forwarded to them. Of the expansion boards only the EXP3HC supports it, because the closed loop boards already drive the motor phases directly from their own control loop when running in closed loop mode. An axis cannot use phase stepping if it mixes local and CAN-connected drivers
+- Added S, J and O parameters to M569.2 to correct the microstep table of TMC5160-class drivers by harmonics of the electrical cycle in step/dir mode, for local and CAN-connected drivers and on main boards running in expansion mode
+- Added M970.3 to apply the same correction to the commutation waveform in phase stepping mode
+- Phase stepping defers the driver status poll while stepping fast, raising the coil current update rate from 8kHz to about 10kHz and with it the maximum speed at which phase stepping remains accurate
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When the second motion system was used, commands such as M42 and temperature change commands that were supposed to be synchronised to the completion of the preceding move command were executed at the wrong time, or possibly not at all
+- [Duet + SBC] File writes are now buffered and performed in the background, so tasks writing files (for example the CAN receiver during remote accelerometer recordings) no longer block on the SBC transfer; the M576 F parameter is no longer used
+- Accelerometer collections on CAN-connected boards are no longer limited to 65535 samples
+- Enabling the Move debug bad-moves flag with M111 now also reports late and orphaned segment continuations, per-drive overspeed and a position residual audit at M400 on boards that support multiple motion systems; a further Move debug flag halts the machine when one of these is detected
+- [Duet + SBC] M598 is now forwarded to DSF like M596 and M606
+- [Duet 3 EXP3HC] SPI-connected accelerometers are now supported
+- [Duet 3 INDX] M122 now includes the driver temperature for TMC2240 drivers used in SPI mode
+- The ability to configure multiple accelerometers has been restored. Use a different M955/M956 P parameter (in the range 0 to 9) for each accelerometer. Only one accelerometer can be connected to each board.
+- The default fan PWM used during heater tuning has been increased from 0.7 to 0.8 to give better cooling rate prediction across the PWM range 0.4 to 1.0.
+- New sensor type `board-temp` has been added to support board temperature monitoring on those boards that support it (currently M23CL and INDX).
+- [EXP1HCL] [M23CL] [TOOLINDX] Phase stepping (M970) and waveform correction (M970.3) are now supported when the driver is in open loop mode
+- [EXP1HCL] [M23CL] [TOOLINDX] The M970.3 waveform correction is now applied in closed loop and assisted open loop modes, except while tuning or calibrating
+- [Duet 3 Mini 5+] [Duet 3 MB6XD] The M970 commands can now be used to configure phase stepping on CAN-connected drivers, even though these boards do not support phase stepping on their own drivers
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the M970 phase stepping commands and the M917 standstill current command are now supported. See [#1288](https://github.com/Duet3D/RepRapFirmware/issues/1288)
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the M959 connection timeout is now supported: the board turns its heaters off when time sync from the main board has been lost for longer than the timeout, and M122 reports the timeout, the number of sync losses and the number of timeout shutdowns. See [#858](https://github.com/Duet3D/RepRapFirmware/issues/858)
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the M569 C parameter to set the chopper control register is now supported
+- M569 C can now set the TPFD, FD3 and DISFDCC bits of the chopper control register on TMC2160, TMC5160 and TMC2240 drivers, and M569 reports the chopper control register as the bits M569 C can set. See [#1294](https://github.com/Duet3D/RepRapFirmware/issues/1294)
+- The file information parser reads the layer count from G-code files generated by preFlight
+- [M23CL] The drivers are disabled when the board temperature reaches 85C and re-enabled when it drops below that again. A board temperature warning event is raised above 80C and a board over-temperature error event, which pauses the print, at 85C. A board temperature sensor fault is treated as over-temperature, the board temperature is not checked during the first 3 seconds after start, and phase disconnection warnings are suppressed while the drivers are disabled
+- [M23CL] The maximum motor current in open loop mode has been increased from 3.6A to 6.3A
+- [TOOL1LC] [EXP1XD] Upcoming move segments are now prepared outside the step interrupt, which avoids step timing hiccups when input shaping produces many short segments
+- Added parsing of `;print_height` comment generated by preFlight
+- The M593 S damping factor is now limited to 0.9, and to 0.3 when using EI2 and 0.2 when using EI3, to stop input shaping commanding backward movement
+- When using custom input shaping, the M593 T delays are now checked to be positive and in strictly increasing order
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Additional processor variants are supported on these boards
+
+## Object model changes since 3.6.3
+
+- Most of the kinematics names in the object model have changed. In particular, "delta" has been replaced by "linearDelta" and "Rotary Delta" has been replaced by "rotaryDelta". Other kinematics names have dropped the capitalization of the first letter.
+- Added `move.motionSystems[]` to report per-motion-system values. Each element contains fields `currentMove` (with fields `acceleration`, `deceleration`, `distance`, `duration`, `extrusionRate`, `requestedSpeed`, `topSpeed`), `currentTool`, `nextTool`, `previousTool`, `printingAcceleration`, `restorePoints[]`, `rotation`, `speedFactor`, `travelAcceleration`, `userPosition[]`, `virtualEpos` and `workplaceNumber`.
+- The fields/objects in `move` and `state` that correspond to the fields/object now provided in `move.motionSystems[]` are now flagged as obsolete, except for `move.axes[].userPosition`.
+- Replaced fields `heat.bedHeaters` and `heat.chamberHeaters` by `heat.bedHeaterMapping` and `heat.chamberHeaterMapping`. These are arrays of arrays, corresponding to the ability to map a bed or chamber heater to multiple physical heaters in RRF 3.7.
+- Added field `move.extruders[].pressAdv` containing fields `k0` (the initial pressure advance constant), `k1` (the pressure advance constant used above the threshold pressure advance distance) and `d` (the threshold pressure advance distance). If single-slope pressure advance is configured then the value of `d` is infinite but will be reported as `null` due to the limitations of JSON. Field `move.extruders[].pressureAdvance` is now flagged as obsolete; its value is the same as `move.extruders[].pressAdv.k1`.
+- Added field `boards[].drivers[].config` with fields `direction` and `mode`. These correspond to the values set in the most recent M569 command for that driver, or the defaults if they have not been set explicitly.
+- Added fields `ledStrips[].colorOrder` and `ledStrings[].maxLeds`
+- Added field `filePosition` to `move.currentMove` and to `move.motionSystems[].currentMove`, the file position of the move being executed, or null if it was not read from a file
+- `boards[0].firmwareDate` now includes the firmware build time
+- Added field `sensors.filamentMonitors[].filamentPresent`, which is reported for filament monitors that can detect the presence of filament
+- Field `sensors.filamentMonitors[].calibrated` is now populated for filament monitors on CAN-connected boards too
+- Added field `sensors.filamentMonitors[].agc` for rotating magnet filament monitors, reported for monitors on CAN-connected boards too
+- Field `sensors.filamentMonitors[].shutter` is now reported for laser filament monitors on CAN-connected boards
+- Added object `sensors.probes[].loadCell` for load cell probes, containing `force` (relative to the last tare), `gramsPerCount`, `preload` (the load measured at the last tare) and `preloadWindow` (the `M558 U` limits)
+- `sensors.probes[].value` for load cell probes reports the tared reading, with the tare baseline in raw counts as a second element
+- Added field `move.minSpeed`
+- Replaced `boards[].accelerometer` by `sensors.accelerometers[]`, with fields `orientation`, `points`, `port`, `resolution`, `runs` and `samplingRate`, one entry per configured M955 P number; the sensors key is updated whenever an accelerometer is configured or completes a run. `resolution` and `samplingRate` report the values the accelerometer actually settled on, which may be lower than the ones M955 asked for
+- Field `boards[].drivers[].direction` is now a boolean instead of an integer
+- Field `boards[].drivers[].config.mode` is no longer reported for drivers on expansion boards without smart drivers, such as the EXP1XD, instead of reporting spreadCycle. This requires the expansion board to run 3.7.0-rc.2 or later. See [#1285](https://github.com/Duet3D/RepRapFirmware/issues/1285)
+- Added `move.motionSystems[].currentMove.filePosition`, the file position of the move being executed, or null if it was not read from a file
+- Field `boards[].drivers[].config.mode` now uses the same values on every board: 4 = direct, 5 = assisted open loop, 6 = unknown. Previously boards without phase stepping support reported unknown as 4, which read as direct mode
+- Field `network.interfaces[].type` is now only reported in verbose mode on all network interfaces
+- Fields `firmwareDate`, `firmwareFileName`, `iapFileNameSBC`, `iapFileNameSD`, `uniqueId` and `wifiFirmwareFileName` of `boards[0]` are now only reported in verbose mode. Expansion boards still report them in non-verbose mode
+
+## Bug fixes since 3.6.3
+
+- The USB subsystem was not properly shut down during a software reset
+- Fixed pause/resume when in CNC mode and the pause occurred before a GCode line that uses an implied G0 or G1 command, see [871](https://github.com/Duet3D/RepRapFirmware/issues/871)
+- Fixed duplicate execution of urgent commands (e.g. M122) received over USB
+- Fixed deadlock when the pause.g file was aborted because of an error
+- Fixed invalid user position after an aborted move
+- Fixed blocking M591 command from macro file in standalone mode
+- Fixed slow probing when using a Z probe on a CAN-connected board
+- Fixed extrusion stopping when 3rd order motion is enabled
+- When USB disconnected incomplete lines of GCode were left in the buffer, causing the following command to be processed incorrectly
+- When probing at a defined point the user position wasn't updated after the move to the dive height above probe point, so it stayed at the trigger height until the next move
+- [Duet 3 MB6HC] [Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
+- The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
+- A move that could not be planned was executed anyway
+- The user position was not updated after an M558.1 calibration scan or a G29 grid probe, so it stayed at the value from before the scan
+- A Z probe created by M558 was leaked if configuring it afterwards failed
+- The number of decimal places used for the result of min() and max() was taken from the second operand instead of the larger of the two
+- CAN configuration messages containing an array parameter were built incorrectly if a further parameter followed the array
+- The position reported by rotating magnet filament monitors lagged one report behind
+- The position reported by laser filament monitors was extracted using the wrong bit mask
+- Creating or deleting an input port with `M950 J` updated the sequence number of the object model inputs key instead of the sensors key, so DWC and DSF did not pick up the change
+- Fixed possible divide-by-zero when performing extruder-only moves on mixing tools
+- [Duet 3 Mini Ethernet] The Ethernet task stack could overflow, resulting in a restart due to a Hard Fault
+- [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
+- [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)
+- [Duet 3 MB6HC] Leadscrew adjustment moves had no effect on Z drivers running in phase stepping mode
+- [Duet 3 expansion and tool boards] If a spin lockup was detected then the expansion or tool board reset with the software reset reason given as Assertion Failure instead of as Heat Task Stuck
+- [Duet 3 expansion and tool boards with I2C support] If a reset was commanded when an I2C transaction was in progress, the I2Ctransaction was aborted, which could prevent the I2C device being re-initialised after the reset 
+- A homing move that used a stall endstop on a CAN-connected board jerked the axis back to almost the start of the move when the endstop triggered
+- A stall endstop on a CAN-connected board stayed triggered after the homing move ended, until the next homing move
+- After a job using multiple motion systems ended or was aborted, the second motion system kept its axes and its tool, so the next job could not allocate them
+- Syncing motion systems with M598 did not update the ring start coordinates, so the next move of a motion system could see a sub-step position error on every axis
+- A move that was rejected while reading its feed rate or extrusion amount left the user position updated, so the next move was planned from a position that was never reached; in G93 mode a missing F parameter triggered this on every move
+- M598 updated the coordinates of the commanded motion system instead of the channel's own one, corrupting the other motion system's position and feed rate when M596 was in effect
+- Locking all motion systems released the wrong locks when one of them could not be taken. See [#1251](https://github.com/Duet3D/RepRapFirmware/issues/1251)
+- The K parameter of M574 was not range checked, so an out-of-range Z probe number created an endstop that never triggered. See [#1275](https://github.com/Duet3D/RepRapFirmware/issues/1275)
+- M591 reported bogus calibration data for a rotating magnet filament monitor when the filament had not moved; it now reports "filament not moving". See [#916](https://github.com/Duet3D/RepRapFirmware/issues/916)
+- Object model field move.axes[].reducedAcceleration reported the lower of the reduced and normal acceleration instead of the configured reduced value
+- Stall and open load detection used a stale step interval on drivers running in phase stepping mode
+- [Duet 3 MB6HC] M566 P1 was ignored, so retractions and Z hops no longer overlapped printing moves. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
+- [Duet 3 MB6HC] The first move after a standstill could include sub-step movements of axes that were not commanded to move, making it subject to input shaping and acceleration limits. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
+- [Duet 3 MB6HC] Extrusion could stop mid-print when pressure advance was used together with third order motion. See [#1257](https://github.com/Duet3D/RepRapFirmware/issues/1257)
+- Output to a USB host that stops reading now times out after 500ms instead of 2 seconds, so a stuck USB connection ties up output buffers for less time. See [#1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
+- The default SPI clock frequency for NeoPixel LED strips gave bit times outside the WS2812B timing specification
+- The main board status LED was updated only from the CAN clock loop, so it could lag the LEDs on expansion boards by up to 211ms
+- Data or CRC bytes on an auxiliary serial port in device mode could match the PanelDue emergency stop sequence and stop the machine at random
+- Changing the accelerometer orientation with M955 was not reflected in the object model until the boards key was updated for another reason
+- An accelerometer collection is no longer aborted when its expansion board reconnects without having restarted
+- An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
+- [Duet 3 Mini] Port out6 did not work
+- [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
+- [INDX tool board] When a "drivers" temperature sensor was configured it returned a virtual temperature based on the over-temperature warning and error status instead of the actual measured temperature
+- [INDX tool board] When the tool was tuned with a strong part cooling fan and the nozzle close to a surface, when tuning completed RRF typically reported that the measured behaviour was inconsistent.
+- The excess PWM protection on INDX did not take account of extra PWM required when melting filament.
+- The excess PWM check on main board heaters did not allow for the extra power needed while extruding when extrusion feedforward (M309) is used
+- Heater feedforward for fan speed changes did not work when the fan was connected to an expansion board
+- Axes could end one microstep away from the commanded position after moves that used input shaping. This bug was also present in 3.6
+- Fast pause planned the decelerating moves with wrong formulas, so pausing could command moves at far too high speeds and fail with a move error. The decelerating moves now keep the planned junction speeds and extrusion ratios, and when S-curve acceleration is in use the queued moves are run out before the pause instead
+- A pause could execute the move that was waiting to be added to the queue from the position reset by the pause, so the head moved in a straight line to the end of that move before pause.g ran
+- Every G-code processed reserved 2.2 KiB of stack in the Main task, which could cause a stack overflow when macros and expressions nest deeply
+- Object model fields move.extruders[].percentCurrent and move.extruders[].percentStstCurrent reported the values of the wrong driver
+- [Duet 3 MB6HC] Object model fields move.currentMove.acceleration and move.currentMove.deceleration reported meaningless values for moves without S-curve acceleration, and a negative deceleration for moves with it. See [#1299](https://github.com/Duet3D/RepRapFirmware/issues/1299)
+- M581.1 triggers whose expression contains a string value, for example a comparison against a string literal, hung the firmware
+- Deleting a folder together with its contents, e.g. from DWC, failed in standalone mode when the folder contained subfolders, and only part of its contents was deleted
+- M201 with a T parameter did not warn that third-order motion is not applied to drivers on CAN-connected boards, nor that it is unsupported on boards other than the MB6HC
+- M584 sent a phase stepping mode reset to every CAN-connected driver it mapped even when phase stepping was not in use, which caused CAN timeouts or errors on boards that do not support phase stepping
+- M584 applied the phase stepping mode reset to the newly mapped drivers instead of the previously mapped ones
+- M970.1 and M970.2 stored the new Kv or Ka value even when a CAN-connected driver rejected it
+- M959 with B and T parameters updated the main board's copy of the connection timeout even when the expansion board did not receive the new value
+- M669 without parameters reported an error for five-bar SCARA kinematics instead of the configuration, and for SCARA kinematics its report lacked the kinematics name and showed the wrong continuous rotation setting for the distal arm. See [#1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
+- M669 K could not switch between SCARA and five-bar SCARA kinematics, the five-bar SCARA D parameter did not accept two values, and a rejected five-bar SCARA L parameter was applied anyway. See [#1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
+- FTP uploads could be corrupted because the received data was released back to the network before it had been written to the file. See [#1276](https://github.com/Duet3D/RepRapFirmware/issues/1276)
+- Driver event messages raised by M957 lacked the separator between the event and its text. See [#1289](https://github.com/Duet3D/RepRapFirmware/issues/1289)
+- Board temperature, over-voltage and under-voltage event messages from CAN-connected boards reported a tenth of the actual value
+- Messages about a CAN-connected board not responding were not flagged as errors, so DWC did not display them as such
+- [Duet 3 MB6HC] When using M569 with the C parameter it was not possible to alter or read back the  TPFD, DISFDCC or FD3 bits
+- [Duet 3] The M569 C parameter was not applied to drivers on CAN-connected tool or expansion boards. See [#1284](https://github.com/Duet3D/RepRapFirmware/issues/1284)
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Re-enabling a network protocol with M586 shortly after HTTP traffic failed while connections from the previous session were still in TIME_WAIT, and errors from binding the listening port were not reported
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Network sockets were returned to the listening state after a write timeout or send error while a responder was still using them, so a new connection accepted on such a socket could be dropped
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Unread upload data was discarded when the client closed the connection before the responder had read it, so uploads that took longer than 4 seconds to process could be truncated
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Pin io8.in was accepted as an analog input although its ADC channel is never converted, so sensors configured on it reported stale readings. It can no longer be configured as an analog input
+- [Duet 2 Ethernet] Unread FTP upload data was discarded when the client closed the connection, and FTP uploads reset by the client were reported as successful. See [#1277](https://github.com/Duet3D/RepRapFirmware/issues/1277)
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the firmware date reported in the main board's object model lacked the build time. See [1279](https://github.com/Duet3D/RepRapFirmware/issues/1279)
+- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, an unrecognised CAN message addressed to the board was ignored instead of being answered with an error
+- When G29 was aborted at a grid point, for example because the probe was already triggered, the user position was left at the previous grid point. The deployprobe.g macro saw the position of the previous grid point as well, and the retractprobe.g macro run at the end of G29 saw the Z position at which the probe stopped instead of the dive height
+- When MZV input shaping was selected with M593, the first and third amplitudes were swapped. The greater the selected damping factor, the more effect this had.
+- An invalid M593 P parameter could corrupt the configured input shaping frequency and damping factor
+- The lead time used to prepare upcoming move segments was calculated from the wrong impulse interval of the input shaper, so it could be too short
+- When a G38 probing move was abandoned because the probe was already in the state the move was probing for, and when M558.1 scanning probe calibration failed with a sensor error, retractprobe.g was not run so the probe was left deployed
+- The file info parser failed to parse a `;height` comment in a GCode file
+- Comments in the last 1 or 2 KiB of a GCode file could be ignored, so information that slicers write at the end of the file, for example the Simplify3D build time and filament usage, was not read
+- A PrusaSlicer `estimated printing time (silent mode)` comment overwrote the print time estimate with 1 second
+- `M569 P{move.axes[N].drivers[M]}` failed with "expected numeric operand" if the driver was on a CAN-connected expansion board
+- `M569 P{5}` was interpreted as `M569 P5.0` instead of as `M569 P5`.
+- Object model fields `move.kinematics.forwardMatrix` and `move.kinematics.inverseMatrix` were truncated on machines that have hidden axes, because the number of matrix rows and the number of elements per row were taken from the number of visible axes instead of the total number of axes
+- Messages about local drivers did not include the board number although messages about CAN-connected drivers do, and M592 reported a drive number instead of the extruder number
+- When collecting large amounts of data from an accelerometer connected to the main board, the board might reset with `Heat task stuck`
+- [TOOLINDX] The I2C0 SCL and SDA pin numbers were defined the wrong way round, so if an I2C error occurred on the I2C0 bus then the recovery code did not work
+- [TOOLINDX] Temperature derating of the status LED current used integer arithmetic, so the current was not derated above 25C
+
 # RepRapFirmware 3.6.4 (in preparation)
 
 ## Upgrade notes and breaking changes: none
