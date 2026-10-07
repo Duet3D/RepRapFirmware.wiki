@@ -1,4 +1,4 @@
-# RRF 3.7.0 changes since RepRapFirmware 3.7.0-rc.2 (in preparation)
+# RRF 3.7.0 changes since RepRapFirmware 3.7.0-rc.2
 
 ## Upgrade notes since rc.2
 - An M593 command with F and/or S but no P parameter no longer enables ZVD input shaping when input shaping is currently disabled. This undocumented behaviour dated from RRF 3.3. If your config.g relies on it, add P"zvd" to the M593 command.
