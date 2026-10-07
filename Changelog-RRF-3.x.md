@@ -25,15 +25,14 @@ else
   - `E[n]`, `#E` and `E.f` when `E` has the value `null` return `null` instead of reporting an error.
 - When evaluating expressions in GCode commands the `^` operator can now be used to concatenate arrays as well as strings. This means that an expression of the form `e1 ^ e2` where `e1` and `e2` are both arrays is treated differently. In RRF 3.6.x and earlier, `e1` and `e2` are converted to strings and these strings are concatenated. In RRF 3.7.0 the arrays are concatenated and the result is an array, which will only be converted to a string if the context requires it (e.g. if it is an argument of the `echo` command). So a command such as `echo [1,2] ^ [3,4,5]` will give different results depending on the RRF version.
 - If you are using a Z probe on a CAN-connected board and your Z motor(s) is/are also on CAN-connected boards then you may need to reduce the configured trigger height a little in the M558 command for the Z probe.
-- Previously, if a M593 command with F and/or S parameter but no P parameter was executed, and no input shaping was already configured, the input shaping type was set to "zvd". This behaviour was not documented and has been discontinued so that input shaping remains disabled.
-- [INDX tool board] You must re-run heater tuning after upgrading from an earlier firmware version in order to calibrate the heater.
-- [INDX tool board] If you have configured a load cell probe (type 12), the `G31 P` trigger threshold is now in grams instead of raw ADC counts. Multiply your previous threshold by the `M558 V` scale to convert it.
+- An M593 command with F and/or S but no P parameter no longer enables ZVD input shaping when input shaping is currently disabled. This undocumented behaviour dated from RRF 3.3. If your config.g relies on it, add P"zvd" to the M593 command.
 - M116 with no parameters now waits for the tools used by the motion system it is running on, for tools that are not allocated to any motion system, and for slow heaters. Previously it waited only for the current tool and slow heaters.
 - The M955 (Configure accelerometer) and M956 (Start accelerometer data collection) commands have changed. Both the C and the P parameter are now mandatory, and P selects which accelerometer is addressed, in the range 0 to 9, with only one accelerometer per board. See https://docs.duet3d.com/en/User_manual/Reference/Gcodes#m955-configure-accelerometer for details.
 - Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
 - Object model field `boards[].accelerometer` has been removed. Accelerometers are now reported as `sensors.accelerometers[]`, indexed by their M955/M956 P number, with the port they were configured with in the new `port` field. DWC and DSF from 3.7.0-rc.2 onwards expect the new location.
+- [INDX tool board] You must re-run heater tuning after upgrading from an earlier firmware version in order to calibrate the heater.
+- [INDX tool board] If you have configured a load cell probe (type 12), the `G31 P` trigger threshold is now in grams instead of raw ADC counts. Multiply your previous threshold by the `M558 V` scale to convert it.
 - [M23CL] [TOOLINDX] The board temperature sensor is no longer addressable as a thermistor. Instead it must be addressed as sensor type "board-temp".
-- An M593 command with F and/or S but no P parameter no longer enables ZVD input shaping when input shaping is currently disabled. This undocumented behaviour dated from RRF 3.3. If your config.g relies on it, add P"zvd" to the M593 command.
 
 ## New features since 3.6.3
 
