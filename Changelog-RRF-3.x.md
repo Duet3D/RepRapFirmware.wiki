@@ -32,6 +32,7 @@ else
 - Probe type P3 (alternate analog) is no longer supported. The purpose of this type was to allow two different probes to be used before proper support for multiple probes was added to RRF.
 - Object model field `boards[].accelerometer` has been removed. Accelerometers are now reported as `sensors.accelerometers[]`, indexed by their M955/M956 P number, with the port they were configured with in the new `port` field. DWC and DSF from 3.7.0-rc.2 onwards expect the new location.
 - [M23CL] [TOOLINDX] The board temperature sensor is no longer addressable as a thermistor. Instead it must be addressed as sensor type "board-temp".
+- An M593 command with F and/or S but no P parameter no longer enables ZVD input shaping when input shaping is currently disabled. This undocumented behaviour dated from RRF 3.3. If your config.g relies on it, add P"zvd" to the M593 command.
 
 ## New features since 3.6.3
 
@@ -230,7 +231,7 @@ else
 - [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, an unrecognised CAN message addressed to the board was ignored instead of being answered with an error
 - When G29 was aborted at a grid point, for example because the probe was already triggered, the user position was left at the previous grid point. The deployprobe.g macro saw the position of the previous grid point as well, and the retractprobe.g macro run at the end of G29 saw the Z position at which the probe stopped instead of the dive height
 - When MZV input shaping was selected with M593, the first and third amplitudes were swapped. The greater the selected damping factor, the more effect this had.
-- An invalid M593 P parameter could corrupt the configured input shaping frequency and damping factor
+- An M593 command that was rejected because of an invalid P parameter, an out-of-range F or S parameter, or bad custom H or T parameters could leave the input shaping configuration partially changed, or disable input shaping on the main board while CAN-connected boards kept the previous configuration. A rejected M593 command now leaves the previous configuration unchanged
 - The lead time used to prepare upcoming move segments was calculated from the wrong impulse interval of the input shaper, so it could be too short
 - When a G38 probing move was abandoned because the probe was already in the state the move was probing for, and when M558.1 scanning probe calibration failed with a sensor error, retractprobe.g was not run so the probe was left deployed
 - The file info parser failed to parse a `;height` comment in a GCode file
