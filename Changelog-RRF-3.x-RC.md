@@ -29,8 +29,18 @@
 - Object model fields `move.kinematics.forwardMatrix` and `move.kinematics.inverseMatrix` were truncated on machines that have hidden axes, because the number of matrix rows and the number of elements per row were taken from the number of visible axes instead of the total number of axes
 - Messages about local drivers did not include the board number although messages about CAN-connected drivers do, and M592 reported a drive number instead of the extruder number
 - When collecting large amounts of data from an accelerometer connected to the main board, the board might reset with `Heat task stuck`
+- M221 extrusion factor changes were applied to moves that were already queued only when the command came from a file. Changes from DWC, PanelDue, USB or Telnet took effect from the next move instead
 - [TOOLINDX] The I2C0 SCL and SDA pin numbers were defined the wrong way round, so if an I2C error occurred on the I2C0 bus then the recovery code did not work
 - [TOOLINDX] Temperature derating of the status LED current used integer arithmetic, so the current was not derated above 25C
+- [Duet 3 MB6HC] The board type in the HTTP rr_connect response was "unknown" on MB6HC version 1.02c boards
+- [Duet + SBC] When a job was paused, job codes that DSF had already sent could still be executed, because the file channels could be accepted again before the pause was reported to DSF
+- [Duet + SBC] DSF could receive a file abort request or a G-code a second time, because the main task and the SBC task could overwrite each other's changes to flags that shared one byte
+- [Duet + SBC] When DSF requested the movement lock (for example for M505) while another channel was taking it, both channels could get the lock
+- [Duet + SBC] A macro file that config.g, a trigger or the start of a job requested could reach DSF with a file name that mixed the new name with the previous one
+- [Duet + SBC] When a trigger macro ended with M99 or was aborted while another trigger was pending, DSF could reject the next trigger macro, and RRF reported "Macro file triggerN.g not found"
+- [Duet + SBC] When DSF answered a macro file request or a file operation just as RRF stopped waiting for it, RRF reported a timeout. Every later request on that channel, or every later file operation, could then receive the answer to the previous request
+- [Duet + SBC] A reply from DSF to a file read or directory listing request that arrived after the request had timed out was written into a buffer that could already have been released
+- [Duet + SBC] When the connection to the SBC was lost, RRF could change the state of a channel that was executing a G-code on the SBC while the main task was processing the same channel
 
 # RepRapFirmware 3.7.0-rc.2
 
