@@ -15,7 +15,7 @@ if take(boards[0].firmwareVersion,3) = "3.6"
 else
   M575 P2 B57600 S4                  ; Set auxiliary serial port baud rate and require CRC (for PanelDue)
 ```
-- In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 such a move is treated as illegal, just as it was already when the machine is in Laser or CNC mode.
+- In previous releases, when the machine was in FDM mode and a G0 or G1 command with no H parameter commanded a move to an unreachable position (as defined by the axis limits set by M208, the machine kinematics and the configured bed radius if applicable), RRF would limit the position to the reachable area and execute the move without any warning. In RRF 3.7 an absolute move of this kind is treated as illegal, just as it was already when the machine is in Laser or CNC mode. A relative move is still limited to the reachable area unless `M564 R0` is used.
 - The M301 and M304 commands are no longer supported
 - When the echo command is used to echo an array the elements are now enclosed in [ ] instead of { } and if any array elements or parts of elements are characters or strings, they are enclosed in appropriate quotation marks.
 - The semantics of some object model expressions has changed, in cases where the expression would previously have reported an error. The changes are:
@@ -151,14 +151,8 @@ else
 - Fixed duplicate execution of urgent commands (e.g. M122) received over USB
 - Fixed deadlock when the pause.g file was aborted because of an error
 - Fixed invalid user position after an aborted move
-- Fixed blocking M591 command from macro file in standalone mode
-- Fixed slow probing when using a Z probe on a CAN-connected board
-- Fixed extrusion stopping when 3rd order motion is enabled
 - When USB disconnected incomplete lines of GCode were left in the buffer, causing the following command to be processed incorrectly
-- When probing at a defined point the user position wasn't updated after the move to the dive height above probe point, so it stayed at the trigger height until the next move
-- [Duet 3 MB6HC] [Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
 - The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
-- A move that could not be planned was executed anyway
 - The user position was not updated after an M558.1 calibration scan or a G29 grid probe, so it stayed at the value from before the scan
 - A Z probe created by M558 was leaked if configuring it afterwards failed
 - The number of decimal places used for the result of min() and max() was taken from the second operand instead of the larger of the two
@@ -167,13 +161,10 @@ else
 - The position reported by laser filament monitors was extracted using the wrong bit mask
 - Creating or deleting an input port with `M950 J` updated the sequence number of the object model inputs key instead of the sensors key, so DWC and DSF did not pick up the change
 - Fixed possible divide-by-zero when performing extruder-only moves on mixing tools
-- [Duet 3 Mini Ethernet] The Ethernet task stack could overflow, resulting in a restart due to a Hard Fault
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
-- [Duet 3 MB6HC] The junction speed limit was calculated wrongly when an axis moved in the negative direction, which forced the previous move to a complete stop. See [#1249](https://github.com/Duet3D/RepRapFirmware/issues/1249)
 - [Duet 3 MB6HC] Leadscrew adjustment moves had no effect on Z drivers running in phase stepping mode
 - [Duet 3 expansion and tool boards] If a spin lockup was detected then the expansion or tool board reset with the software reset reason given as Assertion Failure instead of as Heat Task Stuck
 - [Duet 3 expansion and tool boards with I2C support] If a reset was commanded when an I2C transaction was in progress, the I2Ctransaction was aborted, which could prevent the I2C device being re-initialised after the reset 
-- A homing move that used a stall endstop on a CAN-connected board jerked the axis back to almost the start of the move when the endstop triggered
 - A stall endstop on a CAN-connected board stayed triggered after the homing move ended, until the next homing move
 - After a job using multiple motion systems ended or was aborted, the second motion system kept its axes and its tool, so the next job could not allocate them
 - Syncing motion systems with M598 did not update the ring start coordinates, so the next move of a motion system could see a sub-step position error on every axis
@@ -183,57 +174,41 @@ else
 - The K parameter of M574 was not range checked, so an out-of-range Z probe number created an endstop that never triggered. See [#1275](https://github.com/Duet3D/RepRapFirmware/issues/1275)
 - M591 reported bogus calibration data for a rotating magnet filament monitor when the filament had not moved; it now reports "filament not moving". See [#916](https://github.com/Duet3D/RepRapFirmware/issues/916)
 - Object model field move.axes[].reducedAcceleration reported the lower of the reduced and normal acceleration instead of the configured reduced value
-- Stall and open load detection used a stale step interval on drivers running in phase stepping mode
-- [Duet 3 MB6HC] M566 P1 was ignored, so retractions and Z hops no longer overlapped printing moves. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
-- [Duet 3 MB6HC] The first move after a standstill could include sub-step movements of axes that were not commanded to move, making it subject to input shaping and acceleration limits. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
-- [Duet 3 MB6HC] Extrusion could stop mid-print when pressure advance was used together with third order motion. See [#1257](https://github.com/Duet3D/RepRapFirmware/issues/1257)
+- [Duet 3 MB6HC] Stall and open load detection used a stale step interval on drivers running in phase stepping mode. Stall detection is now not used on drivers in phase stepping mode, because the driver does not update its stall status in that mode.
+- [Duet 3 MB6HC] [Duet 3 MB6XD] The first move after a standstill could include sub-step movements of axes that were not commanded to move, making it subject to input shaping and acceleration limits. See [#1260](https://github.com/Duet3D/RepRapFirmware/issues/1260)
 - Output to a USB host that stops reading now times out after 500ms instead of 2 seconds, so a stuck USB connection ties up output buffers for less time. See [#1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
 - The default SPI clock frequency for NeoPixel LED strips gave bit times outside the WS2812B timing specification
 - The main board status LED was updated only from the CAN clock loop, so it could lag the LEDs on expansion boards by up to 211ms
 - Data or CRC bytes on an auxiliary serial port in device mode could match the PanelDue emergency stop sequence and stop the machine at random
 - Changing the accelerometer orientation with M955 was not reflected in the object model until the boards key was updated for another reason
-- An accelerometer collection is no longer aborted when its expansion board reconnects without having restarted
 - An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
 - [Duet 3 Mini] Port out6 did not work
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [INDX tool board] When a "drivers" temperature sensor was configured it returned a virtual temperature based on the over-temperature warning and error status instead of the actual measured temperature
-- [INDX tool board] When the tool was tuned with a strong part cooling fan and the nozzle close to a surface, when tuning completed RRF typically reported that the measured behaviour was inconsistent.
+- [INDX tool board] When a heater was tuned with a part cooling fan, the first heating cycles after the fan was turned on were measured before the fan had reached speed, so RRF could report that the heater behaviour was not consistent during tuning. This was most likely with a strong fan and the nozzle close to a surface, for example on INDX tools. The first two cycles after the fan is turned on are now not used.
 - The excess PWM protection on INDX did not take account of extra PWM required when melting filament.
-- The excess PWM check on main board heaters did not allow for the extra power needed while extruding when extrusion feedforward (M309) is used
 - Heater feedforward for fan speed changes did not work when the fan was connected to an expansion board
 - Axes could end one microstep away from the commanded position after moves that used input shaping. This bug was also present in 3.6
-- Fast pause planned the decelerating moves with wrong formulas, so pausing could command moves at far too high speeds and fail with a move error. The decelerating moves now keep the planned junction speeds and extrusion ratios, and when S-curve acceleration is in use the queued moves are run out before the pause instead
 - A pause could execute the move that was waiting to be added to the queue from the position reset by the pause, so the head moved in a straight line to the end of that move before pause.g ran
-- Every G-code processed reserved 2.2 KiB of stack in the Main task, which could cause a stack overflow when macros and expressions nest deeply
 - Object model fields move.extruders[].percentCurrent and move.extruders[].percentStstCurrent reported the values of the wrong driver
-- [Duet 3 MB6HC] Object model fields move.currentMove.acceleration and move.currentMove.deceleration reported meaningless values for moves without S-curve acceleration, and a negative deceleration for moves with it. See [#1299](https://github.com/Duet3D/RepRapFirmware/issues/1299)
-- M581.1 triggers whose expression contains a string value, for example a comparison against a string literal, hung the firmware
 - Deleting a folder together with its contents, e.g. from DWC, failed in standalone mode when the folder contained subfolders, and only part of its contents was deleted
-- M201 with a T parameter did not warn that third-order motion is not applied to drivers on CAN-connected boards, nor that it is unsupported on boards other than the MB6HC
-- M584 sent a phase stepping mode reset to every CAN-connected driver it mapped even when phase stepping was not in use, which caused CAN timeouts or errors on boards that do not support phase stepping
-- M584 applied the phase stepping mode reset to the newly mapped drivers instead of the previously mapped ones
-- M970.1 and M970.2 stored the new Kv or Ka value even when a CAN-connected driver rejected it
-- M959 with B and T parameters updated the main board's copy of the connection timeout even when the expansion board did not receive the new value
+- [Duet 3 MB6HC] M584 applied the phase stepping mode reset to the newly mapped drivers instead of the previously mapped ones
 - M669 without parameters reported an error for five-bar SCARA kinematics instead of the configuration, and for SCARA kinematics its report lacked the kinematics name and showed the wrong continuous rotation setting for the distal arm. See [#1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
 - M669 K could not switch between SCARA and five-bar SCARA kinematics, the five-bar SCARA D parameter did not accept two values, and a rejected five-bar SCARA L parameter was applied anyway. See [#1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
 - FTP uploads could be corrupted because the received data was released back to the network before it had been written to the file. See [#1276](https://github.com/Duet3D/RepRapFirmware/issues/1276)
 - Driver event messages raised by M957 lacked the separator between the event and its text. See [#1289](https://github.com/Duet3D/RepRapFirmware/issues/1289)
-- Board temperature, over-voltage and under-voltage event messages from CAN-connected boards reported a tenth of the actual value
 - Messages about a CAN-connected board not responding were not flagged as errors, so DWC did not display them as such
-- [Duet 3 MB6HC] When using M569 with the C parameter it was not possible to alter or read back the  TPFD, DISFDCC or FD3 bits
 - [Duet 3] The M569 C parameter was not applied to drivers on CAN-connected tool or expansion boards. See [#1284](https://github.com/Duet3D/RepRapFirmware/issues/1284)
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Re-enabling a network protocol with M586 shortly after HTTP traffic failed while connections from the previous session were still in TIME_WAIT, and errors from binding the listening port were not reported
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Network sockets were returned to the listening state after a write timeout or send error while a responder was still using them, so a new connection accepted on such a socket could be dropped
 - [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] Unread upload data was discarded when the client closed the connection before the responder had read it, so uploads that took longer than 4 seconds to process could be truncated
 - [Duet 3 MB6HC] [Duet 3 MB6XD] Pin io8.in was accepted as an analog input although its ADC channel is never converted, so sensors configured on it reported stale readings. It can no longer be configured as an analog input
-- [Duet 2 Ethernet] Unread FTP upload data was discarded when the client closed the connection, and FTP uploads reset by the client were reported as successful. See [#1277](https://github.com/Duet3D/RepRapFirmware/issues/1277)
-- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, the firmware date reported in the main board's object model lacked the build time. See [1279](https://github.com/Duet3D/RepRapFirmware/issues/1279)
-- [Duet 3 MB6HC] [Duet 3 Mini 5+] When running in expansion mode, an unrecognised CAN message addressed to the board was ignored instead of being answered with an error
-- When G29 was aborted at a grid point, for example because the probe was already triggered, the user position was left at the previous grid point. The deployprobe.g macro saw the position of the previous grid point as well, and the retractprobe.g macro run at the end of G29 saw the Z position at which the probe stopped instead of the dive height
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini Ethernet] FTP uploads that were reset by the client were reported as successful. See [#1277](https://github.com/Duet3D/RepRapFirmware/issues/1277)
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini 5+] When running in expansion mode, an unrecognised CAN message addressed to the board was ignored instead of being answered with an error
 - When MZV input shaping was selected with M593, the first and third amplitudes were swapped. The greater the selected damping factor, the more effect this had.
 - An M593 command that was rejected because of an invalid P parameter, an out-of-range F or S parameter, or bad custom H or T parameters could leave the input shaping configuration partially changed, or disable input shaping on the main board while CAN-connected boards kept the previous configuration. A rejected M593 command now leaves the previous configuration unchanged
 - The lead time used to prepare upcoming move segments was calculated from the wrong impulse interval of the input shaper, so it could be too short
-- When a G38 probing move was abandoned because the probe was already in the state the move was probing for, and when M558.1 scanning probe calibration failed with a sensor error, retractprobe.g was not run so the probe was left deployed
+- When M558.1 scanning probe calibration failed with a sensor error, retractprobe.g was not run so the probe was left deployed
 - The file info parser failed to parse a `;height` comment in a GCode file
 - Comments in the last 1 or 2 KiB of a GCode file could be ignored, so information that slicers write at the end of the file, for example the Simplify3D build time and filament usage, was not read
 - A PrusaSlicer `estimated printing time (silent mode)` comment overwrote the print time estimate with 1 second
@@ -244,6 +219,31 @@ else
 - When collecting large amounts of data from an accelerometer connected to the main board, the board might reset with `Heat task stuck`
 - [TOOLINDX] The I2C0 SCL and SDA pin numbers were defined the wrong way round, so if an I2C error occurred on the I2C0 bus then the recovery code did not work
 - [TOOLINDX] Temperature derating of the status LED current used integer arithmetic, so the current was not derated above 25C
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When the second motion system was used, commands such as M42 and temperature change commands that were supposed to be synchronised to the completion of the preceding move command were executed at the wrong time, or possibly not at all
+- After waiting for motion to stop, for example at M400, the user position was read back from the motor positions even after ordinary moves, so it was rounded to whole microsteps. In CNC mode this could make a following G2 or G3 command with I and J parameters fail with "final radius not equal to initial radius"
+- When input shaping was used, a move without input shaping (for example a Z layer change or an extruder-only move) that followed a travel move could start before input shaping of the travel move had completed. Travel moves that followed a printing move were delayed by the input shaping time although they did not need to be. See [#1204](https://github.com/Duet3D/RepRapFirmware/issues/1204)
+- Error messages produced by a command after it had run a macro, for example G29 or G30 after running deployprobe.g or retractprobe.g, named the last command in that macro instead of the command that ran the macro. See [#1136](https://github.com/Duet3D/RepRapFirmware/issues/1136)
+- When a macro that was run by a command in a job file or in another macro was terminated by the abort command or by an error in a meta command, state belonging to the command that ran it was not cleared. After an aborted homing file the next G28 command failed with "G28 may not be used within a homing file", after an aborted tool change macro a deferred pause was not executed, and after an aborted probing macro heaters suspended by M558 B1 stayed suspended. See [#1219](https://github.com/Duet3D/RepRapFirmware/issues/1219)
+- A heater connected to the main board that had reached its target temperature did not raise a heater fault when its temperature reading dropped below the target by more than the permitted excursion, if the reading was also below 45C, for example because the temperature sensor had come out of the heater block
+- M906 did not report an error when the requested motor current exceeded the maximum current of a driver on the main board, or of a main board running in expansion mode, so the driver ran at a lower current than requested without warning. M906 now reports an error that names the driver and the current it is limited to. See [#1268](https://github.com/Duet3D/RepRapFirmware/issues/1268)
+- Error messages about an unknown variable, parameter or object model value, and about indexing into a variable that is not an array, showed '^' characters in the reported name when the expression used array indices
+- When a file was simulated, G1 H1 and G1 H4 moves still enabled their endstops. A move that used stall detection could then report an error about the driver configuration, because M569 and M915 commands are not executed during simulation
+- Output to USB was sent from only one output buffer per pass of the main loop, so a host that reads one USB transfer at a time, such as DuetScreen, received object model responses slowly and further requests could fail because no output buffers were free. See [#1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Duet 3 Mini Ethernet] The mDNS responder did not answer queries for record types that the board does not have, such as IPv6 address (AAAA) queries, so a client that looked up the board's .local name could wait for a timeout. The responder now answers these queries with an NSEC record
+- [Duet 3 MB6HC] [Duet 3 MB6XD] M122 with Network debugging enabled (M111) could cause a hard fault reset if the Ethernet interface had not been enabled since start-up
+- [Duet 3 MB6HC] Commands that make the ESP32 WiFi module access its flash file system (M587, M588 and M589) could fail with an SPI timeout, because RRF waited only 500ms for the response
+- [Duet 3 MB6HC] The board type in the HTTP rr_connect response was "unknown" on MB6HC version 1.02c boards
+- [Duet + SBC] The `result` variable was not updated after a G- or M-code that DSF or a plugin executed, so it held the result of the previous code that RRF executed. This fix requires DSF 3.7.0 or later.
+- [Duet + SBC] A negative value given for a parameter that must be a non-negative integer was converted to a very large number instead of being rejected with an error
+- [Duet + SBC] The object model could get corrupted when output buffers ran low
+- [Duet + SBC] When a job was paused, job codes that DSF had already sent could still be executed, because the file channels could be accepted again before the pause was reported to DSF
+- [Duet + SBC] DSF could receive a file abort request or a G-code a second time, because the main task and the SBC task could overwrite each other's changes to flags that shared one byte
+- [Duet + SBC] When DSF requested the movement lock (for example for M505) while another channel was taking it, both channels could get the lock
+- [Duet + SBC] A macro file that config.g, a trigger or the start of a job requested could reach DSF with a file name that mixed the new name with the previous one
+- [Duet + SBC] When a trigger macro ended with M99 or was aborted while another trigger was pending, DSF could reject the next trigger macro, and RRF reported "Macro file triggerN.g not found"
+- [Duet + SBC] When DSF answered a macro file request or a file operation just as RRF stopped waiting for it, RRF reported a timeout. Every later request on that channel, or every later file operation, could then receive the answer to the previous request
+- [Duet + SBC] A reply from DSF to a file read or directory listing request that arrived after the request had timed out was written into a buffer that could already have been released
+- [Duet + SBC] When the connection to the SBC was lost, RRF could change the state of a channel that was executing a G-code on the SBC while the main task was processing the same channel
 
 # RepRapFirmware 3.6.4 (in preparation)
 
@@ -273,7 +273,7 @@ else
 - CAN configuration messages containing an array parameter were built incorrectly if a further parameter followed the array
 - A stall endstop on a CAN-connected board stayed triggered after the homing move ended, until the next homing move
 - After a job using multiple motion systems ended or was aborted, the second motion system kept its axes and its tool, so the next job could not allocate them
-- Syncing motion systems with M598 did not update the ring start coordinates, so the next move of a motion system could see a sub-step position error on every axis
+- Allocating axes or drives to a motion system, or syncing motion systems with M598, did not update the ring start coordinates. The next move of that motion system was then planned from a stale start position, so it could include sub-step movements of axes that were not commanded to move, or run at the wrong speed
 - M598 updated the coordinates of the commanded motion system instead of the channel's own one, corrupting the other motion system's position and feed rate when M596 was in effect
 - A move that was rejected while reading its feed rate or extrusion amount left the user position updated, so the next move was planned from a position that was never reached; in G93 mode a missing F parameter triggered this on every move
 - Locking all motion systems released the wrong locks when one of them could not be taken, see [1251](https://github.com/Duet3D/RepRapFirmware/issues/1251)
@@ -290,14 +290,17 @@ else
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [Duet + SBC] The object model could get corrupted when output buffers ran low
-- [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Corrected handling of multicast mDNS packets
+- [Duet 3 Mini Ethernet] The Ethernet interface did not receive multicast packets, so the board did not answer mDNS queries. The Ethernet hardware also did not check the checksums of incoming packets
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] A network protocol could not be re-enabled with M586 shortly after HTTP traffic, and HTTP could stay unreachable after the Ethernet cable was reconnected
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Network sockets could be recycled while still in use after a write timeout or send error, killing a newly accepted connection, and upload data was discarded when the client closed the connection before it was read
+- [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] FTP uploads that were reset by the client were reported as successful, see [1277](https://github.com/Duet3D/RepRapFirmware/issues/1277)
 - [Duet 3 MB6HC][Duet 3 MB6XD] io8.in no longer offers the unusable AFEC1 analog channel
 - [Duet 2 Ethernet] Unread FTP upload data was discarded when the client closed the connection, and FTP uploads reset by the client were reported as successful, see [1277](https://github.com/Duet3D/RepRapFirmware/issues/1277)
 - [Duet 3 expansion boards] A stuck spin loop detected by the tick interrupt caused an assertion failure that left heaters and drivers switched on
 - [Duet 3 expansion boards] Clearing the accelerometer FIFO could loop forever, and a slow accelerometer start was reported as a CAN timeout
 - [Duet 3 Toolboard 1LC] Fixed a temperature reading issue
+- Axes could end one microstep away from the commanded position after moves that used input shaping
+- Output to USB was sent from only one output buffer per pass of the main loop, so a host that reads one USB transfer at a time, such as DuetScreen, received object model responses slowly and further requests could fail because no output buffers were free, see [1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
 
 # RepRapFirmware 3.6.3
 
