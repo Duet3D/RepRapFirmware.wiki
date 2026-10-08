@@ -210,6 +210,7 @@ else
 - Deleting a folder together with its contents, e.g. from DWC, failed in standalone mode when the folder contained subfolders, and only part of its contents was deleted
 - M669 without parameters reported an error for five-bar SCARA kinematics instead of the configuration, and for SCARA kinematics its report lacked the kinematics name and showed the wrong continuous rotation setting for the distal arm. See [#1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
 - M669 K could not switch between SCARA and five-bar SCARA kinematics, the five-bar SCARA D parameter did not accept two values, and a rejected five-bar SCARA L parameter was applied anyway. See [#1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
+- [SCARA] The arm mode was not initialised at startup, so until the first move the firmware could choose the wrong elbow solution for position and reachability checks, which changed the sign of the reported distal arm angle from one boot to the next
 - FTP uploads could be corrupted because the received data was released back to the network before it had been written to the file. See [#1276](https://github.com/Duet3D/RepRapFirmware/issues/1276)
 - Driver event messages raised by M957 lacked the separator between the event and its text. See [#1289](https://github.com/Duet3D/RepRapFirmware/issues/1289)
 - Messages about a CAN-connected board not responding were not flagged as errors, so DWC did not display them as such
