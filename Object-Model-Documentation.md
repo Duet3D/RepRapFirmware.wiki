@@ -1,9 +1,9 @@
 # Overview
 
 **This page is auto-generated. If you find any errors, please report them on the [forum](https://forum.duet3d.com) and DO NOT EDIT this page!**
-If you are capable of editing source code, it is encouraged to make pull requests for the original [DSF API code](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.6-dev/src/DuetAPI/ObjectModel) instead.
+If you are capable of editing source code, it is encouraged to make pull requests for the original [DSF API code](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.7-dev/src/DuetAPI/ObjectModel) instead.
 
-This page refers to version 3.6 of the Object Model.
+This page refers to version 3.7 of the Object Model.
 
 All Duet software projects share the same object model to store configuration and sensor data.
 This page provides documentation about the different object model keys and associated properties.
@@ -27,49 +27,212 @@ Note that these sequence numbers are not exposed in SBC mode.
 # Object Model Description
 
 ## boards[]
+*This field is live and can be queried using the 'f' flag*
+
 List of connected boards
 
 *Note:* The first item represents the main board
 
-#### boards[].accelerometer
-Accelerometer of this board or null if unknown
-
-##### boards[].accelerometer.orientation
-Orientation of the accelerometer
-
-*Note:* See https://docs.duet3d.com/en/Duet3D_hardware/Accessories/Duet3D_Accelerometer#orientation for a list of orientations
-
-##### boards[].accelerometer.points
-Number of collected data points in the last run or 0 if it failed
-
-##### boards[].accelerometer.runs
-Number of completed sampling runs
-
-#### boards[].bootloaderFileName
-Filename of the bootloader binary or null if unknown
-
-#### boards[].canAddress
+#### boards[].canAddress (Board)
 CAN address of this board or null if not applicable
 
-#### boards[].closedLoop
+#### boards[].drivers[] (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Drivers of this board
+
+##### boards[].drivers[].closedLoop (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Closed-loop settings (if applicable)
+
+##### boards[].drivers[].closedLoop.currentFraction (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Current fraction of the configured motor current used
+
+##### boards[].drivers[].closedLoop.currentFraction.avg (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Average fraction of the configured motor current used
+
+##### boards[].drivers[].closedLoop.currentFraction.max (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Maximum fraction of the configured motor current used
+
+##### boards[].drivers[].closedLoop.positionError (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Position error in full steps of the motor
+
+##### boards[].drivers[].closedLoop.positionError.max (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Maximum position error in full steps of the motor
+
+##### boards[].drivers[].closedLoop.positionError.rms (Board)
+*This field is live and can be queried using the 'f' flag*
+
+RMS of the position error in full steps of the motor
+
+##### boards[].drivers[].config (Board)
+Configured (M569) settings of this driver
+
+##### boards[].drivers[].config.direction (Board)
+Configured direction of the driver (false = reverse, true = forward)
+
+##### boards[].drivers[].config.mode (Board)
+Configured driver mode (only available for smart drivers)
+
+This property may be one of the following:
+- 0: Constant off-time chopper
+- 1: Random off-time chopper
+- 2: SpreadCycle
+- 3: StealthChop (includes stealthChop2)
+- 4: Field-oriented control (direct)
+- 5: Assisted open loop
+- 6: Driver mode is unknown
+
+##### boards[].drivers[].status (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Driver status register value
+The lowest 8 bits of these have the same bit positions as in the TMC2209 DRV_STATUS register.
+The TMC5160 DRV_STATUS is different so the bits are translated to this. Similarly for TMC2660.
+Only the lowest 16 bits are passed in driver event messages
+
+#### boards[].firmwareDate (Board)
+Date of the firmware build
+
+*Note:* RRF reports this as verbose on the main board only, because expansion boards can be hot-plugged
+and verbose values are only fetched on the initial connect
+
+#### boards[].firmwareFileName (Board)
+Filename of the firmware binary
+
+*Note:* RRF reports this as verbose on the main board only, because expansion boards can be hot-plugged
+and verbose values are only fetched on the initial connect
+
+#### boards[].firmwareVersion (Board)
+Version of the firmware build
+
+#### boards[].freeRam (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Amount of free RAM on this board (in bytes or null if unknown)
+
+#### boards[].maxMotors (Board)
+Maximum number of motors this board can drive
+
+*Note:* RRF reports this as verbose on the main board only, because expansion boards can be hot-plugged
+and verbose values are only fetched on the initial connect
+
+#### boards[].mcuTemp (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Minimum, maximum, and current temperatures of the MCU or null if unknown
+
+##### boards[].mcuTemp.current (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Current value
+
+##### boards[].mcuTemp.min (Board)
+Minimum value
+
+##### boards[].mcuTemp.max (Board)
+Maximum value
+
+#### boards[].name (Board)
+Full name of the board
+
+#### boards[].shortName (Board)
+Short name of this board
+
+#### boards[].uniqueId (Board)
+*This field is verbose and can be queried using the 'v' flag*
+
+Unique identifier of the board or null if unknown
+
+*Note:* RRF reports this as verbose on the main board only, because expansion boards can be hot-plugged
+and verbose values are only fetched on the initial connect.
+It is flagged verbose here so that non-verbose board updates do not reset it on the main board.
+
+#### boards[].v12 (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Minimum, maximum, and current voltages on the 12V rail or null if unknown
+
+##### boards[].v12.current (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Current value
+
+##### boards[].v12.min (Board)
+Minimum value
+
+##### boards[].v12.max (Board)
+Maximum value
+
+#### boards[].vIn (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Minimum, maximum, and current voltages on the input rail or null if unknown
+
+##### boards[].vIn.current (Board)
+*This field is live and can be queried using the 'f' flag*
+
+Current value
+
+##### boards[].vIn.min (Board)
+Minimum value
+
+##### boards[].vIn.max (Board)
+Maximum value
+
+### boards[] (ExpansionBoard : Board)
+Information about an expansion board connected over CAN
+
+#### boards[].closedLoop (ExpansionBoard : Board)
 Closed loop data of this board or null if unknown
 
-##### boards[].closedLoop.points
+##### boards[].closedLoop.points (ExpansionBoard : Board)
 Number of collected data points in the last run or 0 if it failed
 
-##### boards[].closedLoop.runs
+##### boards[].closedLoop.runs (ExpansionBoard : Board)
 Number of completed sampling runs
 
-#### boards[].directDisplay
+#### boards[].inductiveSensor (ExpansionBoard : Board)
+Information about an inductive sensor or null if not present
+
+#### boards[].state (ExpansionBoard : Board)
+State of this board
+
+This property may be one of the following:
+- unknown: Unknown state
+- flashing: Flashing new firmware
+- flashFailed: Failed to flash new firmware
+- resetting: Board is being reset
+- running: Board is up and running
+- timedOut: Board timed out
+
+#### boards[].timeout (ExpansionBoard : Board)
+Connection timeout of this board (in s)
+
+### boards[] (MainBoard : Board)
+Information about the mainboard, which is always the first item of the boards array
+
+#### boards[].directDisplay (MainBoard : Board)
 Details about a connected display or null if none is connected
 
-##### boards[].directDisplay.encoder
+##### boards[].directDisplay.encoder (MainBoard : Board)
 Encoder of this screen or null if none
 
-##### boards[].directDisplay.encoder.pulsesPerClick
+##### boards[].directDisplay.encoder.pulsesPerClick (MainBoard : Board)
 Number of pulses per click of the rotary encoder
 
-##### boards[].directDisplay.screen
+##### boards[].directDisplay.screen (MainBoard : Board)
 Screen information
 
 ##### boards[].directDisplay.screen.colourBits (DirectDisplayScreen)
@@ -101,134 +264,32 @@ Configured contrast
 ##### boards[].directDisplay.screen.resistorRatio (DirectDisplayScreenST7567 : DirectDisplayScreen)
 Configured resistor ratio
 
-#### boards[].drivers[]
-Drivers of this board
-
-##### boards[].drivers[].closedLoop
-Closed-loop settings (if applicable)
-
-##### boards[].drivers[].closedLoop.currentFraction
-Current fraction f the configured motor current used
-
-##### boards[].drivers[].closedLoop.currentFraction.avg
-Average fraction of the configured motor current used
-
-##### boards[].drivers[].closedLoop.currentFraction.max
-Maximum fraction of the configured motor current used
-
-##### boards[].drivers[].closedLoop.positionError
-Position error in full steps of the motor
-
-##### boards[].drivers[].closedLoop.positionError.max
-Maximum position error in full steps of the motor
-
-##### boards[].drivers[].closedLoop.positionError.rms
-RMS of the position error in full steps of the motor
-
-##### boards[].drivers[].status
-Driver status register value
-The lowest 8 bits of these have the same bit positions as in the TMC2209 DRV_STATUS register.
-The TMC5160 DRV_STATUS is different so the bits are translated to this. Similarly for TMC2660.
-Only the lowest 16 bits are passed in driver event messages
-
-#### boards[].firmwareDate
-Date of the firmware build
-
-#### boards[].firmwareFileName
-Filename of the firmware binary or null if unknown
-
-#### boards[].firmwareName
+#### boards[].firmwareName (MainBoard : Board)
 Name of the firmware build
 
-#### boards[].firmwareVersion
-Version of the firmware build
+#### boards[].iapFileNameSBC (MainBoard : Board)
+*This field is verbose and can be queried using the 'v' flag*
 
-#### boards[].iapFileNameSBC
 Filename of the IAP binary that is used for updates from the SBC or null if unsupported
 
-*Note:* This is only available for the mainboard (first board item)
+#### boards[].iapFileNameSD (MainBoard : Board)
+*This field is verbose and can be queried using the 'v' flag*
 
-#### boards[].freeRam
-Amount of free RAM on this board (in bytes or null if unknown)
-
-#### boards[].iapFileNameSD
 Filename of the IAP binary that is used for updates from the SD card or null if unsupported
 
-*Note:* This is only available for the mainboard (first board item)
+#### boards[].maxHeaters (MainBoard : Board)
+*This field is verbose and can be queried using the 'v' flag*
 
-#### boards[].inductiveSensor
-Information about an inductive sensor or null if not present
-
-#### boards[].maxHeaters
 Maximum number of heaters this board can control
 
-#### boards[].maxMotors
-Maximum number of motors this board can drive
+#### boards[].supportsDirectDisplay (MainBoard : Board)
+*This field is verbose and can be queried using the 'v' flag*
 
-#### boards[].mcuTemp
-Minimum, maximum, and current temperatures of the MCU or null if unknown
-
-##### boards[].mcuTemp.current
-Current value
-
-##### boards[].mcuTemp.min
-Minimum value
-
-##### boards[].mcuTemp.max
-Maximum value
-
-#### boards[].name
-Full name of the board
-
-#### boards[].shortName
-Short name of this board
-
-#### boards[].state
-State of this board
-
-This property may be one of the following:
-- unknown: Unknown state
-- flashing: Flashing new firmware
-- flashFailed: Failed to flash new firmware
-- resetting: Board is being reset
-- running: Board is up and running
-
-#### boards[].supports12864
-*This field is obsolete and will be removed in the future: Replaced with SupportsDirectDisplay*
-
-Indicates if this board supports external 12864 displays
-
-#### boards[].supportsDirectDisplay
 Indicates if this board supports external displays
 
-#### boards[].uniqueId
-Unique identifier of the board or null if unknown
+#### boards[].wifiFirmwareFileName (MainBoard : Board)
+*This field is verbose and can be queried using the 'v' flag*
 
-#### boards[].v12
-Minimum, maximum, and current voltages on the 12V rail or null if unknown
-
-##### boards[].v12.current
-Current value
-
-##### boards[].v12.min
-Minimum value
-
-##### boards[].v12.max
-Maximum value
-
-#### boards[].vIn
-Minimum, maximum, and current voltages on the input rail or null if unknown
-
-##### boards[].vIn.current
-Current value
-
-##### boards[].vIn.min
-Minimum value
-
-##### boards[].vIn.max
-Maximum value
-
-#### boards[].wifiFirmwareFileName
 Filename of the on-board WiFi chip or null if not present
 
 ## directories
@@ -237,18 +298,28 @@ Information about the individual directories
 *Note:* This may not be available in RepRapFirmware if no mass storages are available
 
 #### directories.filaments
+*This field is verbose and can be queried using the 'v' flag*
+
 Path to the filaments directory
 
 #### directories.firmware
+*This field is verbose and can be queried using the 'v' flag*
+
 Path to the firmware directory
 
 #### directories.gCodes
+*This field is verbose and can be queried using the 'v' flag*
+
 Path to the G-Codes directory
 
 #### directories.macros
+*This field is verbose and can be queried using the 'v' flag*
+
 Path to the macros directory
 
 #### directories.menu
+*This field is verbose and can be queried using the 'v' flag*
+
 Path to the menu directory
 
 *Note:* Intended for 12864 displays but currently unused in DSF. It is only needed for the Duet Maestro + DWC
@@ -259,12 +330,18 @@ Path to the menu directory
 Path to the system directory
 
 #### directories.web
+*This field is maintained by DSF in SBC mode*
+
 Path to the web directory
 
 ## fans[]
+*This field is live and can be queried using the 'f' flag*
+
 List of configured fans
 
 #### fans[].actualValue
+*This field is live and can be queried using the 'f' flag*
+
 Value of this fan (0..1 or -1 if unknown)
 
 #### fans[].blip
@@ -283,9 +360,13 @@ Minimum value of this fan (0..1)
 Name of the fan
 
 #### fans[].requestedValue
+*This field is live and can be queried using the 'f' flag*
+
 Requested value for this fan on a scale between 0 to 1
 
 #### fans[].rpm
+*This field is live and can be queried using the 'f' flag*
+
 Current RPM of this fan or -1 if unknown/unset
 
 #### fans[].tachoPpr
@@ -293,13 +374,6 @@ Pulses per tacho revolution
 
 #### fans[].thermostatic
 Thermostatic control parameters
-
-##### fans[].thermostatic.heaters[]
-*This field is obsolete and will be removed in the future: Use Sensors instead*
-
-List of heaters to monitor (indices)
-
-*Note:* This is a bitmap represented as an array
 
 ##### fans[].thermostatic.highTemperature
 Upper temperature range required to turn on the fan (in C)
@@ -318,15 +392,31 @@ Dictionary of global variables vs JSON values
 *Note:* When DSF attempts to reconnect to RRF, this may be set to null to clear the contents
 
 ## heat
+*This field is live and can be queried using the 'f' flag*
+
 Information about the heat subsystem
 
 #### heat.bedHeaters[]
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use bedHeaterMapping instead*
+
 List of configured bed heaters (indices)
 
 *Note:* Items may be -1 if unconfigured
 
+#### heat.bedHeaterMapping[]
+List of configured bed heaters (indices), grouped by bed (first dimension)
+
+*Note:* Items may be -1 if unconfigured
+
 #### heat.chamberHeaters[]
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use chamberHeaterMapping instead*
+
 List of configured chamber heaters (indices)
+
+*Note:* Items may be -1 if unconfigured
+
+#### heat.chamberHeaterMapping[]
+List of configured chamber heaters (indices), grouped by chamber (first dimension)
 
 *Note:* Items may be -1 if unconfigured
 
@@ -337,21 +427,33 @@ Minimum required temperature for extrusion moves (in C)
 Minimum required temperature for retraction moves (in C)
 
 #### heat.heaters[]
+*This field is live and can be queried using the 'f' flag*
+
 List of configured heaters
 
 ##### heat.heaters[].active
+*This field is live and can be queried using the 'f' flag*
+
 Active temperature of the heater (in C)
 
 ##### heat.heaters[].avgPwm
+*This field is live and can be queried using the 'f' flag*
+
 Average heater PWM value (0..1)
 
 ##### heat.heaters[].current
+*This field is live and can be queried using the 'f' flag*
+
 Current temperature of the heater (in C)
 
 ##### heat.heaters[].extrPwmBoost
+*This field is live and can be queried using the 'f' flag*
+
 Current feedforward PWM boost applied to the heater
 
 ##### heat.heaters[].extrTempBoost
+*This field is live and can be queried using the 'f' flag*
+
 Current temperature boost applied to the heater
 
 ##### heat.heaters[].max
@@ -409,9 +511,6 @@ Derivative value of the PID regulator
 ##### heat.heaters[].model.pid.i
 Integral value of the PID regulator
 
-##### heat.heaters[].model.pid.overridden
-Indicates if custom PID values are used
-
 ##### heat.heaters[].model.pid.p
 Proportional value of the PID regulator
 
@@ -451,9 +550,13 @@ Sensor number to monitor
 Sensor number of this heater or -1 if not configured
 
 ##### heat.heaters[].standby
+*This field is live and can be queried using the 'f' flag*
+
 Standby temperature of the heater (in C)
 
 ##### heat.heaters[].state
+*This field is live and can be queried using the 'f' flag*
+
 State of the heater
 
 This property may be one of the following:
@@ -465,9 +568,13 @@ This property may be one of the following:
 - offline: Heater is offline
 
 ## inputs[]
+*This field is live and can be queried using the 'f' flag*
+
 Information about every available G/M/T-code channel
 
 #### inputs[].active
+*This field is live and can be queried using the 'f' flag*
+
 True if the input is is in active mode i.e. executing commands for its assigned motion system,
 false if it is assigned to a motion system other than the current one
 
@@ -488,6 +595,11 @@ This property may be one of the following:
 - Repetier: Emulating Repetier
 - NanoDLP: Special emulation for NanoDLP
 
+#### inputs[].currentFile
+*This field is live and can be queried using the 'f' flag*
+
+Name of the file being executed or null if none
+
 #### inputs[].distanceUnit
 Whether inches are being used instead of mm
 
@@ -499,21 +611,29 @@ This property may be one of the following:
 Whether relative extrusion is being used
 
 #### inputs[].feedRate
-Current feedrate in mm/s
+*This field is live and can be queried using the 'f' flag*
+
+Current feedrate as passed by the last G0/G1 F... command
 
 #### inputs[].inMacro
+*This field is live and can be queried using the 'f' flag*
+
 Whether a macro file is being processed
 
 #### inputs[].inverseTimeMode
 Indicates if inverse time mode (G73) is active
 
 #### inputs[].lineNumber
+*This field is live and can be queried using the 'f' flag*
+
 Number of the current line
 
 #### inputs[].macroRestartable
 Indicates if the current macro file can be restarted after a pause
 
 #### inputs[].motionSystem
+*This field is live and can be queried using the 'f' flag*
+
 Active motion system index
 
 #### inputs[].name
@@ -534,6 +654,7 @@ This property may be one of the following:
 - Autopause: Code channel that executes macros on power fail, heater faults and filament out
 - File2: Code channel for secondary file prints
 - Queue2: Code channel for the code queue that executes a couple of codes in-sync with moves of the primary print file
+- USB2: Code channel for the secondary USB channel
 - Unknown: Unknown code channel
 
 #### inputs[].selectedPlane
@@ -543,6 +664,8 @@ Index of the selected plane
 Depth of the stack
 
 #### inputs[].state
+*This field is live and can be queried using the 'f' flag*
+
 State of this input channel
 
 This property may be one of the following:
@@ -551,17 +674,24 @@ This property may be one of the following:
 - executing: Channel is executing a G/M/T-code
 - waiting: Channel is waiting for more data
 - reading: Channel is reading a G/M/T-code
+- unused: Channel has not been used yet
 
 #### inputs[].volumetric
 Whether volumetric extrusion is being used
 
 ## job
+*This field is live and can be queried using the 'f' flag*
+
 Information about the current job
 
 #### job.build
+*This field is live and can be queried using the 'f' flag*
+
 Information about the current build or null if not available
 
 ##### job.build.currentObject
+*This field is live and can be queried using the 'f' flag*
+
 Index of the current object being printed or -1 if unknown
 
 *Note:* This value may now be greater than the length of the job.build.objects array.
@@ -590,6 +720,8 @@ X coordinates of the build object (in mm or null if not found)
 Y coordinates of the build object (in mm or null if not found)
 
 #### job.duration
+*This field is live and can be queried using the 'f' flag*
+
 Total active duration of the current job file (in s or null)
 
 #### job.file
@@ -661,6 +793,8 @@ Size of this thumbnail
 Width of this thumbnail
 
 #### job.filePosition
+*This field is live and can be queried using the 'f' flag*
+
 Current position in the file being processed (in bytes or null)
 
 #### job.lastDuration
@@ -690,6 +824,8 @@ Indicates if the last file processed was simulated
 Warm-up duration of the last print or null if not available (in s)
 
 #### job.layer
+*This field is live and can be queried using the 'f' flag*
+
 Number of the current layer or null not available
 
 #### job.layers[]
@@ -705,7 +841,12 @@ updates about this property to avoid memory leaks
 Duration of the layer (in s)
 
 ##### job.layers[].filament[]
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use FilamentUsage instead*
+
 Actual amount of filament extruded during this layer (in mm)
+
+##### job.layers[].filamentUsage
+Amount of total filament extruded during this layer (in mm)
 
 ##### job.layers[].fractionPrinted
 Fraction of the file printed during this layer (0..1)
@@ -717,35 +858,48 @@ Height of the layer (in mm or 0 if unknown)
 Last heater temperatures (in C or null if unknown)
 
 #### job.layerTime
+*This field is live and can be queried using the 'f' flag*
+
 Time elapsed since the last layer change (in s or null)
 
 #### job.pauseDuration
+*This field is live and can be queried using the 'f' flag*
+
 Total pause time since the job started
 
 #### job.rawExtrusion
+*This field is live and can be queried using the 'f' flag*
+
 Total extrusion amount without extrusion factors applied (in mm)
 
 #### job.timesLeft
+*This field is live and can be queried using the 'f' flag*
+
 Estimated times left
 
 ##### job.timesLeft.filament
+*This field is live and can be queried using the 'f' flag*
+
 Time left based on filament consumption (in s or null)
 
 ##### job.timesLeft.file
+*This field is live and can be queried using the 'f' flag*
+
 Time left based on file progress (in s or null)
 
-##### job.timesLeft.layer
-*This field is obsolete and will be removed in the future: No longer used, will always return null*
-
-Time left based on the layer progress (in s or null)
-
 ##### job.timesLeft.slicer
+*This field is live and can be queried using the 'f' flag*
+
 Time left based on the slicer reports (see M73 R, in s or null)
 
 ##### job.timesLeft.toPause
+*This field is live and can be queried using the 'f' flag*
+
 Time left before the next colour change is expected (see M73 C, in s or null)
 
 #### job.warmUpDuration
+*This field is live and can be queried using the 'f' flag*
+
 Time needed to heat up the heaters (in s or null)
 
 ## ledStrips[]
@@ -753,6 +907,20 @@ List of configured LED strips
 
 #### ledStrips[].board
 Board address of the corresponding pin
+
+#### ledStrips[].colorOrder
+Order in which colour components are sent to the strip
+
+This property may be one of the following:
+- 0: Default order for DotStar LEDs
+- 1: Blue, red, green
+- 2: Red, green, blue
+- 3: Red, blue, green
+- 4: Green, blue, red
+- 5: Default order for WS2812 (NeoPixel) LEDs
+
+#### ledStrips[].maxLeds
+Maximum number of LEDs that can be addressed on this strip
 
 #### ledStrips[].pin
 Name of the pin this LED strip is connected to
@@ -772,89 +940,145 @@ This property may be one of the following:
 Machine configuration limits
 
 #### limits.axes
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of axes or null if unknown
 
 #### limits.axesPlusExtruders
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of axes + extruders or null if unknown
 
 #### limits.bedHeaters
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of bed heaters or null if unknown
 
 #### limits.boards
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of boards or null if unknown
 
 #### limits.chamberHeaters
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of chamber heaters or null if unknown
 
 #### limits.drivers
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of drivers or null if unknown
 
 #### limits.driversPerAxis
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of drivers per axis or null if unknown
 
 #### limits.extruders
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of extruders or null if unknown
 
 #### limits.extrudersPerTool
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of extruders per tool or null if unknown
 
 #### limits.fans
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of fans or null if unknown
 
 #### limits.gpInPorts
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of general-purpose input ports or null if unknown
 
 #### limits.gpOutPorts
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of general-purpose output ports or null if unknown
 
 #### limits.heaters
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of heaters or null if unknown
 
 #### limits.heatersPerTool
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of heaters per tool or null if unknown
 
 #### limits.ledStrips
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of configured LED strips or null if unknown
 
 #### limits.monitorsPerHeater
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of monitors per heater or null if unknown
 
 #### limits.portsPerHeater
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of output ports per heater or null if unknown
 
 #### limits.reportedAxes
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of axes reported when the move key is requested.
 If the number of reported axes is greater than or equal to this value, a client
 may need to request move.axes explicitly in order to get the full move.axes array
 
 #### limits.restorePoints
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of restore points or null if unknown
 
 #### limits.sensors
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of sensors or null if unknown
 
 #### limits.spindles
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of spindles or null if unknown
 
 #### limits.tools
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of tools or null if unknown
 
 #### limits.trackedObjects
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of tracked objects or null if unknown
 
 #### limits.triggers
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of triggers or null if unknown
 
 #### limits.volumes
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of volumes or null if unknown
 
 #### limits.workplaces
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of workplaces or null if unknown
 
 #### limits.zProbeProgramBytes
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of Z-probe programming bytes or null if unknown
 
 #### limits.zProbes
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum number of Z-probes or null if unknown
 
 ## messages[]
@@ -863,13 +1087,32 @@ Maximum number of Z-probes or null if unknown
 Generic messages that do not belong explicitly to codes being executed.
 This includes status messages, generic errors and outputs generated by M118
 
+#### messages[].content
+Content of this message
+
+*Note:* May be empty but not null
+
+#### messages[].time
+Time at which the message was generated
+
+#### messages[].type
+Type of this message
+
+This property may be one of the following:
+- 0: This is a success message
+- 1: This is a warning message
+- 2: This is an error message
+
 ## move
+*This field is live and can be queried using the 'f' flag*
+
 Information about the move subsystem
 
 #### move.accelerationTime
 Value of the M201 T parameter. Only present in builds that support S-curve acceleration
 
 #### move.axes[]
+*This field is live and can be queried using the 'f' flag*
 *Standard model responses return up to 9 elements of this field. It may be necessary to request more of this field using the 'a' flag.*
 
 List of the configured axes
@@ -899,6 +1142,8 @@ Motor jerk (in mm/min)
 Letter of this axis
 
 ##### move.axes[].machinePosition
+*This field is live and can be queried using the 'f' flag*
+
 Current machine position (in mm) or null if unknown/unset
 
 *Note:* This value reflects the machine position of the move being performed or of the last one if the machine is not moving
@@ -931,7 +1176,7 @@ Percentage applied to the motor current (0..100)
 Percentage applied to the motor current during standstill (0..100 or null if not supported)
 
 ##### move.axes[].phaseStep
-Whether or not this axis uses phase stepping
+Whether or not the axis is currently using phase stepping
 
 ##### move.axes[].printingJerk
 Motor jerk during the current print only (in mm/s)
@@ -946,9 +1191,13 @@ Maximum speed (in mm/min)
 Number of microsteps per mm
 
 ##### move.axes[].stepPos
+*This field is live and can be queried using the 'f' flag*
+
 Current step position of the axis (in steps)
 
 ##### move.axes[].userPosition
+*This field is live and can be queried using the 'f' flag*
+
 Current user position (in mm) or null if unknown
 
 *Note:* This value reflects the target position of the last move fed into the look-ahead buffer
@@ -1063,27 +1312,58 @@ This property may be one of the following:
 - mesh: Mesh compensation
 
 #### move.currentMove
+*This field is live and can be queried using the 'f' flag*
+
 Information about the current move
 
 ##### move.currentMove.acceleration
+*This field is live and can be queried using the 'f' flag*
+
 Acceleration of the current move (in mm/s^2)
 
 ##### move.currentMove.deceleration
+*This field is live and can be queried using the 'f' flag*
+
 Deceleration of the current move (in mm/s^2)
 
+##### move.currentMove.distance
+*This field is live and can be queried using the 'f' flag*
+
+Total distance of the current move (in mm)
+
+##### move.currentMove.duration
+*This field is live and can be queried using the 'f' flag*
+
+Duration of the current move (in s)
+
 ##### move.currentMove.extrusionRate
+*This field is live and can be queried using the 'f' flag*
+
 Current extrusion rate (in mm/s)
 
+##### move.currentMove.filePosition
+*This field is live and can be queried using the 'f' flag*
+
+Position in the job file of the move being executed (in bytes or null)
+
 ##### move.currentMove.laserPwm
+*This field is live and can be queried using the 'f' flag*
+
 Laser PWM of the current move (0..1) or null if not applicable
 
 ##### move.currentMove.requestedSpeed
+*This field is live and can be queried using the 'f' flag*
+
 Requested speed of the current move (in mm/s)
 
 ##### move.currentMove.topSpeed
+*This field is live and can be queried using the 'f' flag*
+
 Top speed of the current move (in mm/s)
 
 #### move.extruders[]
+*This field is live and can be queried using the 'f' flag*
+
 List of configured extruders
 
 ##### move.extruders[].acceleration
@@ -1094,6 +1374,9 @@ Motor current (in mA)
 
 ##### move.extruders[].driver
 Assigned driver
+
+##### move.extruders[].printingJerk
+Motor jerk during the current print only (in mm/s)
 
 ##### move.extruders[].filament
 Name of the currently loaded filament
@@ -1135,22 +1418,37 @@ Percentage applied to the motor current (0..100)
 Percentage applied to the motor current during standstill (0..100 or null if not supported)
 
 ##### move.extruders[].phaseStep
-Whether or not this axis uses phase stepping
+Whether or not the extruder is currently using phase stepping
 
 ##### move.extruders[].position
+*This field is live and can be queried using the 'f' flag*
+
 Extruder position (in mm)
 
+##### move.extruders[].pressAdv
+Pressure advance parameters (see M572)
+
+##### move.extruders[].pressAdv.d
+Delay coefficient (in ms), or null if pressure advance is in simple mode (k0 = 0) - RRF reports infinity here as null
+
+##### move.extruders[].pressAdv.k0
+K0 coefficient
+
+##### move.extruders[].pressAdv.k1
+K1 coefficient
+
 ##### move.extruders[].pressureAdvance
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use PressAdv.K0 instead*
+
 Pressure advance
 
-##### move.extruders[].printingJerk
-Motor jerk during the current print only (in mm/s)
-
 ##### move.extruders[].rawPosition
+*This field is live and can be queried using the 'f' flag*
+
 Raw extruder position as commanded by the slicer without extrusion factor applied (in mm)
 
 ##### move.extruders[].speed
-Maximum speed (in mm/s)
+Maximum speed (in mm/min)
 
 ##### move.extruders[].stepsPerMm
 Number of microsteps per mm
@@ -1248,7 +1546,7 @@ This property may be one of the following:
 - markForged: MarkForged
 - FiveBarScara: Five-bar SCARA
 - Hangprinter: Hangprinter
-- delta: Linear Delta
+- delta: Linear delta
 - Polar: Polar
 - Rotary delta: Rotary delta
 - Scara: SCARA
@@ -1260,7 +1558,7 @@ Segmentation parameters or null if not configured
 ##### move.kinematics.segmentation.segmentsPerSec (Kinematics)
 Number of segments per second
 
-##### move.kinematics.segmentation.minSegmentLength (Kinematics)
+##### move.kinematics.segmentation.minSegLength (Kinematics)
 Minimum length of a segment (in mm)
 
 ##### move.kinematics (PolarKinematics : Kinematics)
@@ -1284,6 +1582,9 @@ Maximum turntable speed (in mm/s)
 ##### move.kinematics (ScaraKinematics : ZLeadscrewKinematics)
 Kinematics class for SCARA kinematics
 
+##### move.kinematics.crosstalk[] (ScaraKinematics : ZLeadscrewKinematics)
+Proximal to distal, proximal to Z and distal to Z crosstalk
+
 ##### move.kinematics.distalLength (ScaraKinematics : ZLeadscrewKinematics)
 Distal arm length (in mm)
 
@@ -1292,6 +1593,12 @@ Requested minimum radius (in mm)
 
 ##### move.kinematics.proximalLength (ScaraKinematics : ZLeadscrewKinematics)
 Proximal arm length (in mm)
+
+##### move.kinematics.psiLimits[] (ScaraKinematics : ZLeadscrewKinematics)
+Psi limits (in degrees)
+
+##### move.kinematics.thetaLimits[] (ScaraKinematics : ZLeadscrewKinematics)
+Theta limits (in degrees)
 
 ##### move.kinematics.xOffset (ScaraKinematics : ZLeadscrewKinematics)
 X offset (in mm)
@@ -1326,10 +1633,143 @@ Y positions of the leadscrews (in mm)
 #### move.limitAxes
 Limit axis positions by their minima and maxima
 
+#### move.minSpeed
+Minimum allowed movement speed (in mm/min)
+
 #### move.noMovesBeforeHoming
 Indicates if standard moves are forbidden if the corresponding axis is not homed
 
+#### move.motionSystems[]
+*This field is live and can be queried using the 'f' flag*
+
+List of configured motion systems
+
+##### move.motionSystems[].currentMove
+*This field is live and can be queried using the 'f' flag*
+
+Information about the current move
+
+##### move.motionSystems[].currentMove.acceleration
+*This field is live and can be queried using the 'f' flag*
+
+Acceleration of the current move (in mm/s^2)
+
+##### move.motionSystems[].currentMove.deceleration
+*This field is live and can be queried using the 'f' flag*
+
+Deceleration of the current move (in mm/s^2)
+
+##### move.motionSystems[].currentMove.distance
+*This field is live and can be queried using the 'f' flag*
+
+Total distance of the current move (in mm)
+
+##### move.motionSystems[].currentMove.duration
+*This field is live and can be queried using the 'f' flag*
+
+Duration of the current move (in s)
+
+##### move.motionSystems[].currentMove.extrusionRate
+*This field is live and can be queried using the 'f' flag*
+
+Current extrusion rate (in mm/s)
+
+##### move.motionSystems[].currentMove.filePosition
+*This field is live and can be queried using the 'f' flag*
+
+Position in the job file of the move being executed (in bytes or null)
+
+##### move.motionSystems[].currentMove.requestedSpeed
+*This field is live and can be queried using the 'f' flag*
+
+Requested speed of the current move (in mm/s)
+
+##### move.motionSystems[].currentMove.topSpeed
+*This field is live and can be queried using the 'f' flag*
+
+Top speed of the current move (in mm/s)
+
+##### move.motionSystems[].currentObject
+Number of the current object being printed or null if not printing
+
+##### move.motionSystems[].currentTool
+*This field is live and can be queried using the 'f' flag*
+
+Number of the currently selected tool or -1 if none is selected
+
+##### move.motionSystems[].nextTool
+Number of the next tool to be selected
+
+##### move.motionSystems[].previousTool
+Number of the previous tool
+
+##### move.motionSystems[].printingAcceleration
+Maximum acceleration allowed while printing (in mm/s^2)
+
+##### move.motionSystems[].restorePoints[]
+List of restore points
+
+##### move.motionSystems[].restorePoints[].coords[]
+Axis coordinates of the restore point (in mm)
+
+##### move.motionSystems[].restorePoints[].extruderPos
+The virtual extruder position at the start of this move
+
+##### move.motionSystems[].restorePoints[].fanPwm
+PWM value of the tool fan (0..1)
+
+##### move.motionSystems[].restorePoints[].feedRate
+Requested feedrate (in mm/s)
+
+##### move.motionSystems[].restorePoints[].gCommandNumber
+Which of G0/G1/G2/G3 generated the move at this restore point, or -1 if unknown
+
+##### move.motionSystems[].restorePoints[].ioBits
+The output port bits setting for this move or null if not applicable
+
+##### move.motionSystems[].restorePoints[].laserPwm
+Laser PWM value (0..1) or null if not applicable
+
+##### move.motionSystems[].restorePoints[].toolNumber
+The tool number that was active
+
+##### move.motionSystems[].rotation
+*This field is live and can be queried using the 'f' flag*
+
+Parameters for centre rotation
+
+##### move.motionSystems[].rotation.angle
+*This field is live and can be queried using the 'f' flag*
+
+Angle of the centre rotatation (in deg)
+
+##### move.motionSystems[].rotation.centre[]
+*This field is live and can be queried using the 'f' flag*
+
+XY coordinates of the centre rotation
+
+##### move.motionSystems[].speedFactor
+Speed factor applied to every regular move (0.01..1 or greater)
+
+##### move.motionSystems[].travelAcceleration
+Maximum acceleration allowed while travelling (in mm/s^2)
+
+##### move.motionSystems[].userPosition[]
+*This field is live and can be queried using the 'f' flag*
+
+User coordinates of the motion system
+
+##### move.motionSystems[].virtualEPos
+*This field is live and can be queried using the 'f' flag*
+
+Virtual total extruder position
+
+##### move.motionSystems[].workplaceNumber
+Index of the currently selected workplace
+
 #### move.printingAcceleration
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use motionSystems[].printingAcceleration instead*
+
 Maximum acceleration allowed while printing (in mm/s^2)
 
 #### move.queue[]
@@ -1342,12 +1782,18 @@ The minimum idle time before we should start a move (in s)
 Maximum number of moves that can be accomodated in the DDA ring
 
 #### move.rotation
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use motionSystems[].rotation instead*
+
 Parameters for centre rotation
 
 ##### move.rotation.angle
+*This field is live and can be queried using the 'f' flag*
+
 Angle of the centre rotatation (in deg)
 
 ##### move.rotation.centre[]
+*This field is live and can be queried using the 'f' flag*
+
 XY coordinates of the centre rotation
 
 #### move.shaping
@@ -1374,23 +1820,31 @@ This property may be one of the following:
 - zvd: ZVD
 - zvdd: ZVDD
 - zvddd: ZVDDD
-- eI2: EI2 (2-hump)
-- eI3: EI3 (3-hump)
+- ei2: EI2 (2-hump)
+- ei3: EI3 (3-hump)
 - custom: Custom
 
 #### move.speedFactor
 Speed factor applied to every regular move (0.01..1 or greater)
 
 #### move.travelAcceleration
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use motionSystems[].travelAcceleration instead*
+
 Maximum acceleration allowed while travelling (in mm/s^2)
 
 #### move.usingSCurve
-Indicates if S-curve acceleration is used. Only present in builds that support it
+Indicates if third-order S-curve acceleration is enabled.
+Only present in builds that support S-curve acceleration
 
 #### move.virtualEPos
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use motionSystems[].virtualEPos instead*
+*This field is live and can be queried using the 'f' flag*
+
 Virtual total extruder position
 
 #### move.workplaceNumber
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use motionSystems[].workplaceNumber instead*
+
 Index of the currently selected workplace
 
 ## network
@@ -1445,20 +1899,10 @@ IPv4 gateway of the network adapter or null if unknown
 ##### network.interfaces[].mac
 Physical address of the network adapter or null if unknown
 
-##### network.interfaces[].numReconnects
-Number of reconnect attempts or null if unknown.
-This is only reported by ESP-based boards in standalone mode
-
 ##### network.interfaces[].rssi
 *This field is maintained by DSF in SBC mode*
 
 Received signal strength indicator of the WiFi adapter (only WiFi, in dBm, or null if unknown)
-
-##### network.interfaces[].signal
-*This field is obsolete and will be removed in the future: Use RSSI instead*
-*This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
-
-Signal of the WiFi adapter (only WiFi, in dBm, or null if unknown)
 
 ##### network.interfaces[].speed
 *This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
@@ -1476,6 +1920,7 @@ State of this network interface or null if unknown
 This property may be one of the following:
 - disabled: Network disabled
 - enabled: Network enabled but not started yet
+- initFailed: Tried to start the network but initialisation failed
 - starting1: Starting up (used by WiFi networking in standalone mode)
 - starting2: Starting up (used by WiFi networking in standalone mode)
 - changingMode: Running and in the process of switching between modes (used by WiFi networking in standalone mode)
@@ -1489,10 +1934,12 @@ This property may be one of the following:
 Subnet of the network adapter or null if unknown
 
 ##### network.interfaces[].type
+*This field is verbose and can be queried using the 'v' flag*
+
 Type of this network interface
 
 This property may be one of the following:
-- lan: Wired network interface
+- ethernet: Wired network interface
 - wifi: Wireless network interface
 
 ##### network.interfaces[].wifiCountry
@@ -1512,12 +1959,15 @@ Name of the machine
 Dictionary of loaded plugins where each key is the plugin identifier
 
 *Note:* This is only populated by DSF in SBC mode, however it may be populated manually as well in standalone mode.
+Keys are compared case-insensitively, so two plugin identifiers differing only in case map to the same entry.
 Values in this dictionary cannot become null. If a value is changed to null, the corresponding item is deleted
 
 #### plugins\{\}.id (PluginManifest)
 Identifier of this plugin. May consist of letters and digits only (max length 32 chars)
 
-*Note:* For plugins with DWC components, this is the Webpack chunk name too
+*Note:* Compared case-insensitively, so two ids differing only in case refer to the same plugin and
+cannot be installed alongside each other. For plugins with DWC components, this is the Webpack
+chunk name too
 
 #### plugins\{\}.name (PluginManifest)
 Name of the plugin. May consist of letters, digits, dashes, and underscores only (max length 64 chars)
@@ -1563,6 +2013,9 @@ List of other filenames in the dsf directory that should be executable
 
 #### plugins\{\}.sbcAutoRestart (PluginManifest)
 Automatically restart the SBC process when terminated
+
+#### plugins\{\}.sbcNotifyStarted (PluginManifest)
+Plugin notifies DSF when it is fully started
 
 #### plugins\{\}.sbcOutputRedirected (PluginManifest)
 Defines if messages from stdout/stderr are output as generic messages
@@ -1638,6 +2091,9 @@ List of files to be installed to the (virtual) SD excluding web files
 #### plugins\{\}.pid (Plugin : PluginManifest)
 Process ID of the plugin or -1 if not started. It is set to 0 while the plugin is being shut down
 
+#### plugins\{\}.started (Plugin : PluginManifest)
+Indicates if the plugin is fully started
+
 ## sbc
 *This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
@@ -1670,6 +2126,13 @@ Information about DSF running on the SBC
 ##### sbc.dsf.buildDateTime
 Datetime when DSF was built
 
+##### sbc.dsf.communicationMethod
+Communication method used to talk to the firmware
+
+This property may be one of the following:
+- spi: SPI link adapter
+- usb: USB link adapter
+
 ##### sbc.dsf.httpEndpoints[]
 List of registered third-party HTTP endpoints
 
@@ -1684,7 +2147,7 @@ This property may be one of the following:
 - TRACE: HTTP TRACE request
 - DELETE: HTTP DELETE request
 - OPTIONS: HTTP OPTIONS request
-- WebSocket: WebSocket request. This has not been implemented yet but it is reserved for future usage
+- WebSocket: WebSocket request for bidirectional communication with a custom endpoint
 
 ##### sbc.dsf.httpEndpoints[].namespace
 Namespace of the endpoint
@@ -1765,13 +2228,52 @@ SBC model or null if unknown
 #### sbc.serial
 Serial of the SBC or null if unknown
 
+#### sbc.upgrade
+Details about a software upgrade in progress or null if no upgrade is running
+
+##### sbc.upgrade.message
+Description of the current upgrade step
+
+##### sbc.upgrade.progress
+Progress of the current upgrade step (0..1) or null if indeterminate
+
 #### sbc.uptime
 Uptime of the running system (in s)
 
 ## sensors
+*This field is live and can be queried using the 'f' flag*
+
 Information about connected sensors including Z-probes and endstops
 
+#### sensors.accelerometers[]
+List of configured accelerometers, indexed by their M955/M956 P number
+
+##### sensors.accelerometers[].orientation
+Orientation of the accelerometer
+
+*Note:* See https://docs.duet3d.com/en/Duet3D_hardware/Accessories/Duet3D_Accelerometer#orientation for a list of orientations
+
+##### sensors.accelerometers[].points
+Number of collected data points in the last run or 0 if it failed
+
+##### sensors.accelerometers[].port
+Port name(s) the accelerometer is connected to as passed to M955 C, including the CAN address prefix on expansion boards
+
+##### sensors.accelerometers[].resolution
+Resolution the accelerometer is programmed for (in bits) or 0 if unknown
+
+##### sensors.accelerometers[].runs
+Number of completed sampling runs
+
+##### sensors.accelerometers[].samplingRate
+Rate the accelerometer is programmed for (in Hz) or 0 if unknown
+
+*Note:* This is the rate the accelerometer settled on, which may be lower than the one M955 asked for.
+Once it has completed a run, the rate measured during that run is reported instead
+
 #### sensors.analog[]
+*This field is live and can be queried using the 'f' flag*
+
 List of analog sensors
 
 ##### sensors.analog[].beta
@@ -1784,6 +2286,8 @@ C value of this sensor
 High sensor reading (only linear analog sensors, otherwise null)
 
 ##### sensors.analog[].lastReading
+*This field is live and can be queried using the 'f' flag*
+
 Last sensor reading (in C) or null if invalid
 
 ##### sensors.analog[].lowReading
@@ -1833,6 +2337,10 @@ This property may be one of the following:
 - overOrUnderVoltage: Sensor exceeded min/max voltage
 - badVref: Bad VREF detected
 - badVssa: Bad VSSA detected
+- readingTooLow: Sensor reading too low
+- readingTooHigh: Sensor reading too high
+- ambientReadingTooLow: Ambient reading too low (for composite sensors that read ambient temperature to calculate object temperature)
+- ambientReadingTooHigh: Ambient reading too high (for composite sensors that read ambient temperature to calculate object temperature)
 - unknownError: Unknown error
 
 ##### sensors.analog[].type
@@ -1845,20 +2353,34 @@ This property may be one of the following:
 - thermocouplemax31855: MAX31855 thermocouple
 - thermocouplemax31856: MAX31856 thermocouple
 - linearanalog: Linear analog sensor
-- dht11: DHT11 sensor
 - dht21: DHT21 sensor
 - dht22: DHT22 sensor
 - dhthumidity: DHT humidity sensor
 - bme280: BME280 sensor
 - bmepressure: BME280 pressure sensor
 - bmehumidity: BME280 humidity sensor
-- currentlooppyro: Current loop sensor
+- bme68x: BME68x temperature sensor
+- bme68xpressure: BME68x pressure sensor
+- bme68xhumidity: BME68x humidity sensor
+- bme68xgas: BME68x gas resistance sensor
+- currentloop: Current loop sensor
+- ads131.chan0.u: ADS131 channel 0 (unipolar)
+- ads131.chan0.b: ADS131 channel 0 (bipolar)
+- ads131.chan1: ADS131 channel 1
 - mcutemp: MCU temperature
 - drivers: On-board stepper driver sensors
 - driversduex: Stepper driver sensors on the DueX expansion board
+- boardtemp: Board temperature sensor of an expansion board
+- current: Heater current sensor of an expansion board
+- thermopile_tpis.object: TPiS thermopile object temperature
+- thermopile_tpis.ambient: TPiS thermopile ambient temperature
+- thermopile_tpis.environment: TPiS thermopile environment temperature
+- remote: Sensor on a CAN-connected expansion board
 - unknown: Unknown temperature sensor
 
 #### sensors.endstops[]
+*This field is live and can be queried using the 'f' flag*
+
 List of configured endstops
 
 ##### sensors.endstops[].highEnd
@@ -1868,6 +2390,8 @@ Whether this endstop is at the high end of the axis
 Number of the referenced probe if type is ZProbeAsEndstop, else null
 
 ##### sensors.endstops[].triggered
+*This field is live and can be queried using the 'f' flag*
+
 Whether or not the endstop is hit
 
 ##### sensors.endstops[].type
@@ -1878,37 +2402,52 @@ This property may be one of the following:
 - zProbeAsEndstop: Z-probe acts as an endstop
 - motorStallAny: Motor stall detection stops all the drives when triggered
 - motorStallIndividual: Motor stall detection stops individual drives when triggered
+- motorStallEncoder: Encoder position error stops all the drives when triggered
 - unknown: Unknown type
 
 #### sensors.filamentMonitors[]
+*This field is live and can be queried using the 'f' flag*
+
 List of configured filament monitors
 
 ##### sensors.filamentMonitors[] (Duet3DFilamentMonitor : FilamentMonitor)
 Base class for Duet3D filament monitors
 
 ##### sensors.filamentMonitors[].avgPercentage (Duet3DFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Average ratio of measured vs. commanded movement
 
 ##### sensors.filamentMonitors[].lastPercentage (Duet3DFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Last ratio of measured vs. commanded movement
 
 ##### sensors.filamentMonitors[].maxPercentage (Duet3DFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Maximum ratio of measured vs. commanded movement
 
 ##### sensors.filamentMonitors[].minPercentage (Duet3DFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Minimum ratio of measured vs. commanded movement
 
 ##### sensors.filamentMonitors[].position (Duet3DFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Reported sensor position of this filament monitor.
 The maximum value depends on the type of the sensor, e.g. 0..1023 for a Duet3D MFM.
 
 ##### sensors.filamentMonitors[].totalExtrusion (Duet3DFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Total extrusion commanded (in mm)
 
 ##### sensors.filamentMonitors[].enabled (FilamentMonitor)
-*This field is obsolete and will be removed in the future: Use EnableMode instead*
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: Use EnableMode instead*
 
-Indicates if this filament monitor is enabled
+Whether this filament monitor is enabled
 
 ##### sensors.filamentMonitors[].enableMode (FilamentMonitor)
 Enable mode of this filament monitor
@@ -1918,7 +2457,14 @@ This property may be one of the following:
 - 1: Filament monitor is enabled during prints from SD card
 - 2: Filament monitor is always enabled (when printing from USB)
 
+##### sensors.filamentMonitors[].filamentPresent (FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
+Indicates if filament is present in this filament monitor (null if unknown)
+
 ##### sensors.filamentMonitors[].status (FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Last reported status of this filament monitor
 
 This property may be one of the following:
@@ -1944,21 +2490,28 @@ This property may be one of the following:
 Information about a laser filament monitor
 
 ##### sensors.filamentMonitors[].calibrated (LaserFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Calibrated properties of this filament monitor
 
-##### sensors.filamentMonitors[].calibrated.calibrationFactor (LaserFilamentMonitor : Duet3DFilamentMonitor)
-Calibration factor of this sensor
-
 ##### sensors.filamentMonitors[].calibrated.percentMax (LaserFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Maximum percentage (0..1 or greater)
 
 ##### sensors.filamentMonitors[].calibrated.percentMin (LaserFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Minimum percentage (0..1)
 
-##### sensors.filamentMonitors[].calibrated.sensivity (LaserFilamentMonitor : Duet3DFilamentMonitor)
-Calibrated sensivity
+##### sensors.filamentMonitors[].calibrated.sensitivity (LaserFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
+Calibrated sensitivity
 
 ##### sensors.filamentMonitors[].calibrated.totalDistance (LaserFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Total extruded distance (in mm)
 
 ##### sensors.filamentMonitors[].configured (LaserFilamentMonitor : Duet3DFilamentMonitor)
@@ -1966,6 +2519,9 @@ Configured properties of this filament monitor
 
 ##### sensors.filamentMonitors[].configured.allMoves (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Whether all moves and not only printing moves are supposed to be checked
+
+##### sensors.filamentMonitors[].configured.calibrationFactor (LaserFilamentMonitor : Duet3DFilamentMonitor)
+Calibration factor of this sensor
 
 ##### sensors.filamentMonitors[].configured.percentMax (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Maximum percentage (0..1 or greater)
@@ -1976,25 +2532,32 @@ Minimum percentage (0..1)
 ##### sensors.filamentMonitors[].configured.sampleDistance (LaserFilamentMonitor : Duet3DFilamentMonitor)
 Sample distance (in mm)
 
-##### sensors.filamentMonitors[].filamentPresent (LaserFilamentMonitor : Duet3DFilamentMonitor)
-Indicates if a filament is present
-
 ##### sensors.filamentMonitors[] (PulsedFilamentMonitor : FilamentMonitor)
 Information about a pulsed filament monitor
 
 ##### sensors.filamentMonitors[].calibrated (PulsedFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Calibrated properties of this filament monitor
 
 ##### sensors.filamentMonitors[].calibrated.mmPerPulse (PulsedFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Extruded distance per pulse (in mm)
 
 ##### sensors.filamentMonitors[].calibrated.percentMax (PulsedFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Maximum percentage (0..1 or greater)
 
 ##### sensors.filamentMonitors[].calibrated.percentMin (PulsedFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Minimum percentage (0..1)
 
 ##### sensors.filamentMonitors[].calibrated.totalDistance (PulsedFilamentMonitor : FilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Total extruded distance (in mm)
 
 ##### sensors.filamentMonitors[].configured (PulsedFilamentMonitor : FilamentMonitor)
@@ -2013,24 +2576,41 @@ Minimum percentage (0..1)
 Sample distance (in mm)
 
 ##### sensors.filamentMonitors[].position (PulsedFilamentMonitor : FilamentMonitor)
-Current position of the filament monitor (in mm)
+*This field is live and can be queried using the 'f' flag*
+
+Raw pulse count of this filament monitor (0..4095)
 
 ##### sensors.filamentMonitors[] (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
 Information about a rotating magnet filament monitor
 
+##### sensors.filamentMonitors[].agc (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
+AGC reading of this filament monitor (null if unknown)
+
 ##### sensors.filamentMonitors[].calibrated (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Calibrated properties of this filament monitor
 
 ##### sensors.filamentMonitors[].calibrated.mmPerRev (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Extruded distance per revolution (in mm)
 
 ##### sensors.filamentMonitors[].calibrated.percentMax (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Maximum percentage (0..1 or greater)
 
 ##### sensors.filamentMonitors[].calibrated.percentMin (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Minimum percentage (0..1)
 
 ##### sensors.filamentMonitors[].calibrated.totalDistance (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
+*This field is live and can be queried using the 'f' flag*
+
 Total extruded distance (in mm)
 
 ##### sensors.filamentMonitors[].configured (RotatingMagnetFilamentMonitor : Duet3DFilamentMonitor)
@@ -2052,19 +2632,19 @@ Minimum percentage (0..1)
 Sample distance (in mm)
 
 #### sensors.gpIn[]
+*This field is live and can be queried using the 'f' flag*
+
 List of general-purpose input ports
 
 ##### sensors.gpIn[].value
+*This field is live and can be queried using the 'f' flag*
+
 Value of this port (0..1)
 
 #### sensors.probes[]
+*This field is live and can be queried using the 'f' flag*
+
 List of configured probes
-
-##### sensors.probes[].calibA
-Linear coefficient for scanning probes
-
-##### sensors.probes[].calibB
-Quadratic coefficient for scanning probes
 
 ##### sensors.probes[].calibrationTemperature
 Calibration temperature (in C)
@@ -2076,13 +2656,13 @@ Indicates if the user has deployed the probe
 Whether probing disables the heater(s)
 
 ##### sensors.probes[].diveHeight
-*This field is obsolete and will be removed in the future: Use DiveHeights[0] instead*
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: Use DiveHeights instead*
 
-Dive height (in mm)
+Dive height of the probe (in mm)
 
 ##### sensors.probes[].diveHeights[]
-Dive heights of the probe.
-The first element is the regular dive height, the second element may be used by scanning Z-probes
+Dive heights of the probe (in mm).
+The first element is the dive height for the first tap; the second element is used for subsequent taps when multi-tapping
 
 ##### sensors.probes[].isCalibrated
 Indicates if the scanning probe is calibrated
@@ -2091,9 +2671,13 @@ Indicates if the scanning probe is calibrated
 Height of the probe where it stopped last time (in mm)
 
 ##### sensors.probes[].loadCell
+*This field is live and can be queried using the 'f' flag*
+
 Load cell parameters (only applicable for load cell probes, otherwise null)
 
 ##### sensors.probes[].loadCell.force
+*This field is live and can be queried using the 'f' flag*
+
 Force measured by the load cell relative to the last tare (in g)
 
 ##### sensors.probes[].loadCell.gramsPerCount
@@ -2109,6 +2693,8 @@ Safe window for the preload (in g, low and high limit). Two equal values disable
 Maximum number of times to probe after a bad reading was determined
 
 ##### sensors.probes[].measuredHeight
+*This field is live and can be queried using the 'f' flag*
+
 Measured height (only applicable for scanning probes, in mm or null)
 
 ##### sensors.probes[].offsets[]
@@ -2161,7 +2747,7 @@ This property may be one of the following:
 - 0: No probe
 - 1: A simple unmodulated probe (like dc42's infrared probe)
 - 2: A modulated probe (like the original one shipped with the RepRapPro Ormerod)
-- 3: Alternate analog probe (like the ultrasonic probe)
+- 3: Alternate analog probe (obsolete, should not be used any more)
 - 4: Endstop switch (obsolete, should not be used any more)
 - 5: A switch that is triggered when the probe is activated (filtered)
 - 6: Endstop switch on the E1 endstop pin (obsolete, should not be used any more)
@@ -2169,11 +2755,17 @@ This property may be one of the following:
 - 8: A switch that is triggered when the probe is activated (unfiltered)
 - 9: A BLTouch probe
 - 10: Z motor stall detection
+- 11: Analog scanning probe
+- 12: Load cell probe measuring the contact force
 
 ##### sensors.probes[].value[]
+*This field is live and can be queried using the 'f' flag*
+
 Current analog values of the probe
 
 ## spindles[]
+*This field is live and can be queried using the 'f' flag*
+
 List of configured CNC spindles
 
 #### spindles[].active
@@ -2183,27 +2775,43 @@ Active RPM
 Flags whether the spindle may spin in reverse direction
 
 #### spindles[].current
+*This field is live and can be queried using the 'f' flag*
+
 Current RPM, negative if anticlockwise direction
 
 #### spindles[].frequency
+*This field is verbose and can be queried using the 'v' flag*
+
 Frequency (in Hz)
 
 #### spindles[].idlePwm
+*This field is verbose and can be queried using the 'v' flag*
+
 Idle PWM value (0..1)
 
 #### spindles[].max
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum RPM
 
 #### spindles[].maxPwm
+*This field is verbose and can be queried using the 'v' flag*
+
 Maximum PWM value when turned on (0..1)
 
 #### spindles[].min
+*This field is verbose and can be queried using the 'v' flag*
+
 Minimum RPM when turned on
 
 #### spindles[].minPwm
+*This field is verbose and can be queried using the 'v' flag*
+
 Minimum PWM value when turned on (0..1)
 
 #### spindles[].state
+*This field is live and can be queried using the 'f' flag*
+
 Current state
 
 This property may be one of the following:
@@ -2213,6 +2821,8 @@ This property may be one of the following:
 - reverse: Spindle is going in reverse
 
 #### spindles[].type
+*This field is verbose and can be queried using the 'v' flag*
+
 Spindle type
 
 This property may be one of the following:
@@ -2220,6 +2830,8 @@ This property may be one of the following:
 - fwdRev: Forward and reverse
 
 ## state
+*This field is live and can be queried using the 'f' flag*
+
 Information about the machine state
 
 #### state.atxPower
@@ -2238,6 +2850,8 @@ Duration of the requested beep (in ms)
 Frequency of the requested beep (in Hz)
 
 #### state.currentTool
+*This field is live and can be queried using the 'f' flag*
+
 Number of the currently selected tool or -1 if none is selected
 
 #### state.deferredPowerDown
@@ -2249,15 +2863,21 @@ When provided it normally has value 0 normally and 1 when a deferred power down 
 Persistent message to display (see M117)
 
 #### state.gpOut[]
+*This field is live and can be queried using the 'f' flag*
+
 List of general-purpose output ports
 
 ##### state.gpOut[].freq
 PWM frequency of this port (in Hz)
 
 ##### state.gpOut[].pwm
+*This field is live and can be queried using the 'f' flag*
+
 PWM value of this port (0..1)
 
 #### state.laserPwm
+*This field is live and can be queried using the 'f' flag*
+
 Laser PWM of the next commanded move (0..1) or null if not applicable
 
 #### state.logFile
@@ -2336,23 +2956,31 @@ This property may be one of the following:
 Indicates if the current macro file was restarted after a pause
 
 #### state.msUpTime
+*This field is live and can be queried using the 'f' flag*
+
 Millisecond fraction of UpTime
 
 #### state.nextTool
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use move.motionSystems[].nextTool instead*
+
 Number of the next tool to be selected
 
 #### state.pluginsStarted
 *This field is exclusively maintained by DSF in SBC mode and/or by DWC. It is not available in standalone mode*
 
-Indicates if at least one plugin has been started
+This value is set to true when the plugins have been started
 
 #### state.powerFailScript
 Script to execute when the power fails
 
 #### state.previousTool
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use move.motionSystems[].previousTool instead*
+
 Number of the previous tool
 
 #### state.restorePoints[]
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use move.motionSystems[].restorePoints instead*
+
 List of restore points
 
 ##### state.restorePoints[].coords[]
@@ -2366,6 +2994,9 @@ PWM value of the tool fan (0..1)
 
 ##### state.restorePoints[].feedRate
 Requested feedrate (in mm/s)
+
+##### state.restorePoints[].gCommandNumber
+Which of G0/G1/G2/G3 generated the move at this restore point, or -1 if unknown
 
 ##### state.restorePoints[].ioBits
 The output port bits setting for this move or null if not applicable
@@ -2391,6 +3022,8 @@ Line number of the error
 Message of the error
 
 #### state.status
+*This field is live and can be queried using the 'f' flag*
+
 Current state of the machine
 
 This property may be one of the following:
@@ -2413,30 +3046,41 @@ This property may be one of the following:
 Shorthand for inputs[state.thisInput].active
 
 #### state.thisInput
+*This field is verbose and can be queried using the 'v' flag*
+
 Index of the current G-code input channel (see Inputs)
 
 *Note:* This is primarily intended for macro files to determine on which G-code channel it is running.
 The value of this property is always null in object model queries
 
 #### state.time
+*This field is live and can be queried using the 'f' flag*
+
 Internal date and time in RepRapFirmware or null if unknown
 
 #### state.upTime
+*This field is live and can be queried using the 'f' flag*
+
 How long the machine has been running (in s)
 
 ## tools[]
+*This field is live and can be queried using the 'f' flag*
+
 List of configured tools
 
 #### tools[].active[]
+*This field is live and can be queried using the 'f' flag*
+
 Active temperatures of the associated heaters (in C)
 
 #### tools[].axes[]
-Associated axes. At present only X and Y can be mapped per tool.
+Associated axes. At present only X, Y and Z can be mapped per tool.
 
 *Note:* The order is the same as the visual axes, so by default the layout is
 [
 [0],        // X
-[1]         // Y
+[1],        // Y
+[2]         // Z
 ]
 Make sure to set each item individually so the change events are called.
 Each item is a bitmap represented as an array
@@ -2450,7 +3094,7 @@ List of associated fans (indices)
 *Note:* This is a bitmap represented as an array
 
 #### tools[].feedForward[]
-*This field is obsolete and will be removed in the future: Use FeedForwardPwm instead*
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: Use FeedForwardPwm instead*
 
 Feedforward coefficients to apply to the mapped heaters during extrusions
 
@@ -2470,6 +3114,8 @@ Extruder drive index for resolving the tool filament (index or -1)
 List of associated heaters (indices)
 
 #### tools[].isRetracted
+*This field is live and can be queried using the 'f' flag*
+
 True if the filament has been firmware-retracted
 
 #### tools[].mix[]
@@ -2486,7 +3132,7 @@ Axis offsets (in mm)
 This list is in the same order as Axes
 
 #### tools[].offsetsProbed
-Bitmap of the probed axis offsets
+Bitmap of the probed axis offsets, one bit per axis in the same order as Axes
 
 #### tools[].retraction
 Firmware retraction parameters
@@ -2513,9 +3159,13 @@ Index of the mapped spindle or -1 if not mapped
 RPM of the mapped spindle
 
 #### tools[].standby[]
+*This field is live and can be queried using the 'f' flag*
+
 Standby temperatures of the associated heaters (in C)
 
 #### tools[].state
+*This field is live and can be queried using the 'f' flag*
+
 Current state of this tool
 
 This property may be one of the following:
@@ -2543,7 +3193,7 @@ Whether the storage device is mounted
 Name of this volume
 
 #### volumes[].openFiles
-Number of currently open files or null if unknown
+Whether any file is open on this volume or null if unknown
 
 #### volumes[].partitionSize
 Total size of this volume (in bytes or null)
@@ -2558,4 +3208,4 @@ Speed of the storage device (in bytes/s or null if unknown)
 
 # About
 
-This documentation file was generated by [DocGen](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.6-dev/src/DocGen).
+This documentation file was generated by [DocGen](https://github.com/Duet3D/DuetSoftwareFramework/tree/v3.7-dev/src/DocGen).
