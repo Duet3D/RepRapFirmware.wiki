@@ -1,3 +1,13 @@
+# RepRapFirmware 3.7.1 (in preparation)
+
+## Upgrade notes and breaking changes: none so far.
+
+## New and improved features: none so far.
+
+## Bug fixes:
+- Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
+- [SAMMYC21] An accelerometer could only be connected if the port name was specified as `i2c.lis3dh`
+
 # RepRapFirmware 3.7.0
 
 ## Upgrade notes and breaking changes from 3.6.3:
