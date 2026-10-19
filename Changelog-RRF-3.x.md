@@ -286,21 +286,28 @@ else
 ## Upgrade notes and breaking changes: none
 
 ## New features
+- Enabling the Move debug bad-moves flag with M111 now also reports feed rate clamping, late and orphaned segment continuations, per-drive overspeed and a position residual audit at M400 on boards that support multiple motion systems; a further Move debug flag halts the machine when one of these is detected
+- Accelerometer collections on CAN-connected boards are no longer limited to 65535 samples
+- The software reset record for a stuck Main or Heat task now reports which drives hold segments, which drives are not idle, the current move's drives and state, and the movement delay
+- The movement delay warning is now reported at 1s, 2s, 4s and so on, names the board that last asked for it and reports that figure as well as the total, which includes the main board's own hiccups
+- [Duet + SBC] Improved the detection of restarted SPI transfers
+- [Duet + SBC] M598 is now forwarded to DSF like M596 and M606
 - [Duet 3 Mini WiFi] Added support for Duet 3 Mini WiFi version 1.04
 - [Duet 2][Duet 3 expansion boards] Added I2C bus recovery: a device left holding SDA low is now recovered automatically, and M122 reports the number of bus recoveries
 - [Duet 3 Toolboard 1RR] PA05 can now be used as an output
 - [Duet 3 expansion boards] Reduced the step interrupt time when adding linear move segments, which could cause hiccups on boards without a hardware FPU
-- Accelerometer collections on CAN-connected boards are no longer limited to 65535 samples
-- Enabling the Move debug bad-moves flag with M111 now also reports feed rate clamping, late and orphaned segment continuations, per-drive overspeed and a position residual audit at M400 on boards that support multiple motion systems; a further Move debug flag halts the machine when one of these is detected
-- [Duet + SBC] Improved the detection of restarted SPI transfers
-- [Duet + SBC] M598 is now forwarded to DSF like M596 and M606
 
 ## Object model changes
 - Field `boards[].accelerometer` is deprecated, RepRapFirmware 3.7 replaces it by `sensors.accelerometers[]`
 
 ## Bug fixes
 - The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
+- A single step interrupt could insert an unlimited movement delay, which shifts the time base of every board on the CAN bus for good. It is now bounded to one second, after which the machine halts with step error 8, or the drives are released and the board carries on when it is running as an expansion board
+- The movement delay warning doubled its own threshold until it wrapped round to zero, after which the CAN receive task spun for ever
 - Fixed invalid user position after an aborted move
+- Cancelling the moves of a job left the drives holding its abandoned segments with nothing to re-arm the step timer, so later waits for standstill never finished and the remote drivers were never told to stop
+- A pause after power loss recorded the endpoint of the abandoned move, so resuming started from where that move was going instead of from where the motors actually stopped
+- Stopping a logical drive cleared its state before the drive was deactivated, so a phase stepping drive was looked for in the wrong list and stayed linked for ever
 - The user position was not updated after an M558.1 calibration scan or a G29 grid probe, so it stayed at the value from before the scan
 - The number of decimal places used for the result of min() and max() was taken from the second operand instead of the larger of the two
 - Fixed duplicate execution of urgent commands (e.g. M122) received over USB
@@ -315,14 +322,36 @@ else
 - Locking all motion systems released the wrong locks when one of them could not be taken, see [1251](https://github.com/Duet3D/RepRapFirmware/issues/1251)
 - The K parameter of M574 was not range checked, so an out-of-range Z probe number created an endstop that never triggered, see [1275](https://github.com/Duet3D/RepRapFirmware/issues/1275)
 - Object model field move.axes[].reducedAcceleration reported the lower of the reduced and normal acceleration instead of the configured reduced value
+- Object model fields move.extruders[].percentCurrent and move.extruders[].percentStstCurrent reported the values of the wrong driver
+- Object model fields move.kinematics.forwardMatrix and move.kinematics.inverseMatrix were sized by the number of visible axes instead of the total number, so the rows and elements belonging to hidden axes were missing
+- Creating or deleting an input port with M950 J updated the sequence number of the object model inputs key instead of the sensors key, so DWC and DSF did not pick up the change
 - Changing the accelerometer orientation with M955 was not reflected in the object model until the boards key was updated for another reason
 - An expansion board restarting during an accelerometer collection left the file open and M956 reported the accelerometer as busy until M999
+- A main board with an LIS accelerometer could loop for ever clearing the FIFO when data was collected fast and repeatedly, which ended in a Heat task stuck reset. The FIFO is now cleared the way the expansion boards do it
 - Output to a USB host that stops reading now times out after 500ms instead of 2 seconds, see [1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
+- Output to USB was sent from only one output buffer per pass of the main loop, so a host that reads one USB transfer at a time, such as DuetScreen, received object model responses slowly and further requests could fail because no output buffers were free, see [1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
 - Pausing could execute the waiting move from the wrong position
+- Axes could end one microstep away from the commanded position after moves that used input shaping
+- When MZV input shaping was selected with M593, the first and third amplitudes were swapped. The greater the selected damping factor, the more effect this had
+- An invalid P parameter of M593 could corrupt the configured frequency or damping factor, and bad custom shaping parameters are now rejected without changing the current configuration
+- Custom input shaping now checks that the delay times are positive and in strictly increasing order
+- The damping factor is now limited for the EI2 and EI3 shapers, including when the shaper type is changed afterwards, to avoid backward movement
 - M957 driver event messages were missing a separator, see [1289](https://github.com/Duet3D/RepRapFirmware/issues/1289)
 - M669 on SCARA and five-bar SCARA kinematics: M669 without parameters reported an error on five-bar SCARA, the five-bar D parameter accepted only four values, switching between the two kinematics with M669 K did nothing, the SCARA report was malformed and a rejected L parameter was still applied, see [1290](https://github.com/Duet3D/RepRapFirmware/issues/1290)
+- M591 reported bogus calibration data for a rotating magnet filament monitor when the filament had not moved; it now reports "filament not moving", see [916](https://github.com/Duet3D/RepRapFirmware/issues/916)
+- An E-only move with a mixing tool could divide by zero
+- A failed M558 command leaked the Z probe object it had created
+- A driver ID given as an expression was rounded from a float, so a local driver number of 10 or more could not be expressed and e.g. 3.10 was treated as 3.1. Expressions are now converted the same way as literal driver IDs
+- Indexing into a nested array held on the heap overwrote the array that was being indexed, so the result was wrong
+- The # operator applied to the result of a function call returned the wrong value
+- Expression error messages contained the internal index markers that the parser appends to a variable name
+- The Height field of a job file was never matched, because the keyword search gave up before it reached the only entry beginning with H
+- Comments in the last 1 or 2 KiB of a GCode file could be ignored, so information that slicers write at the end of the file, for example the Simplify3D build time and filament usage, was not read
+- A PrusaSlicer `estimated printing time (silent mode)` comment overwrote the print time estimate with 1 second
+- Corrected the parsing of the "Generated by" comment field of job files
 - FTP uploads could be corrupted because a buffer was released too early, see [1276](https://github.com/Duet3D/RepRapFirmware/issues/1276)
 - Deleting a folder together with its contents, e.g. from DWC, failed in standalone mode when the folder contained subfolders, and only part of its contents was deleted
+- [SCARA] The arm mode was not initialised at startup, so until the first move the firmware could choose the wrong elbow solution for position and reachability checks, which changed the sign of the reported distal arm angle from one boot to the next
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [Duet + SBC] The object model could get corrupted when output buffers ran low
@@ -334,9 +363,9 @@ else
 - [Duet 2 Ethernet] Unread FTP upload data was discarded when the client closed the connection, and FTP uploads reset by the client were reported as successful, see [1277](https://github.com/Duet3D/RepRapFirmware/issues/1277)
 - [Duet 3 expansion boards] A stuck spin loop detected by the tick interrupt caused an assertion failure that left heaters and drivers switched on
 - [Duet 3 expansion boards] Clearing the accelerometer FIFO could loop forever, and a slow accelerometer start was reported as a CAN timeout
+- [Duet 3 expansion boards] Stopping the drivers cleared a drive's state before it was deactivated, so a phase stepping drive stayed linked into the phase stepping list for ever. Only boards with more than one driver are affected
+- [Duet 3 expansion boards] A rotating magnet filament monitor reported its position one report late, and a laser filament monitor reported it with the wrong mask
 - [Duet 3 Toolboard 1LC] Fixed a temperature reading issue
-- Axes could end one microstep away from the commanded position after moves that used input shaping
-- Output to USB was sent from only one output buffer per pass of the main loop, so a host that reads one USB transfer at a time, such as DuetScreen, received object model responses slowly and further requests could fail because no output buffers were free, see [1252](https://github.com/Duet3D/RepRapFirmware/issues/1252)
 
 # RepRapFirmware 3.6.3
 
