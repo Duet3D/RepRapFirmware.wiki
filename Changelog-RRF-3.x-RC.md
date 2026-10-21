@@ -17,7 +17,7 @@ Changes listed here are since 3.6.3.
 - [Duet 3 expansion boards] Reduced the step interrupt time when adding linear move segments, which could cause hiccups on boards without a hardware FPU
 
 ## Object model changes
-- Field `boards[].accelerometer` is deprecated, RepRapFirmware 3.7 replaces it by `sensors.accelerometers[]`
+- Field `boards[].accelerometer` is deprecated
 
 ## Bug fixes
 - The step interrupt guard could be lifted by a memory allocation while linear move segments were being added, allowing the step ISR to run inside the guarded region
