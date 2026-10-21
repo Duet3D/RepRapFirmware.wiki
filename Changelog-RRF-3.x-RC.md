@@ -121,6 +121,7 @@ Changes listed here are since 3.6.3.
 - When collecting large amounts of data from an accelerometer connected to the main board, the board might reset with `Heat task stuck`
 - M221 extrusion factor changes were applied to moves that were already queued only when the command came from a file. Changes from DWC, PanelDue, USB or Telnet took effect from the next move instead
 - The M669 K parameter did not accept kinematics names although the 3.7.0-beta.1 notes announced that it would; only the kinematics numbers worked
+- A buzzer port configured with M300 C was not driven until the first beep, so a connected buzzer could emit a continuous noise
 - [SCARA] The arm mode was not initialised at startup, so until the first move the firmware could choose the wrong elbow solution for position and reachability checks, which changed the sign of the reported distal arm angle from one boot to the next
 - [Hangprinter] Reading the object model fields that report axis positions, for example from DWC or by `rr_model?key=move.axes`, could reset a board running in standalone mode because the forward kinematics transform overflowed the stack of the network task
 - [TOOLINDX] The I2C0 SCL and SDA pin numbers were defined the wrong way round, so if an I2C error occurred on the I2C0 bus then the recovery code did not work
