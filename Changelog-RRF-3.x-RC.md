@@ -1,7 +1,7 @@
 # RepRapFirmware 3.6.4 (changes since 3.6.4-rc.1)
 
 Bug fixes:
-- When logging was not configured, object model field `state.logFile` showed as `""` in the DWC Object Model browser and in DSF, however any attempt to `echo state.logFile` or use `state.logFile` in an expression caused the firmware to reset.
+- When logging was not configured, object model field `state.logFile` showed as `""` in the DWC Object Model browser, in DSF and in a M409 object model request; however any attempt to `echo state.logFile` or use `state.logFile` in an expression caused the firmware to reset. This has been changed so that the value of `state.logFile` is consistently `null` whenever logging is not enabled.
 - If the `#` operator was applied to an object model field that had null type or a non-string primitive type (e.g. `#limits.axes`) then the `#` operator was ignored instead of the expression evaluator reporting an inappropriate operand type.
 - [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
 
