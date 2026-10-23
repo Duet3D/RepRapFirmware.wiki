@@ -1,3 +1,9 @@
+# RepRapFirmware 3.6.4 (changes since 3.6.4-rc.1)
+
+Bug fixes:
+- When logging was not configured, object model field `state.logFile` showed as `""` in the DWC Object Model browser and in DSF, however any attempt to `echo state.logFile` or use `state.logFile` in an expression caused the firmware to reset.
+- If the `#` operator was applied to an object model field that had null type or a non-string primitive type (e.g. `#limits.axes`) then the `#` operator was ignored instead of the expression evaluator reporting an inappropriate operand type.
+
 # RepRapFirmware 3.6.4-rc.1
 
 Changes listed here are since 3.6.3.
