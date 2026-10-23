@@ -5,9 +5,12 @@
 ## New and improved features: none so far.
 
 ## Bug fixes:
-- Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
+Bug fixes:
+- When logging was not configured, object model field `state.logFile` showed as `""` in the DWC Object Model browser, in DSF and in a M409 object model request; however any attempt to `echo state.logFile` or use `state.logFile` in an expression caused the firmware to reset. This has been changed so that the value of `state.logFile` is consistently `null` whenever logging is not enabled.
+- If the `#` operator was applied to an object model field that had null type or a non-string primitive type (e.g. `#limits.axes`) then the `#` operator was ignored instead of the expression evaluator reporting an inappropriate operand type.
 - A buzzer port configured with M300 C was not driven until the first beep, so a connected buzzer could emit a continuous noise
 - [SAMMYC21] An accelerometer could only be connected if the port name was specified as `i2c.lis3dh`
+- [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed- Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
 - [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
 
 # RepRapFirmware 3.7.0
