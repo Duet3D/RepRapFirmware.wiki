@@ -11,7 +11,7 @@
 - A buzzer port configured with M300 C was not driven until the first beep, so a connected buzzer could emit a continuous noise
 - [SAMMYC21] An accelerometer could only be connected if the port name was specified as `i2c.lis3dh`
 - [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
-- [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
+- [Duet + SBC] A file abort request from M99, or a message box request from M291, could be sent before the replies of codes that had already been executed, so DSF matched those replies to the wrong codes. After an M99 this completed codes of the calling file before they were executed, and a message box could appear more than once
 
 # RepRapFirmware 3.7.0
 
