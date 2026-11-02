@@ -223,6 +223,12 @@ Connection timeout of this board (in s)
 ### boards[] (MainBoard : Board)
 Information about the mainboard, which is always the first item of the boards array
 
+#### boards[].canSplitAddress (MainBoard : Board)
+Lowest CAN address served by CAN0 or null if CAN0 has no expansion boards assigned
+
+*Note:* Lower addresses and the firmware update address 126 stay on CAN1.
+Only boards with two CAN buses (6HC and 6XD) support this
+
 #### boards[].directDisplay (MainBoard : Board)
 Details about a connected display or null if none is connected
 
