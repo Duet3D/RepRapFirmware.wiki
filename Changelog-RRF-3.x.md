@@ -286,7 +286,7 @@ else
 - [Duet + SBC] A reply from DSF to a file read or directory listing request that arrived after the request had timed out was written into a buffer that could already have been released
 - [Duet + SBC] When the connection to the SBC was lost, RRF could change the state of a channel that was executing a G-code on the SBC while the main task was processing the same channel
 
-# RepRapFirmware 3.6.4 (in preparation)
+# RepRapFirmware 3.6.4
 
 ## Upgrade notes and breaking changes: none
 
@@ -357,11 +357,14 @@ else
 - FTP uploads could be corrupted because a buffer was released too early, see [1276](https://github.com/Duet3D/RepRapFirmware/issues/1276)
 - Deleting a folder together with its contents, e.g. from DWC, failed in standalone mode when the folder contained subfolders, and only part of its contents was deleted
 - A buzzer port configured with M300 C was not driven until the first beep, so a connected buzzer could emit a continuous noise
+- When logging was not configured, object model field `state.logFile` showed as `""` in the DWC Object Model browser, in DSF and in a M409 object model request; however any attempt to `echo state.logFile` or use `state.logFile` in an expression caused the firmware to reset. This has been changed so that the value of `state.logFile` is consistently `null` whenever logging is not enabled. See [1320](https://github.com/Duet3D/RepRapFirmware/issues/1320).
+- If the `#` operator was applied to an object model field that had null type or a non-string primitive type (e.g. `#limits.axes`) then the `#` operator was ignored instead of the expression evaluator reporting an inappropriate operand type.
 - [SCARA] The arm mode was not initialised at startup, so until the first move the firmware could choose the wrong elbow solution for position and reachability checks, which changed the sign of the reported distal arm angle from one boot to the next
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
 - [Duet + SBC] The object model could get corrupted when output buffers ran low
 - [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
+- [Duet + SBC] When a job file started another print with M32, start.g ran twice and the file was selected twice
 - [Duet 3 Mini Ethernet] The Ethernet interface did not receive multicast packets, so the board did not answer mDNS queries. The Ethernet hardware also did not check the checksums of incoming packets
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] A network protocol could not be re-enabled with M586 shortly after HTTP traffic, and HTTP could stay unreachable after the Ethernet cable was reconnected
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Network sockets could be recycled while still in use after a write timeout or send error, killing a newly accepted connection, and upload data was discarded when the client closed the connection before it was read
