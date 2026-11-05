@@ -366,6 +366,7 @@ else
 - If the `#` operator was applied to an object model field that had null type or a non-string primitive type (e.g. `#limits.axes`) then the `#` operator was ignored instead of the expression evaluator reporting an inappropriate operand type.
 - A G29 scan using a scanning Z probe could stop in the middle of a row and never finish, because the timer for the probe readings was scheduled without shutting out the step interrupt
 - When a drive switched from phase stepping back to step/direction mode and its next step was already due, the step interrupt was not run, so the move could stop and never finish
+- On some boards (e.g. 6HC) if a `rr_move` HTTP request was received and the `deleteexisting` key was not present in the request, the machine reset with a Hard Fault, see [1329](https://github.com/Duet3D/RepRapFirmware/issues/1329)
 - [SCARA] The arm mode was not initialised at startup, so until the first move the firmware could choose the wrong elbow solution for position and reachability checks, which changed the sign of the reported distal arm angle from one boot to the next
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
