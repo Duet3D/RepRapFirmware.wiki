@@ -368,6 +368,7 @@ else
 - A G29 scan using a scanning Z probe could stop in the middle of a row and never finish, because the timer for the probe readings was scheduled without shutting out the step interrupt
 - When a drive switched from phase stepping back to step/direction mode and its next step was already due, the step interrupt was not run, so the move could stop and never finish
 - On some boards (e.g. 6HC) if a `rr_move` HTTP request was received and the `deleteexisting` key was not present in the request, the machine reset with a Hard Fault. See [1329](https://github.com/Duet3D/RepRapFirmware/issues/1329).
+- [Duet + PanelDue] If an attempt was made to flash an empty file to PanelDue then the existing PanelDue firmware was erased before this was checked and an Internal Error message was reported in addition t the main error message.
 - [SCARA] The arm mode was not initialised at startup, so until the first move the firmware could choose the wrong elbow solution for position and reachability checks, which changed the sign of the reported distal arm angle from one boot to the next
 - [Duet + SBC] The code buffer could get out of sync after defragmentation when the last block held no pending codes
 - [Duet + SBC] A failed partial file write left the SBC task reporting an internal error
