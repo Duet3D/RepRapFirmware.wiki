@@ -375,7 +375,7 @@ else
 - [Duet + SBC] The object model could get corrupted when output buffers ran low
 - [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
 - [Duet + SBC] When a job file started another print with M32, start.g ran twice and the file was selected twice
-- [Duet 2 WiFi][Duet 3 Mini WiFi][Duet 3 MB6HC - with optional WiFi module] The MAC address reported by M540 and in the object model could stay zero, because it was only read when the WiFi module started. It is now read again whenever the module connects or starts its access point
+- [Duet 2 WiFi][Duet 3 Mini WiFi][Duet 3 MB6HC - with optional WiFi module] The MAC address reported by M540 and in the object model stayed zero with WiFi module firmware older than 2.4.2, because those versions did not report it until the module was connected. It is now read again whenever the module connects or starts its access point
 - [Duet 3 Mini Ethernet] The Ethernet interface did not receive multicast packets, so the board did not answer mDNS queries. The Ethernet hardware also did not check the checksums of incoming packets
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] A network protocol could not be re-enabled with M586 shortly after HTTP traffic, and HTTP could stay unreachable after the Ethernet cable was reconnected
 - [Duet 3 MB6HC][Duet 3 MB6XD][Duet 3 Mini Ethernet] Network sockets could be recycled while still in use after a write timeout or send error, killing a newly accepted connection, and upload data was discarded when the client closed the connection before it was read
