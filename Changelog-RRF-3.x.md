@@ -4,7 +4,7 @@
 - [Duet 3 MB6HC/MB6XD] CAN0 is now a CAN-FD expansion bus by default. Hangprinter configurations that use ODrives must add M953 P0 C1 to config.g
 
 ## New and improved features:
-- [Duet 3 MB6HC/MB6XD] Expansion and tool boards can be connected to CAN0 as well as CAN1. M953 P0 A sets the lowest CAN address served by CAN0 and M953 P0 C1 makes CAN0 a classic CAN bus. M122 reports the CAN0 statistics. See [1000](https://github.com/Duet3D/RepRapFirmware/issues/1000).
+- [Duet 3 MB6HC/MB6XD] Expansion and tool boards can be connected to CAN0 as well as CAN1 (experimental). M953 P0 A sets the lowest CAN address served by CAN0 and M953 P0 C1 makes CAN0 a classic CAN bus. M122 reports the CAN0 statistics. See [1000](https://github.com/Duet3D/RepRapFirmware/issues/1000).
 - [Duet 3 MB6HC/MB6XD] New object model field `boards[0].canSplitAddress` reports the lowest CAN address served by CAN0, or null if CAN0 has no boards assigned
 
 ## Bug fixes:
