@@ -6,6 +6,7 @@
 ## New and improved features:
 - [Duet 3 MB6HC/MB6XD] Expansion and tool boards can be connected to CAN0 as well as CAN1 (experimental). M953 P0 A sets the lowest CAN address served by CAN0 and M953 P0 C1 makes CAN0 a classic CAN bus. M122 reports the CAN0 statistics. See [1000](https://github.com/Duet3D/RepRapFirmware/issues/1000).
 - [Duet 3 MB6HC/MB6XD] New object model field `boards[0].canSplitAddress` reports the lowest CAN address served by CAN0, or null if CAN0 has no boards assigned
+- M571 accepts a second GpOut port and PWM value for an output that is on while any extruder retracts, e.g. M571 P3:4 S1. See [1317](https://github.com/Duet3D/RepRapFirmware/issues/1317).
 
 ## Bug fixes:
 - Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
@@ -18,6 +19,10 @@
 - [SAMMYC21] An accelerometer could only be connected if the port name was specified as `i2c.lis3dh`
 - [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
 - [Duet + SBC] A file abort request from M99, or a message box request from M291, could be sent before the replies of codes that had already been executed, so DSF matched those replies to the wrong codes. After an M99 this completed codes of the calling file before they were executed, and a message box could appear more than once
+- The M571 output stayed on after the last move until the next move started, or for up to a second when heater feedforward used an advance time
+- The M571 output stayed on until the planned end of a move that an endstop or an emergency pause had stopped early
+- Changing the M571 port or PWM while the output was on could leave the old port on, and an emergency stop left the output in its last state
+- The M571 output was switched for extrusion or retraction that the cold extrusion check did not allow
 
 # RepRapFirmware 3.7.0
 
