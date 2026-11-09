@@ -1,3 +1,13 @@
+# RepRapFirmware 3.6.5 (in preparation)
+
+Changes listed here are since 3.6.4.
+
+## Bug fixes
+- The M571 output stayed on after the last move until the next move started, or for up to a second when heater feedforward used an advance time
+- The M571 output stayed on until the planned end of a move that an endstop or an emergency pause had stopped early
+- Changing the M571 port or PWM while the output was on could leave the old port on, and an emergency stop left the output in its last state
+- [Duet 2] M571 did not drive DueX fan and GP pins
+
 # RepRapFirmware 3.6.4 (changes since 3.6.4-rc.1)
 
 Bug fixes:
