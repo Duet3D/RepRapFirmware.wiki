@@ -3038,6 +3038,7 @@ This property may be one of the following:
 - updating: The firmware is being updated
 - off: The machine is turned off (i.e. the input voltage is too low for operation)
 - halted: The machine has encountered an emergency stop and is ready to reset
+- held: A feed hold has stopped all motion and keeps the queued moves until M24 releases it
 - pausing: The machine is about to pause a file job
 - paused: The machine has paused a file job
 - resuming: The machine is about to resume a paused file job
