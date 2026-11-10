@@ -3041,7 +3041,7 @@ This property may be one of the following:
 - held: A feed hold has stopped all motion and keeps the queued moves until M24 releases it
 - pausing: The machine is about to pause a file job
 - paused: The machine has paused a file job
-- resuming: The machine is about to resume a paused file job
+- resuming: The machine is about to resume a paused file job or is moving back to the position where a feed hold stopped it
 - cancelling: Job file is being cancelled
 - processing: The machine is processing a file job
 - simulating: The machine is simulating a file job to determine its processing time
