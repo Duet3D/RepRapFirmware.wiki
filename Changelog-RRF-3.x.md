@@ -7,6 +7,12 @@
 - [Duet 3 MB6HC/MB6XD] Expansion and tool boards can be connected to CAN0 as well as CAN1 (experimental). M953 P0 A sets the lowest CAN address served by CAN0 and M953 P0 C1 makes CAN0 a classic CAN bus. M122 reports the CAN0 statistics. See [1000](https://github.com/Duet3D/RepRapFirmware/issues/1000).
 - [Duet 3 MB6HC/MB6XD] New object model field `boards[0].canSplitAddress` reports the lowest CAN address served by CAN0, or null if CAN0 has no boards assigned
 - M571 accepts a second GpOut port and PWM value for an output that is on while any extruder retracts, e.g. M571 P3:4 S1. See [1317](https://github.com/Duet3D/RepRapFirmware/issues/1317).
+- Feed hold: M25.1 stops all motion at the first point the jerk limits allow and keeps the queued moves, and M24 carries on from there. It applies to jobs, macros and moves sent from a console, runs no macro file, and stops a G1 H1 homing move at once. M669 segmentation makes it take effect sooner. See [745](https://github.com/Duet3D/RepRapFirmware/issues/745).
+- M25.1 S1 stops motion in the same way, then discards the queued moves, aborts the job and aborts all running macros. See [765](https://github.com/Duet3D/RepRapFirmware/issues/765).
+- While a feed hold is active, G0 and G1 moves that do not come from the job or from a macro are executed as jogs. M24 returns to the held position before the held moves carry on
+- A feed hold saves the held position to restore point 1 unless the job is paused, so G1 R1 moves relative to it
+- M0, M1 and M2 cancel a job that a feed hold has stopped, without pausing it first
+- New value `held` of object model field `state.status` while a feed hold is active. The value `resuming` is also reported during the move back to the held position
 
 ## Bug fixes:
 - Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
