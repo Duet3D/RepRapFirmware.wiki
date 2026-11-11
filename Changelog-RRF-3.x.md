@@ -29,6 +29,7 @@
 - The M571 output stayed on until the planned end of a move that an endstop or an emergency pause had stopped early
 - Changing the M571 port or PWM while the output was on could leave the old port on, and an emergency stop left the output in its last state
 - The M571 output was switched for extrusion or retraction that the cold extrusion check did not allow
+- A command received over USB that was still being executed was discarded when the host closed the port, or when an urgent command such as M108 or M122 arrived on the same port. A dwell ended early and a macro started over USB did not run to its end
 
 # RepRapFirmware 3.7.0
 
