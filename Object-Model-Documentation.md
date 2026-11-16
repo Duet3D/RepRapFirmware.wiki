@@ -1127,7 +1127,8 @@ Babystep amount (in mm)
 Configured backlash of this axis (in mm)
 
 ##### move.axes[].current
-Motor current (in mA)
+Configured motor current (in mA) as set by M906.
+The actual current may be lower because the driver quantises it and caps it at its own maximum
 
 ##### move.axes[].drivers[]
 List of the assigned drivers
@@ -1173,7 +1174,8 @@ Whether the axis minimum was probed
 Percentage applied to the motor current (0..100)
 
 ##### move.axes[].percentStstCurrent
-Percentage applied to the motor current during standstill (0..100 or null if not supported)
+Configured percentage applied to the motor current during standstill as set by M917 (0..100 or null if not supported).
+The actual standstill current is subject to the same driver limits as the motor current
 
 ##### move.axes[].phaseStep
 Whether or not the axis is currently using phase stepping
@@ -1370,7 +1372,8 @@ List of configured extruders
 Acceleration of this extruder (in mm/s^2)
 
 ##### move.extruders[].current
-Motor current (in mA)
+Configured motor current (in mA) as set by M906.
+The actual current may be lower because the driver quantises it and caps it at its own maximum
 
 ##### move.extruders[].driver
 Assigned driver
@@ -1415,7 +1418,8 @@ Upper limit of the nonlinear extrusion compensation
 Percentage applied to the motor current (0..100)
 
 ##### move.extruders[].percentStstCurrent
-Percentage applied to the motor current during standstill (0..100 or null if not supported)
+Configured percentage applied to the motor current during standstill as set by M917 (0..100 or null if not supported).
+The actual standstill current is subject to the same driver limits as the motor current
 
 ##### move.extruders[].phaseStep
 Whether or not the extruder is currently using phase stepping
