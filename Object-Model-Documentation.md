@@ -206,6 +206,11 @@ Number of completed sampling runs
 #### boards[].inductiveSensor (ExpansionBoard : Board)
 Information about an inductive sensor or null if not present
 
+#### boards[].interface (ExpansionBoard : Board)
+Number of the CAN interface this board is connected to as printed on the main board, or null if it is not known
+
+*Note:* This is null as long as the board address is in use on more than one CAN bus
+
 #### boards[].state (ExpansionBoard : Board)
 State of this board
 
