@@ -1,6 +1,15 @@
 # RepRapFirmware 3.7.1 (in preparation)
 
+## Upgrade notes and breaking changes from 3.7.0:
+- M952 B0 is no longer supported. Use M953 S to set the CAN bit rate of the main board, also before M954 on a main board used as an expansion board
+- When M953 changes the settings of a CAN-FD bus, the expansion boards on that bus restart if they have been running for more than 5 seconds or have already been configured. Put M953 near the start of config.g, before any command that refers to an expansion board
+- [Hangprinter] CAN0 is now disabled by default, so configurations that use ODrives must add `M953 I0 C2` near the start of config.g to make CAN0 a classic CAN bus
+
 ## New and improved features:
+- [Duet 3 MB6HC] [Duet 3 MB6XD] CAN0 can be used as a second CAN-FD bus for expansion and tool boards, enabled by `M953 I0 C1`. Each CAN address must be used only once across both buses. See [1000](https://github.com/Duet3D/RepRapFirmware/issues/1000).
+- M953 accepts an I parameter to select the CAN bus and a C parameter to set the mode of CAN0, and M953 without parameters reports every CAN bus
+- New object model field `boards[].interface` reports the CAN bus an expansion board is connected to
+- New object model field `boards[].bootloaderVersion` reports the bootloader version of expansion boards that run firmware 3.7.1 or later. See [1334](https://github.com/Duet3D/RepRapFirmware/issues/1334).
 - M571 accepts a second GpOut port and PWM value for an output that is on while any extruder retracts, e.g. M571 P3:4 S1. See [1317](https://github.com/Duet3D/RepRapFirmware/issues/1317).
 - Feed hold: M25.1 stops all motion at the first point the jerk limits allow and keeps the queued moves, and M24 carries on from there. It applies to jobs, macros and moves sent from a console, runs no macro file, and stops a G1 H1 homing move at once. M669 segmentation makes it take effect sooner. See [745](https://github.com/Duet3D/RepRapFirmware/issues/745).
 - M25.1 S1 stops motion in the same way, then discards the queued moves, aborts the job and aborts all running macros. See [765](https://github.com/Duet3D/RepRapFirmware/issues/765).
