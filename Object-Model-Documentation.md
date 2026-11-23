@@ -194,6 +194,11 @@ Maximum value
 ### boards[] (ExpansionBoard : Board)
 Information about an expansion board connected over CAN
 
+#### boards[].bootloaderVersion (ExpansionBoard : Board)
+Version of the bootloader or empty if unknown
+
+*Note:* Boards report this only from firmware 3.7.1 on, main boards in expansion mode never report it
+
 #### boards[].closedLoop (ExpansionBoard : Board)
 Closed loop data of this board or null if unknown
 
