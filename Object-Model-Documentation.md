@@ -1194,6 +1194,16 @@ Reduced accelerations used by Z probing and stall homing moves (in mm/s^2)
 ##### move.axes[].speed
 Maximum speed (in mm/min)
 
+##### move.axes[].state
+*This field is live and can be queried using the 'f' flag*
+
+State of the drivers of this axis
+
+This property may be one of the following:
+- disabled: Drivers are disabled
+- idle: Drivers are enabled at idle current
+- enabled: Drivers are enabled
+
 ##### move.axes[].stepsPerMm
 Number of microsteps per mm
 
@@ -1458,6 +1468,16 @@ Raw extruder position as commanded by the slicer without extrusion factor applie
 
 ##### move.extruders[].speed
 Maximum speed (in mm/min)
+
+##### move.extruders[].state
+*This field is live and can be queried using the 'f' flag*
+
+State of the drivers of this extruder
+
+This property may be one of the following:
+- disabled: Drivers are disabled
+- idle: Drivers are enabled at idle current
+- enabled: Drivers are enabled
 
 ##### move.extruders[].stepsPerMm
 Number of microsteps per mm
