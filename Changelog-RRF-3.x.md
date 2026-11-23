@@ -9,7 +9,7 @@
 - M0, M1 and M2 cancel a job that a feed hold has stopped, without pausing it first
 - New value `held` of object model field `state.status` while a feed hold is active. The value `resuming` is also reported during the move back to the held position
 - M559 and M560 file uploads over USB that specify the file size with the S parameter are much faster. Writing to the SD card, the Duet 3 Mini 5+ reaches about 900 KB/s instead of 160 KB/s and the Duet 3 MB6HC about 3.5 MB/s instead of 400 KB/s
-- If the host closes the USB port during a M559 or M560 upload that specifies the file size, the upload is aborted, the partial file is deleted and an error message is generated. Previously the following commands from the host were written to the file
+- If the host closes the USB port during a M559 or M560 upload, the upload is aborted, the partial file is deleted and an error message is generated. Previously the following commands from the host were written to the file
 
 ## Bug fixes:
 - Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
