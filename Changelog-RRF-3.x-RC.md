@@ -8,6 +8,8 @@ Changes listed here are since 3.6.4.
 - Changing the M571 port or PWM while the output was on could leave the old port on, and an emergency stop left the output in its last state
 - [Duet 2] M571 did not drive DueX fan and GP pins
 - A command received over USB that was still being executed was discarded when the host closed the port, or when an urgent command such as M108 or M122 arrived on the same port. A dwell ended early and a macro started over USB did not run to its end
+- After a M559 or M560 file upload, M112, M108 and M122 received on the same input were no longer acted on immediately but queued behind the commands in progress
+- [Duet 3 Mini 5+] Data received over USB could remain undelivered until the host sent more when a write from the host ended exactly on a 64-byte packet boundary, so a long command line or the end of a file upload could appear to hang
 
 # RepRapFirmware 3.6.4 (changes since 3.6.4-rc.1)
 
