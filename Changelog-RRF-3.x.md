@@ -11,6 +11,7 @@
 - M953 accepts an I parameter to select the CAN bus and a C parameter to set the mode of CAN0, and M953 without parameters reports every CAN bus
 - New object model field `boards[].interface` reports the CAN bus an expansion board is connected to
 - New object model field `boards[].bootloaderVersion` reports the bootloader version of expansion boards that run firmware 3.7.1 or later. See [1334](https://github.com/Duet3D/RepRapFirmware/issues/1334).
+- New object model fields `move.axes[].state` and `move.extruders[].state` report whether the drivers of an axis or extruder are `disabled`, `idle` or `enabled`. See [700](https://github.com/Duet3D/RepRapFirmware/issues/700).
 - M571 accepts a second GpOut port and PWM value for an output that is on while any extruder retracts, e.g. M571 P3:4 S1. See [1317](https://github.com/Duet3D/RepRapFirmware/issues/1317).
 - Feed hold: M25.1 stops all motion at the first point the jerk limits allow and keeps the queued moves, and M24 carries on from there. It applies to jobs, macros and moves sent from a console, runs no macro file, and stops a G1 H1 homing move at once. M669 segmentation makes it take effect sooner. See [745](https://github.com/Duet3D/RepRapFirmware/issues/745).
 - M25.1 S1 stops motion in the same way, then discards the queued moves, aborts the job and aborts all running macros. See [765](https://github.com/Duet3D/RepRapFirmware/issues/765).
@@ -32,6 +33,7 @@
 - A temperature sensor on a CAN-connected board that went offline kept reporting its last reading without an error, unless a heater or a thermostatic fan used it. See [1326](https://github.com/Duet3D/RepRapFirmware/issues/1326).
 - M307 accepted a cooling rate of zero
 - M303 could start heater tuning without turning the heater on
+- When the sensor of a heater monitor configured with M143 A2 (switch the heater off temporarily) had failed, the heater was driven again for a few readings after every 256 failed readings. This applied to heaters on main boards and on expansion and tool boards
 - M558 replaced a Z probe while a move that used it could still be in progress. It now waits for all movement to stop first
 - If a Z probe was replaced by M558 or deleted by M502 while M672 was still sending its program bytes, the machine reset
 - When M955 failed to set up an accelerometer connected to the main board, for example because none was found, its pins remained allocated and could not be used for anything else until the board was restarted
@@ -80,7 +82,6 @@
 - [Duet 3 MB6HC] [Duet 3 MB6XD] When the second motion system was used, commands such as M42 and temperature change commands that were supposed to be synchronised to the completion of the preceding move command were executed at the wrong time, or possibly not at all
 - [Duet 3 MB6HC] [Duet 3 MB6XD] When two motion systems were in use, preparing a move in one of them discarded the stop requests of a homing or probing move in the other, so drivers on CAN-connected boards could fail to stop when the endstop or probe triggered
 - [Duet 3 expansion/tool boards] A board with both a temperature sensor and a heater configured reset with reason HeatTaskStuck a few seconds after it lost the CAN connection, for example when the cable was unplugged
-- [Duet 3 expansion/tool boards] After a temperature sensor monitored by a heater monitor had failed, the heater was enabled again for a short time after every 256 failed readings
 - [Duet 3 expansion/tool boards] When M955 failed with an invalid orientation or a configuration error after the accelerometer had been found, the board kept the accelerometer and its pins in use although the main board reported it as not configured
 - [Duet 3 EXP3HC] [Duet 3 EXP1HCL] Memory was leaked each time M955 configured the accelerometer again
 - [Duet + SBC] When a homing file was ended by the abort command, G28 carried on with the next homing file
