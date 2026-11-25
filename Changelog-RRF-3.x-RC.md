@@ -14,6 +14,34 @@ Changes listed here are since 3.6.4.
 - [Duet + SBC] After M28 was sent to USB or another serial input of the main board, the lines that followed were executed instead of being written to the file
 - [Hangprinter] For an ODrive whose CAN address is beyond the configured anchors, M569.8 reset the board with a divide-by-zero fault and M569.4 sent an infinite torque. See [1307](https://github.com/Duet3D/RepRapFirmware/issues/1307).
 - [Hangprinter] M569.8 calculated the gear ratio in integer arithmetic, so the reported force was about 6% low with the default gear teeth
+- [Hangprinter] M669 accepted an N parameter greater than the number of anchors supported, and errors converting a position to motor positions were not reported
+- A temperature sensor on a CAN-connected board that went offline kept reporting its last reading without an error, unless a heater or a thermostatic fan used it. See [1326](https://github.com/Duet3D/RepRapFirmware/issues/1326).
+- M307 accepted a cooling rate of zero
+- M303 could start heater tuning without turning the heater on
+- M558 replaced a Z probe while a move that used it could still be in progress. It now waits for all movement to stop first
+- M675 treated linear axes as rotational and rotational axes as linear when converting the feed rate and the backoff distance from inches
+- When M575 changed the mode of a serial port, the PanelDue compatibility setting of the port was chosen from its previous mode instead of the new one
+- M261.2 with B0 did not release the serial port after clearing the receive buffer
+- Disabling a serial port with M575 could release output buffers that another task was still writing a reply to
+- Comparing two character values for equality failed with the error "unexpected operand type to equality operator"
+- An expression that was not evaluated, for example the right-hand side of `&&` when the left-hand side is false, could still read a file, generate a random number or fail with an error
+- A line indented by more than 255 columns was processed with the wrong indentation. Lines indented by 255 or more columns are now rejected
+- Memory was leaked when two tasks released the last references to the same array at the same time
+- Reading a single global variable through the object model, for example with `M409 K"global.x"`, was not protected against another task changing it at the same time
+- The timeout of a displayed message box restarted whenever another message box was queued
+- Lines in the event log could be corrupted when two tasks logged a message at the same time
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When the second motion system was used, commands such as M42 and temperature change commands that were supposed to be synchronised to the completion of the preceding move command were executed at the wrong time, or possibly not at all
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When two motion systems were in use, preparing a move in one of them discarded the stop requests of a homing or probing move in the other, so drivers on CAN-connected boards could fail to stop when the endstop or probe triggered
+- [Duet + SBC] When a job was paused, job codes that DSF had already sent could still be executed, because the file channels could be accepted again before the pause was reported to DSF
+- [Duet + SBC] DSF could receive a file abort request or a G-code a second time, because the main task and the SBC task could overwrite each other's changes to flags that shared one byte
+- [Duet + SBC] When DSF requested the movement lock (for example for M505) while another channel was taking it, both channels could get the lock
+- [Duet + SBC] A macro file that config.g, a trigger or the start of a job requested could reach DSF with a file name that mixed the new name with the previous one
+- [Duet + SBC] When a trigger macro ended with M99 or was aborted while another trigger was pending, DSF could reject the next trigger macro, and RRF reported "Macro file triggerN.g not found"
+- [Duet + SBC] When DSF answered a macro file request or a file operation just as RRF stopped waiting for it, RRF reported a timeout. Every later request on that channel, or every later file operation, could then receive the answer to the previous request
+- [Duet + SBC] A reply from DSF to a file read request that arrived after the request had timed out was written into a buffer that could already have been released
+- [Duet + SBC] When the connection to the SBC was lost, RRF could change the state of a channel that was executing a G-code on the SBC while the main task was processing the same channel
+- [Duet + SBC] [Duet 3 Mini 5+] When the connection to the SBC was lost, the second USB channel kept its open files, macro request and message box wait
+- [Duet + SBC] The debug output of codes received from the SBC showed boolean arrays and 64-bit parameters wrongly
 
 # RepRapFirmware 3.6.4 (changes since 3.6.4-rc.1)
 
