@@ -40,6 +40,7 @@ Changes listed here are since 3.6.4.
 - [Duet + SBC] When DSF answered a macro file request or a file operation just as RRF stopped waiting for it, RRF reported a timeout. Every later request on that channel, or every later file operation, could then receive the answer to the previous request
 - [Duet + SBC] A reply from DSF to a file read request that arrived after the request had timed out was written into a buffer that could already have been released
 - [Duet + SBC] When the connection to the SBC was lost, RRF could change the state of a channel that was executing a G-code on the SBC while the main task was processing the same channel
+- [Duet + SBC] When one input channel aborted all files of another channel, DSF could receive a request to abort only the last file of that channel
 - [Duet + SBC] [Duet 3 Mini 5+] When the connection to the SBC was lost, the second USB channel kept its open files, macro request and message box wait
 - [Duet + SBC] The debug output of codes received from the SBC showed boolean arrays and 64-bit parameters wrongly
 
