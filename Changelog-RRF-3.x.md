@@ -4,6 +4,7 @@
 - M952 B0 is no longer supported. Use M953 S to set the CAN bit rate of the main board, also before M954 on a main board used as an expansion board
 - When M953 changes the settings of a CAN-FD bus, the expansion boards on that bus restart if they have been running for more than 5 seconds or have already been configured. Put M953 near the start of config.g, before any command that refers to an expansion board
 - [Hangprinter] CAN0 is now disabled by default, so configurations that use ODrives must add `M953 I0 C2` near the start of config.g to make CAN0 a classic CAN bus
+- When a tool change macro (tfree, tpre or tpost) is ended by the abort command, the tool change now ends there. Previously the remaining tool change macros were still run and the new tool was selected
 
 ## New and improved features:
 - [Duet 3 MB6HC] [Duet 3 MB6XD] CAN0 can be used as a second CAN-FD bus for expansion and tool boards, enabled by `M953 I0 C1`. Each CAN address must be used only once across both buses. See [1000](https://github.com/Duet3D/RepRapFirmware/issues/1000).
@@ -28,6 +29,37 @@
 - A G29 scan using a scanning Z probe could stop in the middle of a row and never finish, because the timer for the probe readings was scheduled without shutting out the step interrupt
 - When a drive switched from phase stepping back to step/direction mode and its next step was already due, the step interrupt was not run, so the move could stop and never finish
 - On some boards (e.g. 6HC) if a `rr_move` HTTP request was received and the `deleteexisting` key was not present in the request, the machine reset with a Hard Fault. See [1329](https://github.com/Duet3D/RepRapFirmware/issues/1329).
+- A temperature sensor on a CAN-connected board that went offline kept reporting its last reading without an error, unless a heater or a thermostatic fan used it. See [1326](https://github.com/Duet3D/RepRapFirmware/issues/1326).
+- M307 accepted a cooling rate of zero
+- M303 could start heater tuning without turning the heater on
+- M558 replaced a Z probe while a move that used it could still be in progress. It now waits for all movement to stop first
+- If a Z probe was replaced by M558 or deleted by M502 while M672 was still sending its program bytes, the machine reset
+- When M955 failed to set up an accelerometer connected to the main board, for example because none was found, its pins remained allocated and could not be used for anything else until the board was restarted
+- M675 treated linear axes as rotational and rotational axes as linear when converting the feed rate and the backoff distance from inches
+- When M575 changed the mode of a serial port, the PanelDue compatibility setting of the port was chosen from its previous mode instead of the new one
+- M261.2 with B0 did not release the serial port after clearing the receive buffer
+- Disabling a serial port with M575 could release output buffers that another task was still writing a reply to
+- M260 with a very large R parameter bypassed the limit on the number of bytes to receive
+- M557 accepted a grid with an impossibly large number of points along the second axis
+- When a temperature could not be set because the heater could not be switched on, for example because it was in the fault state, the error message could be corrupted
+- Comparing two character values for equality failed with the error "unexpected operand type to equality operator"
+- An expression that was not evaluated, for example the right-hand side of `&&` when the left-hand side is false, could still read a file, generate a random number or fail with an error
+- vector() with a very large element count reset the machine. It now reports "Array too large"
+- An array in braces given for a parameter that accepts no values, for example M567 E{...} for a tool without extruder drives, was written beyond its buffer and could reset the machine
+- datetime() and M905 with a year above 11900 kept the machine busy for seconds or reset it. Such dates are now rejected
+- take() and drop() applied to an array inside an object model array, for example move.axes[1].drivers, returned elements of the wrong parent and reported internal errors. The same applied when such an array was used as a parameter value
+- take() and drop() applied to a string could return the wrong text
+- floor(), ceil(), round() and pow() returned 2147483647 when the result was exactly 2147483648
+- A number with an exponent that had no digits, for example 1e or 1e+, was accepted in an expression and the exponent was ignored. It is now rejected with "expected exponent digits"
+- A line indented by more than 255 columns was processed with the wrong indentation. Lines indented by 255 or more columns are now rejected
+- Memory was leaked when two tasks released the last references to the same array at the same time
+- The machine could reset with a memory fault when a string in the object model was read while another task released it
+- Reading a single global variable through the object model, for example with `M409 K"global.x"`, was not protected against another task changing it at the same time
+- While M669 changed the kinematics, an object model request from another task could read the kinematics that had just been deleted
+- Memory was allocated without protection against another task allocating at the same time when an event was raised, when the laser or height following task was started, in M595 and when a lock was taken with no free lock record left. This could corrupt the heap
+- The time since the last status report of a CAN-connected heater or fan, or since the last reading of a filament monitor, could be calculated wrongly when a new report arrived at that moment, so a timeout could be detected although none had occurred
+- The timeout of a displayed message box restarted whenever another message box was queued
+- Lines in the event log could be corrupted when two tasks logged a message at the same time
 - [SAMMYC21] An accelerometer could only be connected if the port name was specified as `i2c.lis3dh`
 - [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
 - [Duet + SBC] A file abort request from M99, or a message box request from M291, could be sent before the replies of codes that had already been executed, so DSF matched those replies to the wrong codes. After an M99 this completed codes of the calling file before they were executed, and a message box could appear more than once
@@ -42,6 +74,34 @@
 - [Hangprinter] M569.4 and M569.8 accepted ODrive CAN addresses up to 49 regardless of the configured anchors. Addresses 48 and 49 read past the end of the anchor data, and for an address beyond the configured anchors M569.8 reset the board with a divide-by-zero fault and M569.4 sent an infinite torque. See [1307](https://github.com/Duet3D/RepRapFirmware/issues/1307).
 - [Hangprinter] M569.8 calculated the gear ratio in integer arithmetic, so the reported force was about 6% low with the default gear teeth
 - [Hangprinter] M500 wrote an invalid N parameter in the M669 command, and some ODrive error messages showed wrong values
+- [Hangprinter] M669 accepted an N parameter greater than the number of anchors supported, and errors converting a position to motor positions were not reported
+- [Duet 3] After a homing or probing move ended without its endstop or Z probe triggering, a later change of an input on a CAN-connected board, or of a filament monitor, could stop an unrelated move
+- [Duet 3] Received CAN messages with an invalid length are now rejected instead of being processed
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When the second motion system was used, commands such as M42 and temperature change commands that were supposed to be synchronised to the completion of the preceding move command were executed at the wrong time, or possibly not at all
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When two motion systems were in use, preparing a move in one of them discarded the stop requests of a homing or probing move in the other, so drivers on CAN-connected boards could fail to stop when the endstop or probe triggered
+- [Duet 3 expansion/tool boards] A board with both a temperature sensor and a heater configured reset with reason HeatTaskStuck a few seconds after it lost the CAN connection, for example when the cable was unplugged
+- [Duet 3 expansion/tool boards] After a temperature sensor monitored by a heater monitor had failed, the heater was enabled again for a short time after every 256 failed readings
+- [Duet 3 expansion/tool boards] When M955 failed with an invalid orientation or a configuration error after the accelerometer had been found, the board kept the accelerometer and its pins in use although the main board reported it as not configured
+- [Duet 3 EXP3HC] [Duet 3 EXP1HCL] Memory was leaked each time M955 configured the accelerometer again
+- [Duet + SBC] When a homing file was ended by the abort command, G28 carried on with the next homing file
+- [Duet + SBC] After DSF cancelled the codes of an input channel, or after the connection to the SBC was restored, the reply to a G-code that was still being executed completed the next G-code sent on that channel, which then returned an empty reply
+- [Duet + SBC] After the connection to the SBC was lost and restored, RRF could send notifications that were left over from the old connection, for example that a macro file had been closed or a message box acknowledged
+- [Duet + SBC] After the connection to the SBC was lost during a file operation, the next file operation could receive the result of the old one
+- [Duet + SBC] After DSF cancelled the codes of an input channel, the closure of a macro file could still be reported to DSF, and the channel could stay blocked
+- [Duet + SBC] RRF could write beyond its SBC transmit buffer after DSF requested a packet to be resent, or when file data was written with 8 to 15 bytes left in the buffer
+- [Duet + SBC] A G-code that needs more than 256 bytes in binary form was rejected with "GCode command too long" on an input channel whose first command had been received as text, for example when a macro was started from USB or PanelDue
+- [Duet + SBC] Object model fields `seqs.network` and `seqs.volumes` were never incremented
+- [Duet + SBC] When a CAN-connected board with an accelerometer restarted during a data collection, CAN reception and the connection to the SBC could stall for several seconds
+- [Duet + SBC] When a job was paused, job codes that DSF had already sent could still be executed, because the file channels could be accepted again before the pause was reported to DSF
+- [Duet + SBC] DSF could receive a file abort request or a G-code a second time, because the main task and the SBC task could overwrite each other's changes to flags that shared one byte
+- [Duet + SBC] When DSF requested the movement lock (for example for M505) while another channel was taking it, both channels could get the lock
+- [Duet + SBC] A macro file that config.g, a trigger or the start of a job requested could reach DSF with a file name that mixed the new name with the previous one
+- [Duet + SBC] When a trigger macro ended with M99 or was aborted while another trigger was pending, DSF could reject the next trigger macro, and RRF reported "Macro file triggerN.g not found"
+- [Duet + SBC] When DSF answered a macro file request or a file operation just as RRF stopped waiting for it, RRF reported a timeout. Every later request on that channel, or every later file operation, could then receive the answer to the previous request
+- [Duet + SBC] A reply from DSF to a file read request that arrived after the request had timed out was written into a buffer that could already have been released
+- [Duet + SBC] When the connection to the SBC was lost, RRF could change the state of a channel that was executing a G-code on the SBC while the main task was processing the same channel
+- [Duet + SBC] When one input channel aborted all files of another channel, DSF could receive a request to abort only the last file of that channel
+- [Duet + SBC] [Duet 3 Mini 5+] When the connection to the SBC was lost, the second USB channel kept its open files, macro request and message box wait
 
 # RepRapFirmware 3.7.0
 
