@@ -18,6 +18,9 @@
 - While a feed hold is active, G0 and G1 moves that do not come from the job or from a macro are executed as jogs. M24 returns to the held position before the held moves carry on
 - A feed hold saves the held position to restore point 1 unless the job is paused, so G1 R1 moves relative to it
 - M0, M1 and M2 cancel a job that a feed hold has stopped, without pausing it first
+- M581 and M581.1 accept a K parameter that selects what the trigger does: K0 emergency stop, K1 pause the print, K2 run trigger#.g, K3 feed hold, K4 feed hold and abort. Without K, trigger 0 is an emergency stop, trigger 1 pauses the print and all other triggers run their macro file, as before. Emergency stop and feed hold triggers are acted on as soon as they are detected, without waiting for a trigger macro that is still running
+- M24 does not release a feed hold while the input of a feed hold trigger (M581 K3) is still active
+- M25 and pause triggers are rejected while a feed hold is active
 - New value `held` of object model field `state.status` while a feed hold is active. The value `resuming` is also reported during the move back to the held position
 - M559 and M560 file uploads over USB that specify the file size with the S parameter are much faster. Writing to the SD card, the Duet 3 Mini 5+ reaches about 900 KB/s instead of 160 KB/s and the Duet 3 MB6HC about 3.5 MB/s instead of 400 KB/s
 - If the host closes the USB port during a M28, M559 or M560 upload, the upload is aborted, the partial file is deleted and an error message is generated. Previously the following commands from the host were written to the file
@@ -59,6 +62,7 @@
 - Reading a single global variable through the object model, for example with `M409 K"global.x"`, was not protected against another task changing it at the same time
 - While M669 changed the kinematics, an object model request from another task could read the kinematics that had just been deleted
 - Memory was allocated without protection against another task allocating at the same time when an event was raised, when the laser or height following task was started, in M595 and when a lock was taken with no free lock record left. This could corrupt the heap
+- The laser task or the height following task could be created twice when two inputs started it at the same time
 - The time since the last status report of a CAN-connected heater or fan, or since the last reading of a filament monitor, could be calculated wrongly when a new report arrived at that moment, so a timeout could be detected although none had occurred
 - The timeout of a displayed message box restarted whenever another message box was queued
 - Lines in the event log could be corrupted when two tasks logged a message at the same time

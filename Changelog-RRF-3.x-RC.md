@@ -30,6 +30,24 @@ Changes listed here are since 3.6.4.
 - Reading a single global variable through the object model, for example with `M409 K"global.x"`, was not protected against another task changing it at the same time
 - The timeout of a displayed message box restarted whenever another message box was queued
 - Lines in the event log could be corrupted when two tasks logged a message at the same time
+- If a Z probe was replaced by M558 or deleted by M502 while M672 was still sending its program bytes, the machine reset
+- vector() with a very large element count reset the machine. It now reports "Array too large"
+- An array in braces given for a parameter that accepts no values, for example M567 E{...} for a tool without extruder drives, was written beyond its buffer and could reset the machine
+- M260 with a very large R parameter bypassed the limit on the number of bytes to receive
+- M557 accepted a grid with an impossibly large number of points along the second axis
+- datetime() and M905 with a year above 11900 kept the machine busy for seconds or reset it. Such dates are now rejected
+- The machine could reset with a memory fault when a string in the object model was read while another task released it
+- Memory was allocated without protection against another task allocating at the same time when an event was raised, when the laser or height following task was started, in M595 and when a lock was taken with no free lock record left. This could corrupt the heap
+- The laser task or the height following task could be created twice when two inputs started it at the same time
+- When a temperature could not be set because the heater could not be switched on, for example because it was in the fault state, the error message could be corrupted
+- The time since the last status report of a CAN-connected heater or fan, or since the last reading of a filament monitor, could be calculated wrongly when a new report arrived at that moment, so a timeout could be detected although none had occurred
+- When M955 failed to set up an accelerometer connected to the main board, for example because none was found, its pins remained allocated and could not be used for anything else until the board was restarted
+- While M669 changed the kinematics, an object model request from another task could read the kinematics that had just been deleted
+- take() and drop() applied to an array inside an object model array, for example move.axes[1].drivers, returned elements of the wrong parent and reported internal errors. The same applied when such an array was used as a parameter value
+- take() and drop() applied to a string could return the wrong text
+- floor(), ceil(), round() and pow() returned 2147483647 when the result was exactly 2147483648
+- A number with an exponent that had no digits, for example 1e or 1e+, was accepted in an expression and the exponent was ignored. It is now rejected with "expected exponent digits"
+- When the sensor of a heater monitor configured with M143 A2 (switch the heater off temporarily) had failed, the heater was driven again for a few readings after every 256 failed readings. This applied to heaters on main boards and on expansion and tool boards
 - [Duet 3 MB6HC] [Duet 3 MB6XD] When the second motion system was used, commands such as M42 and temperature change commands that were supposed to be synchronised to the completion of the preceding move command were executed at the wrong time, or possibly not at all
 - [Duet 3 MB6HC] [Duet 3 MB6XD] When two motion systems were in use, preparing a move in one of them discarded the stop requests of a homing or probing move in the other, so drivers on CAN-connected boards could fail to stop when the endstop or probe triggered
 - [Duet + SBC] When a job was paused, job codes that DSF had already sent could still be executed, because the file channels could be accepted again before the pause was reported to DSF
@@ -43,6 +61,14 @@ Changes listed here are since 3.6.4.
 - [Duet + SBC] When one input channel aborted all files of another channel, DSF could receive a request to abort only the last file of that channel
 - [Duet + SBC] [Duet 3 Mini 5+] When the connection to the SBC was lost, the second USB channel kept its open files, macro request and message box wait
 - [Duet + SBC] The debug output of codes received from the SBC showed boolean arrays and 64-bit parameters wrongly
+- [Duet 3] After a homing or probing move ended without its endstop or Z probe triggering, a later change of an input on a CAN-connected board, or of a filament monitor, could stop an unrelated move
+- [Duet 3 expansion/tool boards] A board with both a temperature sensor and a heater configured reset with reason HeatTaskStuck a few seconds after it lost the CAN connection, for example when the cable was unplugged
+- [Duet + SBC] After DSF cancelled the codes of an input channel, or after the connection to the SBC was restored, the reply to a G-code that was still being executed completed the next G-code sent on that channel, which then returned an empty reply
+- [Duet + SBC] After the connection to the SBC was lost and restored, RRF could send notifications that were left over from the old connection, for example that a macro file had been closed or a message box acknowledged
+- [Duet + SBC] After the connection to the SBC was lost during a file operation, the next file operation could receive the result of the old one
+- [Duet + SBC] After DSF cancelled the codes of an input channel, the closure of a macro file could still be reported to DSF, and the channel could stay blocked
+- [Duet + SBC] RRF could write beyond its SBC transmit buffer after DSF requested a packet to be resent, or when file data was written with 8 to 15 bytes left in the buffer
+- [Duet + SBC] When a CAN-connected board with an accelerometer restarted during a data collection, CAN reception and the connection to the SBC could stall for several seconds
 
 # RepRapFirmware 3.6.4 (changes since 3.6.4-rc.1)
 
