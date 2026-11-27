@@ -2,9 +2,13 @@
 
 ## Upgrade notes and breaking changes from 3.7.0:
 - M952 B0 is no longer supported. Use M953 S to set the CAN bit rate of the main board, also before M954 on a main board used as an expansion board
-- When M953 changes the settings of a CAN-FD bus, the expansion boards on that bus restart if they have been running for more than 5 seconds or have already been configured. Put M953 near the start of config.g, before any command that refers to an expansion board
+- When `M953 I0 C1` switches CAN0 to CAN-FD mode, the expansion boards on that bus restart if they have been running for more than 5 seconds or have already been configured. Put M953 near the start of config.g, before any command that refers to an expansion board
 - [Hangprinter] CAN0 is now disabled by default, so configurations that use ODrives must add `M953 I0 C2` near the start of config.g to make CAN0 a classic CAN bus
 - When a tool change macro (tfree, tpre or tpost) is ended by the abort command, the tool change now ends there. Previously the remaining tool change macros were still run and the new tool was selected
+- G30 now stops with an error when the Z probe does not trigger during the probing move, as G29 does, and bed calibration does not carry on from the points probed before. Previously the dive height was calculated from the position the axis had stopped at and the probe was deployed again. See [1302](https://github.com/Duet3D/RepRapFirmware/issues/1302).
+- Object model field `boards[0].maxHeaters` has been removed. Use `limits.heaters` instead. See [1297](https://github.com/Duet3D/RepRapFirmware/issues/1297).
+- When phase stepping is enabled, the standstill current is now set by M917, limited to 70% to protect the driver mosfets. Previously it was fixed at 71%
+- M906 and M917 without parameters now report "Configured motor current" and "Configured motor standstill current", because the values are the ones requested and not necessarily the ones the drivers use. Scripts that parse these replies may need to be changed
 
 ## New and improved features:
 - [Duet 3 MB6HC] [Duet 3 MB6XD] CAN0 can be used as a second CAN-FD bus for expansion and tool boards, enabled by `M953 I0 C1`. Each CAN address must be used only once across both buses. See [1000](https://github.com/Duet3D/RepRapFirmware/issues/1000).
@@ -24,6 +28,12 @@
 - New value `held` of object model field `state.status` while a feed hold is active. The value `resuming` is also reported during the move back to the held position
 - M559 and M560 file uploads over USB that specify the file size with the S parameter are much faster. Writing to the SD card, the Duet 3 Mini 5+ reaches about 900 KB/s instead of 160 KB/s and the Duet 3 MB6HC about 3.5 MB/s instead of 400 KB/s
 - If the host closes the USB port during a M28, M559 or M560 upload, the upload is aborted, the partial file is deleted and an error message is generated. Previously the following commands from the host were written to the file
+- M581 without parameters reports the action of each trigger
+- BME690 sensors are supported by the BME68x sensor driver, on main boards and on expansion and tool boards. Previously a BME690 was treated as a BME680 and all four of its readings were wrong
+- [Duet 3 Mini 5+] Pin name `exp2.6` can be used as an alias for `enc.b`
+- The software reset record for a stuck Main or Heat task now reports which drives hold segments, which drives are not idle, the current move's drives and state, and the movement delay
+- The movement delay warning is now reported at 1s, 2s, 4s and so on, names the board that last asked for it and reports that figure as well as the total, which includes the main board's own hiccups
+- The message of the default event handler for a reconnected expansion board says whether the board restarted or only lost time sync with the main board
 
 ## Bug fixes:
 - Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
@@ -62,7 +72,7 @@
 - Reading a single global variable through the object model, for example with `M409 K"global.x"`, was not protected against another task changing it at the same time
 - While M669 changed the kinematics, an object model request from another task could read the kinematics that had just been deleted
 - Memory was allocated without protection against another task allocating at the same time when an event was raised, when the laser or height following task was started, in M595 and when a lock was taken with no free lock record left. This could corrupt the heap
-- The laser task or the height following task could be created twice when two inputs started it at the same time
+- The height following task could be created twice when two inputs started it at the same time
 - The time since the last status report of a CAN-connected heater or fan, or since the last reading of a filament monitor, could be calculated wrongly when a new report arrived at that moment, so a timeout could be detected although none had occurred
 - The timeout of a displayed message box restarted whenever another message box was queued
 - Lines in the event log could be corrupted when two tasks logged a message at the same time
@@ -83,7 +93,6 @@
 - [Hangprinter] M669 accepted an N parameter greater than the number of anchors supported, and errors converting a position to motor positions were not reported
 - [Duet 3] After a homing or probing move ended without its endstop or Z probe triggering, a later change of an input on a CAN-connected board, or of a filament monitor, could stop an unrelated move
 - [Duet 3] Received CAN messages with an invalid length are now rejected instead of being processed
-- [Duet 3 MB6HC] [Duet 3 MB6XD] When the second motion system was used, commands such as M42 and temperature change commands that were supposed to be synchronised to the completion of the preceding move command were executed at the wrong time, or possibly not at all
 - [Duet 3 MB6HC] [Duet 3 MB6XD] When two motion systems were in use, preparing a move in one of them discarded the stop requests of a homing or probing move in the other, so drivers on CAN-connected boards could fail to stop when the endstop or probe triggered
 - [Duet 3 expansion/tool boards] A board with both a temperature sensor and a heater configured reset with reason HeatTaskStuck a few seconds after it lost the CAN connection, for example when the cable was unplugged
 - [Duet 3 expansion/tool boards] When M955 failed with an invalid orientation or a configuration error after the accelerometer had been found, the board kept the accelerometer and its pins in use although the main board reported it as not configured
@@ -97,16 +106,63 @@
 - [Duet + SBC] A G-code that needs more than 256 bytes in binary form was rejected with "GCode command too long" on an input channel whose first command had been received as text, for example when a macro was started from USB or PanelDue
 - [Duet + SBC] Object model fields `seqs.network` and `seqs.volumes` were never incremented
 - [Duet + SBC] When a CAN-connected board with an accelerometer restarted during a data collection, CAN reception and the connection to the SBC could stall for several seconds
-- [Duet + SBC] When a job was paused, job codes that DSF had already sent could still be executed, because the file channels could be accepted again before the pause was reported to DSF
-- [Duet + SBC] DSF could receive a file abort request or a G-code a second time, because the main task and the SBC task could overwrite each other's changes to flags that shared one byte
-- [Duet + SBC] When DSF requested the movement lock (for example for M505) while another channel was taking it, both channels could get the lock
-- [Duet + SBC] A macro file that config.g, a trigger or the start of a job requested could reach DSF with a file name that mixed the new name with the previous one
-- [Duet + SBC] When a trigger macro ended with M99 or was aborted while another trigger was pending, DSF could reject the next trigger macro, and RRF reported "Macro file triggerN.g not found"
-- [Duet + SBC] When DSF answered a macro file request or a file operation just as RRF stopped waiting for it, RRF reported a timeout. Every later request on that channel, or every later file operation, could then receive the answer to the previous request
 - [Duet + SBC] A reply from DSF to a file read request that arrived after the request had timed out was written into a buffer that could already have been released
-- [Duet + SBC] When the connection to the SBC was lost, RRF could change the state of a channel that was executing a G-code on the SBC while the main task was processing the same channel
 - [Duet + SBC] When one input channel aborted all files of another channel, DSF could receive a request to abort only the last file of that channel
 - [Duet + SBC] [Duet 3 Mini 5+] When the connection to the SBC was lost, the second USB channel kept its open files, macro request and message box wait
+- exists() returned wrong results for some expressions: `exists(var.x[1])` and `exists(#var.x)` returned true when `var.x` was neither an array nor a string, `exists(#move)` returned `{object}` and `exists(move[0])` raised an error. See [1316](https://github.com/Duet3D/RepRapFirmware/issues/1316).
+- Indexing an array literal that contains another array, for example `[1,2,[3,4]][0]`, returned null, and so did `echo ["abc"]`
+- `#f(...)` where f is a function that returns a string or an array returned the string or array instead of its length
+- Some unsupported commands, for example M569.3 for a driver on the main board, reported "Command is not supported" as an error instead of a warning. See [1296](https://github.com/Duet3D/RepRapFirmware/issues/1296).
+- A single step interrupt could insert an unlimited movement delay, which shifts the time base of every board on the CAN bus for good. It is now bounded to one second, after which the machine halts with step error 8, or the drives are released and the board carries on when it is running as an expansion board
+- The movement delay warning doubled its own threshold until it wrapped round to zero, after which the CAN receive task spun for ever
+- Stopping a logical drive cleared its state before the drive was deactivated, so a phase stepping drive was looked for in the wrong list and stayed linked for ever
+- The phase stepping control loop moved drives between the step lists without shutting out the step interrupt
+- Cancelling the moves of a job left the drives holding its abandoned segments with nothing to re-arm the step timer, so later waits for standstill never finished and the remote drivers were never told to stop
+- A pause after power loss recorded the endpoint of the abandoned move, so resuming started from where that move was going instead of from where the motors actually stopped
+- When a print was resumed, the decision whether to restore the Z position compared a machine coordinate with a user coordinate
+- The spindle recorded in resurrect.g was wrong
+- The layer time was wrong after a pause or a warm-up, because those times were subtracted in the wrong unit
+- The average extrusion speed of a move of zero duration was infinite
+- A height map with a single point along one axis was read outside its data
+- M585 treated linear axes as rotational
+- When stall detection endstops were used on individual drives, the check of the homing speed used uninitialised values
+- M574 deleted an endstop while the CAN receive task could still be using it
+- [Core kinematics] The wrong motor was limited on one diagonal when the X and Y speed or acceleration limits differed
+- [SCARA] The endstop position was calculated with the wrong crosstalk correction
+- [Rotary delta] The forward kinematics used the arm length of tower A for towers B and C
+- M260.1 to M261.2 accepted a P parameter below the number of the first aux port, which indexed outside an array. See [1313](https://github.com/Duet3D/RepRapFirmware/issues/1313).
+- M260.3 could write beyond its buffer
+- M997 S4 with the A parameter accepted port numbers below the first aux port and selected the wrong port when there was more than one. See [1314](https://github.com/Duet3D/RepRapFirmware/issues/1314).
+- A driver register read that timed out returned its value under the number of the next register requested. This applied to main boards and to expansion and tool boards
+- The ADS131A02 was used without waiting for it to be ready, and PT1000 readings overflowed when a high reference resistor value was configured
+- The check for open files and the unmounting of an SD card were not done as one operation, so a file could be opened in between
+- File slots kept stale state after a file had been invalidated or forcibly closed
+- FTP leaked the file buffer of an aborted transfer into the next transfer and answered PASV twice
+- Fixed possible accesses outside buffers and to released data in the multicast discovery, mDNS, MQTT, Telnet, HTTP session and WiFi scan code
+- M122 reported a meaningless line of zeroes for a filament monitor connected to an expansion board
+- [Duet 3 Mini 5+] Fixed out-of-range accesses in the 12864 display menu code, and memory was leaked when M918 failed
+- [Duet 3 Mini WiFi] [Duet 3 MB6HC with optional WiFi module] The MAC address reported by M540 and in the object model stayed zero with WiFi module firmware older than 2.4.2, because those versions did not report it until the module was connected. It is now read again whenever the module connects or starts its access point
+- [Duet 3 MB6HC] [Duet 3 MB6XD] M953 with a S, T or J parameter but without R set the bit rate multiplier to an undefined value. See [1315](https://github.com/Duet3D/RepRapFirmware/issues/1315).
+- [Duet 3] Counts, bitmaps and lengths received over CAN or from the SBC are now checked before they are used to index arrays
+- [Duet + PanelDue] The text of a blocking M291 message box was also sent to PanelDue as a message, which covered the message box. See [1328](https://github.com/Duet3D/RepRapFirmware/issues/1328).
+- [Duet + PanelDue] If an attempt was made to flash an empty file to PanelDue then the existing PanelDue firmware was erased before this was checked and an Internal Error message was reported in addition to the main error message
+- [Duet + SBC] When a job file started another print with M32, start.g ran twice and the file was selected twice
+- [Duet + SBC] A failed write to a file still advanced the file position
+- [Duet 3 main board used as expansion board] Driver errors, warnings and stalls were reported as local events instead of being raised with the main board
+- [Duet 3 main board used as expansion board] Moves received over CAN started with uninitialised movement flags, and driver numbers in requests to change driver states were not checked
+- [Duet 3 main board used as expansion board] [Duet 3 expansion/tool boards] Heater and fan status reports wrote past the end of the CAN message when too many heaters or fans were configured
+- [Duet 3 main board used as expansion board] [Duet 3 expansion/tool boards] M950 E for a LED strip that had never been configured did not report an error
+- In phase stepping, closed loop and assisted open loop modes the motor current was limited to about 70% of the configured current. The full current is now available. See [1310](https://github.com/Duet3D/RepRapFirmware/issues/1310).
+- [Duet 3 expansion/tool boards] Stopping the drivers cleared a drive's state before it was deactivated, so a phase stepping drive stayed linked into the phase stepping list for ever. Only boards with more than one driver are affected
+- [Duet 3 expansion/tool boards] A single step interrupt could insert an unlimited movement delay, which the main board adopted for the whole machine. After inserting one second of delay the board now drops the segments it holds and logs step error 8, which is shown by M122 B
+- [Duet 3 expansion/tool boards] The stall status of a driver in phase stepping or closed loop mode was taken from the last step/direction move
+- [Duet 3 expansion/tool boards] Driver numbers in requests to change driver states or to stop drivers were not checked, and firmware update blocks and accelerometer FIFO counts were not limited to the size of their buffers
+- [Duet 3 expansion/tool boards] If an unusually high reference resistor value was configured for a RTD sensor and the sensor was open circuit, a spurious reading could be returned
+- [Duet 3 expansion/tool boards] If an I2C accelerometer was not found at startup, any attempt to configure it with M955 caused a Hard Fault. See [1331](https://github.com/Duet3D/RepRapFirmware/issues/1331).
+- [Duet 3 EXP1XD] A move segment that was waiting for its start time was never started when fast step timing was configured
+- [Duet 3 EXP1HCL] [Duet 3 M23CL] Closed loop data collection could cause a Hard Fault. See [1322](https://github.com/Duet3D/RepRapFirmware/issues/1322).
+- [Duet 3 EXP1HCL] [Duet 3 M23CL] After basic tuning with M569.6 V1 in assisted open loop mode there was a constant position error. See [1323](https://github.com/Duet3D/RepRapFirmware/issues/1323).
+- [Duet 3 EXP1HCL] [Duet 3 M23CL] M122 could disturb the encoder reading of a closed loop driver, and the encoder could be replaced or a tuning move started while tuning or calibration was in progress
 
 # RepRapFirmware 3.7.0
 
