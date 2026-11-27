@@ -24,6 +24,7 @@
 - A feed hold saves the held position to restore point 1 unless the job is paused, so G1 R1 moves relative to it
 - M0, M1 and M2 cancel a job that a feed hold has stopped, without pausing it first
 - M581 and M581.1 accept a K parameter that selects what the trigger does: K0 emergency stop, K1 pause the print, K2 run trigger#.g, K3 feed hold, K4 feed hold and abort. Without K, trigger 0 is an emergency stop, trigger 1 pauses the print and all other triggers run their macro file, as before. Emergency stop and feed hold triggers are acted on as soon as they are detected, without waiting for a trigger macro that is still running
+- M24 only releases a feed hold while one is active. A job that was paused before a jog or a macro was held stays paused and needs a second M24 to resume
 - M24 does not release a feed hold while the input of a feed hold trigger (M581 K3) is still active
 - M25 and pause triggers are rejected while a feed hold is active
 - New value `held` of object model field `state.status` while a feed hold is active. The value `resuming` is also reported during the move back to the held position
