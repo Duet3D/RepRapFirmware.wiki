@@ -7,6 +7,7 @@
 - When a tool change macro (tfree, tpre or tpost) is ended by the abort command, the tool change now ends there. Previously the remaining tool change macros were still run and the new tool was selected
 - G30 now stops with an error when the Z probe does not trigger during the probing move, as G29 does, and bed calibration does not carry on from the points probed before. Previously the dive height was calculated from the position the axis had stopped at and the probe was deployed again. See [1302](https://github.com/Duet3D/RepRapFirmware/issues/1302).
 - Object model field `boards[0].maxHeaters` has been removed. Use `limits.heaters` instead. See [1297](https://github.com/Duet3D/RepRapFirmware/issues/1297).
+- M308 sensor type `currentloop` is no longer supported, on main boards and on expansion boards
 - When phase stepping is enabled, the standstill current is now set by M917, limited to 70% to protect the driver mosfets. Previously it was fixed at 71%
 - M906 and M917 without parameters now report "Configured motor current" and "Configured motor standstill current", because the values are the ones requested and not necessarily the ones the drivers use. Scripts that parse these replies may need to be changed
 
