@@ -165,6 +165,11 @@
 - [Duet 3 EXP1HCL] [Duet 3 M23CL] Closed loop data collection could cause a Hard Fault. See [1322](https://github.com/Duet3D/RepRapFirmware/issues/1322).
 - [Duet 3 EXP1HCL] [Duet 3 M23CL] After basic tuning with M569.6 V1 in assisted open loop mode there was a constant position error. See [1323](https://github.com/Duet3D/RepRapFirmware/issues/1323).
 - [Duet 3 EXP1HCL] [Duet 3 M23CL] M122 could disturb the encoder reading of a closed loop driver, and the encoder could be replaced or a tuning move started while tuning or calibration was in progress
+- [Duet 3 MB6HC] [Duet 3 MB6XD] When a job that used two motion systems was paused and resumed, the first motion system could move an axis of the second one to an outdated position, and the moves that followed were offset by that amount
+- [Duet + SBC] When a job was paused again before a further command of the job had been executed, the moves discarded by the first pause were skipped after the resume
+- [Duet + SBC] A pause right after the start of a job, or right after M606 S1 forked the file reader, could resume the job at a file position of the previous job
+- [Duet + SBC] M25 in a job file paused the job again after every M24 on boards that do not support multiple motion systems
+- [Duet + SBC] A parameter letter without a value was treated as an empty list where a list of numbers was expected, so M17 E enabled all motors and M84 E did nothing. It is reported as an error now, as in standalone mode
 
 # RepRapFirmware 3.7.0
 
