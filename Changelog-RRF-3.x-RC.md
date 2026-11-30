@@ -36,6 +36,9 @@
 - The software reset record for a stuck Main or Heat task now reports which drives hold segments, which drives are not idle, the current move's drives and state, and the movement delay
 - The movement delay warning is now reported at 1s, 2s, 4s and so on, names the board that last asked for it and reports that figure as well as the total, which includes the main board's own hiccups
 - The message of the default event handler for a reconnected expansion board says whether the board restarted or only lost time sync with the main board
+- Object model responses to requests for live values only (flag `f`) leave the entries of unused input channels in `inputs[]` empty, which makes the status responses polled by DWC about 1 KB smaller
+- [Duet + PanelDue] More of the live object model values that PanelDue does not use are left out of the responses to its status requests
+- [Duet 3 Mini Ethernet] Added support for Duet 3 Mini Ethernet version 1.04
 
 ## Bug fixes:
 - Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
@@ -107,6 +110,7 @@
 - [Duet + SBC] RRF could write beyond its SBC transmit buffer after DSF requested a packet to be resent, or when file data was written with 8 to 15 bytes left in the buffer
 - [Duet + SBC] A G-code that needs more than 256 bytes in binary form was rejected with "GCode command too long" on an input channel whose first command had been received as text, for example when a macro was started from USB or PanelDue
 - [Duet + SBC] Object model fields `seqs.network` and `seqs.volumes` were never incremented
+- [Duet + SBC] A parameter letter given without a value was read as an empty array by G-codes that expect a list of values, which then behaved as if the parameter had not been given. An error is reported now
 - [Duet + SBC] When a CAN-connected board with an accelerometer restarted during a data collection, CAN reception and the connection to the SBC could stall for several seconds
 - [Duet + SBC] A reply from DSF to a file read request that arrived after the request had timed out was written into a buffer that could already have been released
 - [Duet + SBC] When one input channel aborted all files of another channel, DSF could receive a request to abort only the last file of that channel
