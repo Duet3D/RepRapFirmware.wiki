@@ -38,6 +38,7 @@
 - The message of the default event handler for a reconnected expansion board says whether the board restarted or only lost time sync with the main board
 - Object model responses to requests for live values only (flag `f`) leave the entries of unused input channels in `inputs[]` empty, which makes the status responses polled by DWC about 1 KB smaller
 - [Duet + PanelDue] More of the live object model values that PanelDue does not use are left out of the responses to its status requests
+
 ## Bug fixes:
 - Two-phase pressure advance was not usable because it switched from the first to the second phase at the wrong speed. See [1309](https://github.com/Duet3D/RepRapFirmware/issues/1309).
 - When logging was not configured, object model field `state.logFile` showed as `""` in the DWC Object Model browser, in DSF and in a M409 object model request; however any attempt to `echo state.logFile` or use `state.logFile` in an expression caused the firmware to reset. This has been changed so that the value of `state.logFile` is consistently `null` whenever logging is not enabled. See [1320](https://github.com/Duet3D/RepRapFirmware/issues/1320).
