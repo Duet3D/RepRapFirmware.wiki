@@ -2097,6 +2097,11 @@ virtual SD directory (e.g. sys/motion.conf). Drive indices as in 0:/sys/motion.c
 #### plugins\{\}.sbcPackageDependencies[] (PluginManifest)
 List of packages this plugin depends on (apt packages in the case of DuetPi)
 
+#### plugins\{\}.sbcMaskedUnits[] (PluginManifest)
+List of systemd units brought along by the package dependencies that must not run (e.g. motion.service)
+
+*Note:* Only units that do not exist yet when the plugin is installed are masked, and they are unmasked again when it is uninstalled
+
 #### plugins\{\}.sbcPythonDependencies[] (PluginManifest)
 List of Python packages this plugin depends on
 
