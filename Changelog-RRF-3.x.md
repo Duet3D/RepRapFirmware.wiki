@@ -80,6 +80,8 @@
 - The time since the last status report of a CAN-connected heater or fan, or since the last reading of a filament monitor, could be calculated wrongly when a new report arrived at that moment, so a timeout could be detected although none had occurred
 - The timeout of a displayed message box restarted whenever another message box was queued
 - Lines in the event log could be corrupted when two tasks logged a message at the same time
+- M569.2 waited indefinitely for a register value that the driver did not send, for example when VIN was missing. It now reports "Failed to read register" after one second
+- When no password was set, every HTTP request with an outdated session key registered another session for its IP address
 - [SAMMYC21] An accelerometer could only be connected if the port name was specified as `i2c.lis3dh`
 - [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
 - [Duet + SBC] A file abort request from M99, or a message box request from M291, could be sent before the replies of codes that had already been executed, so DSF matched those replies to the wrong codes. After an M99 this completed codes of the calling file before they were executed, and a message box could appear more than once
@@ -173,6 +175,9 @@
 - [Duet + SBC] A pause right after the start of a job, or right after M606 S1 forked the file reader, could resume the job at a file position of the previous job
 - [Duet + SBC] M25 in a job file paused the job again after every M24 on boards that do not support multiple motion systems
 - [Duet + SBC] A parameter letter without a value was treated as an empty list where a list of numbers was expected, so M17 E enabled all motors and M84 E did nothing. It is reported as an error now, as in standalone mode
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Multicast discovery did not work while DHCP, mDNS and NetBIOS were in use, because they held all three UDP connections. It now has a connection of its own
+- [Duet 3 MB6HC] [Duet 3 MB6XD] A pause after a power failure or a motor stall enabled the interrupts while it was still stopping the current move
+- [Duet + SBC] When a macro was aborted right after it had been started, the reply to the command that started it was sent as a generic message
 
 # RepRapFirmware 3.7.0
 

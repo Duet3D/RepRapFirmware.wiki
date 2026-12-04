@@ -168,6 +168,8 @@
 - [Duet 3 EXP1HCL] [Duet 3 M23CL] Closed loop data collection could cause a Hard Fault. See [1322](https://github.com/Duet3D/RepRapFirmware/issues/1322).
 - [Duet 3 EXP1HCL] [Duet 3 M23CL] After basic tuning with M569.6 V1 in assisted open loop mode there was a constant position error. See [1323](https://github.com/Duet3D/RepRapFirmware/issues/1323).
 - [Duet 3 EXP1HCL] [Duet 3 M23CL] M122 could disturb the encoder reading of a closed loop driver, and the encoder could be replaced or a tuning move started while tuning or calibration was in progress
+- [Duet 3 MB6HC] [Duet 3 MB6XD] A pause after a power failure or a motor stall enabled the interrupts while it was still stopping the current move
+- [Duet + SBC] When a macro was aborted right after it had been started, the reply to the command that started it was sent as a generic message
 
 # RepRapFirmware 3.6.5 (in preparation)
 
@@ -177,6 +179,25 @@ Changes listed here are since 3.6.4.
 - The M571 output stayed on after the last move until the next move started, or for up to a second when heater feedforward used an advance time
 - The M571 output stayed on until the planned end of a move that an endstop or an emergency pause had stopped early
 - Changing the M571 port or PWM while the output was on could leave the old port on, and an emergency stop left the output in its last state
+- M569.2 waited indefinitely for a register value that the driver did not send, for example when VIN was missing. It now reports "Failed to read register" after one second
+- A driver register read that timed out returned its value under the number of the next register requested
+- When no password was set, every HTTP request with an outdated session key registered another session for its IP address
+- The phase stepping control loop moved drives between the step lists without shutting out the step interrupt
+- M574 deleted an endstop while the CAN receive task could still be using it
+- When stall detection endstops were used on individual drives, the check of the homing speed used uninitialised values
+- When a print was resumed, the decision whether to restore the Z position compared a machine coordinate with a user coordinate
+- The spindle recorded in resurrect.g was wrong
+- The layer time was wrong after a pause or a warm-up, because those times were subtracted in the wrong unit
+- The average extrusion speed of a move of zero duration was infinite
+- A height map with a single point along one axis was read outside its data
+- M585 treated linear axes as rotational
+- M260.3 could write beyond its buffer
+- The ADS131A02 was used without waiting for it to be ready, and PT1000 readings overflowed when a high reference resistor value was configured
+- The check for open files and the unmounting of an SD card were not done as one operation, so a file could be opened in between
+- File slots kept stale state after a file had been invalidated or forcibly closed
+- FTP leaked the file buffer of an aborted transfer into the next transfer
+- Fixed possible accesses outside buffers and to released data in the multicast discovery, mDNS, MQTT, Telnet, HTTP session and WiFi scan code
+- Fixed out-of-range accesses in the 12864 display menu code, and memory was leaked when M918 failed
 - [Duet 2] M571 did not drive DueX fan and GP pins
 - A command received over USB that was still being executed was discarded when the host closed the port, or when an urgent command such as M108 or M122 arrived on the same port. A dwell ended early and a macro started over USB did not run to its end
 - After a M559 or M560 file upload, M112, M108 and M122 received on the same input were no longer acted on immediately but queued behind the commands in progress
@@ -244,6 +265,16 @@ Changes listed here are since 3.6.4.
 - [Duet + SBC] When a job was paused again before a further command of the job had been executed, the moves discarded by the first pause were skipped after the resume
 - [Duet + SBC] A pause right after the start of a job, or right after M606 S1 forked the file reader, could resume the job at a file position of the previous job
 - [Duet + SBC] M25 in a job file paused the job again after every M24 on boards that do not support multiple motion systems
+- [Core kinematics] The wrong motor was limited on one diagonal when the X and Y speed or acceleration limits differed
+- [SCARA] The endstop position was calculated with the wrong crosstalk correction
+- [Rotary delta] The forward kinematics used the arm length of tower A for towers B and C
+- [Duet 3] Counts, bitmaps and lengths received over CAN or from the SBC are now checked before they are used to index arrays
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Multicast discovery did not work while DHCP, mDNS and NetBIOS were in use, because they held all three UDP connections. It now has a connection of its own
+- [Duet 3 MB6HC] [Duet 3 MB6XD] A pause after a power failure or a motor stall enabled the interrupts while it was still stopping the current move
+- [Duet + SBC] When a macro was aborted right after it had been started, the reply to the command that started it was sent as a generic message
+- [Duet + SBC] A failed write to a file still advanced the file position
+- [Duet 3 main board used as expansion board] Moves received over CAN started with uninitialised movement flags, and driver numbers in requests to change driver states were not checked
+- [Duet 3 main board used as expansion board] Heater and fan status reports wrote past the end of the CAN message when too many heaters or fans were configured
 
 # RepRapFirmware 3.6.4 (changes since 3.6.4-rc.1)
 
