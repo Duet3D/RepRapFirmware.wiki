@@ -3,13 +3,13 @@
 ## Upgrade notes and breaking changes from 3.7.0:
 - M952 B0 is no longer supported. Use M953 S to set the CAN bit rate of the main board, also before M954 on a main board used as an expansion board
 - When `M953 I0 C1` switches CAN0 to CAN-FD mode, the expansion boards on that bus restart if they have been running for more than 5 seconds or have already been configured. Put M953 near the start of config.g, before any command that refers to an expansion board
-- [Hangprinter] CAN0 is now disabled by default, so configurations that use ODrives must add `M953 I0 C2` near the start of config.g to make CAN0 a classic CAN bus
 - When a tool change macro (tfree, tpre or tpost) is ended by the abort command, the tool change now ends there. Previously the remaining tool change macros were still run and the new tool was selected
 - G30 now stops with an error when the Z probe does not trigger during the probing move, as G29 does, and bed calibration does not carry on from the points probed before. Previously the dive height was calculated from the position the axis had stopped at and the probe was deployed again. See [1302](https://github.com/Duet3D/RepRapFirmware/issues/1302).
 - Object model field `boards[0].maxHeaters` has been removed. Use `limits.heaters` instead. See [1297](https://github.com/Duet3D/RepRapFirmware/issues/1297).
 - M308 sensor type `currentloop` is no longer supported, on main boards and on expansion boards
 - When phase stepping is enabled, the standstill current is now set by M917, limited to 70% to protect the driver mosfets. Previously it was fixed at 71%
 - M906 and M917 without parameters now report "Configured motor current" and "Configured motor standstill current", because the values are the ones requested and not necessarily the ones the drivers use. Scripts that parse these replies may need to be changed
+- [Hangprinter] CAN0 is now disabled by default, so configurations that use ODrives must add `M953 I0 C2` near the start of config.g to make CAN0 a classic CAN bus
 
 ## New and improved features:
 - [Duet 3 MB6HC] [Duet 3 MB6XD] CAN0 can be used as a second CAN-FD bus for expansion and tool boards, enabled by `M953 I0 C1`. Each CAN address must be used only once across both buses. See [1000](https://github.com/Duet3D/RepRapFirmware/issues/1000).
@@ -32,11 +32,11 @@
 - If the host closes the USB port during a M28, M559 or M560 upload, the upload is aborted, the partial file is deleted and an error message is generated. Previously the following commands from the host were written to the file
 - M581 without parameters reports the action of each trigger
 - BME690 sensors are supported by the BME68x sensor driver, on main boards and on expansion and tool boards. Previously a BME690 was treated as a BME680 and all four of its readings were wrong
-- [Duet 3 Mini 5+] Pin name `exp2.6` can be used as an alias for `enc.b`
 - The software reset record for a stuck Main or Heat task now reports which drives hold segments, which drives are not idle, the current move's drives and state, and the movement delay
 - The movement delay warning is now reported at 1s, 2s, 4s and so on, names the board that last asked for it and reports that figure as well as the total, which includes the main board's own hiccups
 - The message of the default event handler for a reconnected expansion board says whether the board restarted or only lost time sync with the main board
 - Object model responses to requests for live values only (flag `f`) leave the entries of unused input channels in `inputs[]` empty, which makes the status responses polled by DWC about 1 KB smaller
+- [Duet 3 Mini 5+] Pin name `exp2.6` can be used as an alias for `enc.b`
 - [Duet + PanelDue] More of the live object model values that PanelDue does not use are left out of the responses to its status requests
 
 ## Bug fixes:
