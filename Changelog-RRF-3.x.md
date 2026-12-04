@@ -82,9 +82,6 @@
 - Lines in the event log could be corrupted when two tasks logged a message at the same time
 - M569.2 waited indefinitely for a register value that the driver did not send, for example when VIN was missing. It now reports "Failed to read register" after one second
 - When no password was set, every HTTP request with an outdated session key registered another session for its IP address
-- [SAMMYC21] An accelerometer could only be connected if the port name was specified as `i2c.lis3dh`
-- [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
-- [Duet + SBC] A file abort request from M99, or a message box request from M291, could be sent before the replies of codes that had already been executed, so DSF matched those replies to the wrong codes. After an M99 this completed codes of the calling file before they were executed, and a message box could appear more than once
 - The M571 output stayed on after the last move until the next move started, or for up to a second when heater feedforward used an advance time
 - The M571 output stayed on until the planned end of a move that an endstop or an emergency pause had stopped early
 - Changing the M571 port or PWM while the output was on could leave the old port on, and an emergency stop left the output in its last state
@@ -93,6 +90,9 @@
 - After a M559 or M560 file upload, M112, M108 and M122 received on the same input were no longer acted on immediately but queued behind the commands in progress
 - RRF allowed a the value of an array in the object model to be assigned to a variable, by attempting to copy the array elements to a new array. This only worked when the array elements were all of primitive type (including `null`). When the elements were object model references or object model array references, accessing the copied elements didn't work and would potentially leave incorrect memory references in the array if the original object model items were deleted. Changed the code to allow a variable to be assigned from an object model array only if all the array elements are of primitive type. See [1340](https://github.com/Duet3D/RepRapFirmware/issues/1340).
 - If the creation of a variable failed because its initial value could not be assigned, the heap handle and heap memory allocated for the variable name were not released, resulting in a memory leak.
+- [SAMMYC21] An accelerometer could only be connected if the port name was specified as `i2c.lis3dh`
+- [Duet + SBC] The empty reply to M99 could be sent after the file abort request it triggered, so DSF matched it to the next code of the calling file and completed that code before it was executed
+- [Duet + SBC] A file abort request from M99, or a message box request from M291, could be sent before the replies of codes that had already been executed, so DSF matched those replies to the wrong codes. After an M99 this completed codes of the calling file before they were executed, and a message box could appear more than once
 - [Duet 3 Mini 5+] Data received over USB could remain undelivered until the host sent more when a write from the host ended exactly on a 64-byte packet boundary, so a long command line or the end of a file upload could appear to hang
 - [Duet + SBC] After M28 was sent to USB or another serial input of the main board, the lines that followed were executed instead of being written to the file
 - [Hangprinter] M569.4 and M569.8 accepted ODrive CAN addresses up to 49 regardless of the configured anchors. Addresses 48 and 49 read past the end of the anchor data, and for an address beyond the configured anchors M569.8 reset the board with a divide-by-zero fault and M569.4 sent an infinite torque. See [1307](https://github.com/Duet3D/RepRapFirmware/issues/1307).
