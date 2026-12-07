@@ -746,7 +746,7 @@ User-defined key-value pairs
 Filament consumption per extruder drive (in mm)
 
 ##### job.file.fileName
-The filename of the G-code file
+The filename of the G-code file or null if no file is being processed
 
 ##### job.file.generatedBy
 Name of the application that generated this file
@@ -2097,6 +2097,11 @@ virtual SD directory (e.g. sys/motion.conf). Drive indices as in 0:/sys/motion.c
 #### plugins\{\}.sbcPackageDependencies[] (PluginManifest)
 List of packages this plugin depends on (apt packages in the case of DuetPi)
 
+#### plugins\{\}.sbcMaskedUnits[] (PluginManifest)
+List of systemd units brought along by the package dependencies that must not run (e.g. motion.service)
+
+*Note:* Only units that do not exist yet when the plugin is installed are masked, and they are unmasked again when it is uninstalled
+
 #### plugins\{\}.sbcPythonDependencies[] (PluginManifest)
 List of Python packages this plugin depends on
 
@@ -3005,7 +3010,7 @@ Number of the next tool to be selected
 This value is set to true when the plugins have been started
 
 #### state.powerFailScript
-Script to execute when the power fails
+Script to execute when the power fails or null if none is configured
 
 #### state.previousTool
 *This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use move.motionSystems[].previousTool instead*
