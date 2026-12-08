@@ -1,4 +1,4 @@
-# RepRapFirmware 3.7.1 (in preparation)
+# RepRapFirmware 3.7.1
 
 ## Upgrade notes and breaking changes from 3.7.0:
 - M952 B0 is no longer supported. Use M953 S to set the CAN bit rate of the main board, also before M954 on a main board used as an expansion board
