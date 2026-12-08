@@ -175,6 +175,9 @@
 
 Changes listed here are since 3.6.4.
 
+## Upgrade notes and breaking changes from 3.6.4:
+- M308 sensor type `currentloop` is no longer supported on main boards. It was removed to free flash space
+
 ## Bug fixes
 - The M571 output stayed on after the last move until the next move started, or for up to a second when heater feedforward used an advance time
 - The M571 output stayed on until the planned end of a move that an endstop or an emergency pause had stopped early
@@ -219,6 +222,8 @@ Changes listed here are since 3.6.4.
 - An expression that was not evaluated, for example the right-hand side of `&&` when the left-hand side is false, could still read a file, generate a random number or fail with an error
 - A line indented by more than 255 columns was processed with the wrong indentation. Lines indented by 255 or more columns are now rejected
 - Memory was leaked when two tasks released the last references to the same array at the same time
+- A variable that was assigned an object model array of objects kept references to those objects after they had been deleted. See [1340](https://github.com/Duet3D/RepRapFirmware/issues/1340).
+- Memory was leaked when creating a variable failed
 - Reading a single global variable through the object model, for example with `M409 K"global.x"`, was not protected against another task changing it at the same time
 - The timeout of a displayed message box restarted whenever another message box was queued
 - Lines in the event log could be corrupted when two tasks logged a message at the same time
