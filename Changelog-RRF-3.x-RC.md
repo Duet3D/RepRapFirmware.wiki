@@ -1,3 +1,10 @@
+# RepRapFirmware 3.7.2-rc.1 (in preparation)
+
+Changes listed here are since 3.7.1.
+
+## New and improved features:
+- [Duet + SBC] M576.2 sets G-code commands that RRF runs when the connection to the SBC is lost, e.g. M576.2 P"M42 P1 S0". GPIO ports and other outputs keep their state unless these commands change them. See [1246](https://github.com/Duet3D/RepRapFirmware/issues/1246).
+
 # RepRapFirmware 3.7.1-rc.1
 
 ## Upgrade notes and breaking changes from 3.7.0:
