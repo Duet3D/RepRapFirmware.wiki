@@ -5,6 +5,11 @@ Changes listed here are since 3.7.1.
 ## Upgrade notes:
 - A new job always starts with motion system 0 selected. Previously it started with the motion system that the previous job had selected last when that job was cancelled
 - [Duet 3 MB6HC] [Duet 3 MB6XD] Height following mode has been removed, so M594 and M951 are no longer supported. See [1346](https://github.com/Duet3D/RepRapFirmware/issues/1346).
+- A number in a G-code command that is out of range is now reported as an error and the command is not executed. This applies to parameter values, e.g. G1 X1e40 or G4 P99999999999, to the command number itself, e.g. G4294967296, and to an expression used as a parameter that evaluates to infinity or NaN. Previously the value was replaced by infinity or by the largest integer, and an out-of-range command number ran as another command. See [1348](https://github.com/Duet3D/RepRapFirmware/issues/1348).
+- The feed rate (F parameter) of G0, G1, G2 and G3 must be greater than zero, otherwise the command is rejected with an error. See [1345](https://github.com/Duet3D/RepRapFirmware/issues/1345).
+- A command number may have one decimal place as in the NIST standard. Further digits must be zeros, so G28.10 is still G28.1 but G0.001 is now reported as a bad command. Previously the extra digits were ignored. See [1344](https://github.com/Duet3D/RepRapFirmware/issues/1344).
+- A parameter value with two decimal points, e.g. X10.5.9, is now an error. Previously the part after the second point was ignored
+- A T command with a decimal place, e.g. T0.5, is reported as not supported. Previously it selected tool 0
 
 ## New and improved features:
 - In a job with forked input streams (M606 S1), M226, M600, M601 and M25 in the job file are a synchronisation point like M598, so both streams stop at the command and both motion systems are paused. See [1347](https://github.com/Duet3D/RepRapFirmware/issues/1347).
@@ -23,6 +28,8 @@ Changes listed here are since 3.7.1.
 - M598 inside a macro could release the input stream waiting for it before the other stream had caught up
 - resurrect.g could contain wrong axis positions for a job that used more than one motion system
 - M25.1 S1 in pause.g could leave the machine paused although the job had been cancelled
+- A move with a feed rate of zero, or with one many orders of magnitude below the minimum movement speed, was split into millions of segments. The board then stopped responding to further commands or was reset with the reason HeatTaskStuck. See [1345](https://github.com/Duet3D/RepRapFirmware/issues/1345).
+- In CNC mode a comment in round brackets at the start of a line, followed by a space and a command, caused a "Bad command" error and the command was not executed. See [1344](https://github.com/Duet3D/RepRapFirmware/issues/1344).
 - [Duet 3 in standalone mode] After a pause caused by low voltage or a motor stall, M24 skipped the moves that had been discarded and the job could end at once. Only resurrect.g resumed it correctly
 - [Duet 3 in standalone mode] M25 from a console while a job was executing the last moves of its file was ignored and the job ended. It now pauses when those moves have finished
 - [Duet + SBC] When a job was paused from a console or by a trigger while its input stream had no command to execute, the last command before the pause was executed again after resuming
