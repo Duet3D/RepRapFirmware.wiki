@@ -2,13 +2,33 @@
 
 Changes listed here are since 3.7.1.
 
+## Upgrade notes:
+- A new job always starts with motion system 0 selected. Previously it started with the motion system that the previous job had selected last when that job was cancelled
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Height following mode has been removed, so M594 and M951 are no longer supported. See [1346](https://github.com/Duet3D/RepRapFirmware/issues/1346).
+
 ## New and improved features:
+- In a job with forked input streams (M606 S1), M226, M600, M601 and M25 in the job file are a synchronisation point like M598, so both streams stop at the command and both motion systems are paused. See [1347](https://github.com/Duet3D/RepRapFirmware/issues/1347).
 - [Duet + SBC] M576.2 sets G-code commands that RRF runs when the connection to the SBC is lost, e.g. M576.2 P"M42 P1 S0". GPIO ports and other outputs keep their state unless these commands change them. See [1246](https://github.com/Duet3D/RepRapFirmware/issues/1246).
 
 ## Bug fixes:
 - An rr_fileinfo request reset the board when its reply did not fit in the free output buffers. It now returns a 503 error. See [1357](https://github.com/Duet3D/RepRapFirmware/issues/1357).
 - When no output buffer was free, an rr_fileinfo request waited until one became available. It now returns a 503 error after 2 seconds
 - 503 replies to HTTP requests did not include the CORS header set by M586 C, so a browser on another origin reported a network error instead
+- When an endstop or probe stopped a move of one motion system, e.g. G38.3 or G1 H1, the moves that other motion systems were executing were stopped too and their axis positions were wrong afterwards. See [1358](https://github.com/Duet3D/RepRapFirmware/issues/1358).
+- In a job with forked input streams, M226, M600, M601 and M25 in the job file paused only the motion system whose stream executed the command, also when the pause was deferred to the end of a macro. See [1347](https://github.com/Duet3D/RepRapFirmware/issues/1347).
+- In a job with forked input streams, a pause from a console or trigger could discard moves that a stream had queued before M596, and they were not executed again when the print was resumed
+- The "Printing paused at" message showed outdated coordinates for axes that another motion system was moving
+- When a print was resumed, an axis that its motion system had released before the pause could be moved to a position it had been at earlier
+- When resume.g was ended by the abort command or by an error, the machine could stay in the resuming state. The print now goes back to paused and can be resumed again
+- M598 inside a macro could release the input stream waiting for it before the other stream had caught up
+- resurrect.g could contain wrong axis positions for a job that used more than one motion system
+- M25.1 S1 in pause.g could leave the machine paused although the job had been cancelled
+- [Duet 3 in standalone mode] After a pause caused by low voltage or a motor stall, M24 skipped the moves that had been discarded and the job could end at once. Only resurrect.g resumed it correctly
+- [Duet 3 in standalone mode] M25 from a console while a job was executing the last moves of its file was ignored and the job ended. It now pauses when those moves have finished
+- [Duet + SBC] When a job was paused from a console or by a trigger while its input stream had no command to execute, the last command before the pause was executed again after resuming
+- [Duet + SBC] A job that was not forked and used motion system 1 could lose moves when it was paused from a console or by a trigger
+- [Duet + SBC] When pause.g failed in a pause started by a trigger, the pause was never reported to the SBC and the print could not be resumed
+- [Duet 3 MB6HC + SBC] When the SBC was connected by USB, M997 S0 could fail because the board did not disconnect from USB before the IAP started and was not detected again
 
 # RepRapFirmware 3.7.1-rc.1
 
