@@ -5,6 +5,9 @@ Changes listed here are since 3.7.1.
 ## New and improved features:
 - [Duet + SBC] M576.2 sets G-code commands that RRF runs when the connection to the SBC is lost, e.g. M576.2 P"M42 P1 S0". GPIO ports and other outputs keep their state unless these commands change them. See [1246](https://github.com/Duet3D/RepRapFirmware/issues/1246).
 
+## Bug fixes:
+- An rr_fileinfo request reset the board when its reply did not fit in the free output buffers. It now returns a 503 error. See [1357](https://github.com/Duet3D/RepRapFirmware/issues/1357).
+
 # RepRapFirmware 3.7.1-rc.1
 
 ## Upgrade notes and breaking changes from 3.7.0:
@@ -192,6 +195,7 @@ Changes listed here are since 3.6.4.
 - M569.2 waited indefinitely for a register value that the driver did not send, for example when VIN was missing. It now reports "Failed to read register" after one second
 - A driver register read that timed out returned its value under the number of the next register requested
 - When no password was set, every HTTP request with an outdated session key registered another session for its IP address
+- An rr_fileinfo request reset the board when its reply did not fit in the free output buffers. It now returns a 503 error. See [1357](https://github.com/Duet3D/RepRapFirmware/issues/1357).
 - The phase stepping control loop moved drives between the step lists without shutting out the step interrupt
 - M574 deleted an endstop while the CAN receive task could still be using it
 - When stall detection endstops were used on individual drives, the check of the homing speed used uninitialised values
