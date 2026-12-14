@@ -7,6 +7,8 @@ Changes listed here are since 3.7.1.
 
 ## Bug fixes:
 - An rr_fileinfo request reset the board when its reply did not fit in the free output buffers. It now returns a 503 error. See [1357](https://github.com/Duet3D/RepRapFirmware/issues/1357).
+- When no output buffer was free, an rr_fileinfo request waited until one became available. It now returns a 503 error after 2 seconds
+- 503 replies to HTTP requests did not include the CORS header set by M586 C, so a browser on another origin reported a network error instead
 
 # RepRapFirmware 3.7.1-rc.1
 
