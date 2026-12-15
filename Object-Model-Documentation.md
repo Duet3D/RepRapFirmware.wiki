@@ -366,6 +366,18 @@ Maximum value of this fan (0..1)
 #### fans[].min
 Minimum value of this fan (0..1)
 
+#### fans[].monitor
+Tacho monitoring parameters or null if the tacho is not monitored
+
+##### fans[].monitor.max
+Highest RPM allowed while the fan is running or 0 if there is no upper limit
+
+##### fans[].monitor.min
+Lowest RPM allowed while the fan is running
+
+##### fans[].monitor.spinUpTime
+Time the fan is given to get into the allowed RPM range after it is turned on (in s)
+
 #### fans[].name
 Name of the fan
 
