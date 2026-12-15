@@ -13,7 +13,11 @@ Changes listed here are since 3.7.1.
 
 ## New and improved features:
 - In a job with forked input streams (M606 S1), M226, M600, M601 and M25 in the job file are a synchronisation point like M598, so both streams stop at the command and both motion systems are paused. See [1347](https://github.com/Duet3D/RepRapFirmware/issues/1347).
+- M106.1 monitors the tacho reading of a fan, e.g. M106.1 P0 R1000:6000 B5, and raises the new tacho-error event when the reading is outside that range while the fan is running. If the fan is thermostatic, the heaters it cools are switched off first, and a running job is paused unless tacho-error.g exists. See [1007](https://github.com/Duet3D/RepRapFirmware/issues/1007).
 - [Duet + SBC] M576.2 sets G-code commands that RRF runs when the connection to the SBC is lost, e.g. M576.2 P"M42 P1 S0". GPIO ports and other outputs keep their state unless these commands change them. See [1246](https://github.com/Duet3D/RepRapFirmware/issues/1246).
+
+## Object model changes:
+- Added fans[].monitor with max, min and spinUpTime. It is null when the tacho of the fan is not monitored
 
 ## Bug fixes:
 - An rr_fileinfo request reset the board when its reply did not fit in the free output buffers. It now returns a 503 error. See [1357](https://github.com/Duet3D/RepRapFirmware/issues/1357).
