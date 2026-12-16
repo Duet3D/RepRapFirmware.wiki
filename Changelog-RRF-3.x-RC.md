@@ -13,7 +13,7 @@ Changes listed here are since 3.7.1.
 
 ## New and improved features:
 - In a job with forked input streams (M606 S1), M226, M600, M601 and M25 in the job file are a synchronisation point like M598, so both streams stop at the command and both motion systems are paused. See [1347](https://github.com/Duet3D/RepRapFirmware/issues/1347).
-- M106.1 monitors the tacho reading of a fan, e.g. M106.1 P0 R1000:6000 B5, and raises the new tacho-error event when the reading is outside that range while the fan is running. If the fan is thermostatic, the heaters it cools are switched off first, and a running job is paused unless tacho-error.g exists. See [1007](https://github.com/Duet3D/RepRapFirmware/issues/1007).
+- M106.1 monitors the tacho reading of a fan, e.g. M106.1 P0 R1000:6000 B5, and raises the new tacho-error event when the reading stays outside that range for one second while the fan is running. If the fan is thermostatic, the heaters it cools are switched off first, and a running job is paused unless tacho-error.g exists. See [1007](https://github.com/Duet3D/RepRapFirmware/issues/1007).
 - [Duet + SBC] M576.2 sets G-code commands that RRF runs when the connection to the SBC is lost, e.g. M576.2 P"M42 P1 S0". GPIO ports and other outputs keep their state unless these commands change them. See [1246](https://github.com/Duet3D/RepRapFirmware/issues/1246).
 
 ## Object model changes:
@@ -43,6 +43,7 @@ Changes listed here are since 3.7.1.
 - [Duet + SBC] When pause.g failed in a pause started by a trigger, the pause was never reported to the SBC and the print could not be resumed
 - [Duet 3 MB6HC + SBC] When the SBC was connected by USB, M997 S0 could fail because the board did not disconnect from USB before the IAP started and was not detected again
 - [Duet 3 expansion/tool boards] A board with more than one drive in phase stepping mode could be reset with reason WatchdogTimeout while printing, because a drive that had finished its moves stayed linked into the phase stepping list
+- [Duet 3 expansion/tool boards] The RPM of a fan with a tacho could read 0 now and then while the fan was running
 
 # RepRapFirmware 3.7.1-rc.1
 
