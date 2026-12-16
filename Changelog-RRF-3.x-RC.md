@@ -40,6 +40,7 @@ Changes listed here are since 3.7.1.
 - [Duet + SBC] A job that was not forked and used motion system 1 could lose moves when it was paused from a console or by a trigger
 - [Duet + SBC] When pause.g failed in a pause started by a trigger, the pause was never reported to the SBC and the print could not be resumed
 - [Duet 3 MB6HC + SBC] When the SBC was connected by USB, M997 S0 could fail because the board did not disconnect from USB before the IAP started and was not detected again
+- [Duet 3 expansion/tool boards] A board with more than one drive in phase stepping mode could be reset with reason WatchdogTimeout while printing, because a drive that had finished its moves stayed linked into the phase stepping list
 
 # RepRapFirmware 3.7.1-rc.1
 
