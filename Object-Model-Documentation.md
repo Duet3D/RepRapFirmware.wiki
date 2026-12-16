@@ -288,6 +288,7 @@ Filename of the IAP binary that is used for updates from the SBC or null if unsu
 Filename of the IAP binary that is used for updates from the SD card or null if unsupported
 
 #### boards[].maxHeaters (MainBoard : Board)
+*This field is obsolete, can be queried using the 'o' flag, and will be removed in the future: use limits.heaters instead*
 *This field is verbose and can be queried using the 'v' flag*
 
 Maximum number of heaters this board can control
