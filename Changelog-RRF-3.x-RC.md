@@ -24,6 +24,8 @@ Changes listed here are since 3.7.1.
 - When no output buffer was free, an rr_fileinfo request waited until one became available. It now returns a 503 error after 2 seconds
 - 503 replies to HTTP requests did not include the CORS header set by M586 C, so a browser on another origin reported a network error instead
 - When an endstop or probe stopped a move of one motion system, e.g. G38.3 or G1 H1, the moves that other motion systems were executing were stopped too and their axis positions were wrong afterwards. See [1358](https://github.com/Duet3D/RepRapFirmware/issues/1358).
+- When an endstop or probe stopped drives on expansion or tool boards, e.g. in G30 or G1 H1, their positions could be off by up to one microstep and the error grew with every further stop. This applied to drives in step mode, phase stepping and closed-loop mode, and to a main board used as an expansion board
+- A step error could stop all motion when one motion system was checking endstops or a probe while another one moved axes that only had drivers on expansion boards
 - In a job with forked input streams, M226, M600, M601 and M25 in the job file paused only the motion system whose stream executed the command, also when the pause was deferred to the end of a macro. See [1347](https://github.com/Duet3D/RepRapFirmware/issues/1347).
 - In a job with forked input streams, a pause from a console or trigger could discard moves that a stream had queued before M596, and they were not executed again when the print was resumed
 - The "Printing paused at" message showed outdated coordinates for axes that another motion system was moving
