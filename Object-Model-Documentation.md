@@ -1781,18 +1781,12 @@ Laser PWM value (0..1) or null if not applicable
 The tool number that was active
 
 ##### move.motionSystems[].rotation
-*This field is live and can be queried using the 'f' flag*
-
 Parameters for centre rotation
 
 ##### move.motionSystems[].rotation.angle
-*This field is live and can be queried using the 'f' flag*
-
 Angle of the centre rotatation (in deg)
 
 ##### move.motionSystems[].rotation.centre[]
-*This field is live and can be queried using the 'f' flag*
-
 XY coordinates of the centre rotation
 
 ##### move.motionSystems[].speedFactor
@@ -1834,13 +1828,9 @@ Maximum number of moves that can be accomodated in the DDA ring
 Parameters for centre rotation
 
 ##### move.rotation.angle
-*This field is live and can be queried using the 'f' flag*
-
 Angle of the centre rotatation (in deg)
 
 ##### move.rotation.centre[]
-*This field is live and can be queried using the 'f' flag*
-
 XY coordinates of the centre rotation
 
 #### move.shaping
