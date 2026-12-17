@@ -10,14 +10,22 @@ Changes listed here are since 3.7.1.
 - A command number may have one decimal place as in the NIST standard. Further digits must be zeros, so G28.10 is still G28.1 but G0.001 is now reported as a bad command. Previously the extra digits were ignored. See [1344](https://github.com/Duet3D/RepRapFirmware/issues/1344).
 - A parameter value with two decimal points, e.g. X10.5.9, is now an error. Previously the part after the second point was ignored
 - A T command with a decimal place, e.g. T0.5, is reported as not supported. Previously it selected tool 0
+- Array parameters are checked against their limits. M569 T timings above 100us, driver IDs with a board address above 126 or a driver number above 255, and an M584 E driver that does not exist are rejected with an error. M581 P input numbers and M915 E extruders that do not exist are ignored. M122 P1, M599 and M671 with the wrong number of values are rejected without storing any of them. See [1349](https://github.com/Duet3D/RepRapFirmware/issues/1349).
+- When M308 names a port for an existing sensor and the command fails, the sensor is deleted and the reply says so. Previously the sensor stayed on a port it no longer owned. See [1359](https://github.com/Duet3D/RepRapFirmware/issues/1359).
+- M574, M558 and M591 refuse "nil" as the pin name where it would create an endstop, Z probe or filament monitor that can never trigger, including forms such as "!nil" and "1.nil". The existing device stays in place. M574 X0 P"nil" still deletes the endstop. M950 refuses "nil" as the first of several heater or fan pin names, e.g. C"nil+out2". See [1360](https://github.com/Duet3D/RepRapFirmware/issues/1360).
+- Codes that wait for preceding moves, e.g. M106, M42 or M280, are only queued when their own input channel has commanded moves that have not finished. Previously such a code in daemon.g, in a trigger macro or in a macro started from DWC waited for the moves of a running job. See [1378](https://github.com/Duet3D/RepRapFirmware/issues/1378).
+- M104 no longer accepts an R parameter. It is only meant for M109
 
 ## New and improved features:
 - In a job with forked input streams (M606 S1), M226, M600, M601 and M25 in the job file are a synchronisation point like M598, so both streams stop at the command and both motion systems are paused. See [1347](https://github.com/Duet3D/RepRapFirmware/issues/1347).
 - M106.1 monitors the tacho reading of a fan, e.g. M106.1 P0 R1000:6000 B5, and raises the new tacho-error event when the reading stays outside that range for one second while the fan is running. If the fan is thermostatic, the heaters it cools are switched off first, and a running job is paused unless tacho-error.g exists. See [1007](https://github.com/Duet3D/RepRapFirmware/issues/1007).
 - [Duet + SBC] M576.2 sets G-code commands that RRF runs when the connection to the SBC is lost, e.g. M576.2 P"M42 P1 S0". GPIO ports and other outputs keep their state unless these commands change them. See [1246](https://github.com/Duet3D/RepRapFirmware/issues/1246).
+- [Duet 3 Mini 5+] The Ethernet interface accepts a P-256 server certificate issued by a P-384 CA. The server key must still be P-256 and key exchange stays limited to P-256. See [1351](https://github.com/Duet3D/RepRapFirmware/issues/1351).
+- HTTP and Telnet recognise urgent commands such as M25.1 also when their input buffer is full
 
 ## Object model changes:
 - Added fans[].monitor with max, min and spinUpTime. It is null when the tacho of the fan is not monitored
+- move.motionSystems[].rotation is no longer a live field, it is updated with the rest of the move object after G68 and G69
 
 ## Bug fixes:
 - An rr_fileinfo request reset the board when its reply did not fit in the free output buffers. It now returns a 503 error. See [1357](https://github.com/Duet3D/RepRapFirmware/issues/1357).
@@ -36,6 +44,25 @@ Changes listed here are since 3.7.1.
 - M25.1 S1 in pause.g could leave the machine paused although the job had been cancelled
 - A move with a feed rate of zero, or with one many orders of magnitude below the minimum movement speed, was split into millions of segments. The board then stopped responding to further commands or was reset with the reason HeatTaskStuck. See [1345](https://github.com/Duet3D/RepRapFirmware/issues/1345).
 - In CNC mode a comment in round brackets at the start of a line, followed by a space and a command, caused a "Bad command" error and the command was not executed. See [1344](https://github.com/Duet3D/RepRapFirmware/issues/1344).
+- A G93 (inverse time) move that was split into segments, e.g. an arc, a move with mesh bed compensation or a move on segmented kinematics, took a multiple of the requested time because every segment was given the full duration
+- G93 moves longer than five minutes were not segmented
+- M220 during a G93 move changed its duration in the wrong direction, and a resumed G93 move took its full duration again
+- In CNC and laser mode, G0 after a G93 move was executed in inverse time mode
+- G10 and M568 rejected a full list of S values after a shorter list of R values
+- M557 with a P value below 2 gave an infinite spacing when the mesh was defined along an axis path, and M557 with three axes other than Z overran an internal array
+- Hangprinter kinematics used the microstepping of the wrong drive
+- M563 deleted the existing tool when the new tool definition was invalid
+- When a spindle, GPIO or servo output, motor brake or laser was moved to another port, the old pin kept its last state, so an output that was on stayed on. See [1359](https://github.com/Duet3D/RepRapFirmware/issues/1359).
+- When an expansion board refused the new port of an M950 P or S output, the output stayed assigned to that board and M42 or M280 reported success without doing anything
+- M569.7 C did not release the brake on the new port when the motor was energised
+- A refused M950 D1 left the second SD slot configured on the released pins
+- M950 H with an invalid Q parameter deleted the heater without updating the object model
+- M599 changed part of the keepout zone when a later axis value was invalid
+- The move after a jog during a feed hold was lost when M24 arrived over USB, and sometimes when it arrived over HTTP or Telnet
+- Jogging an axis of another motion system during a feed hold drove the axes of the held job to the end of the move queue
+- A low voltage or stall pause during a feed hold restored the position saved for the jog
+- [Duet + SBC] A string in a numeric array parameter was ignored instead of reported as an error, and M970.3 P accepted board addresses above 126
+- [Duet 3 expansion/tool boards] Deleting a fan or LED strip on an expansion board left an object without a pin on the board, which for an LED strip kept its buffer allocated
 - [Duet 3 in standalone mode] After a pause caused by low voltage or a motor stall, M24 skipped the moves that had been discarded and the job could end at once. Only resurrect.g resumed it correctly
 - [Duet 3 in standalone mode] M25 from a console while a job was executing the last moves of its file was ignored and the job ended. It now pauses when those moves have finished
 - [Duet + SBC] When a job was paused from a console or by a trigger while its input stream had no command to execute, the last command before the pause was executed again after resuming
