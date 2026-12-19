@@ -61,6 +61,8 @@ Changes listed here are since 3.7.1.
 - The move after a jog during a feed hold was lost when M24 arrived over USB, and sometimes when it arrived over HTTP or Telnet
 - Jogging an axis of another motion system during a feed hold drove the axes of the held job to the end of the move queue
 - A low voltage or stall pause during a feed hold restored the position saved for the jog
+- After G30 with a height map loaded, Z was set through the height map at the nozzle position, so following moves were too low or too high by the height map error there. With a probe XY offset an error remained even when the probe tapped more than once. See [1363](https://github.com/Duet3D/RepRapFirmware/issues/1363).
+- After G30 Pn S1 with a height map loaded, the reported Z position was wrong until the next absolute Z move
 - [Duet + SBC] A string in a numeric array parameter was ignored instead of reported as an error, and M970.3 P accepted board addresses above 126
 - [Duet 3 expansion/tool boards] Deleting a fan or LED strip on an expansion board left an object without a pin on the board, which for an LED strip kept its buffer allocated
 - [Duet 3 in standalone mode] After a pause caused by low voltage or a motor stall, M24 skipped the moves that had been discarded and the job could end at once. Only resurrect.g resumed it correctly
