@@ -63,6 +63,14 @@ Changes listed here are since 3.7.1.
 - A low voltage or stall pause during a feed hold restored the position saved for the jog
 - After G30 with a height map loaded, Z was set through the height map at the nozzle position, so following moves were too low or too high by the height map error there. With a probe XY offset an error remained even when the probe tapped more than once. See [1363](https://github.com/Duet3D/RepRapFirmware/issues/1363).
 - After G30 Pn S1 with a height map loaded, the reported Z position was wrong until the next absolute Z move
+- G30 P with a Z height, which only records the height, ran deployprobe.g and never retracted the probe. See [1361](https://github.com/Duet3D/RepRapFirmware/issues/1361).
+- With M558 B1 the heaters stayed suspended when G29, G30 or G38 could not enable the probe, or when a job was cancelled out of a feed hold during a probing move. See [1362](https://github.com/Duet3D/RepRapFirmware/issues/1362).
+- When deployprobe.g was ended by the abort command, G29, G30 or G38 carried on probing
+- [Duet 3 MB6HC] [Duet 3 MB6XD] After pausing with M25 and resuming, the job could continue at a wrong feed rate, and state.macroRestarted stayed false when a macro was restarted
+- [Duet 3 MB6HC] [Duet 3 MB6XD] Bed compensation was applied to scanning probe moves on the second motion system
+- [Duet 3 in standalone mode] M997 S0 could leave the board unresponsive until it was reset when files were being transferred over the network at that moment, for example by DWC
+- [Duet 3 MB6HC] [Duet 3 MB6XD] [Standalone mode] When a job that used both motion systems without M606 was paused with M25, M24 skipped most of the remaining job
+- [Duet + SBC] After a pause caused by low voltage or a motor stall, M24 could execute commands again that had already been executed
 - [Duet + SBC] A string in a numeric array parameter was ignored instead of reported as an error, and M970.3 P accepted board addresses above 126
 - [Duet 3 expansion/tool boards] Deleting a fan or LED strip on an expansion board left an object without a pin on the board, which for an LED strip kept its buffer allocated
 - [Duet 3 in standalone mode] After a pause caused by low voltage or a motor stall, M24 skipped the moves that had been discarded and the job could end at once. Only resurrect.g resumed it correctly
@@ -253,8 +261,33 @@ Changes listed here are since 3.6.4.
 
 ## Upgrade notes and breaking changes from 3.6.4:
 - M308 sensor type `currentloop` is no longer supported on main boards. It was removed to free flash space
+- [Duet 3] A new job always starts with motion system 0 selected. Previously it started with the motion system that the previous job had selected last when that job was cancelled
+- Codes that wait for preceding moves, e.g. M106, M42 or M280, are only queued when their own input channel has commanded moves that have not finished. Previously such a code in daemon.g, in a trigger macro or in a macro started from DWC waited for the moves of a running job. See [1378](https://github.com/Duet3D/RepRapFirmware/issues/1378).
+
+## Known issues
+- [Duet + SBC] A job with forked input streams (M606 S1) cannot be resumed after a pause. This is fixed in RRF 3.7
 
 ## Bug fixes
+- [Standalone mode] M997 S0 could leave the board unresponsive until it was reset when files were being transferred over the network at that moment, for example by DWC
+- [Standalone mode] After a pause caused by low voltage or a motor stall, M24 skipped the moves that had been discarded and the job could end at once
+- [Duet + SBC] After a pause caused by low voltage or a motor stall, M24 could execute commands again that had already been executed
+- [Standalone mode] M25 from a console while a job was executing the last moves of its file could leave the machine paused with no way to resume until it was reset
+- [Duet 3] After pausing with M25 and resuming, the job could continue at a wrong feed rate, and state.macroRestarted stayed false when a macro was restarted
+- [Duet 3] A job that used both motion systems without M606 failed with an error after it was paused with M25 and resumed
+- [Duet 3] In a job with forked input streams, a pause could discard moves that a stream had queued before M596, and they were not executed again when the print was resumed
+- [Duet 3] When a print was resumed, an axis that its motion system had released before the pause could be moved to a position it had been at earlier
+- [Duet 3] resurrect.g could contain wrong axis positions for a job that used more than one motion system
+- [Duet + SBC] When a job was paused from a console or by a trigger while its input stream had no command to execute, the last command before the pause was executed again after resuming
+- [Duet 3] When an endstop or probe stopped a move of one motion system, e.g. G38.3 or G1 H1, the moves that other motion systems were executing were stopped too and their axis positions were wrong afterwards. See [1358](https://github.com/Duet3D/RepRapFirmware/issues/1358).
+- [Duet 3] When an endstop or probe stopped drives on expansion or tool boards, e.g. in G30 or G38.3, their positions could be off by up to one microstep and the error grew with every further stop
+- [Duet 3] A step error could stop all motion when one motion system was checking endstops or a probe while another one moved axes that only had drivers on expansion boards
+- After G30 with a height map loaded, Z was set through the height map at the nozzle position, so following moves were too low or too high by the height map error there. See [1363](https://github.com/Duet3D/RepRapFirmware/issues/1363).
+- G30 P with a Z height, which only records the height, ran deployprobe.g and never retracted the probe. See [1361](https://github.com/Duet3D/RepRapFirmware/issues/1361).
+- With M558 B1 the heaters stayed suspended when G29, G30 or G38 could not enable the probe. See [1362](https://github.com/Duet3D/RepRapFirmware/issues/1362).
+- A G93 (inverse time) move that was split into segments, e.g. an arc, a move with mesh bed compensation or a move on segmented kinematics, took a multiple of the requested time because every segment was given the full duration
+- M220 during a G93 move changed its duration in the wrong direction
+- A move with a feed rate of zero, or with one many orders of magnitude below the minimum movement speed, was split into millions of segments. The board then stopped responding to further commands or was reset with the reason HeatTaskStuck
+- In CNC mode a comment in round brackets at the start of a line, followed by a space and a command, caused a "Bad command" error and the command was not executed
 - The M571 output stayed on after the last move until the next move started, or for up to a second when heater feedforward used an advance time
 - The M571 output stayed on until the planned end of a move that an endstop or an emergency pause had stopped early
 - Changing the M571 port or PWM while the output was on could leave the old port on, and an emergency stop left the output in its last state
