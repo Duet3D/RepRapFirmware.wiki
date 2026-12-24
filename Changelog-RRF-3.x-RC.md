@@ -48,10 +48,12 @@ Changes listed here are since 3.7.1.
 - G93 moves longer than five minutes were not segmented
 - M220 during a G93 move changed its duration in the wrong direction, and a resumed G93 move took its full duration again
 - In CNC and laser mode, G0 after a G93 move was executed in inverse time mode
+- When coordinate rotation (G68) was in effect, G2 and G3 arcs started and ended at the wrong position. See [1390](https://github.com/Duet3D/RepRapFirmware/issues/1390).
 - G10 and M568 rejected a full list of S values after a shorter list of R values
 - M557 with a P value below 2 gave an infinite spacing when the mesh was defined along an axis path, and M557 with three axes other than Z overran an internal array
 - Hangprinter kinematics used the microstepping of the wrong drive
 - M563 deleted the existing tool when the new tool definition was invalid
+- M563 accepted an L parameter for an extruder that was not configured. It now reports "bad drive number"
 - When a spindle, GPIO or servo output, motor brake or laser was moved to another port, the old pin kept its last state, so an output that was on stayed on. See [1359](https://github.com/Duet3D/RepRapFirmware/issues/1359).
 - When an expansion board refused the new port of an M950 P or S output, the output stayed assigned to that board and M42 or M280 reported success without doing anything
 - M569.7 C did not release the brake on the new port when the motor was energised
@@ -81,6 +83,7 @@ Changes listed here are since 3.7.1.
 - [Duet 3 MB6HC + SBC] When the SBC was connected by USB, M997 S0 could fail because the board did not disconnect from USB before the IAP started and was not detected again
 - [Duet 3 expansion/tool boards] A board with more than one drive in phase stepping mode could be reset with reason WatchdogTimeout while printing, because a drive that had finished its moves stayed linked into the phase stepping list
 - [Duet 3 expansion/tool boards] The RPM of a fan with a tacho could read 0 now and then while the fan was running
+- [Duet + SBC] When a job was aborted or paused by a trigger, or when one of its message boxes was cancelled, replies to commands could arrive late or be assigned to a different command
 
 # RepRapFirmware 3.7.1-rc.1
 
@@ -286,6 +289,8 @@ Changes listed here are since 3.6.4.
 - With M558 B1 the heaters stayed suspended when G29, G30 or G38 could not enable the probe. See [1362](https://github.com/Duet3D/RepRapFirmware/issues/1362).
 - A G93 (inverse time) move that was split into segments, e.g. an arc, a move with mesh bed compensation or a move on segmented kinematics, took a multiple of the requested time because every segment was given the full duration
 - M220 during a G93 move changed its duration in the wrong direction
+- When coordinate rotation (G68) was in effect, G2 and G3 arcs started and ended at the wrong position. See [1390](https://github.com/Duet3D/RepRapFirmware/issues/1390).
+- M563 accepted an L parameter for an extruder that was not configured. It now reports "bad drive number"
 - A move with a feed rate of zero, or with one many orders of magnitude below the minimum movement speed, was split into millions of segments. The board then stopped responding to further commands or was reset with the reason HeatTaskStuck
 - In CNC mode a comment in round brackets at the start of a line, followed by a space and a command, caused a "Bad command" error and the command was not executed
 - The M571 output stayed on after the last move until the next move started, or for up to a second when heater feedforward used an advance time
@@ -317,6 +322,7 @@ Changes listed here are since 3.6.4.
 - [Duet 3 Mini 5+] Data received over USB could remain undelivered until the host sent more when a write from the host ended exactly on a 64-byte packet boundary, so a long command line or the end of a file upload could appear to hang
 - If the host closed the USB port during a M28, M559 or M560 upload, the upload carried on and the commands of the next connection were written to the file. The upload is now aborted, the partial file is deleted and an error message is generated
 - [Duet + SBC] After M28 was sent to USB or another serial input of the main board, the lines that followed were executed instead of being written to the file
+- [Duet + SBC] When a job was aborted or paused by a trigger, replies to commands could arrive late or be assigned to a different command
 - [Hangprinter] For an ODrive whose CAN address is beyond the configured anchors, M569.8 reset the board with a divide-by-zero fault and M569.4 sent an infinite torque. See [1307](https://github.com/Duet3D/RepRapFirmware/issues/1307).
 - [Hangprinter] M569.8 calculated the gear ratio in integer arithmetic, so the reported force was about 6% low with the default gear teeth
 - [Hangprinter] M669 accepted an N parameter greater than the number of anchors supported, and errors converting a position to motor positions were not reported
