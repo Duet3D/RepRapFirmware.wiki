@@ -258,7 +258,7 @@ Changes listed here are since 3.7.1.
 - [Duet 3 MB6HC] [Duet 3 MB6XD] A pause after a power failure or a motor stall enabled the interrupts while it was still stopping the current move
 - [Duet + SBC] When a macro was aborted right after it had been started, the reply to the command that started it was sent as a generic message
 
-# RepRapFirmware 3.6.5 (in preparation)
+# RepRapFirmware 3.6.5-rc.1
 
 Changes listed here are since 3.6.4.
 
